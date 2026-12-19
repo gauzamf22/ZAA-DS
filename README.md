@@ -118,7 +118,7 @@ Detail mingguan: `docs/00-peta-belajar-1-tahun.md` dan `kurikulum/README.md`.
 * Push: `python scripts/push_kaggle.py`
 * Verifikasi lokal: `python scripts/run_kaggle_notebook.py`
 * URL: https://www.kaggle.com/code/muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap
-* Status: COMPLETE versi 2
+* Status: COMPLETE versi 3 (materi CV, NLP, dan LLM tahap demi tahap)
 
 Notebook Kaggle bersifat self contained, memakai dataset bawaan Scikit Learn dan data sintetis di dalam notebook, serta privat secara default sesuai aturan ARA.
 

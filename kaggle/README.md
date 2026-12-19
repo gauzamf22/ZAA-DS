@@ -13,7 +13,7 @@ Folder ini berisi notebook Kaggle dan metadata untuk publikasi melalui API.
 * Judul: **Belajar Data Science dan Machine Learning Lengkap** (49 karakter; batas Kaggle 50 karakter)
 * ID aktual: `muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap`
 * URL: https://www.kaggle.com/code/muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap
-* Status: COMPLETE versi 2
+* Status: COMPLETE versi 3 (48 cell, self contained, mencakup CV enhancement, NLP pipeline, dan LLM/RAG)
 * Fallback slug jika ditolak: `muhammadgauzafaliha/belajar-ds-ml-lengkap`
 * `code_file`: `notebook.ipynb`
 * `language`: `python`
