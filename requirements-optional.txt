@@ -1,0 +1,18 @@
+# Dependency opsional untuk materi lanjut di docs/12-materi-tambahan.
+# Notebook wajib di folder notebooks/ tidak membutuhkan package di bawah.
+# Install hanya jika ingin menjalankan contoh PyTorch, Transformer, SHAP, Optuna,
+# XGBoost, CatBoost, statsmodels, atau komponen RAG lanjutan.
+torch>=2.4
+transformers>=4.45
+datasets>=3.0
+accelerate>=1.0
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+shap>=0.46
+optuna>=4.0
+xgboost>=2.1
+catboost>=1.2
+statsmodels>=0.14
+peft>=0.13
+trl>=0.11
+gradio>=5.0

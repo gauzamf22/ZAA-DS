@@ -1,0 +1,13 @@
+komponen,selesai
+"Judul, tujuan, prasyarat",True
+Kamus data dan analogi,True
+EDA dengan insight dan keputusan,True
+Cleaning dan penanganan missing,True
+Pipeline preprocessing tanpa leakage,True
+Feature engineering dan alasan,True
+Baseline dan minimal dua model,True
+Cross validation dan metrik,True
+Threshold dan biaya,True
+Blend OOF,True
+Validasi submission,True
+Error analysis dan batasan,True

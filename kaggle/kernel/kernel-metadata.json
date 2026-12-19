@@ -1,0 +1,15 @@
+{
+  "id": "muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap",
+  "title": "Belajar Data Science dan Machine Learning Lengkap",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,2001 @@
+customer_id,tenure_months,monthly_charges,total_charges,contract_type,payment_method,internet_service,num_support_tickets,late_payments,is_senior,has_partner,city_tier,signup_date,cancellation_reason,churn
+ARA000001,7,51.92,371.32,Month-to-month,Electronic check,Fiber optic,1,6,0,0,2.0,2021-06-17,Moving,1
+ARA000002,56,71.63,4208.35,One year,Electronic check,Fiber optic,5,3,0,0,1.0,2020-02-22,,0
+ARA000003,48,118.02,5397.5,Month-to-month,Mailed check,DSL,1,5,0,1,2.0,2023-03-25,,0
+ARA000004,32,61.29,1940.89,Two year,Electronic check,None,0,2,0,1,2.0,2021-10-30,,0
+ARA000005,32,79.61,2638.39,Month-to-month,Bank transfer,None,0,2,0,1,1.0,2022-09-17,,0
+ARA000006,62,30.86,1937.37,Month-to-month,Bank transfer,None,1,4,0,1,2.0,2022-04-03,,0
+ARA000007,7,108.0,792.56,Month-to-month,Credit card,DSL,2,2,0,0,3.0,2021-08-01,Other,1
+ARA000008,51,58.07,3024.77,Month-to-month,Electronic check,DSL,3,0,0,0,1.0,2023-07-17,,0
+ARA000009,15,96.26,1476.28,Month-to-month,Mailed check,DSL,3,1,0,0,2.0,2022-06-20,,0
+ARA000010,7,66.92,448.58,One year,Bank transfer,DSL,2,6,0,1,3.0,2023-02-16,,0
+ARA000011,38,85.29,3168.18,Month-to-month,Mailed check,DSL,4,2,0,1,1.0,2023-04-24,,0
+ARA000012,71,86.78,6213.02,Two year,Bank transfer,Fiber optic,2,0,0,0,3.0,2023-05-06,,0
+ARA000013,53,58.69,3117.54,Month-to-month,Electronic check,DSL,0,6,0,0,2.0,2021-08-17,,0
+ARA000014,55,97.3,5492.03,One year,Credit card,None,2,6,0,0,2.0,2023-10-12,,0
+ARA000015,52,51.03,2784.56,Month-to-month,Electronic check,DSL,2,3,0,1,3.0,2021-01-30,,0
+ARA000016,57,89.45,4949.16,One year,Credit card,DSL,2,4,0,0,3.0,2024-09-03,,0
+ARA000017,37,60.24,2212.92,One year,Bank transfer,None,0,5,0,1,2.0,2023-12-27,,0
+ARA000018,10,78.74,816.28,Month-to-month,Electronic check,Fiber optic,0,0,0,0,2.0,2022-09-19,Price,1
+ARA000019,61,58.45,3686.02,Two year,Bank transfer,Fiber optic,0,2,0,0,1.0,2020-11-20,,0
+ARA000020,33,71.25,2425.83,Month-to-month,Electronic check,Fiber optic,1,3,0,0,1.0,2024-06-15,Other,1
+ARA000021,37,43.13,1615.02,Month-to-month,Bank transfer,DSL,1,3,0,1,3.0,2022-09-25,,0
+ARA000022,27,76.19,2158.59,One year,Bank transfer,DSL,1,2,0,1,2.0,2024-01-06,,0
+ARA000023,14,71.1,981.26,Two year,Electronic check,Fiber optic,2,0,0,0,3.0,2020-02-19,,0
+ARA000024,67,56.5,3640.25,Month-to-month,Electronic check,Fiber optic,5,6,0,0,1.0,2021-08-31,Moving,1
+ARA000025,57,68.62,3767.62,Month-to-month,Bank transfer,Fiber optic,1,4,0,0,1.0,2021-06-23,,0
+ARA000026,47,73.35,3425.28,Two year,Electronic check,DSL,5,5,0,0,1.0,2024-01-04,,0
+ARA000027,29,54.59,1631.39,One year,Credit card,Fiber optic,1,3,0,0,,2022-04-16,,0
+ARA000028,60,66.78,3987.91,Two year,Bank transfer,Fiber optic,2,3,0,0,1.0,2020-07-30,,0
+ARA000029,40,44.86,1814.39,Month-to-month,Bank transfer,DSL,0,3,0,1,1.0,2023-01-12,,0
+ARA000030,32,128.64,4058.03,One year,Electronic check,DSL,1,3,1,1,3.0,2020-10-12,,0
+ARA000031,33,96.48,3252.24,Month-to-month,Bank transfer,Fiber optic,2,4,0,1,3.0,2022-03-14,Price,1
+ARA000032,17,76.83,7675.99,Two year,Credit card,Fiber optic,2,6,1,1,3.0,2024-11-21,,0
+ARA000033,7,99.3,696.5,Month-to-month,Electronic check,Fiber optic,1,5,0,1,1.0,2022-02-21,Moving,1
+ARA000034,40,20.52,794.96,One year,Electronic check,Fiber optic,1,4,0,1,2.0,2022-02-10,,0
+ARA000035,64,15.0,956.98,Month-to-month,Electronic check,Fiber optic,0,0,0,0,2.0,2020-03-13,,0
+ARA000036,5,60.02,298.01,One year,Mailed check,DSL,0,3,0,0,1.0,2022-04-09,,0
+ARA000037,62,35.54,2226.52,One year,Bank transfer,Fiber optic,0,6,0,0,2.0,2024-09-20,,0
+ARA000038,60,64.08,3848.47,Month-to-month,Mailed check,DSL,1,2,0,1,,2024-09-07,,0
+ARA000039,20,75.14,1574.29,Two year,Bank transfer,Fiber optic,2,3,1,0,1.0,2024-09-30,,0
+ARA000040,46,93.01,4449.73,Month-to-month,Electronic check,DSL,1,2,0,0,3.0,2021-10-13,,0
+ARA000041,12,41.54,488.22,One year,Electronic check,DSL,0,1,0,1,1.0,2020-04-27,,0
+ARA000042,55,79.99,4232.79,Month-to-month,Electronic check,Fiber optic,0,4,0,1,1.0,2021-03-02,,0
+ARA000043,51,70.36,3432.18,Month-to-month,Credit card,Fiber optic,2,2,0,1,1.0,2021-01-15,,0
+ARA000044,26,78.69,1984.15,Month-to-month,Bank transfer,Fiber optic,2,4,0,1,3.0,2020-05-20,Other,1
+ARA000045,5,57.01,277.13,Month-to-month,Mailed check,Fiber optic,2,4,0,1,2.0,2023-06-30,Other,1
+ARA000046,70,104.58,7605.14,Month-to-month,Bank transfer,None,2,5,0,1,3.0,2022-07-29,,0
+ARA000047,33,67.41,2319.04,One year,Electronic check,None,2,6,0,0,2.0,2023-07-22,,0
+ARA000048,65,114.35,7232.42,One year,Electronic check,None,2,3,0,1,3.0,2020-12-25,,0
+ARA000049,49,50.24,2525.45,One year,Electronic check,Fiber optic,1,0,0,1,,2023-06-06,,0
+ARA000050,57,88.57,5218.0,Month-to-month,Credit card,Fiber optic,1,4,0,0,2.0,2020-04-26,Support,1
+ARA000051,55,68.51,3721.9,Month-to-month,Bank transfer,Fiber optic,3,6,0,1,3.0,2023-07-22,,0
+ARA000052,15,61.81,961.6,Month-to-month,Bank transfer,Fiber optic,5,3,0,1,3.0,2024-01-03,Other,1
+ARA000053,27,85.81,2430.08,One year,Electronic check,DSL,1,3,0,1,2.0,2021-04-01,Price,1
+ARA000054,34,62.52,2225.12,Two year,Electronic check,Fiber optic,1,5,0,1,1.0,2021-08-14,,0
+ARA000055,36,15.0,553.06,Month-to-month,Bank transfer,DSL,2,3,0,0,3.0,2022-02-22,,0
+ARA000056,4,15.0,59.23,One year,Mailed check,DSL,0,2,1,0,1.0,2022-11-08,,0
+ARA000057,40,101.81,3961.23,Month-to-month,Credit card,None,2,3,0,0,3.0,2022-08-09,,0
+ARA000058,12,100.76,1268.71,Month-to-month,Bank transfer,DSL,1,5,0,1,2.0,2020-07-07,Price,1
+ARA000059,54,117.18,6186.09,Month-to-month,Mailed check,Fiber optic,2,3,0,1,1.0,2021-11-12,,0
+ARA000060,50,69.56,3456.57,Month-to-month,Bank transfer,Fiber optic,1,2,0,1,1.0,2022-06-29,,0
+ARA000061,67,37.68,2465.01,One year,Credit card,DSL,1,4,1,1,2.0,2023-01-09,,0
+ARA000062,54,59.51,3212.29,Two year,Mailed check,None,1,4,0,1,2.0,2023-02-11,,0
+ARA000063,27,70.29,1823.89,Month-to-month,Bank transfer,DSL,0,6,0,0,3.0,2023-04-13,,0
+ARA000064,70,44.82,3234.36,Month-to-month,Credit card,None,1,6,0,0,2.0,2022-03-20,,0
+ARA000065,30,111.21,3338.0,One year,Electronic check,Fiber optic,3,5,0,0,1.0,2022-06-23,Moving,1
+ARA000066,24,125.99,2999.42,Two year,Credit card,DSL,1,5,0,1,2.0,2021-08-30,,0
+ARA000067,66,81.96,5335.33,One year,Electronic check,DSL,1,3,1,0,3.0,2021-05-04,,0
+ARA000068,27,69.73,1897.73,Month-to-month,Bank transfer,DSL,2,2,0,1,3.0,2021-07-13,,0
+ARA000069,6,37.63,232.1,One year,Bank transfer,Fiber optic,2,3,0,1,2.0,2022-02-28,,0
+ARA000070,34,108.66,3843.16,Month-to-month,Bank transfer,DSL,1,4,0,0,3.0,2020-07-15,,0
+ARA000071,58,71.91,4313.22,Two year,Mailed check,None,0,3,1,1,1.0,2021-01-28,,0
+ARA000072,14,62.77,873.99,Month-to-month,Bank transfer,DSL,1,1,0,1,2.0,2020-07-27,,0
+ARA000073,34,82.03,2882.17,One year,Electronic check,None,1,0,0,1,3.0,2022-01-05,,0
+ARA000074,10,55.36,555.18,Month-to-month,Electronic check,DSL,0,0,0,0,2.0,2022-06-11,,0
+ARA000075,50,73.67,3734.4,Month-to-month,Electronic check,None,3,2,0,0,1.0,2020-10-20,,0
+ARA000076,35,33.94,1208.64,Two year,Bank transfer,DSL,1,5,1,0,2.0,2020-09-06,,0
+ARA000077,24,97.18,2308.92,One year,Mailed check,Fiber optic,1,5,0,1,1.0,2022-08-04,Moving,1
+ARA000078,17,67.39,1144.03,Month-to-month,Electronic check,Fiber optic,4,5,0,1,1.0,2021-02-06,Price,1
+ARA000079,41,98.97,4135.92,Two year,Credit card,DSL,3,4,0,1,1.0,2024-04-11,,0
+ARA000080,49,64.97,3122.38,Two year,Mailed check,None,1,0,1,1,3.0,2020-10-23,,0
+ARA000081,68,66.6,4640.62,Month-to-month,Mailed check,DSL,1,6,0,0,1.0,2022-05-17,,0
+ARA000082,32,39.69,1251.55,Month-to-month,Mailed check,Fiber optic,0,6,1,1,2.0,2023-12-15,,0
+ARA000083,12,88.99,1077.01,Month-to-month,Electronic check,Fiber optic,1,5,1,0,3.0,2020-07-05,Moving,1
+ARA000084,60,48.1,2983.44,One year,Bank transfer,Fiber optic,1,3,1,0,3.0,2022-03-20,,0
+ARA000085,46,57.84,2533.78,Month-to-month,Mailed check,DSL,0,1,0,1,2.0,2022-04-29,,0
+ARA000086,51,70.03,3478.79,Month-to-month,Electronic check,DSL,2,6,0,1,2.0,2022-09-21,,0
+ARA000087,8,73.03,587.81,Two year,Credit card,DSL,0,1,1,1,1.0,2024-05-13,,0
+ARA000088,23,27.35,604.27,Two year,Credit card,DSL,2,5,1,1,2.0,2022-11-15,,0
+ARA000089,56,64.23,3490.99,Two year,Bank transfer,DSL,1,6,0,0,1.0,2021-11-09,,0
+ARA000090,60,89.88,5527.13,Two year,Credit card,None,2,6,0,0,1.0,2021-12-14,,0
+ARA000091,32,60.54,1845.42,One year,Credit card,Fiber optic,0,3,0,0,1.0,2023-01-28,,0
+ARA000092,58,64.38,3775.13,One year,Electronic check,Fiber optic,0,5,0,1,2.0,2021-06-21,,0
+ARA000093,61,74.06,4307.21,One year,Bank transfer,Fiber optic,4,5,1,0,1.0,2023-05-17,,0
+ARA000094,28,66.85,1799.91,Month-to-month,Bank transfer,DSL,2,6,0,0,1.0,2021-11-19,Price,1
+ARA000095,65,44.24,2844.07,Month-to-month,Electronic check,Fiber optic,1,2,0,0,3.0,2020-04-18,,0
+ARA000096,21,69.09,1518.32,Month-to-month,Electronic check,DSL,4,4,0,1,1.0,2022-08-20,Other,1
+ARA000097,18,94.85,1715.13,One year,Electronic check,DSL,0,5,1,1,2.0,2021-03-28,Price,1
+ARA000098,50,43.72,2144.95,Month-to-month,Bank transfer,Fiber optic,3,1,0,0,2.0,2021-10-07,,0
+ARA000099,46,60.64,2764.71,Month-to-month,Bank transfer,Fiber optic,1,1,0,0,2.0,2021-08-05,,0
+ARA000100,11,35.46,392.74,One year,Bank transfer,None,3,2,0,1,1.0,2020-09-02,,0
+ARA000101,60,93.53,5678.81,Month-to-month,Electronic check,DSL,1,2,0,1,1.0,2021-06-04,,0
+ARA000102,15,67.69,991.78,Month-to-month,Electronic check,Fiber optic,1,5,0,0,3.0,2024-07-02,Other,1
+ARA000103,58,48.75,2741.91,Two year,Mailed check,DSL,2,6,0,0,2.0,2021-07-30,,0
+ARA000104,1,72.31,72.28,Two year,Mailed check,DSL,2,1,0,1,1.0,2023-08-11,,0
+ARA000105,58,39.91,2348.31,Month-to-month,Credit card,Fiber optic,2,2,1,1,1.0,2022-01-05,,0
+ARA000106,57,44.16,2596.81,Month-to-month,Credit card,DSL,1,6,0,0,2.0,2020-04-29,,0
+ARA000107,57,33.5,1927.22,Month-to-month,Credit card,Fiber optic,2,4,0,1,1.0,2024-02-16,,0
+ARA000108,48,43.33,2119.86,One year,Credit card,Fiber optic,2,1,0,1,2.0,2024-06-18,,0
+ARA000109,34,103.93,3527.96,Two year,Credit card,DSL,2,4,0,0,2.0,2021-02-28,,0
+ARA000110,51,51.67,,Month-to-month,Mailed check,None,5,6,0,0,2.0,2020-11-02,,0
+ARA000111,20,81.66,1655.32,One year,Electronic check,Fiber optic,4,2,0,1,3.0,2024-08-02,,0
+ARA000112,57,49.09,2724.35,Month-to-month,Electronic check,Fiber optic,1,3,0,0,2.0,2020-06-24,,0
+ARA000113,41,88.99,3806.97,Month-to-month,Mailed check,Fiber optic,4,4,1,0,3.0,2024-05-19,Support,1
+ARA000114,34,44.35,1484.58,Two year,Electronic check,None,0,5,0,1,2.0,2020-11-07,,0
+ARA000115,37,70.98,2653.75,Month-to-month,Electronic check,DSL,1,3,1,0,2.0,2024-04-09,Price,1
+ARA000116,41,71.32,2941.94,Month-to-month,Credit card,Fiber optic,2,6,0,1,2.0,2024-08-06,Other,1
+ARA000117,3,128.2,3451.02,Month-to-month,Electronic check,Fiber optic,0,5,0,0,2.0,2021-03-08,Price,1
+ARA000118,11,85.76,906.91,One year,Credit card,DSL,3,2,1,0,1.0,2021-02-02,,0
+ARA000119,18,55.18,1031.4,Two year,Bank transfer,Fiber optic,0,3,1,0,3.0,2020-07-10,,0
+ARA000120,9,87.13,755.71,Two year,Bank transfer,None,1,4,0,1,3.0,2023-11-17,,0
+ARA000121,32,123.45,3809.98,Month-to-month,Bank transfer,Fiber optic,2,0,0,1,1.0,2021-09-20,,0
+ARA000122,49,29.26,1485.68,Month-to-month,Electronic check,Fiber optic,2,1,0,1,2.0,2023-03-03,,0
+ARA000123,48,48.94,2292.06,One year,Bank transfer,Fiber optic,1,1,0,0,3.0,2023-01-10,,0
+ARA000124,34,64.08,2203.08,Month-to-month,Electronic check,None,3,5,0,1,3.0,2022-07-21,Moving,1
+ARA000125,62,59.57,3679.9,Two year,Credit card,None,1,5,0,0,2.0,2021-03-12,,0
+ARA000126,41,61.68,2638.7,One year,Electronic check,Fiber optic,1,5,0,1,1.0,2021-10-20,,0
+ARA000127,6,37.39,230.67,Month-to-month,Electronic check,DSL,1,0,0,0,2.0,2022-06-20,,0
+ARA000128,56,105.1,5788.48,Two year,Bank transfer,DSL,3,2,1,1,1.0,2020-06-16,,0
+ARA000129,42,34.43,1491.39,Month-to-month,Bank transfer,Fiber optic,0,2,0,0,2.0,2021-12-27,,0
+ARA000130,46,64.99,2907.56,Month-to-month,Mailed check,None,1,0,0,0,2.0,2023-07-03,,0
+ARA000131,41,96.15,3987.71,One year,Bank transfer,Fiber optic,0,1,0,1,2.0,2022-01-29,,0
+ARA000132,40,69.25,2839.69,Month-to-month,Electronic check,DSL,2,3,1,0,1.0,2021-12-11,Support,1
+ARA000133,7,45.52,325.11,One year,Bank transfer,DSL,1,6,0,0,2.0,2024-02-21,,0
+ARA000134,41,36.28,1510.79,One year,Electronic check,Fiber optic,0,1,1,1,2.0,2022-08-20,,0
+ARA000135,58,64.25,3849.46,Two year,Electronic check,None,2,6,0,0,1.0,2023-08-20,,0
+ARA000136,22,51.07,1129.86,Two year,Electronic check,DSL,2,5,0,1,1.0,2020-04-03,,0
+ARA000137,44,75.13,,Month-to-month,Electronic check,Fiber optic,2,1,0,1,1.0,2024-07-28,,0
+ARA000138,3,34.96,101.15,Month-to-month,Electronic check,Fiber optic,1,1,0,1,3.0,2023-10-28,Other,1
+ARA000139,26,90.33,2314.69,One year,Mailed check,None,0,3,1,0,2.0,2024-01-28,,0
+ARA000140,32,72.89,2398.49,Two year,Electronic check,DSL,0,6,0,1,2.0,2023-05-31,,0
+ARA000141,71,74.75,5205.38,Month-to-month,Electronic check,None,1,5,0,1,2.0,2022-08-27,,0
+ARA000142,16,106.03,1686.8,Month-to-month,Mailed check,Fiber optic,2,6,0,0,3.0,2022-08-10,Support,1
+ARA000143,20,59.06,1213.43,Month-to-month,Electronic check,Fiber optic,2,2,1,1,2.0,2023-01-29,Moving,1
+ARA000144,30,51.85,,Month-to-month,Bank transfer,DSL,2,6,0,1,1.0,2022-06-12,,0
+ARA000145,72,56.31,3927.67,One year,Credit card,Fiber optic,2,6,0,0,1.0,2023-08-06,,0
+ARA000146,62,65.19,3910.36,Month-to-month,Mailed check,Fiber optic,3,4,0,0,1.0,2021-08-29,,0
+ARA000147,3,67.73,199.15,One year,Credit card,DSL,1,1,1,1,3.0,2023-10-16,,0
+ARA000148,17,49.23,820.42,Two year,Electronic check,Fiber optic,3,1,1,0,2.0,2021-09-08,,0
+ARA000149,60,19.42,1122.87,Two year,Electronic check,Fiber optic,5,0,1,1,3.0,2022-05-06,,0
+ARA000150,5,55.98,,Month-to-month,Bank transfer,Fiber optic,3,5,0,0,2.0,2020-05-03,Moving,1
+ARA000151,62,79.0,4791.53,Month-to-month,Bank transfer,DSL,1,2,0,0,3.0,2024-06-08,,0
+ARA000152,21,73.41,1588.2,One year,Credit card,Fiber optic,1,4,1,1,3.0,2023-05-21,Other,1
+ARA000153,67,99.99,7016.51,Two year,Electronic check,DSL,1,1,1,1,2.0,2021-03-25,,0
+ARA000154,22,118.89,2571.63,Month-to-month,Bank transfer,None,2,6,0,0,1.0,2020-03-21,Support,1
+ARA000155,32,88.98,2981.25,Two year,Mailed check,None,3,5,0,1,1.0,2024-03-13,,0
+ARA000156,48,104.56,4863.9,Month-to-month,Electronic check,DSL,0,2,1,0,2.0,2020-01-03,,0
+ARA000157,10,89.17,904.85,Two year,Electronic check,DSL,3,3,0,0,3.0,2022-05-17,,0
+ARA000158,41,112.75,4849.81,Month-to-month,Credit card,DSL,4,0,0,0,2.0,2020-02-25,,0
+ARA000159,37,116.27,4434.65,Month-to-month,Electronic check,Fiber optic,3,0,1,0,1.0,2023-06-02,,0
+ARA000160,57,93.78,5200.97,Month-to-month,Credit card,None,2,6,0,1,2.0,2021-01-01,,0
+ARA000161,72,87.66,6158.36,Month-to-month,Bank transfer,Fiber optic,1,5,0,0,2.0,2022-02-07,Moving,1
+ARA000162,48,64.87,25425.13,Month-to-month,Bank transfer,DSL,2,5,0,0,1.0,2022-10-23,Other,1
+ARA000163,30,68.97,2160.76,Month-to-month,Bank transfer,DSL,1,4,0,0,3.0,2021-10-29,,0
+ARA000164,30,61.55,1799.49,Month-to-month,Credit card,DSL,3,1,1,1,2.0,2023-05-11,,0
+ARA000165,31,85.53,2653.98,One year,Electronic check,None,3,0,0,1,1.0,2022-07-03,,0
+ARA000166,59,51.99,3021.36,Month-to-month,Electronic check,Fiber optic,0,5,0,0,1.0,2022-01-27,Support,1
+ARA000167,24,65.22,1543.56,One year,Bank transfer,Fiber optic,1,2,0,0,2.0,2021-08-03,,0
+ARA000168,13,15.0,193.21,Two year,Mailed check,DSL,2,0,0,1,2.0,2022-01-05,,0
+ARA000169,25,113.08,2783.19,Month-to-month,Electronic check,None,3,0,1,0,1.0,2021-08-01,,0
+ARA000170,2,64.49,130.27,Month-to-month,Electronic check,DSL,0,3,0,1,2.0,2022-11-04,Moving,1
+ARA000171,8,81.39,646.27,Two year,Electronic check,None,2,5,0,1,2.0,2023-10-08,,0
+ARA000172,7,106.44,740.68,Two year,Electronic check,None,1,2,0,1,1.0,2022-12-10,,0
+ARA000173,56,77.51,4343.16,Month-to-month,Electronic check,Fiber optic,2,6,0,0,2.0,2020-02-27,Moving,1
+ARA000174,53,106.11,5542.95,Two year,Credit card,None,3,2,0,0,2.0,2024-02-29,,0
+ARA000175,51,38.96,2037.54,Month-to-month,Electronic check,DSL,1,5,0,0,1.0,2023-11-15,Moving,1
+ARA000176,34,129.93,4419.16,Month-to-month,Credit card,Fiber optic,2,1,0,0,1.0,2024-01-14,Price,1
+ARA000177,52,97.18,5058.01,One year,Credit card,DSL,2,4,0,0,1.0,2020-03-30,,0
+ARA000178,12,75.23,876.57,Month-to-month,Electronic check,Fiber optic,3,1,0,1,2.0,2024-01-22,,0
+ARA000179,65,105.63,6543.82,One year,Bank transfer,DSL,0,5,0,0,3.0,2022-04-20,,0
+ARA000180,37,40.78,1555.53,Month-to-month,Bank transfer,DSL,0,3,0,0,2.0,2024-02-28,,0
+ARA000181,68,62.78,4420.8,One year,Bank transfer,DSL,3,0,0,0,3.0,2023-11-07,,0
+ARA000182,11,106.11,1137.01,Month-to-month,Electronic check,DSL,1,1,0,0,2.0,2024-05-02,Price,1
+ARA000183,36,23.32,827.77,Month-to-month,Electronic check,Fiber optic,2,2,1,1,2.0,2020-08-07,Price,1
+ARA000184,51,84.01,4223.68,Month-to-month,Electronic check,Fiber optic,2,3,0,0,2.0,2022-09-26,Moving,1
+ARA000185,36,83.3,3054.04,Month-to-month,Bank transfer,DSL,1,1,0,1,3.0,2023-08-04,,0
+ARA000186,33,119.23,3811.53,One year,Credit card,None,0,4,0,1,3.0,2022-12-07,,0
+ARA000187,12,30.43,382.64,Month-to-month,Bank transfer,None,0,6,0,0,2.0,2023-12-31,,0
+ARA000188,28,110.24,2951.48,Month-to-month,Bank transfer,DSL,2,4,0,1,2.0,2023-08-02,,0
+ARA000189,18,56.01,1055.94,Month-to-month,Credit card,Fiber optic,2,2,0,0,3.0,2020-03-05,Support,1
+ARA000190,22,58.82,1238.24,Month-to-month,Bank transfer,Fiber optic,3,4,0,0,3.0,2020-12-24,,0
+ARA000191,50,39.45,1936.5,Two year,Electronic check,Fiber optic,1,6,0,1,3.0,2023-02-16,,0
+ARA000192,46,42.8,1919.72,Month-to-month,Credit card,Fiber optic,4,1,0,1,1.0,2021-10-10,,0
+ARA000193,44,80.09,3439.26,Two year,Mailed check,Fiber optic,3,1,1,0,1.0,2021-10-04,,0
+ARA000194,27,42.19,1195.48,Month-to-month,Electronic check,DSL,0,0,0,0,,2024-06-30,,0
+ARA000195,70,88.51,6169.9,One year,Mailed check,DSL,0,5,0,0,2.0,2020-06-10,,0
+ARA000196,7,53.43,359.78,Month-to-month,Credit card,Fiber optic,0,5,1,0,1.0,2022-07-29,Support,1
+ARA000197,25,39.67,1039.58,Month-to-month,Electronic check,Fiber optic,1,2,0,1,2.0,2021-07-14,,0
+ARA000198,9,56.8,498.05,Two year,Mailed check,None,3,6,0,0,2.0,2020-04-03,,0
+ARA000199,25,78.42,1876.7,Two year,Electronic check,DSL,2,4,0,1,1.0,2021-11-05,,0
+ARA000200,70,63.07,4204.83,Two year,Electronic check,DSL,0,6,0,1,2.0,2021-12-31,,0
+ARA000201,27,70.86,1906.19,Month-to-month,Electronic check,DSL,1,6,0,0,1.0,2022-03-29,Moving,1
+ARA000202,66,87.41,6010.4,Month-to-month,Bank transfer,DSL,2,6,0,1,3.0,2020-10-16,,0
+ARA000203,36,97.06,3325.38,One year,Credit card,DSL,1,2,0,1,1.0,2023-08-03,,0
+ARA000204,51,62.25,3246.24,Month-to-month,Electronic check,Fiber optic,3,4,0,0,2.0,2021-10-03,Other,1
+ARA000205,33,43.89,1413.67,One year,Electronic check,Fiber optic,0,1,0,1,2.0,2022-10-29,,0
+ARA000206,20,71.9,1397.6,One year,Electronic check,Fiber optic,2,6,0,1,1.0,2022-09-07,Moving,1
+ARA000207,56,81.77,4672.44,One year,Electronic check,Fiber optic,1,2,1,1,2.0,2022-10-13,,0
+ARA000208,70,33.48,2401.69,Two year,Bank transfer,DSL,2,3,0,0,3.0,2022-06-28,,0
+ARA000209,19,47.73,912.22,One year,Bank transfer,Fiber optic,1,4,0,1,2.0,2021-06-26,,0
+ARA000210,57,52.02,2876.85,Month-to-month,Bank transfer,DSL,3,5,1,1,1.0,2022-06-01,Moving,1
+ARA000211,19,64.8,1170.42,Month-to-month,Mailed check,None,3,5,1,1,2.0,2022-08-12,,0
+ARA000212,52,50.97,2713.33,One year,Bank transfer,DSL,1,6,0,0,1.0,2020-02-03,,0
+ARA000213,57,87.68,5047.54,Month-to-month,Electronic check,Fiber optic,3,4,0,0,2.0,2023-07-26,Support,1
+ARA000214,33,29.87,978.08,Month-to-month,Electronic check,None,1,5,0,1,2.0,2022-03-12,Moving,1
+ARA000215,54,30.51,,Month-to-month,Credit card,Fiber optic,3,4,1,0,2.0,2021-06-10,,0
+ARA000216,20,61.65,1265.3,One year,Bank transfer,Fiber optic,1,2,0,0,1.0,2020-02-22,,0
+ARA000217,6,65.61,376.77,Two year,Credit card,Fiber optic,1,6,0,1,1.0,2021-07-02,,0
+ARA000218,7,33.63,238.77,One year,Credit card,DSL,0,2,0,1,1.0,2021-12-29,,0
+ARA000219,33,54.83,1843.48,Month-to-month,Bank transfer,Fiber optic,0,4,0,1,2.0,2024-02-14,,0
+ARA000220,65,59.97,19617.33,Month-to-month,Credit card,None,2,2,0,0,2.0,2023-03-10,,0
+ARA000221,10,60.17,600.7,Month-to-month,Mailed check,None,2,3,0,1,2.0,2022-01-22,,0
+ARA000222,33,73.8,2440.32,Month-to-month,Electronic check,Fiber optic,0,2,0,0,1.0,2020-08-14,Price,1
+ARA000223,51,53.46,2751.35,One year,Electronic check,DSL,3,1,0,1,1.0,2021-05-09,,0
+ARA000224,15,106.95,1668.61,One year,Electronic check,Fiber optic,1,5,1,0,2.0,2024-07-08,Support,1
+ARA000225,52,82.21,4294.76,Month-to-month,Electronic check,Fiber optic,1,5,0,0,2.0,2020-08-18,Moving,1
+ARA000226,23,49.82,1096.28,Month-to-month,Mailed check,DSL,2,4,0,1,3.0,2023-02-08,Moving,1
+ARA000227,59,72.36,4203.05,Month-to-month,Bank transfer,DSL,0,0,0,1,1.0,2022-07-19,,0
+ARA000228,42,73.1,3109.6,Two year,Bank transfer,DSL,1,1,0,0,1.0,2021-01-26,,0
+ARA000229,40,100.37,3947.81,One year,Bank transfer,Fiber optic,1,1,0,0,2.0,2024-04-21,,0
+ARA000230,13,54.99,734.02,Month-to-month,Electronic check,DSL,0,4,0,1,2.0,2021-12-10,Other,1
+ARA000231,34,89.18,2938.1,Two year,Bank transfer,DSL,1,6,0,1,2.0,2023-04-05,,0
+ARA000232,62,71.05,4247.84,Month-to-month,Mailed check,DSL,1,2,0,0,1.0,2020-06-23,,0
+ARA000233,2,107.29,208.81,Month-to-month,Electronic check,None,3,2,0,1,1.0,2024-10-04,,0
+ARA000234,55,102.27,5836.39,Two year,Electronic check,DSL,1,3,0,0,2.0,2020-02-09,,0
+ARA000235,36,74.92,2745.92,Month-to-month,Electronic check,DSL,1,6,0,1,1.0,2021-07-12,Price,1
+ARA000236,52,63.44,3305.49,Month-to-month,Electronic check,Fiber optic,3,2,0,0,2.0,2024-07-06,Price,1
+ARA000237,48,82.67,3888.93,One year,Credit card,DSL,0,1,0,0,1.0,2023-02-22,,0
+ARA000238,32,65.49,2183.4,Month-to-month,Bank transfer,None,2,3,0,1,1.0,2023-04-30,,0
+ARA000239,23,112.01,2676.39,One year,Bank transfer,None,1,6,1,0,1.0,2021-07-20,,0
+ARA000240,46,71.96,3276.86,Month-to-month,Electronic check,Fiber optic,2,5,0,1,3.0,2023-11-04,Support,1
+ARA000241,11,59.86,675.1,Month-to-month,Credit card,Fiber optic,4,3,0,0,1.0,2024-08-03,,0
+ARA000242,43,58.51,2619.98,Month-to-month,Bank transfer,Fiber optic,3,5,0,0,1.0,2023-01-24,Moving,1
+ARA000243,7,39.67,,Month-to-month,Electronic check,DSL,0,0,0,1,3.0,2021-01-28,,0
+ARA000244,47,83.91,3876.22,Month-to-month,Bank transfer,DSL,1,5,1,1,1.0,2024-06-20,Support,1
+ARA000245,46,49.5,2287.43,Month-to-month,Mailed check,DSL,0,0,1,0,1.0,2020-01-08,,0
+ARA000246,7,97.45,675.9,Two year,Mailed check,DSL,2,2,0,1,1.0,2024-05-31,,0
+ARA000247,55,37.68,2126.59,Month-to-month,Electronic check,Fiber optic,5,2,1,0,2.0,2020-01-18,Other,1
+ARA000248,30,73.18,2203.51,Month-to-month,Mailed check,DSL,3,4,0,1,,2020-04-14,,0
+ARA000249,57,98.76,5467.11,Month-to-month,Electronic check,DSL,2,1,1,0,3.0,2020-03-16,,0
+ARA000250,3,16.19,47.87,Month-to-month,Electronic check,Fiber optic,1,1,1,1,2.0,2020-12-07,Support,1
+ARA000251,13,120.46,1592.8,Month-to-month,Electronic check,Fiber optic,3,6,0,0,2.0,2023-08-02,Other,1
+ARA000252,36,59.37,2041.87,One year,Credit card,DSL,1,3,0,1,1.0,2021-12-13,,0
+ARA000253,14,73.53,1013.17,Month-to-month,Electronic check,DSL,1,5,0,1,3.0,2020-05-22,Other,1
+ARA000254,24,84.29,1925.07,Two year,Mailed check,DSL,2,4,0,1,3.0,2021-09-05,,0
+ARA000255,48,88.15,4366.97,Two year,Electronic check,DSL,1,4,0,0,3.0,2024-11-30,,0
+ARA000256,11,76.85,,Month-to-month,Credit card,None,3,4,0,0,1.0,2022-08-04,,0
+ARA000257,49,94.93,4454.9,Month-to-month,Bank transfer,None,3,4,0,0,2.0,2023-08-05,,0
+ARA000258,8,82.98,682.87,Month-to-month,Credit card,Fiber optic,0,6,0,1,2.0,2021-04-24,Moving,1
+ARA000259,13,114.02,,One year,Electronic check,Fiber optic,2,5,0,0,3.0,2022-07-26,Support,1
+ARA000260,43,83.06,3637.39,Month-to-month,Electronic check,Fiber optic,1,2,0,1,1.0,2023-12-06,,0
+ARA000261,58,119.12,6825.96,Two year,Bank transfer,Fiber optic,1,1,0,0,3.0,2023-04-28,,0
+ARA000262,13,92.53,1241.59,One year,Electronic check,DSL,5,5,0,1,2.0,2020-01-14,,0
+ARA000263,22,24.86,529.57,Two year,Credit card,DSL,3,2,0,0,3.0,2022-12-28,,0
+ARA000264,67,135.28,8687.09,Month-to-month,Credit card,Fiber optic,0,2,0,1,2.0,2023-11-25,,0
+ARA000265,72,55.64,3897.28,Two year,Mailed check,Fiber optic,2,0,0,1,3.0,2020-08-31,,0
+ARA000266,42,107.39,4705.29,Month-to-month,Credit card,DSL,2,3,0,1,2.0,2021-12-09,,0
+ARA000267,33,70.67,2408.86,Month-to-month,Bank transfer,DSL,2,3,0,1,1.0,2023-03-06,,0
+ARA000268,25,96.53,2361.56,Month-to-month,Electronic check,DSL,0,5,0,1,2.0,2020-01-10,Price,1
+ARA000269,45,52.79,2305.74,Two year,Mailed check,DSL,2,5,0,1,3.0,2023-07-03,,0
+ARA000270,43,85.64,3556.15,One year,Electronic check,Fiber optic,0,5,0,0,1.0,2024-03-04,Support,1
+ARA000271,22,63.67,1361.69,Two year,Credit card,Fiber optic,1,3,1,0,2.0,2022-08-05,,0
+ARA000272,2,109.48,212.5,Month-to-month,Electronic check,Fiber optic,1,6,0,1,3.0,2022-03-15,Support,1
+ARA000273,11,80.97,925.24,Two year,Electronic check,DSL,1,6,1,1,3.0,2020-06-14,,0
+ARA000274,70,93.4,6224.17,Month-to-month,Bank transfer,DSL,1,5,0,0,2.0,2023-07-28,,0
+ARA000275,31,15.9,511.64,Month-to-month,Electronic check,None,0,2,0,0,3.0,2024-08-24,,0
+ARA000276,35,67.86,2266.18,Two year,Electronic check,Fiber optic,0,1,0,1,1.0,2024-04-30,,0
+ARA000277,34,80.26,2818.03,Month-to-month,Bank transfer,DSL,0,0,0,0,,2022-09-16,,0
+ARA000278,57,75.59,4276.64,Month-to-month,Electronic check,DSL,0,6,0,1,2.0,2020-03-02,Other,1
+ARA000279,5,94.03,450.27,One year,Mailed check,None,2,5,0,1,3.0,2021-05-29,,0
+ARA000280,6,60.85,376.02,Month-to-month,Electronic check,Fiber optic,0,6,0,0,1.0,2021-04-16,Moving,1
+ARA000281,20,71.22,1389.71,Month-to-month,Electronic check,None,5,5,0,0,1.0,2020-01-14,,0
+ARA000282,36,99.53,3718.53,Month-to-month,Electronic check,Fiber optic,2,3,1,0,2.0,2020-08-02,Other,1
+ARA000283,49,15.0,753.54,Month-to-month,Bank transfer,Fiber optic,1,1,0,0,2.0,2022-10-31,,0
+ARA000284,36,84.73,3197.23,Two year,Credit card,Fiber optic,0,0,0,1,3.0,2020-06-25,,0
+ARA000285,32,61.65,2038.27,One year,Electronic check,DSL,1,5,0,1,2.0,2020-03-10,,0
+ARA000286,68,47.19,3125.8,Month-to-month,Credit card,Fiber optic,3,2,0,1,3.0,2024-08-29,,0
+ARA000287,12,78.41,932.38,Month-to-month,Bank transfer,Fiber optic,2,2,0,0,2.0,2022-12-24,,0
+ARA000288,42,100.69,4312.13,Month-to-month,Bank transfer,DSL,1,5,0,1,3.0,2023-12-21,Other,1
+ARA000289,40,95.98,3768.58,One year,Bank transfer,None,2,3,0,0,2.0,2021-03-23,,0
+ARA000290,35,66.62,2342.54,Two year,Bank transfer,Fiber optic,1,6,0,1,1.0,2021-10-18,,0
+ARA000291,59,91.89,5279.28,Two year,Credit card,DSL,0,3,0,0,1.0,2023-01-03,,0
+ARA000292,20,91.7,1863.89,Month-to-month,Mailed check,DSL,1,5,0,1,3.0,2023-05-22,Other,1
+ARA000293,69,67.82,4605.71,Month-to-month,Mailed check,None,0,0,0,1,1.0,2021-10-24,,0
+ARA000294,24,52.67,1207.85,Month-to-month,Electronic check,None,2,2,1,0,2.0,2024-07-13,,0
+ARA000295,40,54.12,2266.06,One year,Electronic check,Fiber optic,1,1,0,1,1.0,2023-06-20,,0
+ARA000296,38,90.95,3574.96,Month-to-month,Bank transfer,None,5,0,0,0,3.0,2021-02-01,,0
+ARA000297,62,68.95,4190.99,One year,Electronic check,None,0,6,0,0,1.0,2020-06-25,,0
+ARA000298,32,43.85,1351.23,One year,Electronic check,None,3,3,0,1,2.0,2020-01-26,,0
+ARA000299,21,27.88,599.25,Month-to-month,Electronic check,None,2,2,0,0,2.0,2024-02-29,,0
+ARA000300,2,90.8,176.53,Month-to-month,Electronic check,Fiber optic,1,2,0,0,1.0,2024-01-23,Support,1
+ARA000301,27,56.33,1536.95,Month-to-month,Bank transfer,Fiber optic,1,1,0,0,2.0,2022-05-11,,0
+ARA000302,60,78.26,4826.64,Month-to-month,Bank transfer,Fiber optic,0,0,0,0,3.0,2023-07-24,,0
+ARA000303,1,100.99,98.69,Month-to-month,Mailed check,Fiber optic,1,6,0,1,2.0,2024-05-09,Price,1
+ARA000304,65,37.28,2371.01,One year,Electronic check,DSL,2,0,0,1,3.0,2020-10-15,,0
+ARA000305,40,68.87,2634.03,Month-to-month,Mailed check,Fiber optic,2,2,1,0,3.0,2024-10-31,Price,1
+ARA000306,11,65.73,710.0,Month-to-month,Mailed check,None,2,1,0,0,,2022-05-31,Support,1
+ARA000307,22,79.49,1765.82,One year,Bank transfer,DSL,2,6,0,1,2.0,2022-02-27,,0
+ARA000308,40,100.98,3900.17,One year,Bank transfer,None,0,1,0,1,3.0,2020-10-15,,0
+ARA000309,23,36.76,883.79,Month-to-month,Mailed check,Fiber optic,3,2,0,0,,2023-04-25,,0
+ARA000310,8,84.24,688.91,Two year,Mailed check,DSL,2,5,0,1,2.0,2022-12-20,,0
+ARA000311,48,95.79,4461.78,Two year,Credit card,DSL,2,3,0,0,3.0,2020-02-23,,0
+ARA000312,49,65.34,3211.46,One year,Bank transfer,Fiber optic,1,2,0,0,3.0,2023-03-11,,0
+ARA000313,9,66.56,592.54,One year,Mailed check,Fiber optic,1,3,0,1,2.0,2020-09-11,,0
+ARA000314,21,80.46,1669.78,Month-to-month,Mailed check,DSL,0,3,0,1,1.0,2021-05-13,Support,1
+ARA000315,18,78.62,1423.65,Two year,Electronic check,Fiber optic,0,2,0,0,2.0,2023-01-06,,0
+ARA000316,48,84.56,3899.83,Month-to-month,Credit card,DSL,0,4,0,1,2.0,2023-11-06,,0
+ARA000317,53,84.03,4326.8,Two year,Electronic check,Fiber optic,0,2,0,1,2.0,2020-08-29,,0
+ARA000318,53,45.45,2324.46,One year,Electronic check,None,1,6,0,1,2.0,2022-05-02,,0
+ARA000319,68,94.76,6233.6,Month-to-month,Credit card,Fiber optic,1,3,0,1,2.0,2021-05-28,,0
+ARA000320,56,99.17,5639.72,Month-to-month,Bank transfer,Fiber optic,1,5,0,0,1.0,2023-06-25,Support,1
+ARA000321,24,74.65,1880.49,One year,Electronic check,Fiber optic,3,1,0,1,2.0,2024-01-30,,0
+ARA000322,8,32.65,265.15,One year,Electronic check,None,2,4,0,0,2.0,2023-02-25,,0
+ARA000323,45,67.13,3167.28,Month-to-month,Electronic check,DSL,2,3,0,0,3.0,2023-12-01,,0
+ARA000324,66,74.86,4978.81,One year,Bank transfer,DSL,2,5,0,0,1.0,2022-03-22,,0
+ARA000325,71,41.38,2874.32,Two year,Electronic check,DSL,1,3,0,1,3.0,2022-12-12,,0
+ARA000326,17,61.0,1075.61,Month-to-month,Credit card,Fiber optic,0,5,0,0,1.0,2021-06-10,Support,1
+ARA000327,18,34.77,598.77,Month-to-month,Credit card,Fiber optic,0,0,0,0,3.0,2024-11-14,,0
+ARA000328,3,85.18,245.38,Month-to-month,Mailed check,Fiber optic,4,4,0,1,3.0,2021-01-02,Other,1
+ARA000329,11,74.15,852.16,One year,Bank transfer,DSL,1,5,1,0,,2024-07-16,Support,1
+ARA000330,40,28.86,1171.74,Month-to-month,Electronic check,DSL,0,3,0,0,3.0,2023-09-04,,0
+ARA000331,40,78.79,3286.79,Two year,Electronic check,Fiber optic,2,0,0,0,2.0,2024-11-11,,0
+ARA000332,27,68.59,1783.94,Month-to-month,Bank transfer,None,2,3,0,1,2.0,2023-03-01,,0
+ARA000333,23,82.91,1958.09,One year,Electronic check,DSL,3,5,1,0,3.0,2021-09-25,,0
+ARA000334,60,60.21,3516.8,Month-to-month,Electronic check,DSL,0,3,0,0,3.0,2021-05-20,,0
+ARA000335,34,49.96,1672.03,Month-to-month,Electronic check,DSL,4,0,0,1,2.0,2020-11-19,,0
+ARA000336,59,50.73,3112.49,One year,Electronic check,Fiber optic,0,2,0,1,3.0,2024-10-06,,0
+ARA000337,70,56.55,3923.37,Month-to-month,Mailed check,DSL,1,6,0,1,1.0,2020-07-10,,0
+ARA000338,23,70.47,1648.45,Month-to-month,Bank transfer,DSL,2,1,0,0,1.0,2023-12-29,,0
+ARA000339,15,73.7,1148.31,Two year,Credit card,Fiber optic,1,3,0,1,1.0,2023-06-11,,0
+ARA000340,69,65.23,4667.8,Two year,Bank transfer,DSL,1,2,0,1,1.0,2020-08-16,,0
+ARA000341,46,59.42,2599.09,Two year,Credit card,Fiber optic,1,4,1,1,2.0,2024-07-06,,0
+ARA000342,21,61.21,1241.48,Month-to-month,Mailed check,DSL,0,2,1,0,1.0,2020-10-19,Price,1
+ARA000343,45,132.69,6221.01,One year,Credit card,None,0,2,1,0,2.0,2020-10-16,,0
+ARA000344,38,50.73,1939.77,Two year,Mailed check,Fiber optic,2,4,0,1,1.0,2022-09-06,,0
+ARA000345,66,56.05,3691.98,Month-to-month,Electronic check,DSL,1,4,0,0,2.0,2020-07-04,,0
+ARA000346,19,152.35,,Month-to-month,Credit card,DSL,1,3,0,0,2.0,2020-07-03,Support,1
+ARA000347,72,80.53,5522.78,Two year,Electronic check,Fiber optic,1,1,0,0,1.0,2023-01-28,,0
+ARA000348,68,35.5,2523.45,Month-to-month,Electronic check,None,1,0,0,0,2.0,2024-10-01,,0
+ARA000349,14,91.07,1271.65,One year,Electronic check,DSL,1,4,0,1,3.0,2020-04-05,,0
+ARA000350,12,47.25,583.24,Two year,Mailed check,DSL,1,2,1,0,2.0,2023-02-22,,0
+ARA000351,39,92.73,3515.21,One year,Mailed check,DSL,2,4,0,1,3.0,2022-12-19,,0
+ARA000352,4,64.73,252.11,Month-to-month,Mailed check,Fiber optic,0,2,0,1,3.0,2020-04-29,Price,1
+ARA000353,22,59.01,1306.04,Month-to-month,Credit card,None,3,5,0,0,1.0,2020-09-26,,0
+ARA000354,32,110.23,3660.0,Month-to-month,Electronic check,Fiber optic,1,4,0,0,2.0,2022-03-09,Price,1
+ARA000355,70,84.16,5766.65,Month-to-month,Mailed check,DSL,0,2,0,0,1.0,2023-06-01,,0
+ARA000356,72,94.32,6674.78,One year,Electronic check,Fiber optic,2,2,0,0,2.0,2021-02-03,,0
+ARA000357,11,80.87,894.07,Two year,Credit card,Fiber optic,3,5,0,1,2.0,2022-02-20,,0
+ARA000358,65,58.89,3651.77,Month-to-month,Electronic check,DSL,3,0,0,1,2.0,2022-06-01,,0
+ARA000359,7,85.28,589.72,Month-to-month,Electronic check,DSL,4,0,1,1,3.0,2023-07-05,Support,1
+ARA000360,54,100.23,5442.88,Two year,Mailed check,Fiber optic,2,0,0,1,2.0,2021-03-20,,0
+ARA000361,61,73.37,4253.95,Month-to-month,Bank transfer,Fiber optic,0,2,0,0,3.0,2023-05-25,,0
+ARA000362,65,115.04,7580.79,Month-to-month,Bank transfer,Fiber optic,2,3,0,1,2.0,2024-02-06,,0
+ARA000363,17,91.26,1481.76,Month-to-month,Bank transfer,Fiber optic,3,2,0,0,1.0,2022-11-14,Moving,1
+ARA000364,65,75.3,5002.16,One year,Bank transfer,None,1,1,0,0,1.0,2023-07-21,,0
+ARA000365,9,76.29,707.32,Month-to-month,Mailed check,DSL,2,2,0,0,2.0,2020-10-28,,0
+ARA000366,38,73.43,2884.88,One year,Electronic check,DSL,1,3,0,0,2.0,2024-06-19,,0
+ARA000367,34,38.72,1339.31,Month-to-month,Electronic check,DSL,2,2,0,1,1.0,2021-06-26,,0
+ARA000368,23,67.75,1567.84,One year,Electronic check,None,1,4,0,1,2.0,2020-12-22,,0
+ARA000369,2,75.53,148.15,Month-to-month,Electronic check,Fiber optic,2,2,0,0,1.0,2022-09-14,Other,1
+ARA000370,56,59.6,3312.44,Month-to-month,Mailed check,DSL,0,6,0,0,2.0,2021-11-24,,0
+ARA000371,25,78.44,1880.02,Month-to-month,Mailed check,DSL,2,6,0,1,2.0,2022-04-10,Support,1
+ARA000372,48,70.53,,Month-to-month,Bank transfer,Fiber optic,2,4,0,1,1.0,2023-12-20,,0
+ARA000373,30,89.34,2552.81,Month-to-month,Mailed check,Fiber optic,2,3,1,1,1.0,2022-08-22,Other,1
+ARA000374,27,86.58,2317.42,Month-to-month,Bank transfer,Fiber optic,2,0,0,0,1.0,2021-11-03,,0
+ARA000375,64,74.18,4750.47,Month-to-month,Bank transfer,DSL,1,4,0,0,2.0,2023-12-11,,0
+ARA000376,7,35.82,254.5,Month-to-month,Electronic check,None,2,2,1,1,3.0,2021-11-13,,0
+ARA000377,54,114.77,6100.4,Two year,Electronic check,Fiber optic,2,2,1,1,1.0,2024-09-20,,0
+ARA000378,54,66.45,3567.77,Month-to-month,Bank transfer,Fiber optic,0,5,0,0,2.0,2024-11-09,,0
+ARA000379,28,67.98,1920.07,Two year,Bank transfer,Fiber optic,1,0,0,0,2.0,2022-04-24,,0
+ARA000380,19,61.44,1216.76,Two year,Electronic check,None,2,1,1,0,2.0,2023-10-19,,0
+ARA000381,1,57.79,58.78,Month-to-month,Electronic check,None,4,5,0,1,1.0,2023-06-28,,0
+ARA000382,68,108.6,7203.45,One year,Bank transfer,Fiber optic,1,6,0,0,1.0,2024-03-29,,0
+ARA000383,69,104.65,7471.6,Two year,Bank transfer,Fiber optic,1,3,0,1,3.0,2022-04-10,,0
+ARA000384,18,81.11,1395.02,One year,Electronic check,Fiber optic,1,3,1,1,3.0,2022-01-02,,0
+ARA000385,3,67.31,197.33,Month-to-month,Mailed check,None,0,6,0,0,2.0,2021-05-12,Moving,1
+ARA000386,9,85.48,739.17,Month-to-month,Credit card,Fiber optic,1,0,0,0,2.0,2022-11-20,Moving,1
+ARA000387,5,71.84,357.3,Month-to-month,Electronic check,DSL,0,3,0,0,1.0,2023-01-13,Moving,1
+ARA000388,60,65.24,3968.0,Month-to-month,Credit card,DSL,2,1,0,0,1.0,2022-03-21,,0
+ARA000389,65,78.45,5115.06,Two year,Electronic check,None,2,3,0,1,1.0,2021-07-12,,0
+ARA000390,12,58.97,729.67,Two year,Mailed check,None,2,6,0,1,2.0,2022-03-21,,0
+ARA000391,54,76.31,4148.55,Month-to-month,Mailed check,None,0,4,0,0,1.0,2022-06-22,,0
+ARA000392,13,75.11,950.33,One year,Electronic check,Fiber optic,2,6,1,1,1.0,2020-08-17,Other,1
+ARA000393,27,85.07,2305.26,Month-to-month,Credit card,Fiber optic,0,3,0,0,1.0,2023-04-03,Other,1
+ARA000394,44,54.52,2455.37,Two year,Mailed check,None,1,6,0,1,1.0,2024-02-24,,0
+ARA000395,52,87.75,4564.35,Month-to-month,Credit card,DSL,6,1,0,1,2.0,2021-08-02,,0
+ARA000396,63,47.34,,Two year,Electronic check,DSL,1,2,0,0,2.0,2021-12-03,,0
+ARA000397,4,55.69,223.41,Two year,Credit card,None,1,1,1,1,2.0,2020-06-16,,0
+ARA000398,15,56.78,855.79,Month-to-month,Credit card,DSL,0,5,0,1,2.0,2022-11-13,,0
+ARA000399,21,43.2,890.01,Month-to-month,Bank transfer,Fiber optic,1,3,0,0,2.0,2022-02-08,Support,1
+ARA000400,23,95.39,2271.69,Two year,Electronic check,Fiber optic,1,1,0,1,3.0,2024-03-22,,0
+ARA000401,72,45.77,3199.11,Month-to-month,Bank transfer,Fiber optic,1,1,0,0,1.0,2024-06-20,,0
+ARA000402,56,52.53,2804.25,Month-to-month,Mailed check,DSL,2,2,0,0,1.0,2023-10-24,,0
+ARA000403,24,101.39,2492.12,Two year,Credit card,Fiber optic,0,1,0,1,3.0,2021-01-13,,0
+ARA000404,70,55.74,4035.36,One year,Mailed check,DSL,1,4,0,0,2.0,2020-12-22,,0
+ARA000405,36,65.3,2384.35,Month-to-month,Electronic check,None,2,5,1,0,2.0,2022-05-24,Price,1
+ARA000406,37,44.7,1648.76,Month-to-month,Electronic check,DSL,2,6,0,0,1.0,2023-01-18,Support,1
+ARA000407,32,90.82,3044.35,Month-to-month,Bank transfer,Fiber optic,0,1,0,0,1.0,2020-02-27,,0
+ARA000408,11,91.17,989.91,Two year,Credit card,Fiber optic,0,3,0,0,1.0,2022-06-11,,0
+ARA000409,68,88.47,5959.35,Month-to-month,Electronic check,DSL,1,3,1,0,3.0,2020-06-05,,0
+ARA000410,2,83.44,168.4,Month-to-month,Bank transfer,DSL,2,3,0,1,2.0,2021-04-13,,0
+ARA000411,13,71.84,927.42,Month-to-month,Credit card,Fiber optic,1,3,0,0,1.0,2021-10-08,Price,1
+ARA000412,17,56.89,972.48,Two year,Electronic check,DSL,1,1,0,1,1.0,2020-03-14,,0
+ARA000413,21,49.63,1090.86,Month-to-month,Electronic check,DSL,1,0,0,1,1.0,2021-04-17,,0
+ARA000414,10,102.25,,Two year,Bank transfer,Fiber optic,0,2,0,0,1.0,2023-02-07,,0
+ARA000415,2,89.12,171.98,One year,Bank transfer,None,1,0,0,1,2.0,2024-12-01,,0
+ARA000416,49,52.67,2561.1,Two year,Electronic check,Fiber optic,4,0,0,1,2.0,2023-11-04,,0
+ARA000417,70,71.0,,Two year,Credit card,Fiber optic,0,3,0,1,3.0,2021-07-05,,0
+ARA000418,9,62.5,574.49,Two year,Mailed check,None,5,6,0,1,2.0,2024-08-22,,0
+ARA000419,22,41.79,961.23,Two year,Credit card,Fiber optic,0,3,0,0,3.0,2022-03-03,,0
+ARA000420,37,74.44,2806.25,Month-to-month,Credit card,Fiber optic,2,0,0,0,,2021-09-30,Price,1
+ARA000421,67,59.61,4188.44,One year,Credit card,Fiber optic,1,5,0,1,3.0,2024-03-05,,0
+ARA000422,50,46.19,2250.92,Month-to-month,Mailed check,DSL,3,4,1,0,3.0,2021-12-19,Price,1
+ARA000423,56,33.02,1795.29,Month-to-month,Electronic check,DSL,0,2,0,1,1.0,2023-08-22,,0
+ARA000424,42,30.9,1272.69,Two year,Mailed check,Fiber optic,0,1,0,1,1.0,2020-10-20,,0
+ARA000425,31,60.71,1936.05,Two year,Electronic check,DSL,3,6,0,0,1.0,2021-08-21,,0
+ARA000426,15,67.87,986.14,One year,Bank transfer,Fiber optic,0,3,0,0,2.0,2024-11-07,,0
+ARA000427,63,48.12,2939.46,Month-to-month,Electronic check,DSL,4,0,0,1,2.0,2021-03-15,,0
+ARA000428,58,86.27,,Month-to-month,Mailed check,Fiber optic,1,1,1,0,1.0,2024-03-09,,0
+ARA000429,2,68.36,134.23,Month-to-month,Electronic check,DSL,2,1,0,1,3.0,2022-04-19,Support,1
+ARA000430,52,84.42,4454.14,Month-to-month,Electronic check,Fiber optic,1,2,0,1,3.0,2024-09-19,,0
+ARA000431,7,65.43,475.88,Month-to-month,Electronic check,Fiber optic,0,2,0,0,2.0,2022-01-18,Price,1
+ARA000432,54,50.32,2619.09,Month-to-month,Bank transfer,Fiber optic,2,3,0,0,2.0,2022-06-10,,0
+ARA000433,60,72.85,4391.44,Month-to-month,Bank transfer,DSL,1,2,0,1,1.0,2021-12-11,,0
+ARA000434,10,38.43,368.48,One year,Electronic check,DSL,2,4,0,1,2.0,2021-01-12,,0
+ARA000435,32,83.49,2597.27,Month-to-month,Credit card,None,3,3,0,0,1.0,2024-02-27,,0
+ARA000436,9,46.57,411.13,Two year,Credit card,DSL,0,6,1,0,2.0,2022-10-28,,0
+ARA000437,41,92.96,3841.51,One year,Electronic check,Fiber optic,5,5,0,0,1.0,2022-06-28,,0
+ARA000438,67,61.54,4145.81,Month-to-month,Bank transfer,DSL,2,2,0,0,1.0,2021-10-31,,0
+ARA000439,6,96.56,587.65,Month-to-month,Mailed check,DSL,0,0,1,0,2.0,2023-10-22,,0
+ARA000440,29,41.93,1254.75,Month-to-month,Electronic check,Fiber optic,3,4,0,0,2.0,2021-09-18,Price,1
+ARA000441,71,53.06,3649.43,Two year,Mailed check,Fiber optic,1,2,0,1,2.0,2021-03-03,,0
+ARA000442,22,79.52,1792.02,Month-to-month,Electronic check,DSL,2,6,0,0,3.0,2020-05-28,Other,1
+ARA000443,10,99.26,1009.18,Month-to-month,Credit card,None,3,2,1,1,1.0,2024-04-20,Moving,1
+ARA000444,36,111.67,3851.16,Two year,Credit card,DSL,3,2,0,1,3.0,2020-05-11,,0
+ARA000445,37,71.03,2587.29,Two year,Credit card,Fiber optic,1,2,0,1,1.0,2024-02-29,,0
+ARA000446,48,115.94,5302.28,Month-to-month,Bank transfer,Fiber optic,2,6,0,1,1.0,2021-11-12,Other,1
+ARA000447,23,62.76,1384.32,Month-to-month,Bank transfer,Fiber optic,2,0,0,0,3.0,2020-01-05,,0
+ARA000448,69,97.47,6580.02,Month-to-month,Credit card,Fiber optic,1,6,0,1,2.0,2024-07-25,,0
+ARA000449,38,46.45,1719.76,Month-to-month,Electronic check,DSL,0,1,0,0,2.0,2023-08-26,,0
+ARA000450,21,80.51,1758.37,Month-to-month,Electronic check,None,1,5,1,0,2.0,2023-07-25,Other,1
+ARA000451,70,15.0,1091.35,One year,Bank transfer,Fiber optic,0,3,0,1,2.0,2022-09-13,,0
+ARA000452,67,41.96,2833.21,Two year,Electronic check,None,0,3,0,0,3.0,2023-10-01,,0
+ARA000453,36,81.67,3009.22,Month-to-month,Electronic check,None,1,1,0,0,1.0,2020-08-27,,0
+ARA000454,2,37.19,78.1,One year,Electronic check,None,1,5,0,1,3.0,2021-02-25,,0
+ARA000455,43,80.67,3437.66,Month-to-month,Bank transfer,Fiber optic,2,4,0,0,3.0,2022-09-05,,0
+ARA000456,40,92.66,3714.71,Two year,Electronic check,Fiber optic,3,3,0,0,3.0,2023-08-15,,0
+ARA000457,11,57.47,641.73,One year,Electronic check,Fiber optic,2,3,0,0,2.0,2022-11-25,Other,1
+ARA000458,46,45.78,2194.44,Two year,Electronic check,Fiber optic,0,4,1,0,2.0,2022-01-01,,0
+ARA000459,61,58.15,3652.51,Two year,Mailed check,Fiber optic,0,3,0,1,2.0,2023-04-24,,0
+ARA000460,8,45.85,350.82,Month-to-month,Credit card,Fiber optic,2,6,0,1,2.0,2020-04-16,Other,1
+ARA000461,53,67.47,3652.06,Month-to-month,Electronic check,DSL,2,0,1,0,3.0,2022-07-03,,0
+ARA000462,11,72.55,778.25,Month-to-month,Bank transfer,None,0,1,0,1,2.0,2021-12-11,,0
+ARA000463,54,62.35,3284.38,Month-to-month,Bank transfer,DSL,2,5,1,1,2.0,2022-06-15,Moving,1
+ARA000464,31,111.86,3484.04,Two year,Electronic check,None,1,5,0,1,3.0,2020-08-24,,0
+ARA000465,1,52.01,53.03,Month-to-month,Credit card,DSL,1,2,0,1,1.0,2024-06-14,Support,1
+ARA000466,70,104.79,7085.33,One year,Bank transfer,DSL,1,3,0,1,3.0,2024-03-16,,0
+ARA000467,12,43.97,517.85,Month-to-month,Bank transfer,None,2,0,0,1,3.0,2024-08-23,,0
+ARA000468,43,71.82,3155.0,Month-to-month,Electronic check,None,0,1,1,1,1.0,2024-02-21,,0
+ARA000469,14,99.58,1345.6,Month-to-month,Electronic check,Fiber optic,1,6,0,0,1.0,2023-04-10,Support,1
+ARA000470,68,98.28,6916.75,One year,Credit card,None,1,4,1,0,2.0,2021-06-01,,0
+ARA000471,54,59.49,3198.34,One year,Bank transfer,DSL,4,0,0,0,1.0,2020-07-24,,0
+ARA000472,58,83.88,4906.87,Month-to-month,Credit card,None,1,5,0,1,3.0,2023-01-06,,0
+ARA000473,32,80.53,2468.83,Month-to-month,Credit card,Fiber optic,1,2,0,0,1.0,2024-08-30,Support,1
+ARA000474,34,56.5,2008.31,One year,Electronic check,Fiber optic,0,3,1,1,1.0,2021-10-16,,0
+ARA000475,46,85.4,4088.49,Month-to-month,Bank transfer,Fiber optic,1,5,0,0,1.0,2024-11-22,Price,1
+ARA000476,57,116.56,6438.01,Two year,Mailed check,DSL,1,5,0,1,3.0,2020-10-04,,0
+ARA000477,61,81.79,5070.56,Month-to-month,Bank transfer,Fiber optic,3,0,1,0,2.0,2021-05-24,,0
+ARA000478,2,84.16,173.25,Month-to-month,Electronic check,Fiber optic,0,2,0,0,3.0,2023-03-14,Moving,1
+ARA000479,48,86.8,4008.9,Month-to-month,Electronic check,DSL,0,1,0,0,3.0,2022-06-05,,0
+ARA000480,8,33.48,269.91,Month-to-month,Bank transfer,None,0,6,1,1,2.0,2023-09-30,,0
+ARA000481,21,81.51,1771.7,Month-to-month,Bank transfer,Fiber optic,1,5,1,0,1.0,2021-09-12,Moving,1
+ARA000482,60,44.58,2676.6,Month-to-month,Bank transfer,DSL,1,4,0,0,1.0,2023-10-26,,0
+ARA000483,19,55.25,,Two year,Electronic check,Fiber optic,1,0,0,1,3.0,2021-06-25,,0
+ARA000484,58,124.05,6869.55,Month-to-month,Electronic check,DSL,1,5,0,1,1.0,2020-09-25,Price,1
+ARA000485,34,63.67,2255.53,Month-to-month,Credit card,DSL,0,3,0,1,3.0,2022-10-20,,0
+ARA000486,17,51.5,,Month-to-month,Mailed check,Fiber optic,1,1,0,1,3.0,2022-07-11,Price,1
+ARA000487,25,98.81,2385.26,Month-to-month,Mailed check,DSL,4,3,0,0,2.0,2022-10-17,Moving,1
+ARA000488,39,46.31,1793.62,One year,Bank transfer,DSL,1,3,0,1,2.0,2020-02-13,,0
+ARA000489,56,58.81,3333.13,Month-to-month,Mailed check,Fiber optic,2,2,0,0,3.0,2022-01-10,,0
+ARA000490,44,101.23,4629.27,One year,Bank transfer,DSL,0,6,1,1,3.0,2020-06-11,,0
+ARA000491,68,71.07,4668.22,Month-to-month,Mailed check,None,1,6,0,1,2.0,2023-12-19,,0
+ARA000492,63,30.96,1918.11,Two year,Credit card,Fiber optic,0,0,0,0,2.0,2020-05-25,,0
+ARA000493,55,83.6,4734.99,Month-to-month,Credit card,DSL,1,6,1,0,2.0,2024-08-04,Moving,1
+ARA000494,44,60.09,2620.17,Two year,Credit card,Fiber optic,3,2,1,1,2.0,2020-04-12,,0
+ARA000495,21,108.5,2302.41,Month-to-month,Bank transfer,DSL,0,5,0,1,3.0,2023-01-04,,0
+ARA000496,30,54.85,1655.37,Month-to-month,Mailed check,Fiber optic,0,5,1,1,2.0,2021-08-23,Support,1
+ARA000497,9,96.28,907.52,Two year,Bank transfer,DSL,4,4,0,1,3.0,2020-07-18,,0
+ARA000498,27,114.39,2977.82,One year,Credit card,None,3,5,0,1,1.0,2021-10-05,,0
+ARA000499,67,48.73,3411.32,One year,Bank transfer,DSL,0,4,0,0,3.0,2020-03-12,,0
+ARA000500,31,65.17,2033.23,Month-to-month,Bank transfer,Fiber optic,1,5,0,1,2.0,2023-06-10,,0
+ARA000501,9,79.72,746.48,One year,Bank transfer,DSL,2,2,0,0,2.0,2024-04-16,,0
+ARA000502,47,48.57,2195.57,Two year,Bank transfer,DSL,1,5,0,1,1.0,2021-08-16,,0
+ARA000503,70,76.76,5449.23,One year,Bank transfer,Fiber optic,1,6,1,1,3.0,2022-03-01,,0
+ARA000504,63,64.38,4193.89,Month-to-month,Electronic check,Fiber optic,1,6,0,0,2.0,2020-09-09,Support,1
+ARA000505,20,63.87,1314.05,One year,Mailed check,None,1,1,0,1,2.0,2022-05-17,,0
+ARA000506,33,71.22,2235.08,One year,Bank transfer,DSL,1,3,0,1,1.0,2024-08-31,,0
+ARA000507,39,71.78,2786.04,Two year,Electronic check,DSL,2,3,0,0,1.0,2022-08-26,,0
+ARA000508,18,74.1,1282.49,Month-to-month,Credit card,Fiber optic,1,4,1,1,1.0,2024-04-24,Price,1
+ARA000509,20,55.03,1062.39,Month-to-month,Bank transfer,Fiber optic,4,4,0,1,1.0,2023-11-05,Other,1
+ARA000510,18,56.12,1031.0,Two year,Electronic check,None,1,5,0,0,2.0,2020-08-11,,0
+ARA000511,72,67.04,5047.27,Month-to-month,Credit card,None,2,3,0,0,2.0,2020-04-05,,0
+ARA000512,54,68.88,3769.4,One year,Bank transfer,None,3,4,0,0,2.0,2021-10-15,,0
+ARA000513,61,59.03,3457.65,Month-to-month,Bank transfer,DSL,1,6,0,1,2.0,2024-08-19,Moving,1
+ARA000514,59,78.1,4489.94,Month-to-month,Mailed check,Fiber optic,1,0,0,0,2.0,2020-10-29,,0
+ARA000515,70,24.63,1703.22,One year,Credit card,Fiber optic,2,4,1,0,1.0,2020-03-21,,0
+ARA000516,8,51.74,398.41,Month-to-month,Mailed check,DSL,3,2,0,1,3.0,2024-09-22,,0
+ARA000517,64,63.0,4172.3,Month-to-month,Bank transfer,Fiber optic,0,6,0,1,2.0,2020-12-22,,0
+ARA000518,5,48.6,235.58,One year,Electronic check,DSL,0,3,0,1,2.0,2021-10-02,,0
+ARA000519,35,110.73,3731.98,One year,Bank transfer,DSL,2,4,0,1,3.0,2023-11-05,,0
+ARA000520,43,70.47,3098.6,Two year,Bank transfer,None,5,5,0,0,3.0,2020-06-25,,0
+ARA000521,26,74.42,1862.72,Month-to-month,Bank transfer,DSL,0,1,0,0,2.0,2020-11-03,,0
+ARA000522,11,57.92,631.41,Month-to-month,Mailed check,None,3,3,0,1,2.0,2023-08-01,,0
+ARA000523,14,69.61,976.05,Two year,Credit card,DSL,2,5,0,0,3.0,2020-01-12,,0
+ARA000524,60,39.62,2277.41,Month-to-month,Bank transfer,DSL,1,5,1,0,3.0,2023-07-05,,0
+ARA000525,23,65.75,1520.69,Month-to-month,Electronic check,DSL,2,1,0,1,1.0,2022-09-03,,0
+ARA000526,23,46.57,1068.99,Month-to-month,Credit card,DSL,2,5,0,0,2.0,2021-03-09,,0
+ARA000527,67,63.06,4296.18,Month-to-month,Bank transfer,Fiber optic,2,1,0,1,3.0,2023-01-09,,0
+ARA000528,11,15.0,160.37,Two year,Credit card,DSL,3,1,0,1,3.0,2021-08-01,,0
+ARA000529,66,41.8,2719.25,One year,Credit card,Fiber optic,1,5,0,1,1.0,2024-09-04,,0
+ARA000530,67,106.6,7256.23,One year,Credit card,None,0,4,1,0,2.0,2022-01-17,,0
+ARA000531,44,90.76,3807.98,Month-to-month,Bank transfer,Fiber optic,3,3,0,0,2.0,2023-09-09,,0
+ARA000532,12,102.98,1188.28,Month-to-month,Bank transfer,DSL,2,3,0,1,,2021-04-26,,0
+ARA000533,12,104.69,1229.09,Month-to-month,Electronic check,Fiber optic,3,6,0,1,2.0,2024-02-09,Support,1
+ARA000534,21,86.82,1751.45,Month-to-month,Mailed check,Fiber optic,1,1,0,0,2.0,2021-06-03,Support,1
+ARA000535,42,58.68,2351.07,Month-to-month,Bank transfer,Fiber optic,0,2,0,0,1.0,2022-07-03,,0
+ARA000536,12,44.07,554.61,Month-to-month,Mailed check,DSL,0,3,1,1,1.0,2023-12-13,,0
+ARA000537,33,98.67,3241.7,Month-to-month,Credit card,Fiber optic,1,5,0,0,3.0,2024-07-25,Moving,1
+ARA000538,9,71.61,646.66,One year,Electronic check,Fiber optic,2,3,0,0,3.0,2023-09-15,Moving,1
+ARA000539,39,132.35,5035.14,One year,Mailed check,DSL,2,5,1,0,3.0,2023-04-16,,0
+ARA000540,2,60.87,115.75,Month-to-month,Mailed check,DSL,0,5,0,0,3.0,2023-05-31,Support,1
+ARA000541,52,119.32,6360.21,Month-to-month,Mailed check,None,3,6,0,0,3.0,2022-01-01,,0
+ARA000542,4,66.08,270.23,One year,Electronic check,DSL,3,3,1,0,2.0,2023-05-21,,0
+ARA000543,15,103.4,1624.29,One year,Electronic check,DSL,3,3,0,1,1.0,2022-10-31,,0
+ARA000544,13,112.42,1391.47,Two year,Credit card,DSL,1,0,0,0,3.0,2022-07-28,,0
+ARA000545,60,44.43,2569.04,Month-to-month,Mailed check,Fiber optic,1,0,0,0,2.0,2021-07-17,,0
+ARA000546,4,57.88,236.43,Two year,Electronic check,Fiber optic,2,3,1,0,2.0,2021-09-23,Support,1
+ARA000547,31,44.18,1346.31,Month-to-month,Electronic check,DSL,2,5,0,1,3.0,2020-08-10,,0
+ARA000548,43,39.25,1614.13,Month-to-month,Mailed check,Fiber optic,4,5,0,0,1.0,2023-07-20,,0
+ARA000549,38,86.68,3228.28,Month-to-month,Electronic check,Fiber optic,0,2,0,0,3.0,2020-02-09,Support,1
+ARA000550,50,65.08,3119.84,Month-to-month,Bank transfer,DSL,1,3,1,1,2.0,2020-07-28,,0
+ARA000551,58,71.31,,Month-to-month,Bank transfer,None,0,5,0,1,1.0,2021-06-11,,0
+ARA000552,29,83.91,2525.11,Month-to-month,Electronic check,DSL,2,2,0,1,3.0,2020-09-10,,0
+ARA000553,60,23.57,1433.56,One year,Bank transfer,DSL,2,1,1,0,3.0,2023-09-11,,0
+ARA000554,23,102.17,2323.03,Month-to-month,Electronic check,None,0,6,0,0,2.0,2020-08-15,Other,1
+ARA000555,71,61.27,4467.1,Month-to-month,Electronic check,None,1,3,0,0,2.0,2022-04-01,,0
+ARA000556,37,83.31,3123.03,Month-to-month,Credit card,DSL,2,1,0,1,1.0,2023-08-11,Moving,1
+ARA000557,53,85.52,4664.9,Month-to-month,Mailed check,None,1,1,0,0,1.0,2022-11-26,,0
+ARA000558,64,104.27,6680.56,Month-to-month,Credit card,Fiber optic,2,2,0,0,1.0,2022-11-30,,0
+ARA000559,58,67.38,4087.16,Month-to-month,Electronic check,DSL,2,1,0,0,1.0,2021-09-11,,0
+ARA000560,62,16.91,1026.41,Month-to-month,Electronic check,None,2,3,0,1,1.0,2022-03-21,,0
+ARA000561,39,71.43,2814.79,One year,Mailed check,Fiber optic,0,5,0,0,2.0,2023-10-12,,0
+ARA000562,4,75.02,309.32,Two year,Mailed check,DSL,3,5,0,0,1.0,2022-05-07,,0
+ARA000563,36,44.14,1651.63,Month-to-month,Credit card,Fiber optic,2,6,0,1,2.0,2023-06-13,Other,1
+ARA000564,14,73.69,1077.75,One year,Electronic check,Fiber optic,4,5,1,1,1.0,2024-01-29,Other,1
+ARA000565,65,60.97,3921.44,Two year,Credit card,DSL,2,2,0,1,1.0,2021-03-16,,0
+ARA000566,18,36.43,668.81,Two year,Credit card,None,0,0,0,1,3.0,2020-08-07,,0
+ARA000567,17,86.79,1444.48,One year,Bank transfer,Fiber optic,3,1,0,0,3.0,2022-04-13,,0
+ARA000568,18,55.91,,Two year,Electronic check,Fiber optic,1,5,0,1,3.0,2021-11-20,,0
+ARA000569,47,59.84,2723.67,Two year,Mailed check,Fiber optic,0,2,0,0,1.0,2020-09-26,,0
+ARA000570,42,58.44,2435.2,One year,Electronic check,Fiber optic,1,5,0,1,2.0,2023-09-30,,0
+ARA000571,69,100.89,39235.43,Month-to-month,Bank transfer,DSL,2,3,1,0,1.0,2023-01-28,,0
+ARA000572,30,68.98,2133.74,Month-to-month,Mailed check,None,0,6,0,1,2.0,2023-03-30,,0
+ARA000573,21,71.98,1511.05,Month-to-month,Credit card,Fiber optic,1,3,0,1,3.0,2023-06-30,,0
+ARA000574,4,58.98,227.59,Month-to-month,Bank transfer,Fiber optic,0,6,0,0,2.0,2022-02-22,Moving,1
+ARA000575,1,81.57,80.74,Month-to-month,Mailed check,Fiber optic,1,1,0,0,3.0,2022-07-07,Moving,1
+ARA000576,27,103.73,2699.51,Month-to-month,Bank transfer,DSL,2,5,0,1,2.0,2021-02-07,,0
+ARA000577,67,86.2,5526.21,One year,Mailed check,DSL,2,3,0,0,1.0,2023-08-09,,0
+ARA000578,38,87.17,3447.12,One year,Credit card,Fiber optic,0,1,0,1,1.0,2024-08-30,,0
+ARA000579,65,85.16,5530.66,Two year,Electronic check,DSL,1,1,0,0,3.0,2024-04-21,,0
+ARA000580,8,35.49,272.26,Month-to-month,Credit card,Fiber optic,1,2,0,1,2.0,2022-01-04,Support,1
+ARA000581,7,48.1,344.0,Month-to-month,Credit card,None,2,1,0,1,1.0,2020-03-30,,0
+ARA000582,61,64.88,3789.15,One year,Credit card,DSL,2,6,0,0,1.0,2024-04-29,,0
+ARA000583,8,51.85,,Two year,Mailed check,DSL,3,1,1,1,3.0,2022-10-31,,0
+ARA000584,4,43.39,168.88,Two year,Credit card,Fiber optic,0,4,0,1,1.0,2023-11-01,,0
+ARA000585,30,23.2,672.66,Two year,Electronic check,DSL,1,3,0,1,3.0,2021-06-25,,0
+ARA000586,67,36.34,2442.95,Two year,Bank transfer,None,0,3,0,1,2.0,2024-03-30,,0
+ARA000587,50,63.59,3249.35,Month-to-month,Electronic check,Fiber optic,1,4,1,1,1.0,2024-02-17,Price,1
+ARA000588,8,68.26,545.38,Month-to-month,Electronic check,DSL,2,6,0,0,2.0,2020-01-31,Other,1
+ARA000589,61,50.17,3158.55,Month-to-month,Mailed check,DSL,2,6,0,0,3.0,2022-10-13,,0
+ARA000590,61,71.97,4573.41,One year,Electronic check,None,0,6,1,0,2.0,2022-05-09,,0
+ARA000591,58,59.15,3536.08,Two year,Mailed check,DSL,3,3,0,1,1.0,2023-03-30,,0
+ARA000592,65,97.26,6610.49,Month-to-month,Credit card,Fiber optic,0,5,0,1,1.0,2021-04-11,,0
+ARA000593,18,65.96,1238.22,One year,Electronic check,DSL,1,1,0,0,3.0,2020-06-25,,0
+ARA000594,71,87.41,6412.47,Month-to-month,Bank transfer,DSL,2,6,0,1,2.0,2021-05-08,,0
+ARA000595,24,75.08,1764.55,Month-to-month,Electronic check,None,1,1,0,0,2.0,2022-08-03,,0
+ARA000596,58,34.95,1961.08,Month-to-month,Bank transfer,DSL,1,0,0,1,1.0,2021-04-30,,0
+ARA000597,42,67.73,2909.24,Month-to-month,Bank transfer,DSL,3,5,0,1,2.0,2022-04-15,Price,1
+ARA000598,57,39.11,2306.3,Two year,Mailed check,Fiber optic,1,5,0,1,3.0,2021-12-01,,0
+ARA000599,46,67.3,3195.83,Month-to-month,Bank transfer,None,0,0,1,1,1.0,2023-06-03,,0
+ARA000600,47,51.37,,Two year,Credit card,DSL,2,6,0,1,3.0,2022-01-09,,0
+ARA000601,45,79.55,3697.83,One year,Credit card,DSL,2,0,1,0,3.0,2020-09-17,,0
+ARA000602,57,36.44,2120.11,Month-to-month,Mailed check,None,1,0,0,0,1.0,2023-02-15,,0
+ARA000603,54,70.37,3862.82,Month-to-month,Mailed check,Fiber optic,0,6,0,0,3.0,2021-01-17,,0
+ARA000604,10,84.31,804.87,Two year,Bank transfer,None,2,1,1,1,2.0,2021-06-24,,0
+ARA000605,60,92.69,5539.42,Month-to-month,Electronic check,Fiber optic,2,1,0,1,2.0,2023-06-26,Moving,1
+ARA000606,39,50.9,1892.56,Two year,Credit card,Fiber optic,3,5,0,0,1.0,2021-05-05,,0
+ARA000607,24,70.44,1621.65,Month-to-month,Electronic check,Fiber optic,2,4,0,0,3.0,2020-04-21,Support,1
+ARA000608,38,74.6,2846.42,One year,Credit card,DSL,0,3,0,0,2.0,2021-10-11,,0
+ARA000609,70,108.68,7263.34,Two year,Electronic check,Fiber optic,0,6,0,1,3.0,2021-11-29,,0
+ARA000610,62,32.97,2128.61,Month-to-month,Electronic check,Fiber optic,3,0,1,0,1.0,2023-05-20,,0
+ARA000611,61,47.22,2866.12,Month-to-month,Credit card,None,0,6,0,1,1.0,2023-06-30,,0
+ARA000612,34,140.11,4859.0,Two year,Credit card,Fiber optic,0,1,0,0,3.0,2020-01-01,,0
+ARA000613,57,63.17,3473.87,Month-to-month,Credit card,DSL,3,4,0,1,2.0,2023-09-24,,0
+ARA000614,28,22.73,658.56,Month-to-month,Credit card,Fiber optic,2,2,0,1,1.0,2023-09-06,,0
+ARA000615,50,55.44,2765.92,Month-to-month,Mailed check,Fiber optic,0,2,0,0,3.0,2020-11-08,,0
+ARA000616,47,15.0,709.14,Month-to-month,Electronic check,Fiber optic,5,2,0,1,1.0,2021-09-02,,0
+ARA000617,18,76.02,1388.68,One year,Electronic check,Fiber optic,2,3,0,0,3.0,2023-10-12,,0
+ARA000618,20,90.24,1812.0,One year,Mailed check,Fiber optic,2,6,0,1,3.0,2022-11-03,,0
+ARA000619,5,47.21,237.54,Month-to-month,Electronic check,DSL,2,0,0,0,1.0,2021-09-03,Moving,1
+ARA000620,11,58.23,656.19,Two year,Credit card,Fiber optic,2,4,0,1,2.0,2023-10-02,,0
+ARA000621,32,93.09,3070.17,Month-to-month,Electronic check,Fiber optic,2,6,0,0,3.0,2023-02-10,Price,1
+ARA000622,35,26.24,900.6,Month-to-month,Electronic check,None,3,5,0,1,3.0,2022-07-08,,0
+ARA000623,12,36.96,462.24,One year,Electronic check,Fiber optic,0,6,0,0,2.0,2020-01-11,,0
+ARA000624,31,64.3,1964.18,Two year,Electronic check,Fiber optic,1,0,0,1,2.0,2023-03-10,,0
+ARA000625,44,51.19,2201.08,Month-to-month,Electronic check,Fiber optic,2,2,0,0,2.0,2020-11-19,Price,1
+ARA000626,17,62.65,1044.97,Month-to-month,Bank transfer,Fiber optic,3,2,0,0,1.0,2024-07-13,,0
+ARA000627,25,38.41,946.66,Month-to-month,Electronic check,DSL,1,3,0,1,2.0,2020-12-06,,0
+ARA000628,27,75.36,1997.47,Two year,Bank transfer,None,3,2,1,0,1.0,2020-02-23,,0
+ARA000629,37,66.27,2536.28,Month-to-month,Credit card,None,3,1,1,0,1.0,2021-11-08,,0
+ARA000630,27,83.73,2274.53,Month-to-month,Bank transfer,Fiber optic,1,5,0,1,2.0,2021-09-21,Support,1
+ARA000631,54,75.01,4239.96,One year,Bank transfer,Fiber optic,2,1,1,0,3.0,2021-09-26,,0
+ARA000632,24,75.17,1729.02,Month-to-month,Mailed check,DSL,3,6,0,1,1.0,2024-07-26,Support,1
+ARA000633,32,33.84,1095.22,Month-to-month,Electronic check,Fiber optic,1,0,0,0,1.0,2021-05-09,,0
+ARA000634,28,82.31,2211.58,Month-to-month,Electronic check,Fiber optic,2,2,0,1,1.0,2024-02-16,,0
+ARA000635,14,61.73,860.66,Month-to-month,Credit card,Fiber optic,2,4,0,1,1.0,2020-10-19,Moving,1
+ARA000636,50,65.84,3253.4,Month-to-month,Bank transfer,DSL,0,6,0,0,3.0,2023-01-15,,0
+ARA000637,17,96.21,1665.14,Two year,Electronic check,Fiber optic,2,5,1,0,2.0,2020-08-23,Price,1
+ARA000638,22,52.01,1172.3,One year,Mailed check,DSL,1,0,0,1,1.0,2021-02-16,,0
+ARA000639,58,103.78,5861.59,One year,Credit card,Fiber optic,3,5,0,1,3.0,2020-09-23,,0
+ARA000640,69,106.11,7097.34,Two year,Bank transfer,Fiber optic,1,2,0,0,1.0,2021-08-17,,0
+ARA000641,49,88.82,4317.15,Month-to-month,Bank transfer,DSL,2,6,0,0,2.0,2022-04-07,,0
+ARA000642,66,45.48,2924.23,Month-to-month,Credit card,Fiber optic,2,5,0,0,3.0,2024-03-24,,0
+ARA000643,62,15.34,967.88,Two year,Bank transfer,None,1,1,0,1,3.0,2023-09-23,,0
+ARA000644,35,96.97,27699.32,Month-to-month,Bank transfer,Fiber optic,5,2,0,1,1.0,2023-06-10,Price,1
+ARA000645,56,72.78,4208.95,One year,Electronic check,DSL,0,5,0,0,2.0,2022-05-30,,0
+ARA000646,24,51.37,1292.22,One year,Electronic check,Fiber optic,4,6,0,1,2.0,2021-05-29,Other,1
+ARA000647,34,99.34,3336.39,Month-to-month,Credit card,DSL,0,4,0,1,2.0,2021-06-17,,0
+ARA000648,39,48.46,1967.8,Month-to-month,Bank transfer,Fiber optic,1,1,0,1,1.0,2020-08-26,,0
+ARA000649,70,59.4,4273.25,Month-to-month,Mailed check,Fiber optic,1,2,0,0,3.0,2023-04-11,,0
+ARA000650,62,83.12,,Month-to-month,Bank transfer,DSL,1,5,0,0,2.0,2023-11-06,Price,1
+ARA000651,36,42.16,1568.75,Month-to-month,Electronic check,Fiber optic,3,4,0,0,2.0,2022-09-13,,0
+ARA000652,47,67.26,3155.37,Month-to-month,Credit card,Fiber optic,3,1,0,1,3.0,2022-11-03,,0
+ARA000653,15,97.23,1488.96,One year,Electronic check,Fiber optic,1,1,0,0,3.0,2021-11-01,,0
+ARA000654,58,75.28,4454.71,Two year,Credit card,DSL,2,1,1,0,3.0,2024-09-30,,0
+ARA000655,40,101.19,4203.82,Two year,Mailed check,DSL,2,3,0,1,1.0,2024-05-16,,0
+ARA000656,39,98.34,3935.42,Month-to-month,Electronic check,Fiber optic,1,3,0,1,1.0,2022-01-01,,0
+ARA000657,56,70.19,4058.24,Month-to-month,Electronic check,DSL,3,3,1,0,2.0,2023-09-21,,0
+ARA000658,46,15.0,677.64,Month-to-month,Credit card,Fiber optic,5,6,0,0,1.0,2021-09-20,Support,1
+ARA000659,6,42.36,266.19,Month-to-month,Electronic check,DSL,2,4,1,0,2.0,2020-08-10,Price,1
+ARA000660,21,89.08,1900.91,Two year,Electronic check,DSL,1,4,0,0,2.0,2021-06-07,,0
+ARA000661,13,31.24,417.24,Month-to-month,Bank transfer,Fiber optic,2,2,1,0,2.0,2024-02-11,Price,1
+ARA000662,53,61.83,3394.6,Month-to-month,Mailed check,DSL,1,4,0,0,1.0,2022-05-17,,0
+ARA000663,3,78.46,226.52,Two year,Mailed check,Fiber optic,3,6,1,0,3.0,2024-04-06,Other,1
+ARA000664,15,106.74,1574.91,Month-to-month,Electronic check,DSL,0,0,0,1,2.0,2021-08-03,,0
+ARA000665,44,55.62,2529.49,Month-to-month,Credit card,Fiber optic,3,2,0,1,2.0,2022-04-07,,0
+ARA000666,51,53.91,2865.43,Month-to-month,Electronic check,Fiber optic,1,0,0,0,2.0,2020-05-11,,0
+ARA000667,37,68.69,2606.62,One year,Electronic check,Fiber optic,0,1,0,1,1.0,2023-11-06,,0
+ARA000668,62,78.77,4875.1,One year,Electronic check,Fiber optic,0,0,0,0,2.0,2021-07-15,,0
+ARA000669,67,66.14,4321.09,Month-to-month,Electronic check,Fiber optic,0,4,1,1,1.0,2020-06-12,Price,1
+ARA000670,10,96.23,964.71,Two year,Electronic check,Fiber optic,0,5,0,1,2.0,2021-01-28,,0
+ARA000671,69,50.02,3415.93,Two year,Electronic check,DSL,2,6,0,1,1.0,2023-04-12,,0
+ARA000672,45,73.0,3411.68,Two year,Electronic check,Fiber optic,3,1,0,1,1.0,2024-01-07,,0
+ARA000673,46,81.13,3757.08,Month-to-month,Mailed check,DSL,0,4,0,0,1.0,2024-09-14,Price,1
+ARA000674,7,59.99,415.4,Month-to-month,Credit card,Fiber optic,1,2,1,0,1.0,2021-02-28,Other,1
+ARA000675,45,90.99,4093.93,Two year,Electronic check,DSL,4,2,0,0,3.0,2022-11-28,,0
+ARA000676,53,73.72,4076.56,Month-to-month,Electronic check,None,5,4,0,0,3.0,2022-04-05,,0
+ARA000677,42,89.72,3810.92,One year,Credit card,Fiber optic,0,4,0,1,1.0,2023-07-11,,0
+ARA000678,7,74.85,509.75,One year,Credit card,Fiber optic,1,4,0,0,1.0,2023-04-25,Moving,1
+ARA000679,38,79.41,3017.6,Month-to-month,Bank transfer,Fiber optic,0,0,0,0,3.0,2020-05-06,,0
+ARA000680,68,54.19,3672.27,One year,Electronic check,DSL,3,2,0,1,1.0,2020-09-25,,0
+ARA000681,53,54.23,2819.7,Two year,Mailed check,DSL,2,1,0,1,2.0,2022-11-28,,0
+ARA000682,10,100.61,1029.87,One year,Electronic check,None,1,0,0,1,1.0,2022-08-14,,0
+ARA000683,70,85.89,5872.99,Month-to-month,Electronic check,Fiber optic,3,0,0,1,2.0,2024-05-13,,0
+ARA000684,70,44.43,3107.78,Two year,Mailed check,DSL,3,3,0,1,3.0,2024-03-04,,0
+ARA000685,13,74.52,963.05,Month-to-month,Bank transfer,Fiber optic,0,0,0,0,1.0,2020-04-15,Other,1
+ARA000686,58,15.0,867.12,One year,Mailed check,Fiber optic,1,5,0,1,3.0,2022-11-17,,0
+ARA000687,30,55.65,1680.65,Two year,Bank transfer,DSL,2,0,0,0,3.0,2022-01-01,,0
+ARA000688,43,94.03,4117.4,One year,Electronic check,Fiber optic,1,1,0,0,3.0,2022-05-18,,0
+ARA000689,33,66.87,2127.93,Month-to-month,Electronic check,DSL,1,6,0,1,3.0,2020-04-26,Price,1
+ARA000690,57,72.95,4070.13,Month-to-month,Bank transfer,DSL,0,4,0,0,3.0,2024-02-18,,0
+ARA000691,72,15.0,1109.47,Month-to-month,Credit card,Fiber optic,6,3,0,0,2.0,2020-10-24,,0
+ARA000692,58,60.19,3633.36,Month-to-month,Electronic check,DSL,0,0,0,0,3.0,2024-09-01,,0
+ARA000693,68,78.46,5092.34,Month-to-month,Bank transfer,None,2,0,0,1,1.0,2024-08-03,,0
+ARA000694,69,81.63,5392.17,One year,Electronic check,Fiber optic,1,6,0,1,2.0,2024-01-17,,0
+ARA000695,7,94.06,686.98,Month-to-month,Electronic check,None,2,5,0,0,2.0,2020-07-30,Moving,1
+ARA000696,19,64.74,1186.75,One year,Bank transfer,Fiber optic,2,6,0,1,1.0,2022-01-05,,0
+ARA000697,52,65.86,3588.86,Two year,Electronic check,None,3,5,0,0,1.0,2020-02-12,,0
+ARA000698,43,36.7,1629.9,Month-to-month,Mailed check,Fiber optic,2,0,0,1,1.0,2023-01-06,,0
+ARA000699,4,64.89,249.72,One year,Mailed check,Fiber optic,1,5,0,0,2.0,2024-04-04,,0
+ARA000700,7,38.46,258.52,One year,Electronic check,Fiber optic,1,3,0,0,1.0,2022-08-05,Other,1
+ARA000701,38,23.8,947.57,Month-to-month,Electronic check,None,3,4,0,1,1.0,2020-02-11,,0
+ARA000702,45,42.87,1881.85,Month-to-month,Electronic check,DSL,2,2,0,1,1.0,2021-06-29,,0
+ARA000703,13,107.72,1405.77,One year,Credit card,Fiber optic,1,5,0,0,2.0,2020-11-02,,0
+ARA000704,13,63.24,800.44,Two year,Bank transfer,Fiber optic,2,5,0,0,1.0,2022-02-22,,0
+ARA000705,10,75.5,762.6,One year,Mailed check,Fiber optic,1,6,0,1,1.0,2021-10-31,Price,1
+ARA000706,41,57.16,2423.25,Two year,Electronic check,None,2,3,0,0,1.0,2024-02-01,,0
+ARA000707,1,25.24,155.15,Two year,Bank transfer,Fiber optic,1,1,0,0,2.0,2021-02-02,,0
+ARA000708,42,93.4,3744.95,Month-to-month,Electronic check,DSL,1,4,0,1,1.0,2021-06-24,,0
+ARA000709,35,15.7,554.73,One year,Mailed check,Fiber optic,2,3,0,0,3.0,2021-03-03,,0
+ARA000710,34,56.13,1939.15,Month-to-month,Bank transfer,Fiber optic,2,1,0,0,1.0,2024-05-20,,0
+ARA000711,49,68.63,3262.29,Two year,Mailed check,DSL,1,5,0,0,1.0,2021-06-14,,0
+ARA000712,38,75.76,2954.34,Month-to-month,Electronic check,DSL,2,0,0,0,2.0,2024-11-19,,0
+ARA000713,53,51.84,2782.38,Month-to-month,Electronic check,DSL,1,2,0,0,3.0,2023-04-14,,0
+ARA000714,56,24.05,1280.75,Two year,Electronic check,Fiber optic,0,4,1,1,2.0,2021-07-06,,0
+ARA000715,67,49.97,3498.84,Month-to-month,Mailed check,None,0,6,0,0,1.0,2022-12-05,,0
+ARA000716,58,51.28,2958.05,One year,Credit card,Fiber optic,4,4,0,1,2.0,2020-08-08,,0
+ARA000717,38,50.67,1873.93,Month-to-month,Electronic check,DSL,1,6,0,0,2.0,2024-06-14,Moving,1
+ARA000718,36,94.25,,Two year,Bank transfer,Fiber optic,3,5,1,0,2.0,2024-09-18,,0
+ARA000719,17,39.66,,Two year,Bank transfer,None,1,1,0,1,3.0,2021-06-12,,0
+ARA000720,44,77.52,3345.31,Month-to-month,Electronic check,Fiber optic,0,5,0,0,3.0,2020-11-03,Other,1
+ARA000721,11,73.96,797.12,One year,Electronic check,DSL,2,2,0,1,2.0,2022-02-10,,0
+ARA000722,68,94.01,6580.11,Month-to-month,Electronic check,DSL,1,4,0,0,1.0,2023-10-20,,0
+ARA000723,61,66.67,4126.21,One year,Bank transfer,None,2,1,0,1,2.0,2023-02-02,,0
+ARA000724,9,89.78,778.37,One year,Mailed check,None,1,3,0,1,3.0,2020-03-11,,0
+ARA000725,57,65.69,3822.24,Two year,Bank transfer,DSL,0,4,0,0,3.0,2020-01-15,,0
+ARA000726,9,80.86,744.0,Month-to-month,Credit card,None,0,6,0,1,1.0,2021-02-28,,0
+ARA000727,52,32.43,1688.77,Month-to-month,Bank transfer,DSL,2,6,0,0,1.0,2023-09-19,Moving,1
+ARA000728,7,15.0,110.21,One year,Credit card,DSL,2,5,0,0,1.0,2021-04-13,,0
+ARA000729,36,79.44,2797.92,One year,Bank transfer,Fiber optic,0,3,0,0,3.0,2024-05-28,,0
+ARA000730,48,80.78,3706.23,Month-to-month,Credit card,Fiber optic,1,6,0,1,2.0,2021-06-19,Moving,1
+ARA000731,53,81.89,4135.66,Month-to-month,Credit card,Fiber optic,3,0,1,1,1.0,2024-05-25,,0
+ARA000732,31,56.88,1731.64,Month-to-month,Bank transfer,None,2,6,0,1,1.0,2024-07-12,Moving,1
+ARA000733,67,107.24,7183.58,Two year,Credit card,None,1,1,1,1,1.0,2023-08-03,,0
+ARA000734,56,58.5,3137.83,Month-to-month,Credit card,DSL,1,2,0,0,3.0,2020-11-11,,0
+ARA000735,15,80.52,1215.75,Month-to-month,Mailed check,Fiber optic,2,6,0,1,2.0,2020-05-09,Moving,1
+ARA000736,49,84.87,4325.34,Two year,Bank transfer,Fiber optic,3,5,0,1,1.0,2020-11-08,,0
+ARA000737,53,112.97,6165.15,Month-to-month,Mailed check,Fiber optic,1,5,0,1,2.0,2023-02-13,Moving,1
+ARA000738,25,62.07,1578.51,One year,Credit card,None,2,4,0,1,2.0,2023-05-30,,0
+ARA000739,54,53.67,2945.05,Month-to-month,Mailed check,Fiber optic,2,4,0,1,2.0,2024-11-08,,0
+ARA000740,65,32.55,2164.48,Two year,Credit card,DSL,2,1,0,0,3.0,2024-09-10,,0
+ARA000741,59,108.81,6416.07,One year,Bank transfer,DSL,2,6,0,1,1.0,2021-07-08,,0
+ARA000742,55,80.54,4386.2,Two year,Credit card,None,3,4,1,1,1.0,2021-12-01,,0
+ARA000743,46,81.33,3668.85,Month-to-month,Electronic check,None,2,4,0,1,1.0,2023-10-22,,0
+ARA000744,20,147.92,2839.95,Month-to-month,Bank transfer,DSL,1,2,0,0,2.0,2023-10-23,Other,1
+ARA000745,58,78.13,4559.71,One year,Bank transfer,DSL,0,6,0,0,3.0,2021-07-18,,0
+ARA000746,27,37.44,1008.1,Month-to-month,Credit card,Fiber optic,0,3,0,1,1.0,2020-02-25,,0
+ARA000747,39,65.1,2442.14,Month-to-month,Credit card,DSL,3,1,0,1,3.0,2020-06-22,,0
+ARA000748,23,45.63,1025.17,Month-to-month,Bank transfer,DSL,1,1,0,1,2.0,2024-01-23,,0
+ARA000749,23,60.1,1422.0,Two year,Bank transfer,None,2,4,0,1,3.0,2021-09-19,,0
+ARA000750,12,59.94,701.7,One year,Electronic check,None,1,5,1,0,2.0,2023-07-26,,0
+ARA000751,70,55.32,3843.64,One year,Credit card,None,1,1,0,1,1.0,2023-12-12,,0
+ARA000752,11,35.17,373.77,One year,Electronic check,Fiber optic,4,4,0,0,3.0,2024-06-01,,0
+ARA000753,7,109.81,743.29,Month-to-month,Bank transfer,DSL,2,6,0,0,3.0,2022-06-04,Moving,1
+ARA000754,68,77.47,5403.0,Month-to-month,Bank transfer,None,0,3,0,0,2.0,2023-02-21,,0
+ARA000755,40,64.36,2462.84,Month-to-month,Mailed check,DSL,1,6,0,0,3.0,2020-12-18,Other,1
+ARA000756,32,88.94,2784.9,One year,Electronic check,DSL,4,1,0,0,2.0,2024-08-21,,0
+ARA000757,54,81.78,4628.47,Month-to-month,Electronic check,None,1,2,0,1,2.0,2024-05-08,,0
+ARA000758,28,76.89,2147.73,Two year,Credit card,Fiber optic,0,3,1,0,1.0,2021-12-02,,0
+ARA000759,10,87.12,880.45,Two year,Mailed check,None,0,2,0,1,2.0,2021-10-23,,0
+ARA000760,53,73.35,3942.28,Month-to-month,Electronic check,DSL,1,0,1,0,1.0,2023-08-11,,0
+ARA000761,13,86.76,1093.61,One year,Bank transfer,None,1,3,0,1,1.0,2022-01-15,,0
+ARA000762,40,88.83,3506.77,Month-to-month,Electronic check,Fiber optic,0,2,0,0,1.0,2023-07-30,Price,1
+ARA000763,69,74.07,5060.08,Two year,Credit card,Fiber optic,1,1,0,1,2.0,2020-06-11,,0
+ARA000764,68,64.49,4267.22,Two year,Electronic check,None,4,2,0,1,3.0,2021-04-28,,0
+ARA000765,26,108.26,2739.88,Two year,Electronic check,Fiber optic,4,2,1,0,1.0,2023-11-05,,0
+ARA000766,57,58.05,3344.54,Month-to-month,Electronic check,Fiber optic,1,6,0,0,2.0,2024-07-15,Moving,1
+ARA000767,45,79.78,3449.54,Month-to-month,Mailed check,Fiber optic,3,3,0,0,1.0,2020-02-16,,0
+ARA000768,35,80.35,2707.96,Month-to-month,Mailed check,Fiber optic,1,2,1,0,2.0,2023-11-03,Support,1
+ARA000769,11,54.76,606.78,Month-to-month,Bank transfer,None,3,2,0,0,1.0,2020-05-04,,0
+ARA000770,28,49.8,1387.34,Month-to-month,Mailed check,Fiber optic,1,4,0,0,2.0,2024-04-08,Other,1
+ARA000771,47,61.15,2906.22,Month-to-month,Electronic check,DSL,2,1,0,1,3.0,2021-03-31,,0
+ARA000772,72,57.69,3957.19,Two year,Electronic check,DSL,0,6,0,0,2.0,2021-10-14,,0
+ARA000773,1,33.55,34.24,Month-to-month,Electronic check,None,2,2,0,0,2.0,2023-07-14,,0
+ARA000774,52,53.71,2890.64,Month-to-month,Credit card,None,4,2,0,0,2.0,2024-02-23,,0
+ARA000775,61,76.66,4687.55,Two year,Electronic check,None,5,0,0,0,1.0,2022-01-16,,0
+ARA000776,69,101.65,7252.91,One year,Credit card,DSL,2,6,0,0,1.0,2021-07-20,,0
+ARA000777,31,83.86,2573.58,One year,Electronic check,Fiber optic,5,3,0,1,1.0,2024-10-29,,0
+ARA000778,9,15.0,129.32,One year,Electronic check,Fiber optic,1,0,0,1,2.0,2024-10-01,,0
+ARA000779,20,86.03,1699.53,Two year,Electronic check,Fiber optic,0,1,0,0,3.0,2022-08-01,,0
+ARA000780,62,56.05,3456.46,One year,Electronic check,DSL,3,2,0,0,2.0,2020-02-13,,0
+ARA000781,64,81.33,5395.39,Month-to-month,Bank transfer,Fiber optic,3,5,0,0,2.0,2024-10-10,,0
+ARA000782,46,69.65,3150.94,One year,Mailed check,DSL,3,0,0,1,1.0,2023-01-19,,0
+ARA000783,9,65.18,575.77,Month-to-month,Electronic check,Fiber optic,1,0,0,0,1.0,2022-09-22,,0
+ARA000784,9,67.44,630.51,Month-to-month,Bank transfer,DSL,1,3,1,1,3.0,2020-07-21,,0
+ARA000785,35,69.44,2369.87,Month-to-month,Bank transfer,DSL,2,3,0,1,1.0,2024-11-22,,0
+ARA000786,43,103.61,4518.69,Month-to-month,Credit card,DSL,1,6,0,1,2.0,2023-07-17,Other,1
+ARA000787,3,69.51,204.91,One year,Credit card,None,0,5,1,0,1.0,2021-01-26,,0
+ARA000788,50,97.14,5076.27,Month-to-month,Bank transfer,Fiber optic,1,4,0,1,1.0,2021-10-16,,0
+ARA000789,40,93.5,3623.92,Month-to-month,Credit card,None,0,2,0,0,1.0,2021-09-10,,0
+ARA000790,1,86.68,88.62,Month-to-month,Bank transfer,Fiber optic,3,4,0,0,3.0,2024-04-16,Moving,1
+ARA000791,7,25.33,178.2,Two year,Mailed check,Fiber optic,2,4,0,1,1.0,2022-05-06,,0
+ARA000792,33,97.92,3386.05,Month-to-month,Bank transfer,Fiber optic,3,1,1,1,2.0,2024-04-19,,0
+ARA000793,53,58.55,3256.46,One year,Electronic check,Fiber optic,3,2,0,0,1.0,2023-05-23,,0
+ARA000794,60,87.89,5428.28,Two year,Bank transfer,Fiber optic,3,6,1,0,2.0,2021-10-24,,0
+ARA000795,32,45.69,1404.1,Month-to-month,Credit card,Fiber optic,2,3,0,0,2.0,2021-12-31,Support,1
+ARA000796,22,40.37,885.39,One year,Electronic check,None,4,3,0,1,2.0,2023-12-28,,0
+ARA000797,70,119.41,8655.03,Month-to-month,Credit card,None,3,5,0,0,1.0,2022-06-18,,0
+ARA000798,34,46.08,1588.42,Month-to-month,Credit card,DSL,0,1,1,0,1.0,2023-05-11,,0
+ARA000799,23,98.65,2354.94,One year,Electronic check,Fiber optic,4,1,1,0,3.0,2020-08-09,Price,1
+ARA000800,32,72.96,2404.61,Two year,Mailed check,DSL,1,6,0,1,2.0,2022-02-06,,0
+ARA000801,1,59.5,58.39,Month-to-month,Credit card,DSL,0,5,1,1,1.0,2022-11-04,Price,1
+ARA000802,22,68.88,1469.15,One year,Credit card,Fiber optic,3,2,0,0,2.0,2021-09-09,,0
+ARA000803,38,37.47,1398.6,Month-to-month,Electronic check,Fiber optic,2,6,0,1,1.0,2024-03-06,,0
+ARA000804,67,69.66,4758.67,One year,Electronic check,Fiber optic,3,2,0,0,2.0,2021-01-13,,0
+ARA000805,54,42.93,2313.83,One year,Bank transfer,DSL,3,4,1,1,2.0,2024-03-09,,0
+ARA000806,57,60.11,3269.98,One year,Electronic check,None,1,0,0,1,1.0,2020-04-23,,0
+ARA000807,40,93.13,3815.53,One year,Electronic check,None,3,4,0,0,2.0,2022-02-07,,0
+ARA000808,8,76.35,582.99,Month-to-month,Electronic check,Fiber optic,1,1,1,1,2.0,2022-07-20,Price,1
+ARA000809,29,32.95,946.88,One year,Electronic check,None,0,1,0,1,3.0,2021-04-01,,0
+ARA000810,72,91.29,6548.09,One year,Bank transfer,DSL,2,5,0,0,2.0,2022-08-30,,0
+ARA000811,4,69.82,279.36,One year,Bank transfer,Fiber optic,2,1,0,0,2.0,2024-06-09,,0
+ARA000812,64,56.45,3482.41,Month-to-month,Bank transfer,None,2,3,0,1,3.0,2022-03-10,,0
+ARA000813,50,88.67,4543.36,Month-to-month,Bank transfer,None,2,6,0,0,1.0,2022-08-28,,0
+ARA000814,21,65.82,1430.51,Month-to-month,Mailed check,None,1,6,0,1,2.0,2024-09-07,,0
+ARA000815,57,40.86,2375.11,Month-to-month,Electronic check,Fiber optic,2,3,1,0,1.0,2024-07-20,,0
+ARA000816,61,116.2,7407.93,Month-to-month,Electronic check,None,1,0,0,1,1.0,2020-01-25,,0
+ARA000817,4,69.57,271.53,Month-to-month,Electronic check,Fiber optic,1,2,0,1,2.0,2023-07-30,Other,1
+ARA000818,8,67.97,525.31,One year,Electronic check,DSL,3,4,1,1,1.0,2024-03-10,,0
+ARA000819,48,59.87,2749.41,Month-to-month,Electronic check,DSL,0,2,0,0,2.0,2024-08-23,,0
+ARA000820,72,99.5,7322.7,Two year,Electronic check,Fiber optic,1,5,1,1,2.0,2023-12-12,,0
+ARA000821,2,56.88,109.92,Month-to-month,Electronic check,Fiber optic,3,6,0,0,1.0,2020-05-28,Moving,1
+ARA000822,48,31.38,1572.24,One year,Bank transfer,Fiber optic,1,4,1,1,2.0,2023-09-27,,0
+ARA000823,10,53.03,535.52,Month-to-month,Bank transfer,None,4,4,0,1,2.0,2024-02-29,,0
+ARA000824,47,103.17,4996.47,Month-to-month,Credit card,Fiber optic,1,3,0,0,2.0,2022-08-02,Price,1
+ARA000825,45,90.8,4059.32,One year,Bank transfer,Fiber optic,2,1,0,1,3.0,2020-02-07,,0
+ARA000826,7,63.62,455.8,Two year,Bank transfer,Fiber optic,1,4,1,0,1.0,2020-12-08,,0
+ARA000827,50,104.33,5187.11,Month-to-month,Electronic check,Fiber optic,1,6,1,0,3.0,2021-05-10,Other,1
+ARA000828,65,88.7,5787.85,Month-to-month,Bank transfer,Fiber optic,2,4,0,1,2.0,2024-04-02,,0
+ARA000829,63,63.34,4099.59,One year,Electronic check,Fiber optic,3,5,0,0,1.0,2020-08-14,,0
+ARA000830,3,65.85,192.38,One year,Mailed check,Fiber optic,2,6,0,1,2.0,2023-09-02,Price,1
+ARA000831,18,78.23,1462.28,Month-to-month,Mailed check,Fiber optic,1,2,0,0,1.0,2020-11-18,Moving,1
+ARA000832,18,49.2,,Month-to-month,Mailed check,Fiber optic,1,2,1,0,1.0,2024-02-08,Price,1
+ARA000833,33,70.11,2370.67,Month-to-month,Electronic check,None,2,6,0,1,1.0,2020-01-21,,0
+ARA000834,11,77.71,832.43,Two year,Bank transfer,DSL,0,3,0,0,3.0,2021-02-28,,0
+ARA000835,62,27.83,1654.74,Month-to-month,Credit card,Fiber optic,1,5,1,1,3.0,2020-07-01,,0
+ARA000836,56,65.27,3498.99,Month-to-month,Bank transfer,Fiber optic,4,4,0,1,3.0,2022-09-24,,0
+ARA000837,59,62.42,3736.92,Two year,Bank transfer,DSL,2,0,0,0,1.0,2023-11-06,,0
+ARA000838,15,95.7,1385.26,Month-to-month,Mailed check,Fiber optic,0,2,0,0,2.0,2022-01-18,Support,1
+ARA000839,2,23.89,50.17,Month-to-month,Electronic check,Fiber optic,0,2,0,0,3.0,2022-08-18,,0
+ARA000840,66,60.46,4174.33,Month-to-month,Bank transfer,Fiber optic,1,1,0,1,1.0,2023-02-25,,0
+ARA000841,21,57.96,1159.85,Month-to-month,Mailed check,Fiber optic,1,5,0,0,2.0,2022-03-29,Moving,1
+ARA000842,48,94.0,4613.55,Month-to-month,Electronic check,DSL,6,6,0,1,1.0,2023-09-16,,0
+ARA000843,66,68.91,4439.26,Month-to-month,Electronic check,DSL,1,6,0,1,2.0,2021-05-25,,0
+ARA000844,3,114.9,339.22,One year,Credit card,Fiber optic,1,1,0,0,2.0,2020-11-08,,0
+ARA000845,1,86.56,84.31,One year,Bank transfer,Fiber optic,0,3,0,1,1.0,2020-12-03,,0
+ARA000846,1,59.74,61.71,Month-to-month,Mailed check,Fiber optic,1,1,0,0,1.0,2020-11-09,,0
+ARA000847,12,75.99,947.79,One year,Bank transfer,None,0,0,0,1,2.0,2020-03-08,,0
+ARA000848,4,61.15,233.36,Month-to-month,Mailed check,Fiber optic,0,4,0,0,2.0,2020-03-19,Price,1
+ARA000849,60,91.48,5362.58,Two year,Mailed check,DSL,1,6,0,1,1.0,2020-04-04,,0
+ARA000850,44,36.7,1606.52,Month-to-month,Electronic check,Fiber optic,0,0,0,0,1.0,2020-10-09,,0
+ARA000851,71,49.41,3515.77,One year,Mailed check,DSL,1,4,0,1,3.0,2023-02-15,,0
+ARA000852,58,81.39,4525.96,Month-to-month,Bank transfer,Fiber optic,0,0,0,0,2.0,2021-03-08,,0
+ARA000853,70,100.64,7277.3,One year,Electronic check,DSL,0,5,0,1,,2022-11-18,,0
+ARA000854,18,15.0,281.72,Month-to-month,Bank transfer,Fiber optic,2,0,0,1,2.0,2020-05-10,,0
+ARA000855,21,104.36,2170.27,One year,Electronic check,Fiber optic,1,3,0,1,3.0,2023-12-11,Moving,1
+ARA000856,62,66.5,4270.29,Month-to-month,Bank transfer,Fiber optic,1,0,0,1,1.0,2021-10-02,,0
+ARA000857,18,22.9,,Two year,Bank transfer,DSL,3,2,0,0,1.0,2022-03-05,,0
+ARA000858,5,15.0,75.69,Month-to-month,Bank transfer,DSL,3,3,0,0,2.0,2023-04-30,Moving,1
+ARA000859,49,31.77,1606.4,One year,Bank transfer,Fiber optic,4,3,1,0,3.0,2024-11-30,,0
+ARA000860,58,69.51,4020.71,Two year,Credit card,Fiber optic,3,5,0,1,1.0,2023-11-28,,0
+ARA000861,70,68.35,4807.33,Two year,Mailed check,DSL,1,6,0,0,1.0,2021-12-23,,0
+ARA000862,67,85.83,5621.03,Month-to-month,Bank transfer,None,2,2,0,0,1.0,2021-09-14,,0
+ARA000863,9,56.26,517.08,Month-to-month,Bank transfer,Fiber optic,2,6,0,1,2.0,2021-09-01,Price,1
+ARA000864,56,42.3,2288.04,Month-to-month,Electronic check,Fiber optic,0,2,0,0,2.0,2020-05-30,,0
+ARA000865,61,59.67,3546.38,Month-to-month,Electronic check,DSL,1,0,1,1,2.0,2021-08-31,,0
+ARA000866,51,70.84,3605.59,One year,Mailed check,Fiber optic,0,4,0,0,1.0,2023-09-28,Price,1
+ARA000867,60,75.77,4494.06,Two year,Electronic check,DSL,3,5,0,0,3.0,2021-05-12,,0
+ARA000868,61,50.27,2986.61,Two year,Mailed check,DSL,0,2,1,1,1.0,2021-12-05,,0
+ARA000869,33,92.54,2959.73,Month-to-month,Mailed check,Fiber optic,0,4,0,0,2.0,2020-05-04,Price,1
+ARA000870,3,54.47,169.31,One year,Bank transfer,Fiber optic,0,3,0,1,,2021-03-28,,0
+ARA000871,33,48.26,1607.05,Two year,Electronic check,None,0,1,0,0,3.0,2020-05-03,,0
+ARA000872,15,56.44,836.22,Two year,Credit card,None,1,2,0,0,2.0,2022-04-27,,0
+ARA000873,9,96.87,901.98,Month-to-month,Mailed check,DSL,1,2,1,0,2.0,2021-06-18,,0
+ARA000874,9,66.68,619.63,Month-to-month,Bank transfer,DSL,0,2,0,0,1.0,2024-10-11,Price,1
+ARA000875,51,52.64,2580.18,Two year,Electronic check,Fiber optic,0,6,1,1,1.0,2022-11-27,,0
+ARA000876,37,93.15,3469.74,Month-to-month,Mailed check,None,3,2,0,0,2.0,2021-11-01,,0
+ARA000877,39,123.57,4725.55,Month-to-month,Electronic check,None,2,4,0,1,2.0,2022-08-25,,0
+ARA000878,54,75.24,4079.55,Two year,Bank transfer,DSL,0,0,0,1,3.0,2024-09-23,,0
+ARA000879,40,100.85,4121.94,Two year,Electronic check,DSL,0,2,0,0,2.0,2020-11-20,,0
+ARA000880,46,95.9,4194.58,Two year,Credit card,DSL,0,6,0,1,2.0,2021-03-31,,0
+ARA000881,7,54.86,384.54,One year,Electronic check,None,2,6,0,0,3.0,2022-09-08,,0
+ARA000882,62,70.67,4290.29,Month-to-month,Bank transfer,Fiber optic,2,6,0,1,2.0,2020-07-08,,0
+ARA000883,33,37.94,1256.28,Month-to-month,Electronic check,Fiber optic,0,0,0,0,3.0,2022-07-24,,0
+ARA000884,12,64.88,748.18,Month-to-month,Bank transfer,Fiber optic,1,6,1,1,2.0,2020-10-09,Support,1
+ARA000885,59,54.35,3308.48,One year,Mailed check,DSL,1,1,0,0,1.0,2024-04-04,,0
+ARA000886,53,59.93,3190.16,Month-to-month,Mailed check,Fiber optic,3,0,0,0,3.0,2023-10-24,,0
+ARA000887,4,51.25,199.08,One year,Electronic check,DSL,1,0,0,0,1.0,2020-03-28,,0
+ARA000888,14,62.82,903.2,Month-to-month,Electronic check,Fiber optic,3,5,0,0,1.0,2022-08-25,Moving,1
+ARA000889,2,83.31,158.92,One year,Electronic check,Fiber optic,2,4,1,1,1.0,2021-01-12,Price,1
+ARA000890,20,67.01,1352.64,Month-to-month,Credit card,Fiber optic,1,4,1,0,2.0,2022-11-13,Other,1
+ARA000891,8,23.39,187.15,Month-to-month,Mailed check,DSL,3,6,0,1,2.0,2022-09-07,,0
+ARA000892,52,51.35,2547.28,Month-to-month,Electronic check,None,1,0,0,0,1.0,2024-10-07,,0
+ARA000893,38,32.02,1186.31,Month-to-month,Credit card,Fiber optic,1,0,0,0,1.0,2020-11-15,,0
+ARA000894,71,76.1,5174.62,Two year,Electronic check,DSL,2,6,0,0,1.0,2022-06-27,,0
+ARA000895,54,82.58,4562.95,Month-to-month,Mailed check,DSL,0,4,0,0,1.0,2024-10-03,,0
+ARA000896,45,76.41,3509.2,Month-to-month,Bank transfer,Fiber optic,1,5,0,1,1.0,2020-07-29,Support,1
+ARA000897,37,50.31,1785.02,One year,Credit card,DSL,1,3,1,0,1.0,2021-04-02,,0
+ARA000898,4,76.17,292.77,One year,Bank transfer,DSL,1,1,0,1,3.0,2023-07-17,,0
+ARA000899,6,58.25,362.79,Month-to-month,Mailed check,DSL,3,3,0,0,2.0,2020-07-13,,0
+ARA000900,45,41.54,1813.38,Month-to-month,Credit card,DSL,0,6,0,0,1.0,2021-01-09,,0
+ARA000901,1,88.55,86.81,Month-to-month,Electronic check,Fiber optic,0,0,1,0,1.0,2024-09-18,Support,1
+ARA000902,4,90.45,368.47,One year,Credit card,Fiber optic,2,0,0,1,1.0,2022-11-12,,0
+ARA000903,16,93.72,1433.65,Month-to-month,Credit card,DSL,0,2,0,0,1.0,2020-04-11,Price,1
+ARA000904,64,54.79,3663.53,Month-to-month,Credit card,Fiber optic,1,3,1,1,,2024-03-17,,0
+ARA000905,34,99.48,3220.99,Month-to-month,Electronic check,DSL,1,4,0,0,3.0,2022-07-31,Moving,1
+ARA000906,52,57.66,3103.0,One year,Electronic check,DSL,0,1,0,0,2.0,2022-05-08,,0
+ARA000907,30,86.34,2554.17,Month-to-month,Bank transfer,DSL,1,6,0,1,2.0,2024-11-21,Other,1
+ARA000908,13,57.23,717.95,Two year,Mailed check,Fiber optic,0,1,0,1,1.0,2021-07-19,,0
+ARA000909,27,64.4,1717.5,Month-to-month,Mailed check,None,1,1,0,1,2.0,2021-11-12,,0
+ARA000910,7,15.0,109.96,One year,Credit card,Fiber optic,0,6,0,0,3.0,2022-11-01,,0
+ARA000911,56,62.45,3507.33,Month-to-month,Bank transfer,DSL,2,2,1,1,1.0,2021-03-10,,0
+ARA000912,14,72.28,967.32,Month-to-month,Electronic check,DSL,3,4,0,0,3.0,2020-08-16,Support,1
+ARA000913,28,59.75,1746.87,Month-to-month,Mailed check,DSL,1,3,0,1,1.0,2020-09-05,,0
+ARA000914,71,113.9,7798.65,Two year,Electronic check,None,2,1,0,0,2.0,2021-07-07,,0
+ARA000915,43,40.94,1682.03,Two year,Electronic check,DSL,3,3,0,1,1.0,2020-05-23,,0
+ARA000916,34,55.91,1814.53,Month-to-month,Electronic check,None,3,5,0,0,2.0,2022-06-26,,0
+ARA000917,40,47.38,,Month-to-month,Credit card,Fiber optic,5,0,0,1,1.0,2024-11-23,,0
+ARA000918,57,55.91,3076.29,Two year,Bank transfer,Fiber optic,1,6,0,1,2.0,2021-04-02,,0
+ARA000919,19,95.79,1761.58,Month-to-month,Mailed check,None,1,1,0,1,2.0,2020-03-14,,0
+ARA000920,46,106.95,,Month-to-month,Mailed check,DSL,2,6,0,0,2.0,2020-03-11,Price,1
+ARA000921,63,52.48,3343.14,Month-to-month,Bank transfer,Fiber optic,0,6,0,0,2.0,2020-10-26,Other,1
+ARA000922,42,51.92,2133.85,One year,Credit card,DSL,0,6,0,1,1.0,2022-11-19,,0
+ARA000923,33,41.07,1367.03,One year,Credit card,None,1,4,0,1,2.0,2022-04-27,,0
+ARA000924,11,102.66,1100.25,One year,Mailed check,Fiber optic,1,6,0,1,1.0,2021-12-23,Support,1
+ARA000925,18,98.03,1763.53,Two year,Credit card,DSL,1,6,1,0,2.0,2023-09-20,,0
+ARA000926,69,67.35,4570.3,Month-to-month,Mailed check,None,2,4,0,0,1.0,2021-12-04,,0
+ARA000927,39,35.1,,Month-to-month,Mailed check,DSL,2,6,0,0,2.0,2023-01-14,,0
+ARA000928,22,37.33,,Month-to-month,Credit card,DSL,4,2,0,1,2.0,2024-11-29,,0
+ARA000929,31,74.27,2267.49,Month-to-month,Mailed check,Fiber optic,1,5,0,0,3.0,2020-11-01,Support,1
+ARA000930,42,83.73,3391.44,Month-to-month,Mailed check,Fiber optic,0,6,1,0,2.0,2020-07-20,Price,1
+ARA000931,39,18.35,705.33,Month-to-month,Electronic check,None,1,4,0,1,1.0,2021-01-26,,0
+ARA000932,51,61.97,3242.06,Month-to-month,Mailed check,Fiber optic,1,0,0,1,2.0,2020-10-04,,0
+ARA000933,19,110.46,2158.99,One year,Mailed check,Fiber optic,1,1,0,1,1.0,2024-02-01,,0
+ARA000934,47,64.56,3120.97,Month-to-month,Bank transfer,DSL,1,1,0,0,1.0,2024-04-26,,0
+ARA000935,32,107.24,3594.54,Month-to-month,Mailed check,DSL,3,3,1,0,2.0,2022-10-04,Moving,1
+ARA000936,68,86.23,6054.08,One year,Electronic check,None,2,3,1,0,3.0,2020-08-22,,0
+ARA000937,12,42.89,538.8,One year,Credit card,DSL,1,5,0,0,3.0,2024-03-12,Other,1
+ARA000938,11,62.68,698.22,One year,Electronic check,Fiber optic,0,1,0,1,3.0,2024-07-09,,0
+ARA000939,34,66.78,2209.07,Two year,Credit card,DSL,1,1,0,0,1.0,2022-01-03,,0
+ARA000940,37,46.19,1727.52,One year,Electronic check,DSL,2,4,0,0,1.0,2023-04-24,,0
+ARA000941,50,45.75,2218.38,Month-to-month,Bank transfer,Fiber optic,0,0,0,0,3.0,2022-12-31,,0
+ARA000942,30,107.67,3096.16,Month-to-month,Mailed check,Fiber optic,3,6,1,1,1.0,2022-08-08,Moving,1
+ARA000943,66,45.57,2947.87,One year,Credit card,Fiber optic,2,0,0,1,2.0,2021-09-27,,0
+ARA000944,35,96.96,3347.03,Month-to-month,Electronic check,None,3,3,0,0,3.0,2021-05-16,Price,1
+ARA000945,10,59.09,603.24,Month-to-month,Credit card,DSL,1,6,0,0,1.0,2021-05-11,Price,1
+ARA000946,9,69.36,615.69,Month-to-month,Mailed check,Fiber optic,1,3,1,0,2.0,2021-10-09,Support,1
+ARA000947,71,84.05,5671.05,Month-to-month,Bank transfer,DSL,0,5,1,1,3.0,2023-09-29,Other,1
+ARA000948,10,55.04,,Month-to-month,Mailed check,Fiber optic,2,2,0,0,2.0,2024-01-26,Other,1
+ARA000949,69,84.2,5861.74,Month-to-month,Electronic check,DSL,1,5,0,0,3.0,2020-07-22,,0
+ARA000950,21,18.84,384.2,Two year,Mailed check,Fiber optic,0,4,0,1,2.0,2020-04-13,,0
+ARA000951,7,80.99,552.89,Two year,Electronic check,DSL,2,3,0,1,1.0,2022-05-10,,0
+ARA000952,22,15.0,317.6,Month-to-month,Electronic check,None,1,0,1,1,3.0,2023-10-15,,0
+ARA000953,45,64.33,3012.54,Two year,Bank transfer,None,1,6,1,0,3.0,2022-10-06,,0
+ARA000954,31,91.36,2755.75,Month-to-month,Mailed check,None,1,0,0,1,3.0,2024-01-30,,0
+ARA000955,57,85.56,5091.82,Two year,Electronic check,DSL,2,2,0,0,,2023-07-08,,0
+ARA000956,44,37.54,1612.83,Two year,Electronic check,None,4,4,0,0,2.0,2023-06-24,,0
+ARA000957,29,40.76,1217.41,Month-to-month,Electronic check,DSL,3,5,1,1,1.0,2022-08-27,Price,1
+ARA000958,46,52.78,2309.02,One year,Electronic check,DSL,0,3,0,0,1.0,2020-04-08,,0
+ARA000959,70,74.66,5217.46,Two year,Bank transfer,DSL,2,2,1,1,3.0,2020-11-19,,0
+ARA000960,30,19.2,568.47,Two year,Electronic check,DSL,1,2,0,0,3.0,2023-08-29,,0
+ARA000961,12,69.67,822.21,Two year,Credit card,Fiber optic,0,6,1,0,2.0,2021-07-09,,0
+ARA000962,30,77.79,2448.55,One year,Electronic check,DSL,0,2,0,1,3.0,2023-07-25,,0
+ARA000963,61,62.92,3922.89,Month-to-month,Electronic check,Fiber optic,0,5,0,0,2.0,2021-09-02,Other,1
+ARA000964,16,83.13,1297.6,Two year,Credit card,Fiber optic,5,0,0,1,3.0,2020-01-24,,0
+ARA000965,69,75.59,5347.38,One year,Electronic check,None,3,4,0,1,2.0,2023-05-02,,0
+ARA000966,43,56.46,2337.85,One year,Mailed check,Fiber optic,1,4,0,0,2.0,2024-05-25,,0
+ARA000967,44,21.6,990.88,Month-to-month,Credit card,Fiber optic,0,4,1,1,2.0,2022-03-13,Price,1
+ARA000968,23,73.34,1674.4,One year,Credit card,DSL,2,2,0,1,2.0,2020-08-25,,0
+ARA000969,67,46.17,2997.7,Month-to-month,Bank transfer,None,0,4,1,1,3.0,2022-01-16,,0
+ARA000970,3,55.54,162.83,One year,Electronic check,DSL,1,3,0,0,2.0,2024-09-25,,0
+ARA000971,22,81.98,1741.36,Month-to-month,Bank transfer,DSL,0,4,0,1,3.0,2021-07-27,,0
+ARA000972,31,105.43,3409.05,One year,Credit card,DSL,3,6,1,1,1.0,2020-05-07,,0
+ARA000973,35,69.05,2369.84,Two year,Credit card,Fiber optic,1,4,0,1,1.0,2023-10-14,,0
+ARA000974,35,83.85,2829.94,Month-to-month,Electronic check,Fiber optic,2,5,1,0,2.0,2021-03-04,Support,1
+ARA000975,11,33.89,384.45,Month-to-month,Mailed check,Fiber optic,1,6,1,0,3.0,2020-03-08,Support,1
+ARA000976,17,76.14,1257.26,Month-to-month,Electronic check,DSL,0,1,0,1,3.0,2023-05-27,Support,1
+ARA000977,7,68.5,460.04,Two year,Electronic check,Fiber optic,1,4,0,1,1.0,2021-08-31,,0
+ARA000978,42,100.73,4301.9,One year,Bank transfer,Fiber optic,1,4,0,1,1.0,2020-09-04,,0
+ARA000979,26,56.49,1396.39,Month-to-month,Electronic check,DSL,4,4,0,1,2.0,2020-04-07,,0
+ARA000980,41,63.96,2709.53,Month-to-month,Electronic check,Fiber optic,0,0,0,0,3.0,2020-11-28,,0
+ARA000981,43,96.47,4174.22,Month-to-month,Electronic check,Fiber optic,1,5,1,1,3.0,2020-09-26,Support,1
+ARA000982,51,67.7,3365.28,Month-to-month,Mailed check,Fiber optic,0,1,0,0,3.0,2020-01-21,,0
+ARA000983,40,42.28,1686.73,Two year,Electronic check,DSL,0,2,0,0,2.0,2021-10-29,,0
+ARA000984,47,133.79,6138.73,One year,Mailed check,Fiber optic,1,4,1,0,3.0,2024-01-27,Moving,1
+ARA000985,43,43.04,1856.8,Month-to-month,Electronic check,DSL,1,1,0,1,1.0,2021-12-13,,0
+ARA000986,47,68.38,3236.89,Two year,Credit card,DSL,1,0,1,0,3.0,2020-03-08,,0
+ARA000987,45,78.67,3636.33,Month-to-month,Electronic check,DSL,3,4,0,0,2.0,2024-05-06,Support,1
+ARA000988,23,76.69,1757.89,Two year,Mailed check,Fiber optic,3,1,0,0,2.0,2023-02-12,,0
+ARA000989,18,65.26,1208.35,Month-to-month,Electronic check,DSL,0,5,0,0,2.0,2024-10-01,Price,1
+ARA000990,57,65.38,3566.13,One year,Electronic check,Fiber optic,0,6,0,1,3.0,2022-11-14,,0
+ARA000991,25,64.13,1670.8,Two year,Electronic check,DSL,0,2,0,0,1.0,2022-05-08,,0
+ARA000992,40,42.1,1631.04,Month-to-month,Electronic check,Fiber optic,0,5,0,0,1.0,2022-07-09,,0
+ARA000993,15,123.76,1918.88,One year,Electronic check,DSL,0,1,1,0,2.0,2020-01-12,,0
+ARA000994,32,64.5,,Two year,Mailed check,Fiber optic,5,6,0,1,3.0,2021-11-06,,0
+ARA000995,39,84.92,3180.97,Month-to-month,Bank transfer,Fiber optic,1,1,0,1,2.0,2022-03-06,,0
+ARA000996,46,61.63,2795.23,Month-to-month,Electronic check,Fiber optic,3,6,0,1,1.0,2021-06-23,Price,1
+ARA000997,38,61.13,2420.12,One year,Mailed check,DSL,1,5,0,0,2.0,2024-02-15,,0
+ARA000998,26,58.61,1574.87,Month-to-month,Bank transfer,Fiber optic,0,2,0,0,1.0,2024-09-18,Moving,1
+ARA000999,70,31.25,16650.61,Month-to-month,Electronic check,None,0,5,0,0,1.0,2022-05-10,,0
+ARA001000,37,65.98,2411.93,Month-to-month,Mailed check,None,0,4,1,1,1.0,2023-11-14,,0
+ARA001001,59,59.82,30464.09,One year,Electronic check,DSL,2,4,1,0,2.0,2021-02-05,,0
+ARA001002,54,99.29,5218.03,Month-to-month,Electronic check,Fiber optic,2,2,1,0,1.0,2024-07-18,Price,1
+ARA001003,41,40.08,1667.57,Month-to-month,Mailed check,DSL,2,1,0,1,1.0,2023-06-19,,0
+ARA001004,64,55.57,3471.46,Two year,Credit card,DSL,2,4,0,1,1.0,2023-08-14,,0
+ARA001005,10,47.54,491.04,Month-to-month,Credit card,Fiber optic,1,0,0,0,2.0,2022-12-06,Price,1
+ARA001006,67,106.06,7251.34,Two year,Credit card,Fiber optic,2,2,0,1,1.0,2024-02-01,,0
+ARA001007,62,48.26,2958.04,Month-to-month,Mailed check,Fiber optic,2,0,0,0,1.0,2022-08-19,,0
+ARA001008,37,84.06,3159.82,Two year,Electronic check,None,1,0,1,0,2.0,2024-10-01,,0
+ARA001009,53,94.25,4907.9,One year,Electronic check,DSL,2,0,0,0,3.0,2023-04-07,,0
+ARA001010,38,66.35,2434.48,Month-to-month,Electronic check,Fiber optic,2,0,0,1,3.0,2022-03-27,,0
+ARA001011,20,35.58,692.76,Two year,Electronic check,Fiber optic,1,6,0,0,2.0,2021-01-10,,0
+ARA001012,58,35.9,,Month-to-month,Electronic check,DSL,2,5,1,1,2.0,2024-06-20,,0
+ARA001013,18,91.49,1601.8,Month-to-month,Mailed check,Fiber optic,3,6,0,0,3.0,2020-04-10,Moving,1
+ARA001014,23,38.49,901.06,Month-to-month,Electronic check,None,0,0,0,1,2.0,2020-03-18,,0
+ARA001015,38,79.8,3105.07,One year,Electronic check,Fiber optic,0,6,0,1,2.0,2020-02-25,,0
+ARA001016,61,72.86,4425.41,Month-to-month,Bank transfer,DSL,1,4,0,1,1.0,2020-07-13,,0
+ARA001017,28,79.43,2332.53,Month-to-month,Mailed check,Fiber optic,1,5,1,1,1.0,2021-03-20,,0
+ARA001018,36,81.79,3059.57,Month-to-month,Credit card,None,0,6,0,1,1.0,2022-06-01,,0
+ARA001019,3,46.66,134.2,Month-to-month,Electronic check,None,3,1,0,1,2.0,2021-05-12,Price,1
+ARA001020,9,45.61,408.87,Month-to-month,Mailed check,Fiber optic,2,5,0,0,3.0,2022-03-28,Price,1
+ARA001021,5,87.87,457.3,Month-to-month,Electronic check,Fiber optic,2,4,0,1,1.0,2022-03-17,Other,1
+ARA001022,6,54.27,316.51,Month-to-month,Mailed check,Fiber optic,1,2,0,0,2.0,2022-02-27,Support,1
+ARA001023,63,15.0,933.51,Month-to-month,Electronic check,None,0,3,1,0,3.0,2020-04-17,,0
+ARA001024,61,86.22,5494.49,One year,Electronic check,None,2,1,1,0,2.0,2022-08-24,,0
+ARA001025,60,44.09,2718.43,Month-to-month,Bank transfer,None,2,1,0,0,1.0,2021-06-23,,0
+ARA001026,5,81.68,421.97,One year,Electronic check,Fiber optic,4,6,0,1,3.0,2022-08-27,Price,1
+ARA001027,6,104.82,652.79,Month-to-month,Electronic check,DSL,1,5,0,0,1.0,2020-04-19,Support,1
+ARA001028,21,70.42,1430.19,Month-to-month,Credit card,Fiber optic,0,3,0,0,1.0,2024-04-16,,0
+ARA001029,41,94.89,3968.02,Month-to-month,Electronic check,DSL,1,4,0,1,2.0,2023-07-24,,0
+ARA001030,25,73.84,1901.9,Month-to-month,Bank transfer,DSL,2,2,0,1,1.0,2021-09-14,,0
+ARA001031,36,109.69,3840.83,Month-to-month,Mailed check,Fiber optic,4,1,1,0,3.0,2021-10-09,,0
+ARA001032,13,43.45,539.06,Two year,Electronic check,Fiber optic,0,6,0,1,1.0,2021-07-23,,0
+ARA001033,53,69.79,3579.9,Month-to-month,Mailed check,None,1,6,0,0,3.0,2024-11-19,,0
+ARA001034,23,86.83,2045.3,Month-to-month,Electronic check,Fiber optic,2,1,1,0,1.0,2023-06-17,Support,1
+ARA001035,5,65.24,332.54,One year,Bank transfer,None,2,5,0,1,3.0,2022-04-08,,0
+ARA001036,54,98.81,5544.75,Month-to-month,Electronic check,Fiber optic,3,3,0,1,1.0,2023-03-13,Support,1
+ARA001037,66,59.2,3835.68,Month-to-month,Electronic check,Fiber optic,0,4,0,1,,2020-04-26,Moving,1
+ARA001038,2,121.73,246.42,Month-to-month,Electronic check,DSL,0,0,0,0,1.0,2024-02-02,Moving,1
+ARA001039,32,123.05,3751.27,Month-to-month,Credit card,Fiber optic,1,3,0,0,3.0,2022-12-08,Other,1
+ARA001040,60,77.05,4824.14,Month-to-month,Bank transfer,DSL,3,0,0,0,3.0,2021-07-10,,0
+ARA001041,51,83.82,4298.11,One year,Credit card,DSL,1,5,0,1,2.0,2023-06-01,,0
+ARA001042,62,99.79,,Two year,Bank transfer,DSL,1,2,0,0,1.0,2020-01-12,,0
+ARA001043,30,40.32,1183.45,Month-to-month,Bank transfer,None,1,1,0,0,2.0,2022-06-01,,0
+ARA001044,27,37.2,962.41,One year,Mailed check,Fiber optic,2,4,0,0,2.0,2024-08-26,,0
+ARA001045,52,101.41,5042.78,One year,Credit card,None,0,6,0,1,2.0,2023-09-29,,0
+ARA001046,12,76.85,951.22,Month-to-month,Mailed check,None,2,2,0,0,2.0,2020-03-20,,0
+ARA001047,18,64.34,1117.81,One year,Mailed check,None,0,5,0,1,3.0,2022-11-27,,0
+ARA001048,44,70.28,3192.51,One year,Bank transfer,DSL,0,4,0,1,3.0,2023-05-09,,0
+ARA001049,49,15.0,717.75,Two year,Mailed check,None,1,3,0,0,2.0,2022-08-05,,0
+ARA001050,9,65.24,589.58,Two year,Electronic check,None,2,5,0,0,1.0,2021-08-02,,0
+ARA001051,37,51.17,1848.21,Month-to-month,Mailed check,None,1,0,0,0,1.0,2023-05-07,,0
+ARA001052,27,92.95,2396.74,Month-to-month,Electronic check,DSL,1,6,0,1,2.0,2022-02-01,Support,1
+ARA001053,37,94.88,3525.4,Month-to-month,Credit card,DSL,2,2,1,1,,2024-09-03,,0
+ARA001054,70,84.42,5830.88,Month-to-month,Mailed check,None,2,0,0,0,2.0,2024-02-17,,0
+ARA001055,6,79.89,476.23,Month-to-month,Credit card,DSL,0,6,0,1,1.0,2024-06-24,Other,1
+ARA001056,72,32.57,2368.86,Two year,Mailed check,Fiber optic,2,5,0,0,2.0,2022-01-25,,0
+ARA001057,33,84.77,2745.28,Month-to-month,Bank transfer,Fiber optic,2,5,0,1,2.0,2023-05-04,Moving,1
+ARA001058,56,85.73,4831.51,Month-to-month,Electronic check,DSL,0,1,0,1,3.0,2020-09-16,,0
+ARA001059,31,101.13,3184.49,Two year,Credit card,DSL,2,5,0,1,2.0,2023-09-16,,0
+ARA001060,23,122.96,2712.0,Month-to-month,Mailed check,None,4,4,0,0,1.0,2023-09-19,,0
+ARA001061,56,27.69,1527.4,Month-to-month,Electronic check,None,2,6,1,0,1.0,2023-10-27,,0
+ARA001062,50,60.29,2890.89,Two year,Electronic check,None,0,2,0,1,1.0,2020-02-06,,0
+ARA001063,11,51.44,537.94,Month-to-month,Electronic check,DSL,1,6,0,0,2.0,2022-03-31,Price,1
+ARA001064,51,74.31,3619.73,Month-to-month,Mailed check,DSL,2,4,0,1,2.0,2021-05-09,,0
+ARA001065,55,70.34,3904.38,Month-to-month,Bank transfer,Fiber optic,2,1,0,1,1.0,2024-07-05,,0
+ARA001066,28,64.15,1721.53,Two year,Credit card,Fiber optic,0,1,0,1,,2022-08-26,,0
+ARA001067,67,95.69,6647.48,Month-to-month,Bank transfer,DSL,1,6,0,1,3.0,2023-01-05,,0
+ARA001068,47,42.46,2047.4,Month-to-month,Mailed check,Fiber optic,1,4,0,0,3.0,2022-02-26,,0
+ARA001069,25,43.97,1045.26,Month-to-month,Mailed check,None,3,0,0,1,2.0,2020-07-24,,0
+ARA001070,1,44.39,44.72,Month-to-month,Credit card,Fiber optic,2,0,0,0,2.0,2023-01-21,Moving,1
+ARA001071,49,60.99,2842.15,Two year,Credit card,Fiber optic,3,5,0,1,3.0,2023-01-04,,0
+ARA001072,16,39.29,604.07,Month-to-month,Electronic check,Fiber optic,2,1,0,0,2.0,2021-11-17,,0
+ARA001073,55,68.79,3968.18,Two year,Credit card,DSL,1,1,0,1,3.0,2023-02-07,,0
+ARA001074,38,65.86,2491.92,Month-to-month,Mailed check,DSL,0,4,0,1,1.0,2021-12-04,,0
+ARA001075,34,50.34,1630.64,Month-to-month,Credit card,Fiber optic,2,6,1,1,1.0,2023-04-03,Moving,1
+ARA001076,12,91.84,1140.69,Two year,Credit card,Fiber optic,1,2,0,0,1.0,2021-09-19,,0
+ARA001077,52,68.51,3711.2,Month-to-month,Bank transfer,Fiber optic,5,4,1,0,3.0,2023-10-23,Support,1
+ARA001078,12,96.57,1164.45,Month-to-month,Electronic check,None,1,4,0,1,2.0,2024-05-16,,0
+ARA001079,31,65.12,2060.29,Two year,Bank transfer,DSL,1,4,0,1,1.0,2022-05-21,,0
+ARA001080,61,69.4,4351.99,Month-to-month,Electronic check,DSL,1,4,0,0,3.0,2020-02-01,,0
+ARA001081,67,55.93,3835.25,Month-to-month,Bank transfer,DSL,1,1,0,1,3.0,2023-05-12,,0
+ARA001082,72,69.82,5024.29,Two year,Electronic check,DSL,4,4,0,1,1.0,2024-08-18,,0
+ARA001083,69,87.81,,Month-to-month,Bank transfer,Fiber optic,2,0,0,1,2.0,2023-07-01,,0
+ARA001084,41,59.72,2455.21,Month-to-month,Credit card,None,1,5,0,1,2.0,2021-10-06,,0
+ARA001085,15,82.96,1214.47,Month-to-month,Electronic check,None,1,5,0,1,1.0,2022-10-12,Other,1
+ARA001086,61,49.68,2880.19,Month-to-month,Mailed check,Fiber optic,0,5,0,1,2.0,2021-10-18,,0
+ARA001087,58,88.98,5087.86,Month-to-month,Bank transfer,Fiber optic,2,0,0,0,1.0,2023-10-25,,0
+ARA001088,72,55.5,3829.2,One year,Mailed check,DSL,0,6,0,1,3.0,2023-07-30,,0
+ARA001089,47,91.29,4103.25,Month-to-month,Electronic check,Fiber optic,0,3,1,1,3.0,2023-01-30,Moving,1
+ARA001090,11,71.52,784.3,One year,Electronic check,DSL,3,0,0,1,3.0,2021-11-29,,0
+ARA001091,37,108.02,4174.07,Month-to-month,Mailed check,None,3,3,0,1,,2020-11-06,Other,1
+ARA001092,33,41.15,1304.38,Month-to-month,Bank transfer,Fiber optic,2,4,0,1,1.0,2023-01-14,Other,1
+ARA001093,61,33.1,1973.42,Month-to-month,Bank transfer,DSL,0,2,0,0,2.0,2021-08-30,,0
+ARA001094,29,54.59,1635.37,One year,Electronic check,DSL,0,5,1,0,2.0,2024-06-14,,0
+ARA001095,24,35.38,,Month-to-month,Mailed check,DSL,2,3,0,0,1.0,2020-04-23,,0
+ARA001096,6,35.43,218.08,Month-to-month,Mailed check,None,0,1,0,1,2.0,2024-03-03,,0
+ARA001097,61,85.54,5240.03,Two year,Electronic check,DSL,3,4,0,1,1.0,2023-11-04,,0
+ARA001098,55,69.9,3884.46,One year,Bank transfer,DSL,4,1,0,0,1.0,2022-07-16,,0
+ARA001099,3,58.01,168.13,Month-to-month,Electronic check,DSL,2,0,0,0,2.0,2024-11-22,Price,1
+ARA001100,32,60.33,1902.04,Two year,Mailed check,None,2,1,0,1,2.0,2023-07-13,,0
+ARA001101,35,55.07,1950.92,Month-to-month,Credit card,Fiber optic,2,6,0,0,2.0,2020-03-16,Price,1
+ARA001102,34,111.26,3603.82,Month-to-month,Mailed check,Fiber optic,2,4,0,0,2.0,2021-12-07,,0
+ARA001103,67,51.61,3350.1,Month-to-month,Bank transfer,Fiber optic,0,2,1,0,2.0,2024-02-21,,0
+ARA001104,11,36.95,401.84,Month-to-month,Electronic check,DSL,3,2,0,1,3.0,2023-10-28,Moving,1
+ARA001105,23,89.9,2103.8,Month-to-month,Electronic check,None,2,6,0,1,2.0,2020-10-15,Price,1
+ARA001106,14,64.61,905.41,One year,Electronic check,DSL,2,4,0,1,2.0,2020-11-02,,0
+ARA001107,18,120.97,2225.09,Month-to-month,Bank transfer,DSL,0,5,0,0,2.0,2024-07-21,,0
+ARA001108,66,56.84,3836.55,Two year,Credit card,Fiber optic,0,4,0,0,2.0,2020-03-23,,0
+ARA001109,68,91.15,5907.54,Two year,Electronic check,DSL,1,6,0,1,1.0,2024-09-05,,0
+ARA001110,4,97.05,403.79,One year,Electronic check,DSL,2,4,0,1,2.0,2022-08-31,,0
+ARA001111,46,56.97,2705.58,One year,Electronic check,None,0,2,0,0,1.0,2023-12-24,,0
+ARA001112,17,51.43,854.29,One year,Bank transfer,Fiber optic,1,1,0,1,3.0,2021-01-22,,0
+ARA001113,14,88.53,1237.5,Two year,Bank transfer,DSL,1,0,0,1,3.0,2021-09-11,,0
+ARA001114,22,84.37,1820.53,Month-to-month,Bank transfer,DSL,1,5,0,1,2.0,2023-08-04,,0
+ARA001115,14,34.73,505.99,Month-to-month,Credit card,Fiber optic,0,6,0,0,3.0,2020-10-19,Price,1
+ARA001116,36,41.79,1486.81,Month-to-month,Electronic check,DSL,1,4,0,0,2.0,2020-07-01,,0
+ARA001117,72,15.0,1068.77,Month-to-month,Bank transfer,DSL,1,3,1,0,1.0,2023-01-01,,0
+ARA001118,43,84.88,3800.18,Month-to-month,Bank transfer,Fiber optic,2,0,0,1,2.0,2020-01-16,,0
+ARA001119,53,63.45,3396.71,One year,Electronic check,Fiber optic,1,4,0,1,3.0,2024-08-17,,0
+ARA001120,36,65.95,2288.22,Month-to-month,Credit card,None,1,1,1,0,1.0,2023-05-01,,0
+ARA001121,2,27.71,56.12,Two year,Electronic check,Fiber optic,1,4,0,0,,2023-07-08,,0
+ARA001122,7,42.55,306.62,Month-to-month,Bank transfer,DSL,3,2,1,0,2.0,2022-06-20,,0
+ARA001123,20,58.05,1142.17,Month-to-month,Bank transfer,Fiber optic,3,6,1,1,2.0,2023-01-27,Support,1
+ARA001124,18,53.19,960.01,Month-to-month,Credit card,Fiber optic,0,6,0,1,2.0,2024-09-09,Price,1
+ARA001125,61,72.95,4506.39,Month-to-month,Mailed check,DSL,1,1,1,0,2.0,2020-01-09,,0
+ARA001126,61,84.59,5165.37,Month-to-month,Electronic check,Fiber optic,2,2,0,1,3.0,2021-03-21,,0
+ARA001127,62,126.74,8250.09,Month-to-month,Credit card,DSL,3,6,0,1,1.0,2023-06-08,,0
+ARA001128,46,69.5,3199.17,Month-to-month,Bank transfer,None,0,0,1,1,2.0,2020-08-09,,0
+ARA001129,41,97.89,4071.03,Month-to-month,Mailed check,None,5,3,1,1,3.0,2021-03-17,Moving,1
+ARA001130,47,49.25,2382.71,Month-to-month,Bank transfer,Fiber optic,2,0,0,0,2.0,2020-02-11,,0
+ARA001131,30,28.13,813.23,Month-to-month,Electronic check,None,0,3,0,1,2.0,2020-04-09,,0
+ARA001132,49,61.19,2861.56,Month-to-month,Bank transfer,None,2,0,0,1,1.0,2022-03-10,,0
+ARA001133,58,30.06,1825.94,Month-to-month,Credit card,DSL,3,0,1,1,1.0,2023-04-03,,0
+ARA001134,55,70.37,3960.24,Month-to-month,Electronic check,Fiber optic,1,2,0,1,2.0,2020-06-30,Moving,1
+ARA001135,45,50.49,2247.8,Month-to-month,Mailed check,Fiber optic,1,0,0,0,2.0,2024-11-03,Support,1
+ARA001136,5,21.14,100.6,Month-to-month,Credit card,DSL,0,5,0,1,2.0,2023-10-28,,0
+ARA001137,53,113.4,5809.7,One year,Bank transfer,Fiber optic,0,4,0,1,2.0,2023-04-07,,0
+ARA001138,27,56.56,1452.25,Two year,Credit card,DSL,2,3,1,0,3.0,2020-05-09,,0
+ARA001139,54,29.06,1552.99,Two year,Mailed check,None,4,3,0,1,3.0,2022-07-22,,0
+ARA001140,39,92.45,3625.33,Month-to-month,Credit card,Fiber optic,4,5,0,0,1.0,2024-07-15,Price,1
+ARA001141,64,51.78,3201.44,Month-to-month,Electronic check,Fiber optic,2,5,0,1,1.0,2021-03-04,Moving,1
+ARA001142,25,97.25,2465.25,Month-to-month,Mailed check,Fiber optic,0,0,0,0,3.0,2022-08-31,,0
+ARA001143,68,51.67,3673.16,One year,Mailed check,DSL,0,4,0,0,1.0,2022-10-12,,0
+ARA001144,61,56.48,3614.25,One year,Bank transfer,None,0,3,0,1,1.0,2023-06-07,,0
+ARA001145,24,78.62,1949.74,Two year,Credit card,DSL,1,5,0,1,1.0,2024-07-11,,0
+ARA001146,35,84.83,2952.39,Two year,Bank transfer,DSL,1,5,1,1,2.0,2020-08-23,,0
+ARA001147,39,89.21,3495.68,Month-to-month,Bank transfer,Fiber optic,1,4,0,1,1.0,2020-04-23,,0
+ARA001148,56,67.76,3795.81,One year,Mailed check,Fiber optic,2,4,0,0,1.0,2020-06-10,,0
+ARA001149,50,83.22,4017.72,Two year,Mailed check,DSL,5,1,0,1,2.0,2021-04-25,,0
+ARA001150,62,88.64,5690.45,Month-to-month,Mailed check,DSL,2,5,1,1,3.0,2021-09-28,Support,1
+ARA001151,27,75.01,2060.87,Two year,Electronic check,DSL,0,4,0,0,1.0,2024-04-30,,0
+ARA001152,37,66.43,2491.81,Month-to-month,Mailed check,DSL,0,1,0,1,2.0,2022-07-25,,0
+ARA001153,32,33.87,1053.53,Two year,Credit card,DSL,2,1,1,0,2.0,2023-09-02,,0
+ARA001154,66,84.98,5414.15,One year,Bank transfer,Fiber optic,1,3,1,0,2.0,2022-11-01,,0
+ARA001155,22,71.05,1621.41,Month-to-month,Bank transfer,DSL,1,2,0,1,2.0,2024-09-10,,0
+ARA001156,43,59.66,2483.14,One year,Mailed check,DSL,0,4,0,1,1.0,2021-08-16,,0
+ARA001157,9,101.94,878.35,Month-to-month,Mailed check,Fiber optic,3,2,0,0,1.0,2023-04-19,Other,1
+ARA001158,62,34.3,2153.31,One year,Electronic check,Fiber optic,2,1,0,1,3.0,2021-05-05,,0
+ARA001159,28,111.1,3174.37,One year,Mailed check,DSL,1,2,0,0,1.0,2021-02-24,,0
+ARA001160,25,69.44,1669.97,One year,Mailed check,DSL,1,5,0,1,3.0,2024-11-01,,0
+ARA001161,42,77.94,3177.52,Two year,Electronic check,DSL,1,5,0,0,1.0,2020-02-13,,0
+ARA001162,36,60.12,2226.82,Month-to-month,Electronic check,None,2,2,0,0,2.0,2021-05-05,,0
+ARA001163,62,28.32,1831.27,Month-to-month,Bank transfer,DSL,0,5,1,0,2.0,2021-11-25,,0
+ARA001164,39,66.51,2587.79,Month-to-month,Mailed check,DSL,1,0,0,0,3.0,2020-09-05,,0
+ARA001165,38,78.37,3065.02,Month-to-month,Mailed check,Fiber optic,2,6,1,0,1.0,2023-10-21,Support,1
+ARA001166,8,86.91,682.72,Month-to-month,Electronic check,DSL,1,5,0,1,1.0,2021-10-09,Price,1
+ARA001167,2,65.05,132.74,Month-to-month,Mailed check,DSL,1,0,0,1,2.0,2022-04-06,,0
+ARA001168,29,15.19,443.03,Month-to-month,Mailed check,DSL,3,4,0,1,1.0,2021-06-30,,0
+ARA001169,72,31.46,2342.86,Month-to-month,Mailed check,Fiber optic,4,3,0,0,2.0,2024-05-24,,0
+ARA001170,67,121.3,8351.33,Two year,Bank transfer,Fiber optic,5,6,0,1,3.0,2022-01-29,,0
+ARA001171,46,42.69,,Month-to-month,Electronic check,Fiber optic,4,1,0,0,1.0,2023-11-18,,0
+ARA001172,46,105.68,4690.87,Two year,Credit card,Fiber optic,1,6,0,1,3.0,2023-01-27,,0
+ARA001173,29,46.65,1394.47,Month-to-month,Electronic check,DSL,4,6,0,1,1.0,2024-09-16,,0
+ARA001174,13,65.44,810.97,Month-to-month,Mailed check,None,0,1,0,0,3.0,2022-12-21,,0
+ARA001175,1,85.63,87.16,Month-to-month,Electronic check,Fiber optic,5,3,0,0,3.0,2024-11-09,Other,1
+ARA001176,25,49.5,1234.52,Month-to-month,Mailed check,None,2,4,0,1,2.0,2023-06-10,,0
+ARA001177,23,109.81,2418.37,Month-to-month,Electronic check,Fiber optic,1,1,0,0,3.0,2020-04-16,Price,1
+ARA001178,14,71.89,1025.44,Month-to-month,Credit card,Fiber optic,0,6,0,1,3.0,2020-10-09,Other,1
+ARA001179,19,81.52,1546.23,Month-to-month,Mailed check,DSL,1,1,0,1,1.0,2023-11-22,,0
+ARA001180,2,63.31,131.18,Month-to-month,Bank transfer,Fiber optic,2,1,0,0,1.0,2020-03-23,Support,1
+ARA001181,44,86.47,3693.82,One year,Electronic check,DSL,2,3,1,0,1.0,2020-12-08,,0
+ARA001182,67,109.47,6969.45,Month-to-month,Electronic check,Fiber optic,4,3,0,0,2.0,2023-11-24,Moving,1
+ARA001183,50,66.72,3212.73,Two year,Mailed check,DSL,1,0,0,1,2.0,2021-09-30,,0
+ARA001184,33,113.24,3650.83,Month-to-month,Mailed check,DSL,1,6,0,0,2.0,2021-01-25,Moving,1
+ARA001185,31,54.71,1721.83,Two year,Mailed check,None,1,1,0,0,2.0,2020-12-22,,0
+ARA001186,23,89.1,2021.15,One year,Credit card,Fiber optic,1,0,0,0,2.0,2021-07-22,,0
+ARA001187,11,82.23,870.0,Two year,Bank transfer,Fiber optic,1,3,0,1,1.0,2024-02-17,,0
+ARA001188,44,43.29,1996.49,Two year,Credit card,DSL,1,6,0,1,1.0,2022-03-31,,0
+ARA001189,41,75.35,2968.32,Month-to-month,Electronic check,Fiber optic,1,0,1,1,3.0,2024-09-12,,0
+ARA001190,1,70.18,69.16,Month-to-month,Bank transfer,None,2,3,0,1,1.0,2023-07-13,,0
+ARA001191,30,48.67,1515.09,Month-to-month,Bank transfer,Fiber optic,1,6,0,1,1.0,2021-04-27,Other,1
+ARA001192,21,78.95,1683.25,Two year,Bank transfer,Fiber optic,1,6,1,1,1.0,2020-10-21,,0
+ARA001193,13,73.66,940.32,One year,Credit card,Fiber optic,2,1,0,0,3.0,2024-08-25,,0
+ARA001194,51,68.19,3641.26,Month-to-month,Bank transfer,DSL,1,4,0,0,1.0,2024-06-12,Moving,1
+ARA001195,38,68.29,2595.31,Two year,Credit card,Fiber optic,0,5,0,1,2.0,2020-08-08,,0
+ARA001196,46,67.75,2963.2,Month-to-month,Bank transfer,None,1,4,0,0,1.0,2021-08-01,,0
+ARA001197,52,60.81,3005.96,One year,Electronic check,Fiber optic,0,4,1,0,1.0,2023-08-30,,0
+ARA001198,71,73.5,5448.64,One year,Bank transfer,Fiber optic,3,5,0,1,2.0,2024-11-03,,0
+ARA001199,58,53.9,3057.79,Month-to-month,Mailed check,Fiber optic,2,3,0,1,2.0,2024-06-14,,0
+ARA001200,45,136.42,6330.47,One year,Credit card,Fiber optic,1,0,0,0,2.0,2021-05-28,,0
+ARA001201,64,34.77,2123.71,Two year,Credit card,None,2,4,0,0,1.0,2024-06-02,,0
+ARA001202,35,55.38,1869.86,Month-to-month,Electronic check,Fiber optic,1,4,0,0,3.0,2023-07-30,Support,1
+ARA001203,71,57.36,,Month-to-month,Electronic check,Fiber optic,0,5,0,0,2.0,2022-04-12,Other,1
+ARA001204,55,121.01,6984.39,Month-to-month,Electronic check,Fiber optic,1,6,0,0,3.0,2021-11-09,Other,1
+ARA001205,47,37.0,1661.08,One year,Mailed check,Fiber optic,1,2,0,1,1.0,2024-01-03,,0
+ARA001206,66,80.65,5145.99,Month-to-month,Electronic check,DSL,4,6,1,1,2.0,2024-02-14,Support,1
+ARA001207,38,76.21,2960.53,Two year,Bank transfer,Fiber optic,1,0,1,0,1.0,2024-07-03,,0
+ARA001208,52,78.34,4085.7,Two year,Bank transfer,None,1,6,1,0,3.0,2022-04-12,,0
+ARA001209,21,100.91,2099.18,Month-to-month,Credit card,Fiber optic,3,0,0,1,2.0,2021-04-25,,0
+ARA001210,70,100.4,6813.27,Month-to-month,Electronic check,DSL,1,4,0,0,2.0,2024-04-15,Support,1
+ARA001211,45,58.73,2760.57,One year,Mailed check,Fiber optic,1,4,1,0,1.0,2021-06-29,,0
+ARA001212,57,74.85,4126.63,One year,Electronic check,Fiber optic,3,4,0,0,1.0,2023-09-19,,0
+ARA001213,34,23.4,776.92,Month-to-month,Credit card,DSL,1,6,0,1,1.0,2022-07-05,,0
+ARA001214,63,72.48,4486.01,Month-to-month,Electronic check,Fiber optic,0,3,0,0,3.0,2022-11-20,Price,1
+ARA001215,6,50.15,290.02,Month-to-month,Electronic check,Fiber optic,2,0,1,0,1.0,2021-01-12,Other,1
+ARA001216,9,65.34,590.19,Two year,Electronic check,None,2,4,1,1,1.0,2021-03-25,,0
+ARA001217,37,27.87,1014.83,Month-to-month,Credit card,DSL,2,2,0,1,2.0,2023-03-20,,0
+ARA001218,53,80.12,4292.16,Two year,Electronic check,DSL,0,4,0,1,1.0,2021-04-12,,0
+ARA001219,59,27.59,1606.3,Month-to-month,Bank transfer,Fiber optic,2,2,1,1,3.0,2023-04-19,,0
+ARA001220,32,73.71,2268.25,Two year,Bank transfer,DSL,0,0,0,1,1.0,2024-11-19,,0
+ARA001221,47,39.34,1917.87,Month-to-month,Bank transfer,Fiber optic,2,4,0,0,3.0,2020-05-28,,0
+ARA001222,40,48.76,1952.28,Month-to-month,Electronic check,Fiber optic,2,0,0,0,2.0,2024-07-23,,0
+ARA001223,70,98.87,6797.6,Two year,Electronic check,DSL,0,2,0,0,2.0,2020-11-04,,0
+ARA001224,48,84.7,3868.97,Two year,Mailed check,Fiber optic,0,4,1,0,2.0,2020-09-06,,0
+ARA001225,31,98.73,3090.58,Month-to-month,Electronic check,None,3,6,0,0,2.0,2024-02-10,Moving,1
+ARA001226,70,108.99,7844.83,Month-to-month,Bank transfer,Fiber optic,2,2,0,0,2.0,2021-01-02,,0
+ARA001227,8,50.68,411.52,Month-to-month,Mailed check,Fiber optic,0,2,0,1,1.0,2023-03-11,Price,1
+ARA001228,71,107.47,7849.91,Month-to-month,Mailed check,Fiber optic,3,2,0,1,3.0,2020-07-11,,0
+ARA001229,12,33.36,386.51,Month-to-month,Electronic check,DSL,1,4,1,0,2.0,2020-06-04,Price,1
+ARA001230,21,88.65,1949.46,Two year,Bank transfer,DSL,1,1,0,0,2.0,2020-12-28,,0
+ARA001231,60,57.67,3360.32,Month-to-month,Electronic check,Fiber optic,2,3,0,0,2.0,2022-07-26,,0
+ARA001232,53,46.74,2419.45,One year,Bank transfer,Fiber optic,1,5,0,0,2.0,2021-06-06,,0
+ARA001233,70,85.36,5982.57,Month-to-month,Electronic check,DSL,4,0,0,0,2.0,2021-02-06,,0
+ARA001234,54,93.62,4805.33,Month-to-month,Credit card,DSL,3,6,1,0,2.0,2024-02-16,Price,1
+ARA001235,46,92.88,4247.89,One year,Bank transfer,None,4,3,0,0,1.0,2020-11-09,,0
+ARA001236,25,75.37,1826.92,Month-to-month,Electronic check,DSL,0,4,0,1,2.0,2020-06-20,,0
+ARA001237,1,73.3,75.13,One year,Electronic check,Fiber optic,2,4,1,1,1.0,2020-07-17,Other,1
+ARA001238,9,83.17,767.82,Month-to-month,Electronic check,Fiber optic,1,6,0,1,3.0,2024-05-06,Moving,1
+ARA001239,22,77.59,1726.74,Two year,Electronic check,Fiber optic,1,4,0,0,1.0,2022-05-06,,0
+ARA001240,3,83.53,248.63,One year,Electronic check,DSL,1,6,0,0,3.0,2024-10-15,Other,1
+ARA001241,37,75.1,2725.97,Two year,Credit card,DSL,2,2,1,0,2.0,2023-12-24,,0
+ARA001242,56,91.07,5266.92,Month-to-month,Bank transfer,Fiber optic,1,1,0,1,3.0,2021-05-22,,0
+ARA001243,70,29.32,2053.86,Month-to-month,Electronic check,Fiber optic,3,4,0,0,3.0,2023-11-24,Other,1
+ARA001244,36,66.72,2401.07,Month-to-month,Bank transfer,DSL,0,1,0,0,1.0,2022-04-01,,0
+ARA001245,64,35.4,2178.02,Month-to-month,Electronic check,Fiber optic,1,0,0,1,2.0,2022-10-05,,0
+ARA001246,71,76.92,5307.52,Month-to-month,Credit card,Fiber optic,1,1,0,0,1.0,2022-08-10,,0
+ARA001247,62,111.05,6789.05,Month-to-month,Electronic check,DSL,1,1,0,0,1.0,2023-09-26,,0
+ARA001248,34,58.15,2016.42,Month-to-month,Bank transfer,Fiber optic,1,0,0,1,2.0,2021-01-05,,0
+ARA001249,24,73.18,1816.96,Month-to-month,Bank transfer,DSL,2,5,0,0,2.0,2020-04-16,Other,1
+ARA001250,71,88.91,6623.73,Month-to-month,Electronic check,Fiber optic,1,4,0,1,3.0,2023-08-09,,0
+ARA001251,18,18.31,327.19,Month-to-month,Electronic check,DSL,1,1,0,0,1.0,2024-09-12,Other,1
+ARA001252,30,56.95,1700.5,Month-to-month,Mailed check,Fiber optic,4,1,0,1,2.0,2022-11-09,,0
+ARA001253,6,79.11,487.29,One year,Credit card,DSL,0,6,1,0,1.0,2020-07-30,,0
+ARA001254,58,15.0,854.45,Month-to-month,Mailed check,Fiber optic,2,6,0,1,1.0,2020-07-20,,0
+ARA001255,47,45.58,2150.94,Month-to-month,Bank transfer,Fiber optic,3,0,1,1,1.0,2022-09-07,Other,1
+ARA001256,7,97.52,694.72,Month-to-month,Bank transfer,None,4,4,1,1,2.0,2024-05-31,Other,1
+ARA001257,16,95.07,1481.0,One year,Credit card,Fiber optic,2,2,1,1,2.0,2023-01-09,,0
+ARA001258,40,79.36,3104.43,Month-to-month,Mailed check,None,1,2,0,1,1.0,2021-06-27,,0
+ARA001259,39,92.05,3538.32,One year,Mailed check,DSL,2,4,0,0,1.0,2023-01-22,,0
+ARA001260,58,75.38,4406.0,Two year,Bank transfer,Fiber optic,1,6,0,0,2.0,2020-10-08,,0
+ARA001261,20,83.88,1639.08,Month-to-month,Electronic check,DSL,4,4,0,0,3.0,2022-05-12,Price,1
+ARA001262,67,62.11,4039.93,Two year,Credit card,Fiber optic,2,6,0,0,1.0,2024-11-02,,0
+ARA001263,33,72.9,2321.38,One year,Electronic check,Fiber optic,1,5,0,0,2.0,2023-02-06,,0
+ARA001264,60,54.19,3351.97,Month-to-month,Electronic check,None,1,5,0,1,2.0,2020-07-04,,0
+ARA001265,18,101.59,1899.2,Month-to-month,Credit card,Fiber optic,1,5,0,1,2.0,2020-12-28,,0
+ARA001266,3,108.04,337.24,One year,Electronic check,Fiber optic,0,5,0,1,1.0,2020-04-17,Price,1
+ARA001267,4,104.5,431.44,Two year,Electronic check,DSL,2,1,1,0,3.0,2021-12-24,,0
+ARA001268,27,59.8,1556.04,Month-to-month,Electronic check,DSL,3,6,0,1,2.0,2021-03-03,Price,1
+ARA001269,69,46.16,3056.92,Month-to-month,Mailed check,Fiber optic,2,6,0,1,2.0,2024-10-29,,0
+ARA001270,4,101.92,407.65,One year,Credit card,DSL,2,4,0,1,3.0,2021-07-28,,0
+ARA001271,27,83.6,2262.04,Month-to-month,Electronic check,DSL,1,4,0,1,3.0,2020-03-03,,0
+ARA001272,8,78.21,640.25,One year,Electronic check,None,4,6,1,0,2.0,2022-02-19,Support,1
+ARA001273,68,54.16,3580.82,Month-to-month,Mailed check,None,0,1,0,0,3.0,2023-08-20,,0
+ARA001274,49,80.64,4121.64,One year,Credit card,Fiber optic,0,0,0,1,1.0,2023-05-18,,0
+ARA001275,55,42.87,2313.03,Two year,Electronic check,Fiber optic,0,6,0,1,,2024-10-24,,0
+ARA001276,52,85.85,4498.94,One year,Credit card,None,0,3,0,1,1.0,2021-10-20,,0
+ARA001277,48,104.47,5197.2,One year,Credit card,DSL,1,5,1,1,3.0,2022-07-30,,0
+ARA001278,56,110.78,6218.23,One year,Electronic check,Fiber optic,0,3,1,1,2.0,2022-10-03,,0
+ARA001279,1,87.71,89.93,Two year,Credit card,Fiber optic,1,3,0,1,1.0,2020-02-13,,0
+ARA001280,63,35.45,2288.97,Two year,Bank transfer,None,0,0,0,1,2.0,2020-01-11,,0
+ARA001281,54,74.93,4163.57,Month-to-month,Mailed check,None,0,2,0,1,3.0,2023-12-03,,0
+ARA001282,54,123.49,6875.88,One year,Mailed check,Fiber optic,1,0,0,0,2.0,2021-11-23,,0
+ARA001283,29,48.28,1385.06,Month-to-month,Credit card,DSL,5,3,0,0,3.0,2023-05-23,,0
+ARA001284,58,68.52,3919.94,Two year,Bank transfer,Fiber optic,2,0,0,0,,2024-08-27,,0
+ARA001285,28,105.34,3039.04,One year,Bank transfer,DSL,1,5,0,0,1.0,2021-03-16,,0
+ARA001286,4,85.43,344.44,Month-to-month,Credit card,None,1,2,1,1,2.0,2023-10-26,Moving,1
+ARA001287,66,132.0,8805.84,Month-to-month,Mailed check,DSL,3,5,0,1,2.0,2021-01-19,,0
+ARA001288,17,51.68,870.82,Month-to-month,Credit card,DSL,1,0,0,0,2.0,2023-08-26,,0
+ARA001289,8,45.26,,One year,Credit card,Fiber optic,4,0,0,0,3.0,2020-10-14,,0
+ARA001290,45,100.6,4507.5,Month-to-month,Electronic check,Fiber optic,1,2,1,0,2.0,2021-07-02,Support,1
+ARA001291,17,40.1,713.72,Month-to-month,Electronic check,None,0,5,0,1,2.0,2022-04-26,,0
+ARA001292,62,65.08,3950.58,Two year,Mailed check,DSL,0,5,0,1,2.0,2022-05-28,,0
+ARA001293,32,68.36,2137.65,One year,Credit card,None,3,3,0,0,3.0,2020-02-24,,0
+ARA001294,1,95.9,92.36,Month-to-month,Electronic check,DSL,1,4,0,0,2.0,2024-02-29,,0
+ARA001295,69,85.36,,Month-to-month,Bank transfer,DSL,0,4,0,1,3.0,2020-01-11,,0
+ARA001296,38,81.43,3028.9,Two year,Electronic check,Fiber optic,3,4,0,1,1.0,2024-05-03,,0
+ARA001297,19,59.94,1160.17,One year,Mailed check,DSL,3,5,0,1,2.0,2021-01-06,,0
+ARA001298,49,100.38,4739.15,One year,Bank transfer,Fiber optic,3,0,0,1,1.0,2023-07-02,,0
+ARA001299,39,160.0,6082.32,Month-to-month,Electronic check,DSL,2,3,0,0,2.0,2023-07-04,Moving,1
+ARA001300,3,87.28,250.37,Month-to-month,Credit card,DSL,1,5,0,0,3.0,2022-04-01,Support,1
+ARA001301,55,72.49,3804.14,Month-to-month,Electronic check,Fiber optic,0,3,0,0,3.0,2022-08-25,,0
+ARA001302,29,37.55,1123.16,One year,Credit card,DSL,1,1,0,0,1.0,2020-05-11,,0
+ARA001303,51,54.06,2868.96,Month-to-month,Electronic check,Fiber optic,0,4,0,0,3.0,2024-06-09,Price,1
+ARA001304,65,64.66,4313.81,Month-to-month,Credit card,Fiber optic,2,2,1,0,1.0,2020-08-02,,0
+ARA001305,44,56.63,2582.71,One year,Bank transfer,DSL,2,3,0,0,2.0,2023-03-30,,0
+ARA001306,49,69.6,3269.41,Two year,Electronic check,Fiber optic,1,3,0,1,2.0,2020-01-01,,0
+ARA001307,19,114.45,2261.13,One year,Electronic check,DSL,0,4,0,0,2.0,2023-09-04,Moving,1
+ARA001308,18,101.18,1815.06,Month-to-month,Electronic check,Fiber optic,1,6,0,1,1.0,2021-10-08,Other,1
+ARA001309,30,66.03,2034.12,Month-to-month,Bank transfer,DSL,1,4,0,0,2.0,2022-05-16,Other,1
+ARA001310,62,39.79,2495.54,Month-to-month,Credit card,None,0,6,0,0,2.0,2020-02-12,,0
+ARA001311,38,103.43,3871.33,Month-to-month,Mailed check,Fiber optic,0,0,0,0,2.0,2021-01-29,Moving,1
+ARA001312,26,68.77,1745.97,Month-to-month,Mailed check,Fiber optic,1,5,0,0,2.0,2022-02-22,Other,1
+ARA001313,57,26.84,1471.46,Month-to-month,Bank transfer,None,1,2,0,0,2.0,2023-07-15,,0
+ARA001314,62,87.81,5396.67,One year,Mailed check,DSL,3,5,0,1,2.0,2022-12-11,,0
+ARA001315,65,95.64,6212.93,Two year,Bank transfer,None,2,0,0,1,1.0,2021-04-14,,0
+ARA001316,22,15.0,345.94,Two year,Mailed check,Fiber optic,3,3,0,0,2.0,2022-12-08,,0
+ARA001317,52,49.39,2449.44,Month-to-month,Bank transfer,None,0,0,0,0,2.0,2021-02-05,,0
+ARA001318,43,67.24,2917.39,Month-to-month,Credit card,None,3,4,0,0,1.0,2022-09-26,,0
+ARA001319,33,88.36,2923.17,Month-to-month,Mailed check,None,2,1,0,1,1.0,2022-08-30,,0
+ARA001320,29,57.11,1577.17,Month-to-month,Electronic check,DSL,4,1,0,0,,2021-02-11,,0
+ARA001321,9,49.2,435.26,Month-to-month,Electronic check,Fiber optic,0,0,1,0,3.0,2020-12-26,Other,1
+ARA001322,20,88.18,1750.01,Month-to-month,Bank transfer,None,0,1,0,1,,2022-07-23,,0
+ARA001323,40,58.29,2330.26,One year,Electronic check,Fiber optic,0,6,0,1,3.0,2022-11-22,,0
+ARA001324,64,83.55,5204.67,Month-to-month,Credit card,DSL,2,6,1,1,3.0,2024-10-29,,0
+ARA001325,63,42.21,2535.34,Two year,Bank transfer,None,2,0,1,0,2.0,2022-06-10,,0
+ARA001326,14,36.19,496.21,Month-to-month,Mailed check,DSL,2,6,0,0,1.0,2022-03-11,Moving,1
+ARA001327,49,88.88,4501.61,Month-to-month,Bank transfer,Fiber optic,2,4,1,0,2.0,2022-05-06,,0
+ARA001328,7,76.31,550.61,Month-to-month,Electronic check,Fiber optic,2,2,0,1,3.0,2024-04-23,Price,1
+ARA001329,49,93.06,4414.36,Month-to-month,Credit card,DSL,2,6,1,1,2.0,2021-07-06,,0
+ARA001330,25,56.69,1437.98,Month-to-month,Electronic check,Fiber optic,2,1,0,0,1.0,2021-11-17,,0
+ARA001331,33,50.12,1724.03,Two year,Bank transfer,DSL,0,1,0,1,3.0,2021-10-25,,0
+ARA001332,52,104.02,5231.68,Month-to-month,Credit card,Fiber optic,1,1,1,0,3.0,2023-01-26,,0
+ARA001333,31,31.93,953.08,Month-to-month,Bank transfer,None,0,1,0,1,2.0,2023-06-12,,0
+ARA001334,59,101.29,5690.54,One year,Credit card,DSL,1,3,1,0,3.0,2022-05-17,,0
+ARA001335,39,103.01,,Month-to-month,Mailed check,Fiber optic,1,0,0,0,2.0,2021-04-20,Other,1
+ARA001336,72,91.5,6794.83,One year,Credit card,DSL,1,1,0,0,3.0,2023-05-24,,0
+ARA001337,46,52.8,2505.06,Month-to-month,Bank transfer,None,1,2,1,1,3.0,2021-05-10,,0
+ARA001338,22,49.59,1095.39,Two year,Bank transfer,None,0,4,0,0,1.0,2024-06-03,,0
+ARA001339,56,64.75,3565.65,Month-to-month,Electronic check,DSL,1,6,1,0,3.0,2023-01-28,Other,1
+ARA001340,30,37.62,1163.22,Month-to-month,Electronic check,Fiber optic,3,0,1,1,2.0,2022-03-04,Support,1
+ARA001341,39,45.96,1737.77,One year,Bank transfer,Fiber optic,1,4,0,1,3.0,2021-02-23,,0
+ARA001342,10,86.12,830.18,Two year,Electronic check,Fiber optic,3,0,0,1,3.0,2023-09-25,,0
+ARA001343,9,86.23,744.19,Month-to-month,Bank transfer,Fiber optic,0,6,0,1,3.0,2023-01-02,Moving,1
+ARA001344,42,43.76,1902.49,One year,Credit card,Fiber optic,1,1,0,1,3.0,2024-05-07,,0
+ARA001345,14,86.9,1242.74,Month-to-month,Credit card,Fiber optic,2,5,0,1,3.0,2023-06-26,Moving,1
+ARA001346,72,81.36,5930.9,Month-to-month,Electronic check,DSL,1,5,0,0,1.0,2023-11-22,,0
+ARA001347,62,107.75,6832.46,Month-to-month,Credit card,Fiber optic,2,2,0,0,2.0,2020-06-14,,0
+ARA001348,51,84.23,4142.58,One year,Electronic check,None,2,2,0,0,1.0,2020-02-14,,0
+ARA001349,53,96.46,5053.48,Month-to-month,Mailed check,DSL,1,2,0,0,3.0,2023-03-31,,0
+ARA001350,43,81.93,3633.65,One year,Credit card,Fiber optic,4,3,0,0,2.0,2020-01-01,,0
+ARA001351,5,94.5,492.19,Month-to-month,Electronic check,DSL,1,3,0,0,2.0,2024-05-22,Support,1
+ARA001352,29,37.82,,Two year,Electronic check,None,1,4,0,0,1.0,2024-05-08,,0
+ARA001353,36,66.96,2319.46,Two year,Electronic check,Fiber optic,0,3,0,1,2.0,2022-11-19,,0
+ARA001354,66,69.03,4773.99,Month-to-month,Mailed check,Fiber optic,0,5,0,1,2.0,2023-08-05,,0
+ARA001355,16,63.91,1011.83,Month-to-month,Credit card,DSL,0,3,0,1,3.0,2022-01-29,,0
+ARA001356,36,81.1,2866.75,Month-to-month,Electronic check,Fiber optic,0,2,1,1,3.0,2024-09-20,Other,1
+ARA001357,25,85.86,2064.93,Two year,Electronic check,None,0,2,0,0,2.0,2020-03-05,,0
+ARA001358,10,79.81,759.2,Month-to-month,Bank transfer,Fiber optic,2,5,0,0,3.0,2021-06-10,Moving,1
+ARA001359,8,65.58,530.08,Month-to-month,Electronic check,Fiber optic,3,0,1,0,1.0,2023-06-09,Price,1
+ARA001360,27,51.61,1409.14,Month-to-month,Bank transfer,Fiber optic,1,2,1,1,1.0,2023-11-19,,0
+ARA001361,6,97.43,569.04,One year,Credit card,Fiber optic,0,2,0,0,2.0,2021-03-12,,0
+ARA001362,5,78.74,380.39,Month-to-month,Bank transfer,Fiber optic,3,4,1,1,2.0,2023-12-13,Price,1
+ARA001363,26,44.53,1161.02,Month-to-month,Credit card,DSL,2,0,0,0,1.0,2022-04-09,,0
+ARA001364,15,65.16,971.09,Two year,Mailed check,DSL,0,3,0,0,1.0,2024-03-23,,0
+ARA001365,40,26.42,1036.05,Month-to-month,Credit card,Fiber optic,1,4,0,1,2.0,2021-04-25,,0
+ARA001366,2,70.88,137.77,Two year,Electronic check,None,1,6,0,0,1.0,2023-05-30,Moving,1
+ARA001367,22,65.04,1482.29,Month-to-month,Electronic check,None,3,3,1,1,2.0,2021-01-08,,0
+ARA001368,33,55.64,1924.96,Month-to-month,Bank transfer,None,3,6,1,1,2.0,2020-09-05,,0
+ARA001369,70,109.62,7562.58,Two year,Electronic check,Fiber optic,0,4,1,1,3.0,2023-06-23,,0
+ARA001370,46,41.1,1928.06,One year,Credit card,DSL,3,5,0,1,1.0,2023-05-10,,0
+ARA001371,64,87.66,5815.32,One year,Bank transfer,Fiber optic,5,1,0,0,1.0,2021-06-12,,0
+ARA001372,25,124.67,2969.31,Month-to-month,Credit card,None,1,6,0,0,1.0,2022-12-24,Other,1
+ARA001373,33,96.93,3329.22,Month-to-month,Electronic check,Fiber optic,1,1,0,1,1.0,2024-08-21,Moving,1
+ARA001374,31,69.21,2145.33,Month-to-month,Mailed check,Fiber optic,1,0,0,0,3.0,2021-08-23,,0
+ARA001375,64,41.65,2680.73,Month-to-month,Bank transfer,Fiber optic,1,0,1,0,2.0,2022-06-22,,0
+ARA001376,70,35.95,2526.53,Month-to-month,Electronic check,Fiber optic,4,4,0,0,1.0,2021-01-10,Support,1
+ARA001377,70,59.71,4072.25,Month-to-month,Mailed check,None,1,4,0,1,3.0,2022-07-21,,0
+ARA001378,55,52.82,2987.09,Month-to-month,Bank transfer,Fiber optic,3,1,1,0,3.0,2024-05-12,,0
+ARA001379,37,52.01,1969.08,Month-to-month,Credit card,Fiber optic,0,6,0,1,1.0,2023-02-18,Price,1
+ARA001380,39,61.84,2314.27,Month-to-month,Bank transfer,DSL,2,1,0,0,1.0,2020-09-12,,0
+ARA001381,71,67.44,4818.31,Month-to-month,Electronic check,Fiber optic,2,4,0,0,3.0,2023-08-25,,0
+ARA001382,21,82.13,,Two year,Mailed check,DSL,1,3,0,0,2.0,2022-01-29,,0
+ARA001383,25,39.06,1012.74,One year,Bank transfer,None,3,4,0,0,3.0,2020-02-02,,0
+ARA001384,65,52.94,3484.42,Month-to-month,Electronic check,Fiber optic,2,5,0,0,1.0,2023-01-26,Price,1
+ARA001385,28,66.01,1792.59,One year,Mailed check,Fiber optic,3,6,0,1,3.0,2021-06-22,,0
+ARA001386,17,65.11,1089.96,Two year,Electronic check,DSL,2,5,0,0,1.0,2024-10-15,,0
+ARA001387,41,115.91,4586.15,Month-to-month,Electronic check,Fiber optic,2,6,0,0,1.0,2024-11-26,Price,1
+ARA001388,24,75.81,1878.01,Month-to-month,Mailed check,Fiber optic,0,6,0,0,3.0,2023-04-22,,0
+ARA001389,65,29.66,1981.62,Month-to-month,Electronic check,DSL,2,2,0,0,2.0,2023-02-10,,0
+ARA001390,66,80.45,5527.59,Month-to-month,Bank transfer,None,0,3,0,1,1.0,2021-07-02,,0
+ARA001391,23,83.64,1839.73,One year,Electronic check,Fiber optic,1,1,0,0,1.0,2020-05-07,,0
+ARA001392,39,66.87,2729.12,Two year,Bank transfer,Fiber optic,1,6,0,1,3.0,2020-04-19,,0
+ARA001393,71,39.67,2947.94,Month-to-month,Electronic check,DSL,0,6,0,0,1.0,2022-04-14,Moving,1
+ARA001394,54,113.95,6260.62,One year,Credit card,Fiber optic,0,6,0,0,1.0,2021-07-25,,0
+ARA001395,16,43.25,718.42,Month-to-month,Electronic check,Fiber optic,3,5,1,1,1.0,2024-09-24,Moving,1
+ARA001396,43,86.52,3697.46,One year,Mailed check,None,4,5,0,0,1.0,2021-06-11,,0
+ARA001397,45,75.0,3312.02,One year,Electronic check,DSL,3,5,0,1,3.0,2021-01-21,,0
+ARA001398,48,85.02,3939.91,Month-to-month,Electronic check,None,2,1,0,0,1.0,2024-01-14,,0
+ARA001399,2,112.67,214.78,Month-to-month,Mailed check,Fiber optic,0,1,0,0,2.0,2024-02-13,Other,1
+ARA001400,22,84.04,1764.2,One year,Credit card,DSL,1,3,0,1,2.0,2021-11-08,,0
+ARA001401,62,56.03,3540.41,Two year,Credit card,DSL,3,2,0,0,1.0,2020-05-27,,0
+ARA001402,18,97.65,1728.97,Month-to-month,Electronic check,DSL,1,5,1,1,2.0,2020-06-26,Support,1
+ARA001403,22,54.22,1139.65,Month-to-month,Electronic check,None,0,5,0,1,1.0,2022-07-26,,0
+ARA001404,24,74.09,1709.2,Month-to-month,Bank transfer,DSL,1,6,0,0,3.0,2024-04-14,Moving,1
+ARA001405,13,37.67,497.8,One year,Bank transfer,Fiber optic,1,5,0,0,3.0,2021-11-27,,0
+ARA001406,12,44.17,553.29,One year,Electronic check,Fiber optic,1,0,1,1,3.0,2020-02-02,,0
+ARA001407,25,71.28,1765.6,One year,Bank transfer,None,3,2,1,0,2.0,2021-11-05,,0
+ARA001408,63,79.2,5128.14,One year,Mailed check,Fiber optic,0,2,0,1,3.0,2020-01-06,,0
+ARA001409,1,27.44,28.74,Two year,Bank transfer,Fiber optic,0,4,0,0,2.0,2022-02-01,,0
+ARA001410,21,82.43,1767.09,Two year,Mailed check,DSL,1,2,1,0,2.0,2022-05-04,,0
+ARA001411,5,49.51,253.07,Month-to-month,Mailed check,None,2,6,1,0,1.0,2023-08-08,Moving,1
+ARA001412,41,101.99,4230.05,One year,Electronic check,DSL,1,2,0,1,1.0,2020-05-04,,0
+ARA001413,19,61.2,1218.34,Month-to-month,Bank transfer,DSL,0,3,1,1,1.0,2022-05-15,Price,1
+ARA001414,58,41.91,2382.12,Month-to-month,Electronic check,None,1,5,0,1,1.0,2020-11-14,,0
+ARA001415,43,71.9,3179.19,Two year,Bank transfer,DSL,2,2,0,0,3.0,2022-04-19,,0
+ARA001416,57,47.09,2661.34,One year,Bank transfer,DSL,0,0,0,0,3.0,2024-11-08,,0
+ARA001417,46,101.72,4517.89,Two year,Bank transfer,Fiber optic,1,2,0,0,1.0,2023-08-27,,0
+ARA001418,32,70.01,2293.95,Month-to-month,Electronic check,DSL,1,2,0,0,3.0,2024-02-28,,0
+ARA001419,62,66.21,4240.24,Month-to-month,Electronic check,DSL,0,4,0,0,2.0,2020-03-10,,0
+ARA001420,35,84.8,3075.92,Month-to-month,Mailed check,Fiber optic,1,4,0,1,2.0,2023-10-07,,0
+ARA001421,69,44.88,3227.36,Month-to-month,Bank transfer,Fiber optic,1,3,0,0,3.0,2024-04-07,,0
+ARA001422,72,37.77,,Month-to-month,Credit card,Fiber optic,2,2,0,0,2.0,2023-04-22,,0
+ARA001423,43,80.21,3458.56,Month-to-month,Mailed check,DSL,2,3,0,1,2.0,2023-11-08,,0
+ARA001424,49,42.51,2174.37,Month-to-month,Credit card,Fiber optic,1,1,0,0,1.0,2020-03-27,,0
+ARA001425,19,42.5,784.05,Two year,Electronic check,None,2,1,0,1,1.0,2023-08-22,,0
+ARA001426,59,90.92,,Month-to-month,Mailed check,DSL,1,4,0,0,3.0,2024-02-13,,0
+ARA001427,49,83.13,4045.52,Month-to-month,Electronic check,DSL,0,6,0,0,1.0,2021-02-19,,0
+ARA001428,65,38.65,2532.91,One year,Bank transfer,DSL,1,3,0,1,1.0,2022-04-28,,0
+ARA001429,20,54.52,1110.03,Month-to-month,Electronic check,Fiber optic,2,0,0,1,1.0,2022-01-30,Support,1
+ARA001430,57,47.41,2787.61,Two year,Electronic check,DSL,2,6,1,1,2.0,2020-06-25,,0
+ARA001431,34,114.41,3705.85,One year,Bank transfer,Fiber optic,1,2,0,0,2.0,2020-08-18,,0
+ARA001432,14,92.65,1336.28,Month-to-month,Mailed check,None,1,5,0,0,3.0,2021-06-25,,0
+ARA001433,13,59.48,780.98,One year,Electronic check,DSL,3,6,0,1,2.0,2020-07-15,,0
+ARA001434,41,84.4,3617.14,One year,Electronic check,Fiber optic,0,6,0,0,3.0,2022-06-22,Price,1
+ARA001435,24,36.1,853.22,One year,Mailed check,DSL,1,0,1,1,2.0,2020-04-10,,0
+ARA001436,8,53.18,430.42,Two year,Electronic check,DSL,4,1,0,0,2.0,2020-01-25,,0
+ARA001437,31,72.62,2311.23,One year,Electronic check,Fiber optic,1,4,0,0,1.0,2023-02-06,,0
+ARA001438,48,81.31,3909.28,One year,Bank transfer,Fiber optic,1,5,0,0,1.0,2021-03-30,,0
+ARA001439,23,67.56,10034.77,Month-to-month,Electronic check,None,2,5,0,1,3.0,2021-11-11,,0
+ARA001440,69,76.2,5021.09,One year,Bank transfer,Fiber optic,0,3,0,0,3.0,2021-08-27,,0
+ARA001441,57,71.96,3942.33,Two year,Mailed check,DSL,0,1,0,1,2.0,2022-04-24,,0
+ARA001442,37,65.91,2437.43,One year,Electronic check,Fiber optic,3,4,0,0,3.0,2022-04-14,,0
+ARA001443,68,62.6,4316.23,One year,Electronic check,DSL,0,4,0,0,3.0,2020-08-27,,0
+ARA001444,32,59.34,1912.27,Month-to-month,Electronic check,None,2,3,0,0,1.0,2020-01-04,,0
+ARA001445,11,75.8,851.55,One year,Electronic check,Fiber optic,3,4,1,1,2.0,2022-03-08,Support,1
+ARA001446,3,80.27,229.71,Two year,Electronic check,DSL,3,1,1,1,3.0,2022-10-14,,0
+ARA001447,68,74.96,4911.91,Month-to-month,Credit card,Fiber optic,2,5,0,0,3.0,2023-10-15,,0
+ARA001448,70,40.54,2911.91,Month-to-month,Credit card,Fiber optic,2,0,0,0,1.0,2020-12-21,,0
+ARA001449,54,45.03,2499.99,Month-to-month,Mailed check,Fiber optic,0,5,0,1,1.0,2020-05-30,,0
+ARA001450,8,79.97,652.7,Month-to-month,Bank transfer,DSL,3,5,0,0,2.0,2022-12-11,Price,1
+ARA001451,22,106.79,2407.04,One year,Bank transfer,DSL,2,4,1,1,1.0,2024-06-12,,0
+ARA001452,3,73.81,231.69,Month-to-month,Credit card,DSL,0,5,0,1,1.0,2021-03-06,Other,1
+ARA001453,4,59.71,249.45,Month-to-month,Electronic check,Fiber optic,1,6,0,0,2.0,2020-06-03,Price,1
+ARA001454,18,75.61,1380.64,One year,Electronic check,Fiber optic,2,1,0,1,2.0,2021-12-25,,0
+ARA001455,42,41.58,1714.81,One year,Electronic check,DSL,2,3,0,1,1.0,2022-10-06,,0
+ARA001456,5,102.72,488.64,One year,Electronic check,Fiber optic,4,4,0,0,2.0,2023-01-27,Price,1
+ARA001457,71,74.66,5370.62,One year,Electronic check,Fiber optic,1,6,1,0,1.0,2020-07-22,,0
+ARA001458,33,53.26,1745.51,One year,Credit card,DSL,1,5,0,0,2.0,2023-03-27,,0
+ARA001459,19,65.83,1206.62,One year,Credit card,None,3,4,0,1,3.0,2021-09-09,,0
+ARA001460,38,56.82,2097.68,One year,Electronic check,Fiber optic,0,3,1,1,3.0,2020-02-25,,0
+ARA001461,57,102.79,6114.79,Month-to-month,Mailed check,Fiber optic,1,1,0,0,1.0,2024-07-18,Price,1
+ARA001462,23,64.94,1428.83,One year,Mailed check,Fiber optic,2,2,0,0,3.0,2022-08-21,,0
+ARA001463,4,73.88,304.02,Month-to-month,Mailed check,DSL,2,3,0,0,3.0,2021-07-03,,0
+ARA001464,4,84.34,350.92,Month-to-month,Bank transfer,None,1,6,0,0,2.0,2024-01-09,Other,1
+ARA001465,62,51.48,3251.88,Month-to-month,Electronic check,Fiber optic,1,6,0,0,3.0,2023-12-05,Moving,1
+ARA001466,9,74.84,644.01,Two year,Credit card,Fiber optic,1,4,0,0,1.0,2021-01-06,,0
+ARA001467,46,76.86,3657.84,One year,Credit card,None,1,0,0,0,1.0,2024-09-25,,0
+ARA001468,28,31.15,885.57,Month-to-month,Bank transfer,None,1,5,0,1,3.0,2022-08-15,,0
+ARA001469,56,76.32,4178.63,One year,Bank transfer,None,1,3,0,1,2.0,2021-04-17,,0
+ARA001470,5,68.86,348.76,Month-to-month,Mailed check,DSL,1,4,1,0,1.0,2022-03-16,Price,1
+ARA001471,65,73.25,4588.2,One year,Electronic check,DSL,2,3,0,1,1.0,2020-12-03,,0
+ARA001472,51,70.89,3690.46,Two year,Electronic check,Fiber optic,2,5,0,0,1.0,2024-03-09,,0
+ARA001473,33,76.48,2625.55,One year,Bank transfer,Fiber optic,1,1,0,0,1.0,2021-04-28,,0
+ARA001474,15,103.43,1554.81,One year,Electronic check,Fiber optic,1,1,0,1,1.0,2022-02-28,Other,1
+ARA001475,71,40.51,3006.25,Month-to-month,Credit card,Fiber optic,3,1,0,1,3.0,2020-05-03,,0
+ARA001476,22,61.45,1343.53,Month-to-month,Mailed check,DSL,1,6,0,0,1.0,2024-08-25,Price,1
+ARA001477,36,86.67,3231.69,Two year,Mailed check,DSL,1,0,0,0,3.0,2021-06-29,,0
+ARA001478,29,82.02,2443.67,One year,Electronic check,Fiber optic,0,2,1,1,1.0,2023-03-20,,0
+ARA001479,17,81.49,1328.31,Month-to-month,Credit card,DSL,0,2,0,0,1.0,2021-09-27,,0
+ARA001480,30,138.84,4337.08,Month-to-month,Electronic check,Fiber optic,1,5,1,1,3.0,2022-10-07,Support,1
+ARA001481,11,85.35,977.38,Month-to-month,Electronic check,Fiber optic,2,2,0,0,1.0,2022-10-05,Support,1
+ARA001482,1,98.27,96.81,Month-to-month,Electronic check,Fiber optic,0,6,0,0,1.0,2021-06-09,Other,1
+ARA001483,21,62.32,1347.12,Month-to-month,Bank transfer,Fiber optic,0,6,0,1,3.0,2022-02-16,Other,1
+ARA001484,9,45.18,395.42,Month-to-month,Credit card,Fiber optic,0,4,0,1,1.0,2022-12-09,,0
+ARA001485,30,62.14,1776.66,Two year,Electronic check,Fiber optic,2,2,0,0,1.0,2021-01-26,,0
+ARA001486,63,87.8,5369.85,Month-to-month,Credit card,DSL,0,4,0,1,3.0,2020-08-24,,0
+ARA001487,12,80.17,960.5,Month-to-month,Electronic check,Fiber optic,1,4,0,1,2.0,2020-11-16,Support,1
+ARA001488,1,80.08,76.54,Month-to-month,Bank transfer,Fiber optic,2,0,1,0,2.0,2022-01-19,,0
+ARA001489,8,64.64,499.54,Month-to-month,Electronic check,DSL,3,5,1,0,1.0,2021-01-20,Other,1
+ARA001490,37,60.65,2345.13,Two year,Mailed check,Fiber optic,3,3,0,0,1.0,2021-05-26,,0
+ARA001491,20,65.5,1309.19,Month-to-month,Bank transfer,None,2,5,1,1,2.0,2023-05-19,,0
+ARA001492,36,88.11,3274.45,One year,Mailed check,DSL,1,4,0,1,2.0,2023-04-21,,0
+ARA001493,3,91.02,265.05,Two year,Electronic check,Fiber optic,0,6,0,0,1.0,2024-08-25,,0
+ARA001494,24,44.84,5671.57,Month-to-month,Credit card,None,1,0,0,1,3.0,2023-10-07,,0
+ARA001495,30,89.06,2746.76,One year,Credit card,None,1,0,0,0,3.0,2022-02-02,,0
+ARA001496,32,53.73,1693.37,Two year,Mailed check,Fiber optic,2,0,0,1,2.0,2024-07-29,,0
+ARA001497,40,81.72,3255.66,Month-to-month,Bank transfer,Fiber optic,1,6,0,1,2.0,2024-07-15,Price,1
+ARA001498,57,65.2,3899.29,Month-to-month,Bank transfer,None,2,6,1,0,2.0,2021-02-03,,0
+ARA001499,34,109.14,3642.68,Two year,Electronic check,Fiber optic,1,6,0,0,2.0,2020-11-04,,0
+ARA001500,61,59.55,3622.8,Two year,Credit card,DSL,0,2,0,0,1.0,2024-05-11,,0
+ARA001501,39,74.47,2943.48,Month-to-month,Electronic check,DSL,1,1,0,1,3.0,2024-05-21,,0
+ARA001502,19,85.16,1551.55,One year,Bank transfer,Fiber optic,0,2,0,0,2.0,2024-03-02,,0
+ARA001503,17,48.15,836.27,Month-to-month,Electronic check,Fiber optic,3,5,0,1,3.0,2022-04-08,Price,1
+ARA001504,24,68.18,1628.42,Two year,Electronic check,DSL,1,1,0,0,3.0,2024-04-01,,0
+ARA001505,44,63.34,2696.39,Month-to-month,Mailed check,DSL,1,3,0,0,1.0,2023-10-16,,0
+ARA001506,18,57.15,6913.2,Month-to-month,Mailed check,Fiber optic,4,4,0,1,2.0,2023-08-25,Other,1
+ARA001507,66,59.01,3879.34,One year,Credit card,Fiber optic,2,2,0,0,2.0,2022-12-19,,0
+ARA001508,35,97.8,3471.17,Two year,Credit card,None,0,3,0,1,2.0,2021-04-26,,0
+ARA001509,63,55.04,3619.1,Two year,Electronic check,Fiber optic,2,4,0,0,3.0,2023-09-06,,0
+ARA001510,50,84.16,4319.54,Month-to-month,Electronic check,None,2,5,0,0,1.0,2024-04-29,,0
+ARA001511,25,77.86,1923.62,Month-to-month,Mailed check,None,2,1,1,0,2.0,2024-05-10,,0
+ARA001512,17,35.08,624.37,Two year,Mailed check,DSL,1,3,0,0,3.0,2022-12-15,,0
+ARA001513,54,82.98,4611.24,Two year,Mailed check,Fiber optic,2,1,0,1,3.0,2020-03-11,,0
+ARA001514,24,34.66,792.57,Month-to-month,Credit card,DSL,1,0,0,0,1.0,2023-08-26,,0
+ARA001515,18,85.7,1483.45,One year,Bank transfer,None,2,4,0,0,3.0,2021-04-01,,0
+ARA001516,67,57.32,3732.14,Month-to-month,Electronic check,DSL,2,3,0,0,1.0,2021-01-04,,0
+ARA001517,35,70.21,2355.0,Month-to-month,Mailed check,Fiber optic,0,1,0,1,2.0,2020-05-21,,0
+ARA001518,4,37.64,150.34,Month-to-month,Bank transfer,None,0,0,1,1,1.0,2020-10-10,,0
+ARA001519,36,73.06,2588.27,Month-to-month,Mailed check,DSL,1,6,0,1,2.0,2022-06-01,Support,1
+ARA001520,34,93.17,3317.59,Month-to-month,Electronic check,None,0,5,0,1,1.0,2021-05-13,,0
+ARA001521,63,49.83,3130.73,Two year,Mailed check,DSL,1,6,0,0,1.0,2021-11-18,,0
+ARA001522,52,54.82,2768.59,Month-to-month,Mailed check,Fiber optic,1,0,0,0,1.0,2022-07-09,,0
+ARA001523,14,81.37,1192.8,Month-to-month,Electronic check,Fiber optic,1,0,0,0,3.0,2022-08-06,Other,1
+ARA001524,11,81.99,903.14,Month-to-month,Bank transfer,Fiber optic,1,1,0,0,2.0,2022-01-19,,0
+ARA001525,44,15.0,631.82,Month-to-month,Electronic check,Fiber optic,2,0,0,1,2.0,2022-03-26,,0
+ARA001526,4,120.39,461.38,Month-to-month,Bank transfer,None,2,3,0,1,2.0,2024-05-16,,0
+ARA001527,23,83.21,1947.38,One year,Mailed check,DSL,1,4,0,0,2.0,2021-05-24,,0
+ARA001528,10,87.42,873.75,Month-to-month,Credit card,Fiber optic,3,1,0,1,1.0,2020-01-24,,0
+ARA001529,2,66.41,134.47,One year,Electronic check,None,1,2,0,0,1.0,2023-12-11,,0
+ARA001530,67,23.62,1637.88,Two year,Electronic check,Fiber optic,1,3,1,1,2.0,2020-05-24,,0
+ARA001531,7,86.87,619.12,Month-to-month,Electronic check,DSL,0,2,1,0,3.0,2023-10-26,Moving,1
+ARA001532,1,55.87,57.89,Two year,Mailed check,None,2,3,0,1,1.0,2021-08-08,,0
+ARA001533,68,83.6,5822.76,Two year,Electronic check,DSL,3,4,0,0,2.0,2024-02-23,,0
+ARA001534,14,64.53,919.18,Two year,Bank transfer,Fiber optic,0,6,0,1,3.0,2020-10-28,,0
+ARA001535,59,75.95,4317.36,One year,Electronic check,Fiber optic,0,2,1,1,3.0,2020-10-23,,0
+ARA001536,3,50.63,151.63,One year,Electronic check,Fiber optic,1,0,0,0,1.0,2022-01-02,,0
+ARA001537,12,91.61,1091.96,One year,Mailed check,DSL,4,6,0,0,3.0,2022-01-24,,0
+ARA001538,8,40.29,323.63,One year,Bank transfer,DSL,1,4,0,1,2.0,2023-07-15,,0
+ARA001539,51,126.14,6363.11,Month-to-month,Credit card,Fiber optic,1,3,1,1,2.0,2023-03-11,Other,1
+ARA001540,45,125.95,5736.01,Two year,Bank transfer,DSL,3,5,0,1,3.0,2024-11-23,,0
+ARA001541,35,110.82,3836.99,One year,Bank transfer,Fiber optic,1,6,1,1,1.0,2023-05-04,Other,1
+ARA001542,18,101.89,1844.59,One year,Bank transfer,Fiber optic,1,0,0,1,3.0,2020-12-29,,0
+ARA001543,7,67.89,470.23,Month-to-month,Bank transfer,Fiber optic,4,6,0,1,2.0,2020-06-08,Moving,1
+ARA001544,41,99.16,4228.9,Month-to-month,Electronic check,DSL,1,4,0,0,3.0,2021-04-23,Moving,1
+ARA001545,17,67.6,1134.65,Month-to-month,Bank transfer,DSL,1,4,0,1,3.0,2024-11-05,Support,1
+ARA001546,43,31.16,1370.82,Month-to-month,Bank transfer,None,0,6,0,0,2.0,2023-10-15,,0
+ARA001547,50,107.58,5440.18,Month-to-month,Electronic check,Fiber optic,0,2,0,0,1.0,2023-08-26,Price,1
+ARA001548,62,98.22,6019.93,Month-to-month,Bank transfer,DSL,1,5,0,1,1.0,2021-05-04,,0
+ARA001549,36,69.22,2568.58,Month-to-month,Mailed check,DSL,2,3,0,0,3.0,2022-04-23,Support,1
+ARA001550,1,39.37,41.05,Month-to-month,Mailed check,DSL,3,6,0,0,2.0,2023-06-20,Moving,1
+ARA001551,21,55.34,1192.41,Month-to-month,Electronic check,None,0,3,0,1,3.0,2024-08-31,,0
+ARA001552,62,24.47,1585.2,Two year,Bank transfer,DSL,0,5,0,1,2.0,2022-11-16,,0
+ARA001553,39,93.63,3628.31,Month-to-month,Credit card,DSL,2,3,0,0,2.0,2020-02-08,Support,1
+ARA001554,45,29.92,1402.11,Month-to-month,Electronic check,Fiber optic,0,2,0,0,3.0,2024-03-18,,0
+ARA001555,33,77.17,2642.42,Month-to-month,Mailed check,DSL,3,2,1,0,3.0,2024-08-07,,0
+ARA001556,12,48.91,602.32,Month-to-month,Electronic check,DSL,2,6,1,0,2.0,2020-03-01,Other,1
+ARA001557,65,34.33,2306.25,Month-to-month,Electronic check,None,0,5,0,0,1.0,2021-12-07,,0
+ARA001558,56,75.96,4351.65,One year,Credit card,Fiber optic,0,1,0,0,3.0,2024-10-29,,0
+ARA001559,72,61.66,4444.98,Two year,Mailed check,DSL,3,6,1,1,3.0,2024-09-12,,0
+ARA001560,62,90.95,5668.46,Month-to-month,Mailed check,Fiber optic,1,4,0,1,2.0,2024-10-01,,0
+ARA001561,21,38.31,797.89,One year,Electronic check,DSL,2,0,0,1,2.0,2024-10-21,,0
+ARA001562,19,51.07,986.27,Month-to-month,Credit card,DSL,1,5,0,1,1.0,2020-02-10,,0
+ARA001563,18,15.0,265.27,Month-to-month,Electronic check,Fiber optic,0,1,0,1,2.0,2020-09-28,,0
+ARA001564,67,15.39,1055.84,Month-to-month,Bank transfer,Fiber optic,1,6,0,1,1.0,2022-06-18,,0
+ARA001565,41,114.95,4715.36,Month-to-month,Electronic check,Fiber optic,0,3,1,0,1.0,2022-12-21,Price,1
+ARA001566,33,122.09,3969.82,One year,Electronic check,None,2,6,0,1,3.0,2021-12-23,,0
+ARA001567,70,72.32,4883.81,One year,Bank transfer,DSL,1,3,0,1,2.0,2021-04-27,,0
+ARA001568,44,49.4,2120.46,One year,Electronic check,None,1,0,0,0,3.0,2021-04-02,,0
+ARA001569,66,62.54,4185.51,Month-to-month,Bank transfer,Fiber optic,0,5,0,0,2.0,2022-12-21,Price,1
+ARA001570,71,91.84,6435.77,One year,Electronic check,DSL,1,5,0,0,1.0,2024-10-26,,0
+ARA001571,6,57.14,326.84,Month-to-month,Bank transfer,None,3,2,1,0,2.0,2024-01-27,Moving,1
+ARA001572,27,75.94,2015.47,Month-to-month,Bank transfer,DSL,1,1,0,1,1.0,2020-11-10,Other,1
+ARA001573,53,69.68,3643.69,Month-to-month,Bank transfer,Fiber optic,3,6,0,0,2.0,2020-09-23,Other,1
+ARA001574,59,55.78,3203.58,One year,Electronic check,Fiber optic,0,5,1,0,3.0,2021-04-19,,0
+ARA001575,11,56.85,611.99,Two year,Bank transfer,DSL,2,2,0,0,3.0,2023-08-12,,0
+ARA001576,23,77.33,1815.04,Month-to-month,Credit card,None,2,4,0,1,3.0,2020-01-15,,0
+ARA001577,40,45.58,1868.1,One year,Electronic check,DSL,1,1,0,0,3.0,2023-06-21,,0
+ARA001578,58,81.29,4931.18,One year,Electronic check,None,2,1,0,0,3.0,2022-11-10,,0
+ARA001579,9,58.21,503.88,Two year,Credit card,DSL,3,4,1,1,2.0,2023-04-02,,0
+ARA001580,44,73.18,3159.3,Month-to-month,Electronic check,DSL,0,5,0,1,,2024-03-29,,0
+ARA001581,22,104.6,2203.87,One year,Bank transfer,Fiber optic,1,6,0,0,2.0,2022-11-29,Moving,1
+ARA001582,16,65.8,1064.73,One year,Bank transfer,None,2,3,1,1,1.0,2023-01-24,,0
+ARA001583,38,93.0,3363.09,Two year,Electronic check,DSL,3,1,1,0,2.0,2022-05-14,,0
+ARA001584,30,25.2,733.72,Month-to-month,Bank transfer,None,3,3,0,1,2.0,2023-03-18,,0
+ARA001585,46,58.24,2702.34,Two year,Bank transfer,DSL,0,4,1,1,1.0,2021-11-15,,0
+ARA001586,23,70.69,1602.9,Month-to-month,Electronic check,Fiber optic,1,6,0,1,,2020-04-29,Price,1
+ARA001587,60,118.08,7116.24,Two year,Credit card,Fiber optic,1,0,0,0,1.0,2020-02-15,,0
+ARA001588,6,21.0,127.77,Month-to-month,Electronic check,DSL,0,4,0,1,2.0,2023-07-10,,0
+ARA001589,63,67.59,4402.5,Month-to-month,Mailed check,None,2,3,0,0,3.0,2023-02-21,,0
+ARA001590,3,106.42,315.84,Month-to-month,Credit card,Fiber optic,3,4,0,0,1.0,2022-01-06,Support,1
+ARA001591,53,50.37,2610.58,Month-to-month,Electronic check,Fiber optic,1,0,0,1,3.0,2023-09-05,,0
+ARA001592,25,64.68,1623.27,Month-to-month,Credit card,Fiber optic,2,0,0,1,3.0,2022-05-02,,0
+ARA001593,28,78.29,2097.79,Month-to-month,Electronic check,Fiber optic,3,4,0,0,2.0,2021-04-03,Other,1
+ARA001594,2,74.61,142.38,Month-to-month,Mailed check,Fiber optic,1,1,0,1,3.0,2022-11-19,,0
+ARA001595,51,109.14,5539.55,Month-to-month,Electronic check,None,1,4,0,0,2.0,2021-11-11,,0
+ARA001596,12,81.21,947.05,One year,Bank transfer,Fiber optic,2,0,1,1,2.0,2024-10-21,,0
+ARA001597,48,103.19,,Two year,Bank transfer,Fiber optic,1,5,0,0,2.0,2023-07-22,,0
+ARA001598,53,61.0,3290.99,One year,Credit card,Fiber optic,2,2,1,0,2.0,2023-09-08,,0
+ARA001599,61,51.49,26605.04,Month-to-month,Credit card,Fiber optic,3,3,0,1,1.0,2023-05-23,,0
+ARA001600,51,64.36,3166.78,Month-to-month,Bank transfer,Fiber optic,3,2,0,0,1.0,2023-05-16,,0
+ARA001601,22,41.02,908.21,Two year,Bank transfer,Fiber optic,2,2,0,1,2.0,2023-10-23,,0
+ARA001602,54,82.09,4647.4,Month-to-month,Mailed check,Fiber optic,0,3,0,0,3.0,2022-02-16,,0
+ARA001603,60,60.35,3537.27,Month-to-month,Credit card,Fiber optic,1,4,0,1,3.0,2024-01-19,,0
+ARA001604,23,53.21,1252.08,Two year,Bank transfer,None,3,4,0,0,3.0,2020-03-03,,0
+ARA001605,9,82.47,717.15,Two year,Credit card,None,0,6,0,1,1.0,2023-04-14,,0
+ARA001606,65,41.41,2807.95,Month-to-month,Electronic check,None,2,1,0,1,2.0,2022-08-27,,0
+ARA001607,11,89.26,932.81,One year,Mailed check,Fiber optic,1,6,0,1,2.0,2020-01-15,Other,1
+ARA001608,43,58.04,2444.49,Month-to-month,Bank transfer,Fiber optic,0,4,0,0,1.0,2023-04-04,Price,1
+ARA001609,18,98.98,1866.52,One year,Electronic check,DSL,2,2,0,1,2.0,2020-01-05,,0
+ARA001610,10,60.18,612.07,Month-to-month,Electronic check,Fiber optic,2,6,0,1,2.0,2023-06-21,Moving,1
+ARA001611,56,85.8,4666.35,Month-to-month,Credit card,DSL,1,4,0,0,3.0,2022-08-01,,0
+ARA001612,11,74.49,843.26,One year,Mailed check,DSL,1,1,0,1,1.0,2022-12-30,,0
+ARA001613,49,88.6,4514.22,Month-to-month,Electronic check,None,1,1,0,1,3.0,2023-01-02,,0
+ARA001614,50,72.75,3632.87,One year,Electronic check,None,3,4,0,1,3.0,2021-06-24,,0
+ARA001615,5,28.42,137.21,Month-to-month,Mailed check,Fiber optic,2,5,0,0,2.0,2023-01-25,Moving,1
+ARA001616,13,95.22,1207.98,Two year,Bank transfer,DSL,3,0,0,0,1.0,2021-02-01,,0
+ARA001617,58,67.81,4107.26,Two year,Credit card,Fiber optic,2,4,0,1,1.0,2023-09-27,,0
+ARA001618,37,89.74,3207.85,Month-to-month,Credit card,Fiber optic,2,3,1,1,3.0,2020-06-11,Other,1
+ARA001619,9,87.26,770.57,One year,Bank transfer,None,2,6,0,0,,2020-09-12,,0
+ARA001620,72,50.67,3518.92,Month-to-month,Bank transfer,None,1,5,0,1,1.0,2023-06-19,,0
+ARA001621,20,47.13,905.42,Month-to-month,Electronic check,DSL,2,6,0,0,3.0,2020-04-13,Moving,1
+ARA001622,1,86.38,86.57,Month-to-month,Credit card,DSL,0,0,0,0,3.0,2024-10-13,Price,1
+ARA001623,67,62.42,4138.94,Two year,Electronic check,DSL,3,5,0,1,2.0,2020-02-25,,0
+ARA001624,2,93.41,178.34,Two year,Electronic check,DSL,0,2,0,1,1.0,2022-08-03,,0
+ARA001625,40,65.54,2528.58,Two year,Credit card,Fiber optic,0,3,0,1,2.0,2024-11-06,,0
+ARA001626,72,95.59,6564.27,Two year,Credit card,DSL,1,6,0,1,3.0,2023-04-26,,0
+ARA001627,42,80.58,3223.46,Two year,Electronic check,DSL,1,6,0,0,1.0,2023-02-12,,0
+ARA001628,43,77.2,3212.86,Month-to-month,Bank transfer,DSL,0,1,0,0,1.0,2023-05-31,,0
+ARA001629,28,60.65,1739.58,Two year,Mailed check,DSL,1,1,0,0,1.0,2023-06-25,,0
+ARA001630,10,75.81,721.31,One year,Electronic check,Fiber optic,0,5,0,1,2.0,2020-10-17,,0
+ARA001631,42,99.82,4110.47,Month-to-month,Electronic check,DSL,0,6,1,0,1.0,2021-07-09,Price,1
+ARA001632,65,68.64,4490.51,One year,Electronic check,None,3,4,0,1,3.0,2020-12-11,,0
+ARA001633,7,83.28,597.17,Month-to-month,Mailed check,DSL,3,0,0,0,1.0,2021-01-16,,0
+ARA001634,64,71.16,4635.26,Month-to-month,Mailed check,DSL,4,1,0,0,1.0,2021-01-09,,0
+ARA001635,30,73.12,2300.74,Month-to-month,Mailed check,DSL,1,5,1,0,3.0,2023-02-22,,0
+ARA001636,39,113.09,4311.55,Month-to-month,Electronic check,Fiber optic,0,5,0,1,3.0,2024-08-06,Moving,1
+ARA001637,12,100.04,1140.47,Month-to-month,Credit card,DSL,1,6,0,0,2.0,2022-10-03,Support,1
+ARA001638,45,71.99,3089.95,Two year,Bank transfer,Fiber optic,1,3,1,1,3.0,2020-01-29,,0
+ARA001639,14,75.36,1012.58,One year,Credit card,DSL,1,2,0,1,1.0,2023-05-31,,0
+ARA001640,20,52.45,1098.85,Month-to-month,Electronic check,None,2,0,0,0,2.0,2022-09-01,,0
+ARA001641,52,65.68,3439.28,Month-to-month,Bank transfer,DSL,2,5,1,1,1.0,2023-10-30,Support,1
+ARA001642,4,77.73,320.23,Month-to-month,Credit card,Fiber optic,2,6,1,0,2.0,2021-11-09,Price,1
+ARA001643,33,91.27,,Month-to-month,Electronic check,None,2,0,0,0,3.0,2022-02-10,,0
+ARA001644,43,88.73,3946.74,Two year,Electronic check,DSL,2,3,0,0,3.0,2023-04-01,,0
+ARA001645,10,42.27,418.79,Month-to-month,Electronic check,DSL,1,2,0,1,1.0,2023-06-27,Other,1
+ARA001646,22,94.42,,One year,Electronic check,None,0,5,0,1,2.0,2021-01-31,,0
+ARA001647,25,67.78,1683.27,One year,Mailed check,DSL,5,5,0,0,3.0,2022-11-21,Moving,1
+ARA001648,48,45.33,2091.85,One year,Electronic check,DSL,1,1,0,1,2.0,2024-09-26,,0
+ARA001649,71,103.41,7377.45,Two year,Electronic check,Fiber optic,2,6,0,1,1.0,2020-04-26,,0
+ARA001650,61,106.58,6771.67,Month-to-month,Bank transfer,DSL,1,0,0,1,2.0,2021-08-19,,0
+ARA001651,14,76.59,1102.77,Two year,Electronic check,None,3,5,1,1,1.0,2022-08-18,,0
+ARA001652,2,87.72,173.72,One year,Electronic check,Fiber optic,2,5,1,1,2.0,2024-07-24,Other,1
+ARA001653,4,89.19,369.42,One year,Bank transfer,Fiber optic,1,1,0,1,2.0,2024-10-08,,0
+ARA001654,43,104.89,4494.12,One year,Electronic check,DSL,0,4,0,0,2.0,2022-11-26,,0
+ARA001655,12,88.2,1077.94,Two year,Electronic check,Fiber optic,2,1,0,1,2.0,2022-09-11,,0
+ARA001656,17,36.81,615.33,Two year,Electronic check,Fiber optic,0,1,0,0,2.0,2022-01-16,,0
+ARA001657,62,120.25,7227.89,Month-to-month,Electronic check,DSL,2,0,0,1,1.0,2022-03-12,,0
+ARA001658,63,96.64,5974.75,Two year,Mailed check,None,2,5,0,1,1.0,2023-08-13,,0
+ARA001659,61,57.26,3623.9,One year,Electronic check,Fiber optic,1,5,0,0,2.0,2022-09-06,,0
+ARA001660,19,44.26,882.13,Month-to-month,Electronic check,Fiber optic,1,3,0,0,3.0,2022-09-22,Support,1
+ARA001661,45,82.62,3630.13,Two year,Credit card,DSL,0,5,0,1,,2024-02-28,,0
+ARA001662,44,63.04,2680.94,Month-to-month,Credit card,DSL,0,2,1,1,1.0,2020-09-06,,0
+ARA001663,14,78.25,1048.51,One year,Electronic check,Fiber optic,0,3,0,1,2.0,2024-09-19,,0
+ARA001664,40,88.59,3633.54,Month-to-month,Electronic check,Fiber optic,4,5,0,1,2.0,2023-06-22,,0
+ARA001665,38,55.84,,Month-to-month,Mailed check,Fiber optic,0,3,0,0,2.0,2022-11-22,,0
+ARA001666,29,42.1,1227.75,Two year,Credit card,DSL,1,4,1,0,2.0,2022-11-09,,0
+ARA001667,55,79.65,4181.52,Month-to-month,Credit card,None,2,1,0,1,3.0,2022-11-04,,0
+ARA001668,49,56.67,2660.5,Month-to-month,Electronic check,DSL,2,3,0,0,1.0,2022-10-15,,0
+ARA001669,39,73.65,2991.44,Month-to-month,Electronic check,DSL,0,5,0,1,2.0,2021-09-23,Other,1
+ARA001670,53,36.42,1945.07,Month-to-month,Mailed check,Fiber optic,2,5,0,0,2.0,2023-08-21,,0
+ARA001671,55,63.7,3405.12,Two year,Credit card,DSL,1,2,0,0,2.0,2021-03-30,,0
+ARA001672,41,87.87,3497.28,Two year,Credit card,DSL,1,3,1,1,1.0,2023-03-22,,0
+ARA001673,20,85.15,1658.88,Month-to-month,Electronic check,DSL,0,4,0,1,2.0,2022-08-05,,0
+ARA001674,55,50.29,2645.29,One year,Bank transfer,None,2,6,0,1,1.0,2021-10-21,,0
+ARA001675,52,40.79,2025.58,Month-to-month,Electronic check,DSL,0,5,0,0,2.0,2023-12-18,,0
+ARA001676,71,70.39,5107.63,One year,Bank transfer,Fiber optic,0,5,0,1,2.0,2021-07-27,,0
+ARA001677,11,84.03,902.49,Month-to-month,Credit card,None,2,5,0,0,1.0,2023-04-02,Price,1
+ARA001678,31,80.13,2455.33,Month-to-month,Mailed check,Fiber optic,1,2,0,1,3.0,2021-03-27,,0
+ARA001679,67,57.2,3846.72,Month-to-month,Electronic check,Fiber optic,1,2,1,1,3.0,2020-12-26,,0
+ARA001680,38,77.45,2890.14,One year,Bank transfer,Fiber optic,3,3,0,0,2.0,2022-11-01,,0
+ARA001681,68,107.56,7298.56,Month-to-month,Mailed check,Fiber optic,3,2,0,1,3.0,2024-10-22,,0
+ARA001682,1,75.13,,Month-to-month,Credit card,Fiber optic,1,6,1,1,3.0,2021-06-23,Support,1
+ARA001683,3,29.17,85.27,Two year,Electronic check,None,0,6,0,0,1.0,2020-07-25,,0
+ARA001684,58,75.08,4481.47,One year,Credit card,Fiber optic,0,6,0,1,2.0,2020-08-04,,0
+ARA001685,26,121.1,3074.28,Month-to-month,Electronic check,Fiber optic,1,4,1,0,2.0,2022-06-04,Support,1
+ARA001686,38,37.82,1392.17,Two year,Electronic check,DSL,1,1,0,1,2.0,2023-11-09,,0
+ARA001687,31,70.74,2099.23,Two year,Electronic check,None,0,1,0,0,3.0,2023-07-06,,0
+ARA001688,30,64.34,1965.75,Month-to-month,Electronic check,DSL,1,1,1,0,2.0,2021-01-11,,0
+ARA001689,68,72.4,4879.7,One year,Electronic check,None,2,4,0,1,1.0,2024-02-11,,0
+ARA001690,7,74.86,538.19,Month-to-month,Bank transfer,DSL,2,2,0,0,2.0,2020-10-23,Price,1
+ARA001691,56,98.5,5313.38,One year,Electronic check,Fiber optic,0,4,0,1,3.0,2022-10-03,,0
+ARA001692,65,72.12,4736.25,Month-to-month,Electronic check,None,1,6,0,0,2.0,2024-03-08,,0
+ARA001693,48,101.93,4654.36,One year,Electronic check,Fiber optic,2,2,0,0,1.0,2023-12-25,,0
+ARA001694,29,67.06,1892.98,Month-to-month,Electronic check,DSL,1,6,0,0,1.0,2023-06-17,Price,1
+ARA001695,12,61.25,743.06,Month-to-month,Credit card,None,0,3,0,0,2.0,2021-08-18,,0
+ARA001696,50,53.27,2545.25,Two year,Credit card,Fiber optic,1,5,1,0,1.0,2023-10-11,,0
+ARA001697,34,24.57,825.12,Month-to-month,Electronic check,DSL,0,0,0,0,2.0,2021-11-26,,0
+ARA001698,11,76.89,851.01,Two year,Bank transfer,Fiber optic,0,1,0,0,1.0,2021-09-22,,0
+ARA001699,26,121.35,3226.91,Two year,Bank transfer,Fiber optic,0,6,0,0,2.0,2022-08-16,,0
+ARA001700,70,81.46,5819.47,Two year,Credit card,Fiber optic,1,6,0,0,1.0,2023-01-16,,0
+ARA001701,20,87.17,1682.06,Month-to-month,Electronic check,DSL,1,3,0,0,1.0,2021-01-11,Support,1
+ARA001702,13,59.67,742.76,Two year,Electronic check,Fiber optic,1,0,0,0,2.0,2024-08-04,,0
+ARA001703,50,63.89,3155.0,Month-to-month,Mailed check,None,3,0,0,0,1.0,2024-04-09,,0
+ARA001704,15,94.62,1382.51,Month-to-month,Credit card,DSL,2,2,1,0,1.0,2021-05-23,Price,1
+ARA001705,67,120.22,7898.23,Two year,Bank transfer,Fiber optic,1,6,0,0,2.0,2021-03-11,,0
+ARA001706,62,107.2,6541.71,One year,Mailed check,Fiber optic,1,2,0,0,,2020-05-04,,0
+ARA001707,71,90.13,6333.43,Month-to-month,Electronic check,None,2,6,1,0,1.0,2022-01-01,Other,1
+ARA001708,66,70.88,4686.78,Month-to-month,Bank transfer,Fiber optic,3,3,0,1,2.0,2020-11-03,,0
+ARA001709,18,75.24,1287.86,Two year,Credit card,None,2,0,0,0,2.0,2024-08-01,,0
+ARA001710,16,51.16,802.03,One year,Mailed check,DSL,3,3,0,0,2.0,2024-06-03,,0
+ARA001711,25,33.8,825.09,Month-to-month,Bank transfer,Fiber optic,3,2,0,1,3.0,2024-01-31,,0
+ARA001712,34,41.83,1384.71,Two year,Mailed check,None,1,1,0,0,,2021-05-21,,0
+ARA001713,64,71.25,4691.61,Month-to-month,Mailed check,None,2,4,1,0,2.0,2023-05-27,Other,1
+ARA001714,53,62.7,3240.45,Month-to-month,Mailed check,Fiber optic,2,1,0,1,3.0,2022-06-03,,0
+ARA001715,47,33.26,1508.66,One year,Bank transfer,Fiber optic,3,6,1,1,2.0,2021-05-06,,0
+ARA001716,64,69.07,4576.0,Two year,Credit card,Fiber optic,0,5,0,1,3.0,2022-08-20,,0
+ARA001717,47,62.04,2881.75,Month-to-month,Mailed check,DSL,1,5,0,1,2.0,2020-10-24,Support,1
+ARA001718,28,40.68,1103.05,Month-to-month,Electronic check,None,0,0,0,1,2.0,2024-09-24,,0
+ARA001719,30,60.75,1868.28,Month-to-month,Mailed check,None,0,6,0,1,3.0,2020-10-21,,0
+ARA001720,38,61.98,,Two year,Electronic check,Fiber optic,2,3,0,0,1.0,2021-06-26,,0
+ARA001721,7,54.58,399.07,Month-to-month,Electronic check,DSL,3,5,0,1,3.0,2021-02-02,Other,1
+ARA001722,54,93.17,5221.26,Month-to-month,Electronic check,DSL,1,1,0,1,2.0,2022-07-27,,0
+ARA001723,47,22.43,1074.69,Two year,Mailed check,DSL,1,5,0,0,2.0,2023-04-24,,0
+ARA001724,53,20.36,1042.5,Month-to-month,Electronic check,Fiber optic,1,2,0,0,,2024-09-20,Support,1
+ARA001725,39,70.08,2728.52,One year,Electronic check,Fiber optic,1,4,0,1,1.0,2021-11-30,,0
+ARA001726,57,72.4,3969.48,Month-to-month,Bank transfer,DSL,2,1,0,1,1.0,2020-12-28,,0
+ARA001727,69,80.11,5554.9,Two year,Electronic check,Fiber optic,2,6,0,1,3.0,2020-02-08,,0
+ARA001728,42,56.53,2473.22,Month-to-month,Bank transfer,None,1,4,0,0,2.0,2022-12-12,,0
+ARA001729,32,47.05,1430.9,Month-to-month,Credit card,DSL,0,3,0,1,3.0,2024-10-28,,0
+ARA001730,8,69.82,579.56,Month-to-month,Bank transfer,Fiber optic,2,3,0,0,1.0,2020-04-24,Support,1
+ARA001731,57,58.96,3373.93,One year,Electronic check,Fiber optic,2,0,0,1,1.0,2024-11-28,,0
+ARA001732,66,108.78,6929.1,One year,Electronic check,DSL,2,2,0,0,1.0,2021-04-18,,0
+ARA001733,51,61.89,3268.72,Month-to-month,Bank transfer,Fiber optic,4,5,0,0,1.0,2024-06-23,Support,1
+ARA001734,63,68.67,4342.17,Month-to-month,Mailed check,Fiber optic,1,5,1,0,2.0,2020-05-04,Moving,1
+ARA001735,63,131.89,8266.0,Two year,Electronic check,DSL,0,6,0,0,3.0,2024-05-24,,0
+ARA001736,58,65.13,3777.43,Month-to-month,Mailed check,DSL,3,0,0,0,3.0,2021-08-17,,0
+ARA001737,37,83.9,2994.83,Month-to-month,Mailed check,None,5,1,0,1,2.0,2021-05-09,,0
+ARA001738,8,86.16,662.59,One year,Electronic check,DSL,1,5,0,0,1.0,2021-01-06,Price,1
+ARA001739,1,88.29,89.72,Month-to-month,Bank transfer,Fiber optic,0,2,0,1,2.0,2020-08-28,Support,1
+ARA001740,15,77.24,1202.67,Month-to-month,Electronic check,Fiber optic,1,1,0,1,2.0,2023-12-08,Support,1
+ARA001741,32,74.85,2441.78,Month-to-month,Electronic check,None,1,1,0,0,2.0,2020-05-04,Other,1
+ARA001742,54,72.51,4048.98,Month-to-month,Credit card,Fiber optic,5,6,0,1,2.0,2022-04-14,,0
+ARA001743,33,55.6,1898.06,Month-to-month,Electronic check,None,0,6,0,1,1.0,2024-09-03,,0
+ARA001744,2,78.14,148.97,One year,Bank transfer,Fiber optic,1,0,0,1,1.0,2021-12-30,,0
+ARA001745,16,120.72,1983.86,One year,Mailed check,Fiber optic,0,5,0,1,3.0,2024-01-28,,0
+ARA001746,71,100.27,7312.88,Month-to-month,Electronic check,Fiber optic,1,3,1,1,,2023-05-31,Moving,1
+ARA001747,72,77.6,5503.38,Two year,Credit card,Fiber optic,1,5,1,1,3.0,2023-12-02,,0
+ARA001748,28,91.4,2536.13,Month-to-month,Electronic check,Fiber optic,1,4,0,0,1.0,2024-08-31,Support,1
+ARA001749,58,48.27,2868.39,One year,Electronic check,DSL,1,4,0,0,,2020-06-25,,0
+ARA001750,52,63.49,3462.12,Month-to-month,Credit card,Fiber optic,2,4,0,1,1.0,2021-06-26,,0
+ARA001751,68,93.7,6682.42,One year,Bank transfer,Fiber optic,0,5,0,0,,2021-08-01,,0
+ARA001752,64,107.18,6841.58,Month-to-month,Bank transfer,DSL,0,5,0,1,1.0,2020-04-30,,0
+ARA001753,46,50.73,2401.15,Month-to-month,Electronic check,DSL,5,3,0,0,,2020-07-10,,0
+ARA001754,29,57.91,1673.69,Month-to-month,Electronic check,Fiber optic,0,0,0,0,1.0,2020-07-16,Other,1
+ARA001755,46,124.53,5938.02,Month-to-month,Bank transfer,Fiber optic,1,0,0,1,1.0,2024-09-05,,0
+ARA001756,23,72.41,1690.37,Month-to-month,Electronic check,None,1,2,0,0,1.0,2024-03-22,,0
+ARA001757,26,115.58,3136.29,One year,Electronic check,Fiber optic,1,3,0,0,2.0,2022-11-25,Support,1
+ARA001758,44,75.17,3471.94,Two year,Bank transfer,None,1,6,0,1,3.0,2024-03-02,,0
+ARA001759,42,76.15,3143.99,Month-to-month,Electronic check,Fiber optic,2,0,1,1,3.0,2021-09-10,,0
+ARA001760,42,62.36,2744.66,Two year,Electronic check,DSL,0,6,0,1,2.0,2022-05-05,,0
+ARA001761,28,93.56,2670.11,One year,Electronic check,None,0,0,0,0,2.0,2024-05-09,,0
+ARA001762,30,103.94,3036.53,Two year,Mailed check,DSL,0,3,0,1,3.0,2020-09-22,,0
+ARA001763,1,44.12,41.93,One year,Bank transfer,Fiber optic,0,2,0,1,1.0,2020-09-20,,0
+ARA001764,44,61.19,2741.86,One year,Credit card,Fiber optic,0,3,0,1,3.0,2022-08-05,,0
+ARA001765,42,92.88,3792.66,Month-to-month,Electronic check,DSL,5,0,0,0,3.0,2021-03-30,,0
+ARA001766,68,66.76,4417.73,One year,Electronic check,Fiber optic,4,5,0,0,2.0,2023-04-18,,0
+ARA001767,37,57.67,2144.92,Two year,Mailed check,Fiber optic,0,0,0,1,1.0,2023-02-18,,0
+ARA001768,34,95.24,3086.27,Month-to-month,Mailed check,DSL,0,5,1,1,1.0,2021-08-21,,0
+ARA001769,5,97.59,483.87,Month-to-month,Mailed check,DSL,1,3,1,0,2.0,2020-07-27,Other,1
+ARA001770,15,58.76,907.79,Month-to-month,Credit card,DSL,0,6,0,1,3.0,2020-05-28,Price,1
+ARA001771,25,75.31,1793.74,Two year,Mailed check,DSL,0,6,0,1,2.0,2022-03-08,,0
+ARA001772,28,39.79,1127.93,Month-to-month,Mailed check,Fiber optic,2,5,0,0,2.0,2021-08-02,Price,1
+ARA001773,27,47.61,1241.56,One year,Credit card,Fiber optic,1,3,1,0,2.0,2020-03-02,,0
+ARA001774,29,73.1,2196.82,Two year,Electronic check,Fiber optic,1,2,0,0,3.0,2023-05-28,,0
+ARA001775,56,70.79,3920.91,Two year,Credit card,Fiber optic,1,4,0,1,1.0,2024-09-19,,0
+ARA001776,10,45.83,472.6,Month-to-month,Mailed check,DSL,1,4,1,1,1.0,2024-10-27,Moving,1
+ARA001777,24,52.1,1278.39,One year,Mailed check,DSL,3,5,0,1,2.0,2020-07-31,,0
+ARA001778,12,43.37,540.1,Two year,Credit card,Fiber optic,3,3,0,1,1.0,2020-12-08,,0
+ARA001779,23,81.38,1874.9,Month-to-month,Mailed check,None,1,3,0,1,1.0,2022-02-16,,0
+ARA001780,50,20.81,1039.06,One year,Mailed check,Fiber optic,0,0,0,0,2.0,2024-07-04,,0
+ARA001781,4,44.71,170.57,Month-to-month,Electronic check,DSL,2,1,0,1,1.0,2022-10-31,,0
+ARA001782,25,23.43,587.73,One year,Bank transfer,Fiber optic,5,5,0,1,3.0,2022-04-01,,0
+ARA001783,2,80.48,161.31,Month-to-month,Bank transfer,None,0,6,0,0,3.0,2024-07-24,Support,1
+ARA001784,69,24.93,1738.47,Month-to-month,Electronic check,Fiber optic,0,4,1,1,3.0,2023-04-08,,0
+ARA001785,53,70.79,3613.43,Month-to-month,Bank transfer,DSL,1,2,0,0,3.0,2024-11-07,,0
+ARA001786,18,110.99,2005.8,Month-to-month,Bank transfer,DSL,2,0,0,1,1.0,2024-04-03,,0
+ARA001787,15,111.84,1669.89,Month-to-month,Mailed check,Fiber optic,1,0,0,1,2.0,2024-12-01,Other,1
+ARA001788,8,24.85,200.71,One year,Electronic check,None,2,4,0,1,2.0,2022-09-30,,0
+ARA001789,35,77.46,2754.63,Month-to-month,Mailed check,Fiber optic,1,4,0,1,1.0,2021-11-05,,0
+ARA001790,55,45.28,2455.89,Month-to-month,Electronic check,DSL,1,1,0,0,3.0,2020-04-20,,0
+ARA001791,43,40.17,1728.01,One year,Electronic check,Fiber optic,0,1,0,0,1.0,2023-08-06,,0
+ARA001792,64,67.16,4253.15,One year,Mailed check,None,1,0,1,1,2.0,2021-04-23,,0
+ARA001793,25,100.71,2584.59,Month-to-month,Electronic check,Fiber optic,1,4,0,0,2.0,2020-01-20,Price,1
+ARA001794,21,84.99,1837.7,Two year,Electronic check,None,1,4,0,0,3.0,2023-12-16,,0
+ARA001795,35,52.12,,Month-to-month,Bank transfer,Fiber optic,2,2,0,1,2.0,2022-02-02,,0
+ARA001796,15,87.63,1282.84,Two year,Electronic check,DSL,1,5,0,0,2.0,2022-09-22,,0
+ARA001797,71,15.0,1083.99,Month-to-month,Credit card,Fiber optic,3,5,1,0,1.0,2023-11-12,Support,1
+ARA001798,14,51.18,736.15,One year,Credit card,Fiber optic,2,3,0,0,2.0,2021-08-15,,0
+ARA001799,35,49.4,1644.43,Two year,Bank transfer,None,0,1,0,0,2.0,2024-01-10,,0
+ARA001800,38,71.96,2714.64,Two year,Credit card,Fiber optic,3,0,0,1,2.0,2022-11-15,,0
+ARA001801,5,64.93,318.41,One year,Credit card,Fiber optic,3,5,0,0,3.0,2022-10-18,Price,1
+ARA001802,34,66.46,2319.86,One year,Electronic check,Fiber optic,1,4,0,0,1.0,2021-04-28,,0
+ARA001803,33,65.63,2088.59,Month-to-month,Bank transfer,Fiber optic,0,2,0,1,1.0,2023-11-20,,0
+ARA001804,19,70.56,1377.94,One year,Electronic check,Fiber optic,1,0,0,0,3.0,2021-03-09,,0
+ARA001805,10,83.5,848.48,One year,Bank transfer,Fiber optic,2,5,0,1,1.0,2023-01-19,Moving,1
+ARA001806,4,73.73,305.03,Two year,Mailed check,Fiber optic,2,6,0,0,2.0,2024-01-31,,0
+ARA001807,1,62.89,65.97,Month-to-month,Electronic check,Fiber optic,1,3,0,0,2.0,2020-07-28,Moving,1
+ARA001808,35,80.04,2794.83,Month-to-month,Electronic check,Fiber optic,2,1,0,1,3.0,2021-12-21,,0
+ARA001809,7,90.65,647.2,One year,Credit card,DSL,1,4,0,1,1.0,2023-05-04,,0
+ARA001810,70,56.1,4009.45,Month-to-month,Electronic check,Fiber optic,1,6,0,1,1.0,2021-05-08,,0
+ARA001811,18,68.51,1275.67,Month-to-month,Electronic check,Fiber optic,3,4,0,0,3.0,2020-02-20,Other,1
+ARA001812,47,99.05,4663.79,Month-to-month,Electronic check,Fiber optic,2,0,0,0,2.0,2022-01-06,Support,1
+ARA001813,49,42.43,1997.5,One year,Mailed check,Fiber optic,1,1,0,0,2.0,2022-06-13,,0
+ARA001814,36,115.12,4342.98,Month-to-month,Credit card,Fiber optic,0,0,0,1,2.0,2024-07-15,,0
+ARA001815,64,36.52,2233.7,Month-to-month,Bank transfer,None,1,2,0,0,2.0,2023-12-24,,0
+ARA001816,8,61.37,513.66,Month-to-month,Mailed check,Fiber optic,1,3,0,1,3.0,2020-11-21,Moving,1
+ARA001817,17,46.25,5659.5,Two year,Electronic check,DSL,1,3,0,1,2.0,2021-05-13,,0
+ARA001818,19,124.7,2367.52,One year,Electronic check,Fiber optic,0,5,0,0,3.0,2020-11-29,Other,1
+ARA001819,10,57.42,600.08,Month-to-month,Mailed check,Fiber optic,2,0,0,0,3.0,2024-06-27,,0
+ARA001820,22,57.48,1286.9,Month-to-month,Credit card,Fiber optic,3,6,0,0,2.0,2021-09-28,Other,1
+ARA001821,23,60.73,1408.74,One year,Bank transfer,Fiber optic,0,1,0,1,2.0,2024-05-23,,0
+ARA001822,56,72.39,3983.26,Month-to-month,Mailed check,Fiber optic,1,3,0,1,2.0,2020-04-18,,0
+ARA001823,22,61.79,1331.16,One year,Bank transfer,DSL,2,1,0,1,3.0,2022-10-02,,0
+ARA001824,64,66.68,4068.13,Month-to-month,Mailed check,Fiber optic,0,2,1,0,2.0,2020-05-14,,0
+ARA001825,56,15.0,847.25,Two year,Bank transfer,DSL,2,5,0,0,1.0,2022-09-25,,0
+ARA001826,65,71.43,4610.5,Month-to-month,Mailed check,Fiber optic,3,0,1,0,3.0,2020-01-20,,0
+ARA001827,8,70.45,548.06,One year,Bank transfer,Fiber optic,1,3,0,0,2.0,2020-10-08,,0
+ARA001828,71,95.96,6734.27,Month-to-month,Mailed check,Fiber optic,1,4,0,1,3.0,2020-09-20,,0
+ARA001829,45,102.73,4826.69,Two year,Credit card,Fiber optic,2,3,0,1,2.0,2023-06-30,,0
+ARA001830,71,65.31,4798.56,Two year,Mailed check,None,1,2,0,1,2.0,2023-02-26,,0
+ARA001831,26,90.41,2334.3,One year,Electronic check,Fiber optic,0,2,0,1,2.0,2022-10-02,,0
+ARA001832,69,42.46,3070.35,Month-to-month,Electronic check,Fiber optic,1,6,0,0,3.0,2020-12-19,Moving,1
+ARA001833,43,89.18,3820.21,Month-to-month,Mailed check,None,1,1,1,1,1.0,2021-04-23,,0
+ARA001834,6,55.69,329.1,Two year,Mailed check,Fiber optic,2,3,0,1,2.0,2021-11-11,,0
+ARA001835,30,40.38,1197.82,One year,Bank transfer,Fiber optic,2,2,1,0,3.0,2024-10-27,,0
+ARA001836,10,65.36,678.08,Month-to-month,Bank transfer,DSL,2,5,1,0,3.0,2023-06-24,Moving,1
+ARA001837,68,105.01,,Month-to-month,Electronic check,DSL,2,5,0,1,1.0,2020-02-26,,0
+ARA001838,22,74.53,1594.09,Month-to-month,Bank transfer,DSL,2,5,0,1,1.0,2020-02-27,Moving,1
+ARA001839,17,107.41,1910.06,Two year,Bank transfer,DSL,1,0,0,0,2.0,2021-09-17,,0
+ARA001840,40,51.28,2099.25,One year,Mailed check,Fiber optic,1,0,1,1,1.0,2021-01-11,,0
+ARA001841,31,96.2,3060.86,One year,Mailed check,DSL,3,2,0,1,1.0,2022-01-02,,0
+ARA001842,7,53.7,3460.27,One year,Electronic check,Fiber optic,0,3,0,1,2.0,2024-11-27,Moving,1
+ARA001843,59,75.63,4543.79,Month-to-month,Mailed check,DSL,3,0,0,0,2.0,2020-12-18,,0
+ARA001844,61,75.42,4412.57,Month-to-month,Bank transfer,DSL,2,6,0,0,2.0,2022-12-10,Other,1
+ARA001845,54,86.54,4791.71,Month-to-month,Credit card,None,0,6,1,1,2.0,2022-05-18,,0
+ARA001846,45,76.27,3345.98,One year,Bank transfer,Fiber optic,1,2,0,0,3.0,2023-04-02,,0
+ARA001847,29,51.52,1439.16,Month-to-month,Electronic check,None,1,5,0,0,2.0,2022-09-11,Price,1
+ARA001848,40,92.01,3858.16,Month-to-month,Bank transfer,Fiber optic,3,3,0,1,3.0,2022-07-17,Other,1
+ARA001849,38,113.29,4101.76,Month-to-month,Bank transfer,DSL,1,4,0,0,1.0,2021-05-11,Price,1
+ARA001850,12,55.4,633.66,Month-to-month,Electronic check,Fiber optic,1,6,0,0,3.0,2024-10-04,Price,1
+ARA001851,6,24.12,141.97,One year,Credit card,Fiber optic,2,0,0,1,3.0,2021-04-26,,0
+ARA001852,19,82.48,1621.06,Month-to-month,Electronic check,DSL,4,1,0,0,1.0,2020-09-16,,0
+ARA001853,33,61.72,2134.11,Month-to-month,Electronic check,None,0,2,0,1,2.0,2020-06-21,,0
+ARA001854,12,66.72,770.1,One year,Electronic check,Fiber optic,2,6,0,0,2.0,2020-05-01,Price,1
+ARA001855,8,83.9,664.18,Month-to-month,Electronic check,Fiber optic,2,4,0,0,2.0,2021-09-27,Moving,1
+ARA001856,62,58.59,3717.69,Month-to-month,Credit card,Fiber optic,2,2,0,0,3.0,2024-01-09,,0
+ARA001857,27,63.28,1733.42,Month-to-month,Mailed check,Fiber optic,0,0,1,0,1.0,2020-10-05,Support,1
+ARA001858,43,67.5,2825.11,Two year,Electronic check,DSL,4,4,1,0,2.0,2020-01-08,,0
+ARA001859,38,106.74,3986.84,Month-to-month,Mailed check,None,3,1,0,1,3.0,2022-08-11,,0
+ARA001860,53,70.75,3785.14,One year,Mailed check,Fiber optic,1,2,0,1,1.0,2022-10-07,,0
+ARA001861,54,39.11,2013.82,Two year,Electronic check,DSL,3,6,0,0,1.0,2022-10-11,,0
+ARA001862,22,40.1,904.98,One year,Electronic check,DSL,3,3,1,0,1.0,2020-01-03,,0
+ARA001863,62,73.48,4453.44,Month-to-month,Bank transfer,Fiber optic,2,0,1,1,3.0,2020-12-31,,0
+ARA001864,27,41.76,1164.54,One year,Electronic check,None,2,0,0,0,1.0,2021-09-18,,0
+ARA001865,61,30.94,1922.0,Month-to-month,Bank transfer,None,2,2,0,0,,2023-08-24,,0
+ARA001866,30,85.89,2614.17,Month-to-month,Electronic check,Fiber optic,1,0,0,0,,2023-03-17,Support,1
+ARA001867,8,87.11,715.51,Month-to-month,Bank transfer,None,1,3,0,0,3.0,2024-01-06,Support,1
+ARA001868,55,60.8,3201.92,Month-to-month,Credit card,Fiber optic,0,2,1,1,2.0,2022-09-12,,0
+ARA001869,3,77.34,226.45,Month-to-month,Electronic check,DSL,1,6,1,0,3.0,2021-12-27,Support,1
+ARA001870,56,74.7,4192.29,Month-to-month,Electronic check,Fiber optic,2,2,1,1,1.0,2022-10-04,,0
+ARA001871,4,85.06,349.67,Month-to-month,Credit card,DSL,3,1,0,0,2.0,2021-11-23,,0
+ARA001872,15,85.12,1321.37,Month-to-month,Mailed check,DSL,1,4,0,0,2.0,2020-10-10,Other,1
+ARA001873,44,15.0,652.22,One year,Bank transfer,Fiber optic,0,4,1,1,1.0,2022-11-02,,0
+ARA001874,68,63.99,4479.1,Two year,Electronic check,DSL,1,0,0,0,3.0,2021-06-14,,0
+ARA001875,30,82.95,2418.89,Month-to-month,Electronic check,None,3,0,0,1,2.0,2021-04-20,,0
+ARA001876,9,59.74,515.21,One year,Mailed check,None,1,1,0,1,1.0,2023-07-02,,0
+ARA001877,17,70.91,1174.92,Month-to-month,Credit card,Fiber optic,2,5,0,1,1.0,2020-04-28,Moving,1
+ARA001878,65,88.77,6002.67,Month-to-month,Electronic check,Fiber optic,2,1,0,0,1.0,2020-02-11,,0
+ARA001879,53,72.02,3833.87,Month-to-month,Bank transfer,Fiber optic,2,6,1,0,3.0,2021-10-03,Support,1
+ARA001880,8,107.7,859.99,Month-to-month,Bank transfer,DSL,1,3,0,0,1.0,2022-12-07,Support,1
+ARA001881,28,98.17,2815.65,Month-to-month,Electronic check,DSL,0,6,0,1,3.0,2024-02-20,Other,1
+ARA001882,20,67.04,1275.11,Month-to-month,Electronic check,DSL,1,1,0,1,1.0,2022-07-19,,0
+ARA001883,13,65.05,813.37,Month-to-month,Electronic check,DSL,0,2,0,0,3.0,2021-04-10,Support,1
+ARA001884,61,15.0,878.36,Month-to-month,Mailed check,DSL,0,0,0,0,3.0,2021-09-11,,0
+ARA001885,45,61.84,2677.52,Month-to-month,Bank transfer,DSL,2,5,0,0,1.0,2021-11-12,Support,1
+ARA001886,13,36.17,,Month-to-month,Mailed check,DSL,1,4,0,0,1.0,2021-08-25,,0
+ARA001887,47,75.53,3472.05,Month-to-month,Electronic check,None,2,0,0,0,3.0,2023-04-18,,0
+ARA001888,30,73.82,2277.88,Month-to-month,Bank transfer,DSL,2,5,0,1,1.0,2023-12-09,Moving,1
+ARA001889,5,87.4,451.82,Month-to-month,Bank transfer,DSL,0,6,0,1,1.0,2023-06-29,Moving,1
+ARA001890,33,104.92,3609.49,Month-to-month,Mailed check,Fiber optic,1,4,0,0,3.0,2021-11-18,,0
+ARA001891,14,69.34,941.25,Month-to-month,Bank transfer,Fiber optic,0,5,0,0,3.0,2021-06-01,Moving,1
+ARA001892,18,127.01,2286.83,Month-to-month,Electronic check,Fiber optic,3,1,0,0,3.0,2020-05-23,Support,1
+ARA001893,64,75.81,4632.88,Two year,Bank transfer,DSL,3,3,0,0,3.0,2023-12-07,,0
+ARA001894,52,37.24,1886.11,Month-to-month,Mailed check,Fiber optic,2,5,0,1,2.0,2024-09-27,,0
+ARA001895,10,55.95,565.94,Month-to-month,Mailed check,Fiber optic,5,4,0,0,3.0,2020-04-08,,0
+ARA001896,62,60.68,3732.96,Month-to-month,Electronic check,Fiber optic,0,4,0,1,1.0,2020-08-22,Other,1
+ARA001897,42,84.8,24135.47,Two year,Bank transfer,Fiber optic,3,5,0,1,3.0,2021-01-21,,0
+ARA001898,63,46.32,3017.15,One year,Bank transfer,Fiber optic,1,4,0,0,2.0,2023-12-06,,0
+ARA001899,54,62.55,3228.92,One year,Electronic check,Fiber optic,0,0,0,1,2.0,2021-01-24,,0
+ARA001900,25,65.97,1721.59,Two year,Credit card,DSL,0,1,0,1,3.0,2020-01-26,,0
+ARA001901,39,58.8,2188.26,Month-to-month,Credit card,Fiber optic,0,5,0,1,,2021-08-27,Other,1
+ARA001902,39,90.29,3690.92,Two year,Electronic check,DSL,2,1,0,0,2.0,2021-10-17,,0
+ARA001903,52,86.03,4535.13,Month-to-month,Bank transfer,DSL,1,4,1,1,2.0,2021-12-12,,0
+ARA001904,18,99.16,1703.36,One year,Mailed check,Fiber optic,1,3,0,0,1.0,2022-07-16,Moving,1
+ARA001905,24,61.72,1465.52,Month-to-month,Credit card,DSL,0,4,0,0,1.0,2021-03-11,Price,1
+ARA001906,18,100.06,1757.53,Month-to-month,Electronic check,DSL,1,1,0,1,3.0,2020-02-23,,0
+ARA001907,22,35.9,813.38,Two year,Electronic check,Fiber optic,0,2,0,0,2.0,2020-07-12,,0
+ARA001908,12,35.29,411.85,Month-to-month,Mailed check,Fiber optic,0,4,1,0,2.0,2023-08-14,Moving,1
+ARA001909,3,39.65,122.83,Two year,Electronic check,None,1,1,1,0,,2023-04-02,,0
+ARA001910,68,70.23,4686.02,Month-to-month,Bank transfer,None,1,2,1,0,3.0,2021-04-14,,0
+ARA001911,6,100.06,629.73,One year,Mailed check,None,0,6,0,0,3.0,2024-08-20,,0
+ARA001912,64,54.95,3436.06,Two year,Electronic check,Fiber optic,2,1,1,0,1.0,2022-09-01,,0
+ARA001913,1,58.08,482.21,Month-to-month,Mailed check,DSL,1,4,0,1,2.0,2023-12-05,Moving,1
+ARA001914,56,64.6,3726.2,Two year,Credit card,Fiber optic,1,1,1,1,2.0,2023-11-27,,0
+ARA001915,24,84.32,1966.3,One year,Bank transfer,Fiber optic,2,4,0,0,1.0,2021-06-24,Moving,1
+ARA001916,38,58.06,2112.68,One year,Mailed check,Fiber optic,0,0,1,1,2.0,2022-11-30,,0
+ARA001917,21,56.66,1195.96,Month-to-month,Electronic check,DSL,3,4,0,1,1.0,2022-12-03,,0
+ARA001918,36,36.37,1332.51,Month-to-month,Electronic check,DSL,0,3,0,1,1.0,2022-03-31,,0
+ARA001919,33,55.71,1896.76,One year,Credit card,DSL,1,4,1,1,3.0,2023-02-17,,0
+ARA001920,39,99.44,3790.03,Month-to-month,Bank transfer,DSL,1,0,0,1,3.0,2021-08-28,,0
+ARA001921,29,72.27,2173.85,Month-to-month,Bank transfer,DSL,1,3,1,0,2.0,2020-06-25,,0
+ARA001922,39,51.5,2092.01,Month-to-month,Credit card,None,4,3,0,1,1.0,2020-03-22,,0
+ARA001923,60,100.9,6223.02,Two year,Electronic check,DSL,1,1,0,1,3.0,2022-03-15,,0
+ARA001924,32,55.37,1684.59,Month-to-month,Bank transfer,Fiber optic,3,2,0,1,2.0,2024-07-01,,0
+ARA001925,27,105.5,2730.92,One year,Electronic check,None,4,4,0,0,3.0,2021-01-20,,0
+ARA001926,10,105.09,1103.21,Two year,Electronic check,Fiber optic,3,3,0,1,1.0,2022-12-01,,0
+ARA001927,26,71.4,1899.83,Month-to-month,Mailed check,Fiber optic,3,4,0,1,1.0,2020-10-22,Price,1
+ARA001928,10,32.54,329.53,Month-to-month,Mailed check,Fiber optic,2,6,0,0,2.0,2023-02-10,Moving,1
+ARA001929,14,127.24,1852.86,One year,Credit card,DSL,2,2,0,1,3.0,2020-11-27,,0
+ARA001930,69,79.68,5244.82,Month-to-month,Electronic check,Fiber optic,1,6,0,1,1.0,2022-03-03,,0
+ARA001931,7,61.9,444.45,One year,Credit card,None,3,6,1,1,1.0,2023-12-25,,0
+ARA001932,35,93.9,,One year,Bank transfer,Fiber optic,0,4,1,0,2.0,2021-11-01,,0
+ARA001933,61,87.56,5527.15,One year,Bank transfer,None,1,1,0,1,3.0,2024-08-08,,0
+ARA001934,69,102.77,7288.2,Month-to-month,Credit card,None,1,2,0,1,3.0,2020-03-24,,0
+ARA001935,11,53.44,586.95,One year,Mailed check,Fiber optic,1,0,0,0,3.0,2020-05-31,,0
+ARA001936,12,77.96,895.38,One year,Mailed check,Fiber optic,2,4,0,1,2.0,2020-10-31,,0
+ARA001937,27,40.35,1134.05,Month-to-month,Electronic check,Fiber optic,1,1,1,0,3.0,2021-03-14,Support,1
+ARA001938,40,86.66,3557.74,One year,Electronic check,Fiber optic,3,6,0,1,2.0,2022-02-04,Other,1
+ARA001939,70,69.43,4790.31,Two year,Credit card,Fiber optic,2,4,0,1,1.0,2024-07-02,,0
+ARA001940,15,77.03,10682.39,One year,Mailed check,Fiber optic,1,3,0,1,2.0,2021-03-11,,0
+ARA001941,12,66.34,781.04,Month-to-month,Electronic check,None,3,1,0,1,2.0,2021-10-04,,0
+ARA001942,19,63.73,1195.2,Month-to-month,Electronic check,DSL,0,0,0,0,2.0,2020-03-20,,0
+ARA001943,63,48.29,3186.68,Month-to-month,Mailed check,Fiber optic,3,4,0,1,1.0,2023-07-10,,0
+ARA001944,3,89.76,273.81,Month-to-month,Bank transfer,DSL,0,5,0,0,3.0,2022-09-09,Other,1
+ARA001945,28,107.24,3116.58,Month-to-month,Electronic check,Fiber optic,3,1,0,0,3.0,2020-03-22,Price,1
+ARA001946,9,56.08,524.29,Two year,Bank transfer,Fiber optic,1,0,0,0,2.0,2022-04-15,,0
+ARA001947,12,83.84,1009.75,Month-to-month,Bank transfer,Fiber optic,1,2,0,1,3.0,2021-01-28,Support,1
+ARA001948,67,80.8,5287.45,Two year,Bank transfer,Fiber optic,1,5,0,1,2.0,2022-01-28,,0
+ARA001949,1,70.2,72.64,Month-to-month,Electronic check,Fiber optic,1,4,0,0,1.0,2021-05-26,Moving,1
+ARA001950,24,31.84,764.3,Month-to-month,Bank transfer,DSL,1,0,0,0,1.0,2023-11-12,,0
+ARA001951,66,37.46,2488.27,Month-to-month,Electronic check,DSL,2,0,0,0,2.0,2020-04-13,,0
+ARA001952,44,50.48,2230.31,Month-to-month,Mailed check,DSL,0,0,0,0,1.0,2022-12-15,,0
+ARA001953,6,16.52,94.26,One year,Bank transfer,None,1,5,0,0,2.0,2023-11-28,,0
+ARA001954,34,105.2,3414.37,Two year,Bank transfer,DSL,1,5,0,1,3.0,2020-01-03,,0
+ARA001955,70,79.19,33363.85,Two year,Electronic check,None,3,2,0,1,2.0,2024-06-15,,0
+ARA001956,29,69.25,2067.38,Month-to-month,Credit card,DSL,3,4,0,1,3.0,2023-10-03,,0
+ARA001957,39,15.24,591.81,One year,Electronic check,Fiber optic,3,0,0,0,3.0,2021-05-17,,0
+ARA001958,39,24.4,922.14,Month-to-month,Bank transfer,Fiber optic,1,3,0,0,2.0,2022-05-18,,0
+ARA001959,48,69.94,3325.78,Two year,Credit card,Fiber optic,2,1,1,0,1.0,2023-05-10,,0
+ARA001960,14,119.26,1714.44,Month-to-month,Mailed check,Fiber optic,1,5,0,1,1.0,2022-07-19,Moving,1
+ARA001961,61,52.53,3078.92,Month-to-month,Credit card,Fiber optic,1,3,0,1,2.0,2023-09-23,,0
+ARA001962,72,91.59,6634.18,Month-to-month,Bank transfer,None,3,5,1,1,2.0,2024-05-20,,0
+ARA001963,11,58.0,650.9,Month-to-month,Bank transfer,Fiber optic,2,3,0,0,2.0,2021-10-06,,0
+ARA001964,59,71.38,4175.97,Month-to-month,Bank transfer,DSL,1,3,0,1,2.0,2020-07-15,,0
+ARA001965,59,100.37,5981.8,Two year,Bank transfer,DSL,3,6,0,1,2.0,2022-02-15,,0
+ARA001966,54,61.35,3439.94,One year,Electronic check,Fiber optic,0,6,0,0,,2022-12-14,,0
+ARA001967,27,52.75,1383.35,Two year,Bank transfer,Fiber optic,1,3,0,1,1.0,2023-10-27,,0
+ARA001968,34,105.45,3454.47,Month-to-month,Electronic check,Fiber optic,1,2,1,1,2.0,2021-05-22,Other,1
+ARA001969,61,71.14,4148.97,One year,Credit card,Fiber optic,2,4,0,0,3.0,2024-07-28,,0
+ARA001970,12,97.28,1193.77,Month-to-month,Electronic check,Fiber optic,1,1,0,1,2.0,2020-03-07,Other,1
+ARA001971,60,52.87,3299.26,Month-to-month,Electronic check,Fiber optic,2,2,1,1,2.0,2022-11-11,,0
+ARA001972,67,105.17,7180.55,Month-to-month,Credit card,Fiber optic,2,5,0,1,2.0,2022-02-26,,0
+ARA001973,50,76.84,4025.05,Month-to-month,Electronic check,Fiber optic,2,6,0,0,2.0,2023-06-04,Support,1
+ARA001974,25,80.87,2063.82,One year,Mailed check,Fiber optic,0,2,0,0,1.0,2021-05-25,,0
+ARA001975,41,73.29,2941.34,Month-to-month,Bank transfer,None,0,2,0,1,1.0,2024-08-04,,0
+ARA001976,4,57.36,223.83,Month-to-month,Electronic check,Fiber optic,2,6,0,0,1.0,2020-01-03,Support,1
+ARA001977,68,69.96,4836.57,One year,Electronic check,None,2,1,0,0,1.0,2024-01-08,,0
+ARA001978,25,58.94,1499.41,Month-to-month,Mailed check,DSL,3,0,0,0,1.0,2022-06-06,,0
+ARA001979,5,93.99,471.07,Two year,Electronic check,Fiber optic,0,0,0,0,3.0,2022-07-17,,0
+ARA001980,58,64.92,3775.48,Month-to-month,Electronic check,Fiber optic,1,0,0,1,1.0,2021-07-14,,0
+ARA001981,48,32.59,1551.28,Two year,Electronic check,Fiber optic,2,6,0,1,1.0,2021-12-06,,0
+ARA001982,45,28.01,1241.53,One year,Mailed check,DSL,1,0,0,0,1.0,2022-02-20,,0
+ARA001983,4,26.83,108.76,One year,Electronic check,Fiber optic,4,2,0,1,1.0,2021-07-13,,0
+ARA001984,55,85.45,4816.08,One year,Electronic check,Fiber optic,0,4,0,0,1.0,2020-01-22,,0
+ARA001985,46,41.21,1955.07,Two year,Bank transfer,None,4,4,1,0,1.0,2021-12-21,,0
+ARA001986,58,77.5,4408.62,One year,Bank transfer,Fiber optic,2,5,0,0,1.0,2021-12-24,,0
+ARA001987,60,73.41,4562.17,Month-to-month,Electronic check,DSL,1,6,0,0,3.0,2023-07-23,Price,1
+ARA001988,16,68.38,1072.5,Month-to-month,Electronic check,Fiber optic,2,2,0,0,1.0,2022-04-26,,0
+ARA001989,16,80.96,1270.08,One year,Credit card,Fiber optic,1,1,0,1,1.0,2022-09-16,,0
+ARA001990,67,73.96,5106.95,Month-to-month,Bank transfer,DSL,2,0,0,0,2.0,2022-04-18,,0
+ARA000888,14,62.82,903.2,Month-to-month,Electronic check,Fiber optic,3,5,0,0,1.0,2022-08-25,Moving,1
+ARA001671,55,63.7,3405.12,Two year,Credit card,DSL,1,2,0,0,2.0,2021-03-30,,0
+ARA000415,2,89.12,171.98,One year,Bank transfer,None,1,0,0,1,2.0,2024-12-01,,0
+ARA001081,67,55.93,3835.25,Month-to-month,Bank transfer,DSL,1,1,0,1,3.0,2023-05-12,,0
+ARA001103,67,51.61,3350.1,Month-to-month,Bank transfer,Fiber optic,0,2,1,0,2.0,2024-02-21,,0
+ARA000999,70,31.25,16650.61,Month-to-month,Electronic check,None,0,5,0,0,1.0,2022-05-10,,0
+ARA001217,37,27.87,1014.83,Month-to-month,Credit card,DSL,2,2,0,1,2.0,2023-03-20,,0
+ARA001437,31,72.62,2311.23,One year,Electronic check,Fiber optic,1,4,0,0,1.0,2023-02-06,,0
+ARA000768,35,80.35,2707.96,Month-to-month,Mailed check,Fiber optic,1,2,1,0,2.0,2023-11-03,Support,1
+ARA001802,34,66.46,2319.86,One year,Electronic check,Fiber optic,1,4,0,0,1.0,2021-04-28,,0

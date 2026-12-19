@@ -1,0 +1,31 @@
+faq_id,question,answer
+FQ001,Apa itu ARA ITS 8.0?,ARA ITS 8.0 adalah kompetisi analitik data tahunan yang diselenggarakan ITS dengan fokus pemodelan data tabular dan presentasi solusi.
+FQ002,Apa target utama ARA?,"Target utama adalah membangun model prediksi yang akurat, memahami data, dan mengomunikasikan keputusan secara jelas."
+FQ003,Berapa komponen penilaian ARA?,"Penilaian ARA terdiri dari skor Kaggle 60 persen dan notebook 40 persen, lalu final menyumbang 65 persen dari total."
+FQ004,Apa itu data leakage?,Data leakage terjadi ketika model belajar dari informasi yang tidak tersedia saat prediksi atau bocor dari target ke fitur.
+FQ005,Apa contoh data leakage?,Menggunakan kolom cancellation_reason yang hanya terisi ketika churn bernilai 1 adalah contoh data leakage.
+FQ006,Apa itu cross validation?,Cross validation adalah teknik membagi data latih menjadi beberapa fold untuk mengukur performa model secara lebih stabil.
+FQ007,Apa itu overfitting?,Overfitting adalah kondisi model menghafal data latih sehingga skor latih tinggi tetapi performa data baru rendah.
+FQ008,Apa itu baseline model?,Baseline model adalah model sederhana sebagai pembanding untuk mengetahui apakah model kompleks benar-benar memberi nilai tambah.
+FQ009,Apa itu LightGBM?,LightGBM adalah algoritma gradient boosting berbasis pohon keputusan yang cepat dan kuat untuk data tabular.
+FQ010,Apa itu ensemble blend?,Blend adalah menggabungkan prediksi beberapa model dengan bobot tertentu untuk mengurangi varians dan meningkatkan skor.
+FQ011,Apa itu feature engineering?,Feature engineering adalah proses membuat fitur baru dari data mentah agar pola lebih mudah dipelajari model.
+FQ012,Apa itu one hot encoding?,One hot encoding mengubah kategori menjadi beberapa kolom biner agar dapat diproses model numerik.
+FQ013,Apa itu target encoding?,"Target encoding mengganti kategori dengan rata rata target, harus dihitung di dalam fold agar tidak bocor."
+FQ014,Apa itu threshold?,Threshold adalah batas probabilitas yang mengubah prediksi probabilitas menjadi label biner.
+FQ015,Apa itu ROC AUC?,ROC AUC mengukur kemampuan model membedakan kelas positif dan negatif di seluruh threshold.
+FQ016,Apa itu PR AUC?,PR AUC mengukur kualitas model pada data tidak seimbang dengan fokus pada precision dan recall.
+FQ017,Apa itu log loss?,"Log loss menghukum prediksi probabilitas yang percaya diri tetapi salah, semakin kecil semakin baik."
+FQ018,Apa itu kalibrasi model?,Kalibrasi memastikan probabilitas yang dikeluarkan model sesuai dengan frekuensi kejadian sebenarnya.
+FQ019,Apa itu imbalance data?,Imbalance data adalah kondisi ketika jumlah kelas minoritas jauh lebih sedikit daripada kelas mayoritas.
+FQ020,Apa itu feature importance?,Feature importance mengukur seberapa besar kontribusi sebuah fitur terhadap prediksi model.
+FQ021,Apa itu permutation importance?,Permutation importance mengukur penurunan skor saat nilai satu fitur diacak.
+FQ022,Apa itu PDP?,Partial dependence plot menunjukkan hubungan rata rata prediksi dengan satu fitur.
+FQ023,Apa itu SHAP?,SHAP adalah metode explainability yang menguraikan prediksi model menjadi kontribusi tiap fitur.
+FQ024,Apa itu SQL window function?,"Window function menghitung agregasi per grup tanpa meringkas baris, misalnya running total."
+FQ025,Apa itu CTE?,Common Table Expression atau CTE adalah query sementara bernama yang membuat query kompleks lebih mudah dibaca.
+FQ026,Apa itu cluster?,Cluster adalah kelompok data yang memiliki karakteristik mirip menurut algoritma clustering.
+FQ027,Apa itu PCA?,Principal Component Analysis adalah teknik reduksi dimensi yang mencari arah varians terbesar.
+FQ028,Apa itu time series forecasting?,Forecasting adalah memprediksi nilai masa depan berdasarkan pola historis.
+FQ029,Apa itu RAG?,Retrieval Augmented Generation menggabungkan pencarian dokumen dengan model bahasa untuk menjawab pertanyaan.
+FQ030,Apa itu agent?,"Agent adalah sistem AI yang dapat merencanakan langkah, memanggil alat, dan mengevaluasi hasil."

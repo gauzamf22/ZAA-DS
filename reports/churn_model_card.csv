@@ -1,0 +1,10 @@
+komponen,isi
+nama_model,LogisticRegression
+tujuan,memprediksi pelanggan berisiko churn untuk kampanye retensi
+data_latih,"Telco Customer Churn 7043 baris, 21 kolom, churn 26.5 persen"
+metrik_test,"ROC AUC 0.8416, PR AUC 0.6327, recall 0.7834, precision 0.5043"
+threshold,0.18
+asumsi_biaya,"FN 500, FP 30"
+risiko,"drift distribusi pelanggan, perubahan kontrak, dan bias terhadap segmen kecil"
+batasan,"model hanya untuk prioritas kampanye, bukan penolakan layanan"
+tindak_lanjut,"validasi threshold dengan tim bisnis, pantau psikografis dan retensi 2 minggu"

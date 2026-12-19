@@ -1,0 +1,6 @@
+komponen,isi
+keputusan,ship treatment dengan monitoring
+alasan_utama,"uplift relatif 13.30%, p value 0.0022, CI 95 persen tidak memuat nol"
+risiko,efek bisa berbeda pada segmen kecil dan setelah pengguna terbiasa dengan perubahan
+tindak_lanjut,"pantau konversi dan revenue per user selama 2 minggu, siapkan rollback"
+batasan,"data sintetis 20.000 user, belum diuji pada segmen baru"

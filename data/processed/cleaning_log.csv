@@ -1,0 +1,6 @@
+dataset,kolom,masalah,aksi,alasan
+penguins,semua numerik,missing 2 baris,imputasi median,missing kecil dan tidak terkait target
+penguins,sex,missing 2 baris,imputasi modus,kategori paling umum
+penguins,duplikat,0 duplikat,tidak ada,sudah bersih
+telco,TotalCharges,11 spasi,to_numeric dan isi 0,pelanggan baru tenure 0
+tips,total_bill,outlier IQR,"tandai, tidak dibuang",tagihan besar nyata

@@ -1,0 +1,11 @@
+no,grafik,insight,keputusan
+1,histogram tip,"tip miring ke kanan, median < mean",pakai median dan log transform saat melaporkan
+2,boxplot tip,ada tip ekstrem di atas 6,"tandai outlier, jangan langsung buang"
+3,countplot hari,Sabtu Minggu paling ramai,tambah staf akhir pekan
+4,scatter bill tip,korelasi positif kuat,total_bill jadi fitur utama
+5,boxplot tip per hari,sebaran Minggu terlebar,laporkan rentang antar kuartil
+6,heatmap korelasi,total_bill korelasi 0.68 dengan tip,cek multikolinearitas dengan size
+7,countplot Survived per Sex,"wanita 74 persen selamat, pria 19 persen",Sex fitur wajib
+8,bar Pclass x Sex,pria kelas 3 paling rendah,buat fitur interaksi
+9,hist Age per Survived,anak kecil lebih sering selamat,AgeMissing indicator dan binning
+10,heatmap Pclass x Sex,wanita kelas 1 96 persen selamat,analisis subgrup sebelum model
