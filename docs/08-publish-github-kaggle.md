@@ -15,10 +15,10 @@ Semua file sensitif sudah masuk `.gitignore`, termasuk `.venv/`, `.env`, `refere
 
 ## Bagian 2: Push GitHub
 
-Repo ARA harus privat selama lomba. Buat repo kosong di GitHub dengan nama `belajar-data-science`, lalu:
+Repo ARA harus privat selama lomba. Repo yang dipakai di proyek ini adalah `gauzamf22/belajar-data-science-lengkap-` dan sudah di-push ke branch `main`. Jika aturan ARA mewajibkan privat, ubah visibility lewat GitHub Settings. Perintah umum:
 
 ```bash
-git remote add origin https://github.com/USERNAME/belajar-data-science.git
+git remote add origin https://github.com/gauzamf22/belajar-data-science-lengkap-.git
 git branch -M main
 git push -u origin main
 ```
@@ -49,8 +49,8 @@ Metadata default:
 
 ```json
 {
-  "id": "muhammadgauzafaliha/belajar-ds-ml-lengkap-detail",
-  "title": "Belajar Data Science dan Machine Learning Lengkap Detail",
+  "id": "muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap",
+  "title": "Belajar Data Science dan Machine Learning Lengkap",
   "code_file": "notebook.ipynb",
   "language": "python",
   "kernel_type": "notebook",
@@ -82,7 +82,7 @@ python scripts/push_kaggle.py
 5. Mengunduh output ke `kaggle/output/`.
 6. Mencetak URL.
 
-Jika slug ditolak, script mencoba fallback `belajar-ds-ml-lengkap`. Judul tidak berubah.
+Kaggle membatasi judul maksimal 50 karakter. Judul rencana yang lebih panjang ditolak dengan pesan `The title cannot exceed 50 characters`, sehingga judul final dipendekkan menjadi `Belajar Data Science dan Machine Learning Lengkap` (49 karakter). Slug yang diturunkan Kaggle dari judul itu adalah `belajar-data-science-dan-machine-learning-lengkap`, dan script membaca `ref` dari response push untuk polling serta unduh output. Fallback slug tetap tersedia.
 
 ## Bagian 6: Private atau Public
 

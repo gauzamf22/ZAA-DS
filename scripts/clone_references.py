@@ -47,7 +47,12 @@ def repo_dir(name):
 
 
 def commit_hash(path):
+    if not (path / ".git").exists():
+        return ""
     try:
+        top = subprocess.run(["git", "-C", str(path), "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=True).stdout.strip()
+        if Path(top).resolve() != path.resolve():
+            return ""
         out = subprocess.run(["git", "-C", str(path), "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True)
         return out.stdout.strip()
     except Exception:
@@ -102,11 +107,11 @@ def write_report(results, mode):
         "",
         f"Mode: `{mode}`. Jumlah repo: {len(results)}.",
         "",
-        "| No | Repo | Alasan | Status | Commit | Ukuran MB |",
-        "|---:|---|---|---|---|---:",
+        "| No | Repo | URL | Alasan | Status | Commit | Ukuran MB |",
+        "|---:|---|---|---|---|---|---:|",
     ]
     for i, r in enumerate(results, 1):
-        lines.append(f"| {i} | `{r['name']}` | {r['reason']} | {r['status']} | `{r['commit']}` | {r['size_mb']} |")
+        lines.append(f"| {i} | `{r['name']}` | https://github.com/{r['name']} | {r['reason']} | {r['status']} | `{r['commit']}` | {r['size_mb']} |")
     lines += [
         "",
         "## Cara Clone",
@@ -129,10 +134,11 @@ def main():
         results = []
         for name, reason in REPOS:
             target = repo_dir(name)
-            if (target / ".git").exists():
-                results.append({"name": name, "reason": reason, "status": "ada", "commit": commit_hash(target), "size_mb": dir_size_mb(target)})
+            commit = commit_hash(target)
+            if commit:
+                results.append({"name": name, "reason": reason, "status": "ada", "commit": commit, "size_mb": dir_size_mb(target)})
             else:
-                results.append({"name": name, "reason": reason, "status": "belum ada", "commit": "", "size_mb": 0.0})
+                results.append({"name": name, "reason": reason, "status": "belum lengkap", "commit": "", "size_mb": 0.0})
         write_report(results, "check")
         present = sum(1 for r in results if r["status"] == "ada")
         print(f"CHECK {present}/{len(results)} repo ada")

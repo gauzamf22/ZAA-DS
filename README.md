@@ -2,7 +2,9 @@
 
 Repo ini adalah kurikulum belajar 1 tahun yang konkret untuk Data Science, Machine Learning, dan AI, sekaligus markas persiapan lomba **ARA ITS 8.0**. Semua materi berbahasa Indonesia, dataset disimpan lokal, dan setiap notebook dirancang bisa dijalankan ulang dari awal tanpa error.
 
-**Judul publikasi Kaggle:** Belajar Data Science dan Machine Learning Lengkap Detail
+**Judul publikasi Kaggle:** Belajar Data Science dan Machine Learning Lengkap
+
+Catatan: Kaggle menolak judul lebih dari 50 karakter. Judul rencana yang lebih panjang dipendekkan menjadi 49 karakter agar API menerima push. ID kernel mengikuti slug asli yang diturunkan Kaggle dari judul.
 
 ## Quickstart
 
@@ -100,13 +102,20 @@ Detail mingguan: `docs/00-peta-belajar-1-tahun.md` dan `kurikulum/README.md`.
 6. Setiap error dicatat di learning log: masalah, penyebab, solusi.
 7. Satu minggu sekali buka notebook kosong dan ulangi alur EDA sampai baseline tanpa melihat catatan.
 
+## Repositori GitHub
+
+* Remote: https://github.com/gauzamf22/belajar-data-science-lengkap-
+* Status: semua file sudah di-push ke branch `main`
+* Catatan: repo saat ini publik. Jika aturan ARA mewajibkan privat, ubah visibility di GitHub Settings sebelum lomba.
+
 ## Publikasi Kaggle
 
 * Notebook Kaggle: `kaggle/kernel/notebook.ipynb`
 * Metadata: `kaggle/kernel/kernel-metadata.json`
 * Push: `python scripts/push_kaggle.py`
 * Verifikasi lokal: `python scripts/run_kaggle_notebook.py`
-* URL: https://www.kaggle.com/code/muhammadgauzafaliha/belajar-ds-ml-lengkap-detail
+* URL: https://www.kaggle.com/code/muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap
+* Status: COMPLETE versi 2
 
 Notebook Kaggle bersifat self contained, memakai dataset bawaan Scikit Learn dan data sintetis di dalam notebook, serta privat secara default sesuai aturan ARA.
 
@@ -122,4 +131,5 @@ Notebook Kaggle bersifat self contained, memakai dataset bawaan Scikit Learn dan
 * [x] Handbook dan PDF
 * [x] Notebook Kaggle dan pipeline push
 * [ ] Enam belas minggu ARA dijalankan pengguna
-* [ ] Push remote GitHub (repo privat selama lomba)
+* [x] Push remote GitHub ke `gauzamf22/belajar-data-science-lengkap-`
+* [ ] Ubah visibility repo menjadi privat jika disyaratkan ARA

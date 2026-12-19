@@ -147,7 +147,7 @@ def build_reportlab(handbook_text):
         rightMargin=2 * cm,
         topMargin=2 * cm,
         bottomMargin=2 * cm,
-        title="Belajar Data Science dan Machine Learning Lengkap Detail",
+        title="Belajar Data Science dan Machine Learning Lengkap",
         author="Belajar Data Science",
     )
     story = []

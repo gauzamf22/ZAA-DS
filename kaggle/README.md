@@ -10,8 +10,10 @@ Folder ini berisi notebook Kaggle dan metadata untuk publikasi melalui API.
 
 ## Kontrak Notebook Kaggle
 
-* Judul: **Belajar Data Science dan Machine Learning Lengkap Detail**
-* ID: `muhammadgauzafaliha/belajar-ds-ml-lengkap-detail`
+* Judul: **Belajar Data Science dan Machine Learning Lengkap** (49 karakter; batas Kaggle 50 karakter)
+* ID aktual: `muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap`
+* URL: https://www.kaggle.com/code/muhammadgauzafaliha/belajar-data-science-dan-machine-learning-lengkap
+* Status: COMPLETE versi 2
 * Fallback slug jika ditolak: `muhammadgauzafaliha/belajar-ds-ml-lengkap`
 * `code_file`: `notebook.ipynb`
 * `language`: `python`
