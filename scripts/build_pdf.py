@@ -15,7 +15,7 @@ def build_handbook():
     parts.append("# Belajar Data Science, Machine Learning, dan AI: Handbook 1 Tahun\n")
     parts.append("Handbook ini adalah gabungan dokumen inti repo belajar-data-science. Dibangun ulang oleh `scripts/build_pdf.py`.\n")
 
-    # Galeri 12 diagram agar PDF memuat gambar dari docs/assets.
+    # Galeri 15 diagram agar PDF memuat gambar dari docs/assets.
     parts.append("\n# Galeri Diagram Penjelas\n")
     asset_captions = [
         ("01-flow-data-science.png", "Flow Data Science: dari pertanyaan bisnis ke keputusan."),
@@ -30,6 +30,9 @@ def build_handbook():
         ("10-rag-flow.png", "Alur RAG dari dokumen ke jawaban."),
         ("11-ara-timeline.png", "Timeline ARA ITS 8.0."),
         ("12-notebook-architecture.png", "Arsitektur notebook belajar."),
+        ("13-cv-pipeline.png", "Pipeline computer vision 12 tahap dari enhancement sampai monitoring."),
+        ("14-nlp-pipeline.png", "Pipeline NLP 11 tahap dari teks mentah sampai deployment."),
+        ("15-llm-lifecycle.png", "Siklus hidup LLM 13 tahap termasuk RAG, agent, dan keamanan."),
     ]
     for filename, caption in asset_captions:
         parts.append(f"\n![{caption}](assets/{filename}){{width=90%}}\n")

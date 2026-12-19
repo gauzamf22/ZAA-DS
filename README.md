@@ -47,16 +47,19 @@ Ikuti urutan ini satu per satu. Selesaikan satu notebook sampai bisa menjelaskan
 17. `notebooks/14_nlp_dasar_tfidf.ipynb`
 18. `notebooks/15_deep_learning_dasar_mlp.ipynb`
 19. `notebooks/18_ai_modern_rag_demo.ipynb`
+20. `notebooks/19_computer_vision_pipeline_lengkap.ipynb`
+21. `notebooks/20_nlp_pipeline_lengkap.ipynb`
+22. `notebooks/21_llm_tokenizer_attention_rag_evaluasi.ipynb`
 
-Lima notebook tambahan ada di `notebooks/optional/` dan lima belas deep dive ada di `docs/12-materi-tambahan/`. Ikuti Mode Lomba ARA sampai 23 Januari 2027, lalu lanjut Mode All In.
+Enam notebook tambahan ada di `notebooks/optional/`, termasuk `06_cv_image_enhancement_lanjut.ipynb`, dan lima belas deep dive ada di `docs/12-materi-tambahan/`. Dokumen 09, 10, dan 15 berisi pipeline tahap demi tahap NLP, CV (termasuk image enhancement), dan LLM/RAG. Ikuti Mode Lomba ARA sampai 23 Januari 2027, lalu lanjut Mode All In.
 
 ## Struktur Repo
 
 | Lapis | Folder | Tanggung jawab |
 |---|---|---|
-| Kurikulum | `kurikulum/` | 53 folder minggu berisi tema, tujuan, bacaan, checklist |
-| Teori | `docs/` | 15 dokumen inti, 15 deep dive, handbook, PDF, 12 diagram |
-| Praktik | `notebooks/` | 19 notebook wajib dan 5 notebook opsional |
+| Kurikulum | `kurikulum/` | 57 folder minggu berisi tema, tujuan, bacaan, checklist; bulan 15 fokus CV, NLP pipeline, LLM |
+| Teori | `docs/` | 15 dokumen inti, 15 deep dive, handbook, PDF, 15 diagram |
+| Praktik | `notebooks/` | 22 notebook wajib dan 6 notebook opsional |
 | Kode | `src/`, `scripts/` | Helper yang dipakai ulang dan otomasi build |
 | Data | `data/` | Dataset mentah, data simulasi ARA, dan database SQLite |
 | Hasil | `reports/`, `models/` | Ringkasan eksekusi, submission simulasi, artefak model |
@@ -124,10 +127,10 @@ Notebook Kaggle bersifat self contained, memakai dataset bawaan Scikit Learn dan
 * [x] Struktur repo, `requirements.txt`, `.gitignore`
 * [x] Modul `src` dan `scripts`
 * [x] Dataset lokal dan data simulasi ARA
-* [x] 19 notebook wajib dan 5 notebook opsional
-* [x] 53 folder kurikulum
+* [x] 22 notebook wajib dan 6 notebook opsional
+* [x] 57 folder kurikulum termasuk bulan 15 spesialisasi CV, NLP, LLM
 * [x] 15 dokumen inti dan 15 deep dive
-* [x] 12 diagram di `docs/assets/`
+* [x] 15 diagram di `docs/assets/`
 * [x] Handbook dan PDF
 * [x] Notebook Kaggle dan pipeline push
 * [ ] Enam belas minggu ARA dijalankan pengguna

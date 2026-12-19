@@ -1,4 +1,4 @@
-"""Buat 12 diagram penjelas PNG 200 dpi dan SVG di docs/assets."""
+"""Buat 15 diagram penjelas PNG 200 dpi dan SVG di docs/assets."""
 from pathlib import Path
 
 import matplotlib
@@ -384,9 +384,158 @@ def diagram_notebook():
     return save(fig, "12-notebook-architecture")
 
 
+def diagram_cv_pipeline():
+    fig, ax = canvas(
+        "Pipeline Computer Vision 12 Tahap",
+        "Enhancement dan augmentasi ada di tengah: kualitas input menentukan batas atas model",
+        figsize=(13, 8),
+    )
+    stages = [
+        ("0. Framing\nmetrik dan biaya", C["blue"]),
+        ("1. Akuisisi dan\nanotasi", C["teal"]),
+        ("2. Loader\nshape, warna, EXIF", C["teal"]),
+        ("3. Enhancement\ngamma, CLAHE, denoise", C["green"]),
+        ("4. Augmentasi\nflip, rotasi, noise", C["green"]),
+        ("5. Fitur klasik\nHOG, PCA, warna", C["orange"]),
+        ("6. CNN dan\ntransfer learning", C["purple"]),
+        ("7. Deteksi\nIoU, NMS, mAP", C["purple"]),
+        ("8. Segmentasi\nU-Net, Dice", C["purple"]),
+        ("9. Evaluasi\nerror analysis", C["red"]),
+        ("10. Optimasi dan\ndeployment", C["red"]),
+        ("11. Monitoring\ndrift dan privasi", C["dark"]),
+    ]
+    cols, rows = 4, 3
+    w, h = 0.205, 0.155
+    xs = [0.04, 0.28, 0.52, 0.76]
+    ys = [0.68, 0.42, 0.16]
+    coords = []
+    for idx, (text, color) in enumerate(stages):
+        r, c = divmod(idx, cols)
+        x = xs[c] if r % 2 == 0 else xs[cols - 1 - c]
+        y = ys[r]
+        box(ax, (x, y), w, h, text, color, fontsize=8.4)
+        coords.append((x, y))
+    for idx in range(len(stages) - 1):
+        x1, y1 = coords[idx]
+        x2, y2 = coords[idx + 1]
+        if idx % cols == cols - 1:
+            arrow(ax, (x1 + w / 2, y1), (x2 + w / 2, y2 + h), color=C["dark"], lw=1.3)
+        elif (idx // cols) % 2 == 0:
+            arrow(ax, (x1 + w, y1 + h / 2), (x2, y2 + h / 2), color=C["dark"], lw=1.3)
+        else:
+            arrow(ax, (x1, y1 + h / 2), (x2 + w, y2 + h / 2), color=C["dark"], lw=1.3)
+    ax.text(
+        0.5,
+        0.87,
+        "Tahap 3 dan 4 adalah kunci: enhancement menyeragamkan sinyal, augmentasi membuat model tahan variasi",
+        ha="center",
+        fontsize=9.5,
+        color="#444444",
+    )
+    footer(ax, "Insight: jangan menilai enhancement dari tampilan saja; ukur dengan ablation di validasi.")
+    return save(fig, "13-cv-pipeline")
+
+
+def diagram_nlp_pipeline():
+    fig, ax = canvas(
+        "Pipeline NLP 11 Tahap",
+        "Dari teks mentah sampai model siap produksi; normalisasi dan tokenisasi harus sama di latih dan inferensi",
+        figsize=(13, 8),
+    )
+    stages = [
+        ("0. Tugas\ndan metrik", C["blue"]),
+        ("1. Akuisisi\ndan split", C["teal"]),
+        ("2. Normalisasi\nteks", C["green"]),
+        ("3. Tokenisasi\nword/subword", C["green"]),
+        ("4. Linguistik\nstopword/stem", C["green"]),
+        ("5. Fitur\nBoW/TF-IDF/embed", C["orange"]),
+        ("6. Model klasik\nCV dan threshold", C["orange"]),
+        ("7. Model sekuens\nCNN/RNN/MLP", C["purple"]),
+        ("8. Fine tune\ntransformer", C["purple"]),
+        ("9. Generation\ndan evaluasi", C["red"]),
+        ("10. Deployment\ndan monitoring", C["dark"]),
+    ]
+    cols = 4
+    w, h = 0.205, 0.16
+    xs = [0.04, 0.28, 0.52, 0.76]
+    ys = [0.66, 0.40, 0.14]
+    coords = []
+    for idx, (text, color) in enumerate(stages):
+        r, c = divmod(idx, cols)
+        if r == 2:
+            x = xs[c]
+        else:
+            x = xs[c] if r % 2 == 0 else xs[cols - 1 - c]
+        y = ys[r]
+        box(ax, (x, y), w, h, text, color, fontsize=8.5)
+        coords.append((x, y))
+    for idx in range(len(stages) - 1):
+        x1, y1 = coords[idx]
+        x2, y2 = coords[idx + 1]
+        if idx == 3:
+            arrow(ax, (x1 + w / 2, y1), (x2 + w / 2, y2 + h), color=C["dark"], lw=1.3)
+        elif idx == 7:
+            arrow(ax, (x1 + w / 2, y1), (x2 + w / 2, y2 + h), color=C["dark"], lw=1.3)
+        elif idx // cols == 0 or idx // cols == 2:
+            arrow(ax, (x1 + w, y1 + h / 2), (x2, y2 + h / 2), color=C["dark"], lw=1.3)
+        else:
+            arrow(ax, (x1, y1 + h / 2), (x2 + w, y2 + h / 2), color=C["dark"], lw=1.3)
+    ax.text(0.5, 0.87, "Teks mentah disimpan; cleaning adalah fungsi berversi yang dipakai di train dan inference", ha="center", fontsize=9.5, color="#444444")
+    footer(ax, "Insight: TF-IDF plus Logistic Regression adalah baseline wajib sebelum transformer.")
+    return save(fig, "14-nlp-pipeline")
+
+
+def diagram_llm_lifecycle():
+    fig, ax = canvas(
+        "Siklus Hidup LLM, RAG, dan Agent 13 Tahap",
+        "Token sampai produksi; evaluasi retrieval dan groundedness adalah bagian wajib",
+        figsize=(13, 8),
+    )
+    top = [
+        ("0. Tujuan\ndan metrik", C["blue"]),
+        ("1. Tokenizer\ndan data", C["teal"]),
+        ("2. Arsitektur\ntransformer", C["teal"]),
+        ("3. Pretraining", C["green"]),
+        ("4. SFT / LoRA", C["green"]),
+        ("5. Alignment\nDPO/RLHF", C["green"]),
+    ]
+    rag = [
+        ("6. Evaluasi\nmodel", C["orange"]),
+        ("7. Ingestion\ndan chunking", C["orange"]),
+        ("8. Embedding\ndan index", C["orange"]),
+        ("9. Retrieval\ndan rerank", C["purple"]),
+        ("10. Generation\ndan guardrail", C["purple"]),
+        ("11. Agent dan\ntool calling", C["red"]),
+        ("12. Serving,\nkeamanan, monitoring", C["dark"]),
+    ]
+    w, h = 0.145, 0.16
+    xs_top = [0.025, 0.185, 0.345, 0.505, 0.665, 0.825]
+    y_top = 0.66
+    coords = []
+    for x, (text, color) in zip(xs_top, top):
+        box(ax, (x, y_top), w, h, text, color, fontsize=7.8)
+        coords.append((x, y_top))
+    for i in range(len(top) - 1):
+        x1, _ = coords[i]
+        x2, _ = coords[i + 1]
+        arrow(ax, (x1 + w, y_top + h / 2), (x2, y_top + h / 2), lw=1.3)
+    xs_rag = [0.02, 0.155, 0.29, 0.425, 0.56, 0.695, 0.83]
+    y_rag = 0.34
+    for i, (x, (text, color)) in enumerate(zip(xs_rag, rag)):
+        box(ax, (x, y_rag), 0.13, 0.16, text, color, fontsize=7.1)
+        if i > 0:
+            arrow(ax, (xs_rag[i - 1] + 0.13, y_rag + h / 2), (x, y_rag + h / 2), lw=1.1)
+    arrow(ax, (0.90, y_top), (0.90, y_rag + h), color=C["dark"], lw=1.5)
+    ax.text(0.5, 0.88, "RAG: chunking determines retrieval; retrieval determines answer; guardrail keeps it grounded", ha="center", fontsize=9.2, color="#444444")
+    ax.text(0.5, 0.22, "Tahap 7-10 adalah RAG pipeline. Tahap 11 agent menambah tool, budget, dan audit.", ha="center", fontsize=9.5, color=C["dark"])
+    ax.text(0.5, 0.14, "Prompt injection, PII, dan biaya token dimonitor di tahap 12.", ha="center", fontsize=9.2, color="#555555")
+    footer(ax, "Insight: mengetahui jawaban yang benar saja tidak cukup; buktikan retrieval dan sitasinya benar.")
+    return save(fig, "15-llm-lifecycle")
+
+
 README = """# Aset Diagram
 
-Folder ini berisi 12 diagram penjelas dalam format PNG 200 dpi dan SVG. Semua diagram dibuat ulang oleh `scripts/build_visuals.py`.
+Folder ini berisi 15 diagram penjelas dalam format PNG 200 dpi dan SVG. Semua diagram dibuat ulang oleh `scripts/build_visuals.py`.
 
 ## Daftar Diagram
 
@@ -404,6 +553,9 @@ Folder ini berisi 12 diagram penjelas dalam format PNG 200 dpi dan SVG. Semua di
 | 10 | `10-rag-flow.png` | Alur RAG | ikuti dokumen ke vector store lalu pertanyaan ke retrieval | kualitas RAG ditentukan retrieval | 18 |
 | 11 | `11-ara-timeline.png` | Timeline ARA | baca milestone W0 sampai W4 | fokus CV dan notebook Run All, bukan public leaderboard | 16, 17 |
 | 12 | `12-notebook-architecture.png` | Arsitektur Notebook | lihat hubungan markdown, code, output, latihan, ringkasan | notebook harus bisa dibaca orang lain | semua notebook |
+| 13 | `13-cv-pipeline.png` | Pipeline CV 12 Tahap | ikuti tahap 0 sampai 11; perhatikan enhancement dan augmentasi | enhancement diukur dengan ablation, augmentasi hanya train | 19, optional 06 |
+| 14 | `14-nlp-pipeline.png` | Pipeline NLP 11 Tahap | ikuti teks mentah sampai deployment | normalisasi dan tokenisasi harus konsisten | 20 |
+| 15 | `15-llm-lifecycle.png` | Siklus LLM 13 Tahap | ikuti tokenizer, transformer, SFT, evaluasi, RAG, agent | evaluasi retrieval dan groundedness wajib | 21 |
 
 ## Format
 
@@ -441,6 +593,9 @@ def main():
         diagram_rag,
         diagram_ara,
         diagram_notebook,
+        diagram_cv_pipeline,
+        diagram_nlp_pipeline,
+        diagram_llm_lifecycle,
     ]
     for builder in builders:
         png, svg = builder()

@@ -1,4 +1,4 @@
-"""Jalankan setup data yang belum ada lalu eksekusi 24 notebook dengan nbclient."""
+"""Jalankan setup data yang belum ada lalu eksekusi 28 notebook dengan nbclient."""
 import json
 import os
 import subprocess
@@ -35,11 +35,15 @@ NOTEBOOK_ORDER = [
     "notebooks/16_simulasi_ara_its.ipynb",
     "notebooks/17_template_notebook_ara.ipynb",
     "notebooks/18_ai_modern_rag_demo.ipynb",
+    "notebooks/19_computer_vision_pipeline_lengkap.ipynb",
+    "notebooks/20_nlp_pipeline_lengkap.ipynb",
+    "notebooks/21_llm_tokenizer_attention_rag_evaluasi.ipynb",
     "notebooks/optional/01_ml_dari_nol.ipynb",
     "notebooks/optional/02_bayesian_ab_testing.ipynb",
     "notebooks/optional/03_attention_dari_nol.ipynb",
     "notebooks/optional/04_recommender_sederhana.ipynb",
     "notebooks/optional/05_causal_difference_in_differences.ipynb",
+    "notebooks/optional/06_cv_image_enhancement_lanjut.ipynb",
 ]
 
 

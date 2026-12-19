@@ -21,10 +21,12 @@ Proyek NLP
 ## Bahan Bacaan
 
 * `docs/12-materi-tambahan/09-nlp-transformers.md`
+* `notebooks/20_nlp_pipeline_lengkap.ipynb` (Tahap 5 sampai 10)
 
 ## Notebook yang Dijalankan
 
 * `notebooks/14_nlp_dasar_tfidf.ipynb`
+* `notebooks/20_nlp_pipeline_lengkap.ipynb`
 
 ## Dataset
 
@@ -32,11 +34,14 @@ Proyek NLP
 
 ## Rincian Pembahasan Lengkap
 
-1. Pipeline teks
-2. Class weight dan threshold
-3. Error analysis
-4. Interpretasi koefisien
-5. Laporan portofolio
+1. Pipeline teks lengkap dengan fitur word+char
+2. Class weight, kalibrasi, dan threshold biaya di validasi
+3. Error analysis 10 FN dan 10 FP
+4. Interpretasi koefisien dan top term per kelas
+5. Embedding SVD, MLP ringan, cosine similarity
+6. Bigram language model dan perplexity
+7. Model card: tujuan, preprocessing, metrik, latensi, batasan, monitoring
+8. Laporan portofolio
 
 Setiap topik di atas wajib dijelaskan dalam empat lapis: definisi, analogi, fungsi dan kegunaan, lalu contoh kode dan kesalahan umum. Setiap grafik wajib punya satu insight dan satu keputusan.
 

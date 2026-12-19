@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-19T09:10:31.417192</dc:date>
+    <dc:date>2026-12-19T16:17:43.303752</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 119.6928 144.032056 119.6928 156.506056
 L 119.6928 233.013256 
 Q 119.6928 245.487256 139.7808 245.487256 
 z
-" clip-path="url(#pc485179f9e)" style="fill: #55a868; stroke: #55a868; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pf835000033)" style="fill: #55a868; stroke: #55a868; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 394.2288 245.487256 
@@ -53,7 +53,7 @@ Q 374.1408 144.032056 374.1408 156.506056
 L 374.1408 233.013256 
 Q 374.1408 245.487256 394.2288 245.487256 
 z
-" clip-path="url(#pc485179f9e)" style="fill: #ccb974; stroke: #ccb974; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pf835000033)" style="fill: #ccb974; stroke: #ccb974; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_4">
     <path d="M 139.7808 361.911256 
@@ -66,7 +66,7 @@ Q 119.6928 260.456056 119.6928 272.930056
 L 119.6928 349.437256 
 Q 119.6928 361.911256 139.7808 361.911256 
 z
-" clip-path="url(#pc485179f9e)" style="fill: #c44e52; stroke: #c44e52; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pf835000033)" style="fill: #c44e52; stroke: #c44e52; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_5">
     <path d="M 394.2288 361.911256 
@@ -79,7 +79,7 @@ Q 374.1408 260.456056 374.1408 272.930056
 L 374.1408 349.437256 
 Q 374.1408 361.911256 394.2288 361.911256 
 z
-" clip-path="url(#pc485179f9e)" style="fill: #4c72b0; stroke: #4c72b0; stroke-width: 1.2; stroke-linejoin: miter"/>
+" clip-path="url(#pf835000033)" style="fill: #4c72b0; stroke: #4c72b0; stroke-width: 1.2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- Kelas positif adalah churn = 1 -->
@@ -1638,7 +1638,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pc485179f9e">
+  <clipPath id="pf835000033">
    <rect x="7.2" y="32.597656" width="669.6" height="415.8"/>
   </clipPath>
  </defs>

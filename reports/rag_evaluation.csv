@@ -1,0 +1,17 @@
+pertanyaan,relevan,sparse_hit1,sparse_mrr,sparse_hit@3,dense_hit1,dense_mrr,dense_hit@3,hybrid_rrf_hit1,hybrid_rrf_mrr,hybrid_rrf_hit@3,hybrid_rerank_hit1,hybrid_rerank_mrr,hybrid_rerank_hit@3,faithfulness,sitasi_valid,jawaban_benar_dari_relevan
+kenapa model belajar dari informasi target atau masa depan,FQ004,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9474,True,1
+membagi data latih jadi beberapa fold supaya evaluasi stabil,FQ006,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9444,True,1
+model terlalu hafal data latih sampai skor uji turun,FQ007,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9333,True,1
+algoritma gradient boosting pohon cepat untuk data tabular,FQ009,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9375,True,1
+menggabungkan prediksi beberapa model dengan bobot,FQ010,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9375,True,1
+bikin fitur baru dari data mentah supaya pola mudah dipelajari,FQ011,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9412,True,1
+encoding kategori dengan rata rata target di tiap kategori,FQ013,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9333,True,1
+batas probabilitas untuk mengubah prediksi jadi label biner,FQ014,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9091,True,1
+metrik precision recall untuk data tidak seimbang,FQ016,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9333,True,1
+berapa besar kontribusi tiap fitur ke satu prediksi,FQ023,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9231,True,1
+agregasi per grup tanpa menghapus baris di SQL,FQ024,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9231,True,1
+menggabungkan pencarian dokumen dengan model bahasa bersumber,FQ029,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9231,True,1
+sistem AI yang merencanakan langkah dan memanggil alat,FQ030,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9286,True,1
+meringkas banyak fitur berkorelasi jadi beberapa komponen utama,FQ027,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.9375,True,0
+memperkirakan nilai masa depan dari urutan waktu,FQ028,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9,True,1
+menyeimbangkan jumlah data antar kelas,FQ019,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.9286,True,1

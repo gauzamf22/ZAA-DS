@@ -1,8 +1,8 @@
-# Kurikulum 53 Minggu
+# Kurikulum 57 Minggu
 
 Kurikulum ini adalah lapis panduan belajar, bukan duplikasi notebook. Setiap folder minggu berisi `README.md` dan `checklist.md`.
 
-## Bulan 1 sampai 13
+## Bulan 1 sampai 15
 
 * Bulan 1: Fondasi dan sprint ARA. Deliverable: Environment report, 15 jawaban Pandas, 10 insight EDA, memo statistik, baseline CV.
 * Bulan 2: ARA dan Python lanjut. Deliverable: Submission simulasi, 3 submission final, slide, 20 latihan Python.
@@ -17,6 +17,8 @@ Kurikulum ini adalah lapis panduan belajar, bukan duplikasi notebook. Setiap fol
 * Bulan 11: MLOps dan deployment. Deliverable: Repo src rapi, demo deploy opsional.
 * Bulan 12: Capstone. Deliverable: Laporan EDA, model, README, video.
 * Bulan 13: Spesialisasi dan karir. Deliverable: Rencana spesialisasi, model proyek, catatan interview, review portfolio.
+* Bulan 14: Rencana ARA 9.0. Deliverable: Rencana lomba berikutnya.
+* Bulan 15: Spesialisasi Computer Vision, NLP pipeline, dan LLM. Deliverable: Laporan ablation enhancement, model card CV, laporan NLP, laporan RAG dan evaluasi.
 
 ## Daftar Minggu
 
@@ -38,7 +40,7 @@ Kurikulum ini adalah lapis panduan belajar, bukan duplikasi notebook. Setiap fol
 | 14 | 3 | Visualisasi | 05_visualisasi_dan_eda | 10 grafik dengan insight |
 | 15 | 3 | EDA end to end | 05_visualisasi_dan_eda | Laporan EDA 10 insight |
 | 16 | 4 | Statistika deskriptif dan probabilitas | 06_statistika_dan_ab_testing | Ringkasan statistik |
-| 17 | 4 | Inferensi dan A/B | 06_statistika_dan_ab_testing, 02_bayesian_ab_testing | Memo keputusan A/B |
+| 17 | 4 | Inferensi dan A/B | 06_statistika_dan_ab_testing, optional/02_bayesian_ab_testing | Memo keputusan A/B |
 | 18 | 4 | Matematika untuk ML | 06_statistika_dan_ab_testing | Catatan matematika dan latihan |
 | 19 | 4 | ML fondasi dan leakage | 08_ml_fondasi_dan_pipeline | Baseline pipeline |
 | 20 | 4 | Pipeline dan CV | 08_ml_fondasi_dan_pipeline | Tabel CV |
@@ -58,20 +60,24 @@ Kurikulum ini adalah lapis panduan belajar, bukan duplikasi notebook. Setiap fol
 | 34 | 7 | PCA dan anomaly | 12_unsupervised_clustering_pca_anomaly | Visualisasi PCA |
 | 35 | 8 | Time series dasar | 13_time_series_forecasting | Forecast baseline |
 | 36 | 8 | Proyek forecasting | 13_time_series_forecasting | Backtest table |
-| 37 | 9 | NLP dasar | 14_nlp_dasar_tfidf | Spam baseline |
-| 38 | 9 | Proyek NLP | 14_nlp_dasar_tfidf | Laporan NLP |
-| 39 | 10 | Deep learning dasar | 15_deep_learning_dasar_mlp | MLP baseline |
-| 40 | 10 | Proyek MLP | 15_deep_learning_dasar_mlp, 03_attention_dari_nol | Perbandingan MLP |
-| 41 | 11 | Transformer dan attention | 18_ai_modern_rag_demo, 03_attention_dari_nol | Attention demo |
-| 42 | 11 | LLM dan RAG | 18_ai_modern_rag_demo | Retrieval demo |
-| 43 | 11 | Agent dan guardrail | 18_ai_modern_rag_demo | Evaluasi RAG |
-| 44 | 12 | MLOps dan clean code | - | Repo src rapi |
-| 45 | 12 | API, Docker, monitoring | - | Demo deploy opsional |
+| 37 | 9 | NLP dasar | 14_nlp_dasar_tfidf, 20_nlp_pipeline_lengkap | Spam baseline |
+| 38 | 9 | Proyek NLP | 14_nlp_dasar_tfidf, 20_nlp_pipeline_lengkap | Laporan NLP |
+| 39 | 9 | Deep learning dasar | 15_deep_learning_dasar_mlp | MLP baseline |
+| 40 | 9 | Proyek MLP | 15_deep_learning_dasar_mlp, optional/03_attention_dari_nol | Perbandingan MLP |
+| 41 | 10 | Transformer dan attention | 18_ai_modern_rag_demo, 21_llm_tokenizer_attention_rag_evaluasi, optional/03_attention_dari_nol | Attention demo |
+| 42 | 10 | LLM dan RAG | 18_ai_modern_rag_demo, 21_llm_tokenizer_attention_rag_evaluasi | Retrieval demo |
+| 43 | 10 | Agent dan guardrail | 18_ai_modern_rag_demo, 21_llm_tokenizer_attention_rag_evaluasi | Evaluasi RAG |
+| 44 | 11 | MLOps dan clean code | - | Repo src rapi |
+| 45 | 11 | API, Docker, monitoring | - | Demo deploy opsional |
 | 46 | 12 | Capstone EDA | - | Laporan EDA capstone |
 | 47 | 12 | Capstone modeling | - | Model capstone |
 | 48 | 12 | Capstone deploy dan portfolio | - | README, demo, video |
 | 49 | 13 | Pilih spesialisasi | - | Rencana spesialisasi |
-| 50 | 13 | Proyek spesialisasi | 05_causal_difference_in_differences | Model spesialisasi |
+| 50 | 13 | Proyek spesialisasi | optional/05_causal_difference_in_differences | Model spesialisasi |
 | 51 | 13 | Mock interview | - | Catatan interview |
 | 52 | 13 | Review 1 tahun | semua | Review dan update portfolio |
 | 53 | 14 | Rencana ARA berikutnya | 16_simulasi_ara_its, 17_template_notebook_ara | Rencana ARA 9.0 |
+| 54 | 15 | CV dasar dan image enhancement | 19_computer_vision_pipeline_lengkap, optional/06_cv_image_enhancement_lanjut | Laporan ablation enhancement |
+| 55 | 15 | CV model, deteksi, segmentasi, deployment | 19_computer_vision_pipeline_lengkap | Model card CV |
+| 56 | 15 | NLP pipeline 11 tahap | 20_nlp_pipeline_lengkap | Laporan NLP dan model card |
+| 57 | 15 | LLM, RAG, agent, evaluasi | 21_llm_tokenizer_attention_rag_evaluasi | Laporan RAG dan evaluasi |

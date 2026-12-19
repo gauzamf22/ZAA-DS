@@ -21,8 +21,8 @@ Folder ini adalah lapis teori dari repo. Semua dokumen ditulis dalam Bahasa Indo
 | `13-project-ideas.md` | 20 ide proyek berjenjang dari pemula sampai portofolio industri |
 | `14-interview-prep.md` | Pertanyaan interview DS, ML, SQL, statistika, jawaban, dan mock |
 | `handbook.md` | Gabungan semua dokumen inti untuk bahan PDF |
-| `12-materi-tambahan/` | 15 deep dive: Python lanjut sampai LLM, RAG, dan agent |
-| `assets/` | 12 diagram penjelas PNG dan SVG |
+| `12-materi-tambahan/` | 15 deep dive: Python lanjut sampai LLM, RAG, dan agent; dokumen 09, 10, 15 berisi pipeline tahap demi tahap NLP, CV, dan LLM |
+| `assets/` | 15 diagram penjelas PNG dan SVG, termasuk pipeline CV, NLP, dan LLM |
 | `pdf/` | Handbook PDF 1 tahun dan panduan build ulang |
 
 ## Cara Membaca

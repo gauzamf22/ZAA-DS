@@ -1,6 +1,6 @@
 # Peta Belajar 1 Tahun: Data Science, Machine Learning, dan AI
 
-Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 52 minggu kerja yang konkret. Total estimasi 400 sampai 450 jam, ritme 8 sampai 10 jam per minggu, atau 1,5 sampai 2 jam per hari.
+Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 57 minggu kerja yang konkret, termasuk bulan 15 spesialisasi Computer Vision, NLP pipeline, dan LLM. Total estimasi 480 sampai 540 jam, ritme 8 sampai 10 jam per minggu, atau 1,5 sampai 2 jam per hari.
 
 ## Prinsip Kurikulum
 
@@ -26,6 +26,7 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 52 mi
 | F10 MLOps dan deploy | 44 sampai 45 | Clean code, testing, API, Docker, monitoring | Repo `src` rapi dan demo deploy |
 | F11 Capstone | 46 sampai 48 | EDA, modeling, deploy, portofolio | Capstone selesai dan video demo |
 | F12 Spesialisasi dan karir | 49 sampai 53 | Spesialisasi, mock interview, review, rencana ARA 9.0 | Rencana spesialisasi dan portofolio final |
+| F13 Spesialisasi CV, NLP, LLM | 54 sampai 57 | Image enhancement dan ablation, CNN/deteksi/segmentasi, NLP 11 tahap, LLM/RAG/evaluasi | Laporan ablation enhancement, model card CV, laporan NLP, laporan RAG |
 
 ## Peta Bulanan
 
@@ -45,8 +46,9 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 52 mi
 | 12 | 45 sampai 48 | API, Docker, monitoring, capstone | Demo deploy, capstone EDA dan model, README dan video | 36 |
 | 13 | 49 sampai 52 | Spesialisasi, proyek, mock interview, review | Rencana spesialisasi, model proyek, catatan interview, review portfolio | 32 |
 | 14 (buffer) | 53 | Rencana ARA berikutnya dan buffer | Rencana ARA 9.0 dan update portfolio | 8 |
+| 15 (spesialisasi) | 54 sampai 57 | CV dasar dan image enhancement, CV model dan deployment, NLP pipeline, LLM/RAG/evaluasi | Laporan ablation, model card CV, laporan NLP, laporan RAG | 44 |
 
-## Tabel 52 Minggu
+## Tabel 57 Minggu
 
 | Minggu | Tema | Baca | Notebook | Deliverable |
 |---:|---|---|---|---|
@@ -86,13 +88,13 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 52 mi
 | 34 | PCA dan anomaly | docs 12/06 | 12 | Visualisasi PCA |
 | 35 | Time series | docs 12/08 | 13 | Forecast baseline |
 | 36 | Proyek forecasting | docs 12/08 | 13 | Backtest table |
-| 37 | NLP dasar | docs 12/09 | 14 | Spam baseline |
-| 38 | Proyek NLP | docs 12/09 | 14 | Laporan NLP |
+| 37 | NLP dasar | docs 12/09 | 14, 20 | Spam baseline |
+| 38 | Proyek NLP | docs 12/09 | 14, 20 | Laporan NLP |
 | 39 | Deep learning dasar | docs 12/06 | 15 | MLP baseline |
 | 40 | Proyek MLP | docs 12/09 | 15, optional 03 | Perbandingan MLP |
-| 41 | Transformer | docs 12/09 | 18, optional 03 | Attention demo |
-| 42 | LLM dan RAG | docs 12/15 | 18 | Retrieval demo |
-| 43 | Agent dan guardrail | docs 12/15 | 18 | Evaluasi RAG |
+| 41 | Transformer | docs 12/09, 12/15 | 18, 21, optional 03 | Attention demo |
+| 42 | LLM dan RAG | docs 12/15 | 18, 21 | Retrieval demo |
+| 43 | Agent dan guardrail | docs 12/15 | 18, 21 | Evaluasi RAG |
 | 44 | MLOps | docs 12/13, 12/07 | tidak ada | Repo `src` rapi |
 | 45 | API, Docker, monitoring | docs 12/13, 12/14 | tidak ada | Demo deploy opsional |
 | 46 | Capstone EDA | docs 13, 14 | tidak ada | Laporan EDA capstone |
@@ -103,6 +105,10 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 52 mi
 | 51 | Mock interview | docs 14 | tidak ada | Catatan interview |
 | 52 | Review 1 tahun | docs 00, 10 | semua | Review dan update portfolio |
 | 53 | Rencana ARA berikutnya | docs 04, 07 | 16, 17 | Rencana ARA 9.0 |
+| 54 | CV dasar dan image enhancement | docs 12/10 | 19, optional 06 | Laporan ablation enhancement |
+| 55 | CV model, deteksi, segmentasi, deployment | docs 12/10 | 19 | Model card CV |
+| 56 | NLP pipeline 11 tahap | docs 12/09 | 20 | Laporan NLP dan model card |
+| 57 | LLM, RAG, agent, evaluasi | docs 12/15 | 21 | Laporan RAG dan evaluasi |
 
 ## Ritme Mingguan
 

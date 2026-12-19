@@ -1,4 +1,4 @@
-# Notebooks: 19 Wajib dan 5 Opsional
+# Notebooks: 22 Wajib dan 6 Opsional
 
 Setiap notebook punya struktur yang sama: judul, tujuan, prasyarat, estimasi waktu, kamus istilah, analogi, diagram Mermaid, cell kode bernomor dengan tabel penjelasan baris per baris, latihan, ringkasan, dan checklist. Setiap notebook minimal memuat tiga visualisasi: diagram konsep, grafik data, dan grafik hasil atau evaluasi.
 
@@ -23,6 +23,9 @@ Setiap notebook punya struktur yang sama: judul, tujuan, prasyarat, estimasi wak
 17. `14_nlp_dasar_tfidf.ipynb`
 18. `15_deep_learning_dasar_mlp.ipynb`
 19. `18_ai_modern_rag_demo.ipynb`
+20. `19_computer_vision_pipeline_lengkap.ipynb`
+21. `20_nlp_pipeline_lengkap.ipynb`
+22. `21_llm_tokenizer_attention_rag_evaluasi.ipynb`
 
 ## Notebook Opsional
 
@@ -31,6 +34,7 @@ Setiap notebook punya struktur yang sama: judul, tujuan, prasyarat, estimasi wak
 * `optional/03_attention_dari_nol.ipynb`
 * `optional/04_recommender_sederhana.ipynb`
 * `optional/05_causal_difference_in_differences.ipynb`
+* `optional/06_cv_image_enhancement_lanjut.ipynb`
 
 ## Cara Menjalankan
 
@@ -46,7 +50,7 @@ Buka notebook, pilih `Kernel` lalu `Restart & Run All`. Alternatif headless untu
 python scripts/run_all.py
 ```
 
-`run_all.py` menjalankan setup data yang belum ada, mengeksekusi 24 notebook dengan kernel bersih, dan menulis `reports/run_summary.json`. Ia berhenti di error pertama.
+`run_all.py` menjalankan setup data yang belum ada, mengeksekusi 28 notebook dengan kernel bersih, dan menulis `reports/run_summary.json`. Ia berhenti di error pertama.
 
 ## Aturan Isi
 
@@ -66,3 +70,6 @@ python scripts/run_all.py
 | 10 | `reports/churn_model_card.csv` |
 | 13 | `reports/forecast_next_30_days.csv` |
 | 16 | `reports/submission_ara.csv`, `reports/ara_checklist.csv` |
+| 19 | `models/cv_digits_baseline.joblib` beserta tabel enhancement, deteksi, segmentasi |
+| 20 | `models/nlp_spam_pipeline.joblib` beserta tabel CV, threshold, perplexity |
+| 21 | `reports/rag_evaluation.csv`, `reports/rag_retrieval_summary.csv` |

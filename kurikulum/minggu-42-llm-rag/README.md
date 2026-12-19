@@ -20,11 +20,13 @@ LLM dan RAG
 
 ## Bahan Bacaan
 
-* `docs/12-materi-tambahan/15-llm-rag-agents.md`
+* `docs/12-materi-tambahan/15-llm-rag-agents.md` (Tahap 4 sampai 10)
+* `notebooks/21_llm_tokenizer_attention_rag_evaluasi.ipynb`
 
 ## Notebook yang Dijalankan
 
 * `notebooks/18_ai_modern_rag_demo.ipynb`
+* `notebooks/21_llm_tokenizer_attention_rag_evaluasi.ipynb`
 
 ## Dataset
 
@@ -32,11 +34,14 @@ LLM dan RAG
 
 ## Rincian Pembahasan Lengkap
 
-1. Cara kerja LLM dan batasannya
-2. Chunking dan embedding
-3. TF IDF cosine retrieval
-4. Prompt template
-5. Sitasi sumber
+1. SFT, LoRA/QLoRA, dan alignment DPO (konsep dan rumus)
+2. Ingestion FAQ dan chunking per item dengan metadata
+3. Index sparse TF-IDF dan dense SVD
+4. Hybrid retrieval dengan Reciprocal Rank Fusion
+5. Reranker leksikal dan MMR untuk diversitas
+6. Token budget konteks
+7. Prompt template bersitasi dan refusal
+8. Validasi sitasi dan guardrail prompt injection/PII
 
 Setiap topik di atas wajib dijelaskan dalam empat lapis: definisi, analogi, fungsi dan kegunaan, lalu contoh kode dan kesalahan umum. Setiap grafik wajib punya satu insight dan satu keputusan.
 

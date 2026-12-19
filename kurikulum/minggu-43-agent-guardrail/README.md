@@ -20,11 +20,13 @@ Agent dan guardrail
 
 ## Bahan Bacaan
 
-* `docs/12-materi-tambahan/15-llm-rag-agents.md`
+* `docs/12-materi-tambahan/15-llm-rag-agents.md` (Tahap 10 sampai 12)
+* `notebooks/21_llm_tokenizer_attention_rag_evaluasi.ipynb`
 
 ## Notebook yang Dijalankan
 
 * `notebooks/18_ai_modern_rag_demo.ipynb`
+* `notebooks/21_llm_tokenizer_attention_rag_evaluasi.ipynb`
 
 ## Dataset
 
@@ -32,11 +34,14 @@ Agent dan guardrail
 
 ## Rincian Pembahasan Lengkap
 
-1. Agent loop dan alat
-2. Evaluasi retrieval dan jawaban
-3. Guardrail input dan output
-4. Keamanan data
-5. Biaya dan latensi
+1. Agent loop dengan registry alat, validasi argumen, max_steps, audit log
+2. Evaluasi retrieval: hit@1, hit@3, MRR, nDCG@3 untuk sparse, dense, hybrid RRF, rerank
+3. Evaluasi jawaban: faithfulness, akurasi sitasi, refusal
+4. Guardrail input: prompt injection, PII, input kosong/terlalu panjang
+5. Guardrail output: validasi sitasi dan skema JSON
+6. Keamanan OWASP LLM top 10 dan mitigasi
+7. Latensi retrieval vs generation, token budget, biaya
+8. Monitoring: refusal rate, sitasi, hit@1, latensi p95, biaya
 
 Setiap topik di atas wajib dijelaskan dalam empat lapis: definisi, analogi, fungsi dan kegunaan, lalu contoh kode dan kesalahan umum. Setiap grafik wajib punya satu insight dan satu keputusan.
 

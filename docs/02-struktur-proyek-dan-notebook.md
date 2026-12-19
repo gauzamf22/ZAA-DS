@@ -13,13 +13,13 @@ belajar-data-science/
 │   ├── raw/                  dataset mentah hasil fetch, tidak diedit
 │   ├── ara_practice/         data simulasi lomba ARA
 │   └── processed/            data bersih, belajar.db
-├── notebooks/                19 notebook wajib dan 5 notebook optional
+├── notebooks/                22 notebook wajib dan 6 notebook optional
 ├── src/                      helper yang dipakai ulang
 ├── sql/                      schema dan query rujukan
 ├── scripts/                  otomasi fetch, run, build, publish
 ├── tests/                    unit test helper inti
 ├── docs/                     teori, deep dive, assets, PDF
-├── kurikulum/                53 folder minggu dengan checklist
+├── kurikulum/                57 folder minggu dengan checklist
 ├── reports/                  ringkasan eksekusi dan submission
 ├── models/                   artefak model (di-ignore)
 ├── references/               repo referensi hasil clone (di-ignore)

@@ -23,8 +23,8 @@ Script akan:
 * Bagian 3: Glosarium, cheatsheet, roadmap AI modern, troubleshooting.
 * Bagian 4: Referensi repo, ide proyek, interview, learning log.
 * Bagian 5: 15 deep dive materi tambahan.
-* Bagian 6: Galeri 12 diagram dari `docs/assets/`.
-* Bagian 7: Ringkasan kurikulum 53 minggu dan 13 bulan.
+* Bagian 6: Galeri 15 diagram dari `docs/assets/`.
+* Bagian 7: Ringkasan kurikulum 57 minggu dan 15 bulan.
 
 ## Verifikasi
 

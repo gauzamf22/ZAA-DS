@@ -1,154 +1,178 @@
 {
-  "started_at": "2026-12-19T09:43:57",
-  "total": 24,
-  "passed": 24,
+  "started_at": "2026-12-19T16:12:01",
+  "total": 28,
+  "passed": 28,
   "failed": 0,
-  "status": "24/24 ok",
+  "status": "28/28 ok",
   "notebooks": [
     {
       "path": "notebooks/00_mulai_di_sini.ipynb",
       "status": "ok",
-      "seconds": 5.47,
+      "seconds": 6.2,
       "errors": []
     },
     {
       "path": "notebooks/01_python_untuk_data.ipynb",
       "status": "ok",
-      "seconds": 4.32,
+      "seconds": 4.65,
       "errors": []
     },
     {
       "path": "notebooks/02_numpy.ipynb",
       "status": "ok",
-      "seconds": 4.22,
+      "seconds": 5.09,
       "errors": []
     },
     {
       "path": "notebooks/03_pandas_dasar.ipynb",
       "status": "ok",
-      "seconds": 4.7,
+      "seconds": 5.01,
       "errors": []
     },
     {
       "path": "notebooks/04_data_cleaning.ipynb",
       "status": "ok",
-      "seconds": 5.18,
+      "seconds": 5.68,
       "errors": []
     },
     {
       "path": "notebooks/05_visualisasi_dan_eda.ipynb",
       "status": "ok",
-      "seconds": 6.14,
+      "seconds": 6.26,
       "errors": []
     },
     {
       "path": "notebooks/06_statistika_dan_ab_testing.ipynb",
       "status": "ok",
-      "seconds": 5.9,
+      "seconds": 6.12,
       "errors": []
     },
     {
       "path": "notebooks/07_sql_dasar_sampai_window.ipynb",
       "status": "ok",
-      "seconds": 4.4,
+      "seconds": 4.98,
       "errors": []
     },
     {
       "path": "notebooks/08_ml_fondasi_dan_pipeline.ipynb",
       "status": "ok",
-      "seconds": 10.41,
+      "seconds": 9.36,
       "errors": []
     },
     {
       "path": "notebooks/09_regresi_end_to_end.ipynb",
       "status": "ok",
-      "seconds": 5.8,
+      "seconds": 5.93,
       "errors": []
     },
     {
       "path": "notebooks/10_klasifikasi_dan_metrik_bisnis.ipynb",
       "status": "ok",
-      "seconds": 17.79,
+      "seconds": 20.46,
       "errors": []
     },
     {
       "path": "notebooks/11_feature_engineering_gbdt_explainability.ipynb",
       "status": "ok",
-      "seconds": 15.19,
+      "seconds": 16.8,
       "errors": []
     },
     {
       "path": "notebooks/12_unsupervised_clustering_pca_anomaly.ipynb",
       "status": "ok",
-      "seconds": 6.79,
+      "seconds": 8.52,
       "errors": []
     },
     {
       "path": "notebooks/13_time_series_forecasting.ipynb",
       "status": "ok",
-      "seconds": 5.34,
+      "seconds": 5.98,
       "errors": []
     },
     {
       "path": "notebooks/14_nlp_dasar_tfidf.ipynb",
       "status": "ok",
-      "seconds": 8.95,
+      "seconds": 10.69,
       "errors": []
     },
     {
       "path": "notebooks/15_deep_learning_dasar_mlp.ipynb",
       "status": "ok",
-      "seconds": 26.73,
+      "seconds": 27.74,
       "errors": []
     },
     {
       "path": "notebooks/16_simulasi_ara_its.ipynb",
       "status": "ok",
-      "seconds": 25.21,
+      "seconds": 27.98,
       "errors": []
     },
     {
       "path": "notebooks/17_template_notebook_ara.ipynb",
       "status": "ok",
-      "seconds": 12.26,
+      "seconds": 13.46,
       "errors": []
     },
     {
       "path": "notebooks/18_ai_modern_rag_demo.ipynb",
       "status": "ok",
-      "seconds": 4.55,
+      "seconds": 5.28,
+      "errors": []
+    },
+    {
+      "path": "notebooks/19_computer_vision_pipeline_lengkap.ipynb",
+      "status": "ok",
+      "seconds": 9.54,
+      "errors": []
+    },
+    {
+      "path": "notebooks/20_nlp_pipeline_lengkap.ipynb",
+      "status": "ok",
+      "seconds": 20.31,
+      "errors": []
+    },
+    {
+      "path": "notebooks/21_llm_tokenizer_attention_rag_evaluasi.ipynb",
+      "status": "ok",
+      "seconds": 6.67,
       "errors": []
     },
     {
       "path": "notebooks/optional/01_ml_dari_nol.ipynb",
       "status": "ok",
-      "seconds": 5.54,
+      "seconds": 6.47,
       "errors": []
     },
     {
       "path": "notebooks/optional/02_bayesian_ab_testing.ipynb",
       "status": "ok",
-      "seconds": 4.46,
+      "seconds": 5.11,
       "errors": []
     },
     {
       "path": "notebooks/optional/03_attention_dari_nol.ipynb",
       "status": "ok",
-      "seconds": 4.57,
+      "seconds": 4.65,
       "errors": []
     },
     {
       "path": "notebooks/optional/04_recommender_sederhana.ipynb",
       "status": "ok",
-      "seconds": 5.16,
+      "seconds": 5.37,
       "errors": []
     },
     {
       "path": "notebooks/optional/05_causal_difference_in_differences.ipynb",
       "status": "ok",
-      "seconds": 4.86,
+      "seconds": 4.92,
+      "errors": []
+    },
+    {
+      "path": "notebooks/optional/06_cv_image_enhancement_lanjut.ipynb",
+      "status": "ok",
+      "seconds": 10.97,
       "errors": []
     }
   ],
-  "finished_at": "2026-12-19T09:47:21"
+  "finished_at": "2026-12-19T16:16:31"
 }
