@@ -57,6 +57,11 @@ const STORAGE_CLOUD_KEY = "ds_cloud_backend_url";
 const STORAGE_PREF_KEY = "ds_backend_preference";
 
 let _activeBackendUrl: string | null = null;
+let _lastBackendOnline = false;
+
+export function isBackendOnlineCached(): boolean {
+  return _lastBackendOnline;
+}
 
 function cleanUrl(url: string | undefined | null): string {
   return (url || "").trim().replace(/\/+$/, "");
@@ -208,6 +213,7 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
     const localProbe = await probeSingleEndpoint(localUrl, Math.min(timeoutMs, 1400), false);
     if (localProbe.status === "ready" && localProbe.data) {
       _activeBackendUrl = localUrl;
+      _lastBackendOnline = true;
       return {
         ...(localProbe.data as Partial<BackendHealth>),
         ok: true,
@@ -224,6 +230,7 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
     const cloudProbe = await probeSingleEndpoint(cloudUrl, Math.max(timeoutMs, 5500), isWakeableCloud);
     if (cloudProbe.status === "ready" && cloudProbe.data) {
       _activeBackendUrl = cloudUrl;
+      _lastBackendOnline = true;
       return {
         ...(cloudProbe.data as Partial<BackendHealth>),
         ok: true,
@@ -248,6 +255,7 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
   }
 
   // 3. Fallback instan ke Browser WASM (Pyodide + sql.js)
+  _lastBackendOnline = false;
   return {
     ok: false,
     mode: "browser-wasm",

@@ -50,11 +50,20 @@ export default function NotebookIndexPage() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold">Notebook Workbench Ala Kaggle ({all.length} Notebook)</h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Seluruh 28 notebook asli diurutkan persis mengikuti urutan belajar resmi di README ditambah 7 notebook praktik tingkat lanjut (XGBoost, SHAP, Optuna, ONNX, Transformer, RAG, Big Data DuckDB & GPU).
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">Notebook Workbench Ala Kaggle ({all.length} Notebook)</h1>
+          <p className="text-sm text-[var(--text-secondary)]">
+            Seluruh 28 notebook asli diurutkan persis mengikuti urutan belajar resmi di README ditambah 9 notebook praktik tingkat lanjut (XGBoost, SHAP, Optuna, ONNX, Transformer, RAG, Big Data DuckDB & GPU, Pengolahan Citra Digital, serta CV Klasik + CNN).
+          </p>
+        </div>
+        <Link
+          href="/workspace"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white hover:opacity-90"
+        >
+          <Code2 className="h-4 w-4" />
+          <span>Buat Notebook & Folder Baru</span>
+        </Link>
       </div>
 
       {renderGroup(
@@ -72,7 +81,7 @@ export default function NotebookIndexPage() {
       <div className="flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-3 text-xs">
         <Sparkles className="h-4 w-4 text-[var(--accent)]" />
         <span>
-          Bagian di bawah ini adalah <b>7 Notebook Praktik Advanced Bonus</b> yang memadukan dataset Kaggle nyata, GPU RTX 4050, DuckDB Parquet, dan MLOps.
+          Bagian di bawah ini adalah <b>9 Notebook Praktik Advanced Bonus</b> yang memadukan dataset Kaggle nyata, citra PCD & CV, GPU RTX 4050, DuckDB Parquet, dan MLOps.
         </span>
       </div>
       {renderGroup(

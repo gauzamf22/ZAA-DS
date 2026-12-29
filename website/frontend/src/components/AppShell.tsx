@@ -48,6 +48,7 @@ const NAV_GROUPS = [
       { href: "/", label: "Beranda & Peta", icon: Home },
       { href: "/kurikulum", label: "Kurikulum 57 Minggu", icon: GraduationCap },
       { href: "/notebook", label: "Notebook Lab (37)", icon: Code2 },
+      { href: "/workspace", label: "Workspace & File Baru", icon: FolderGit2 },
       { href: "/datasets", label: "Dataset Hub (21)", icon: HardDrive },
       { href: "/sql", label: "SQL Studio & Big Data", icon: Database },
       { href: "/kasus", label: "Kompetisi & Kasus", icon: Trophy },

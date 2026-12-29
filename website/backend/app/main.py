@@ -12,7 +12,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import OVH_FREE_MODELS, SOURCE_ROOT
-from app.routers import ai, competitions, datasets, kernel, notebooks, progress, sql
+from app.routers import ai, competitions, datasets, kernel, notebooks, progress, sql, workspace
 from app.services.kernel_manager import kernel_pool
 from app.services.knowledge_rag import knowledge_index
 from app.services.progress_store import init_db
@@ -95,6 +95,7 @@ app.include_router(notebooks.router)
 app.include_router(competitions.router)
 app.include_router(progress.router)
 app.include_router(ai.router)
+app.include_router(workspace.router)
 
 
 @app.get("/")
