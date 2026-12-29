@@ -74,11 +74,11 @@ for (const file of nbFiles) {
   });
 }
 
-// 3. Validasi 7 x 5 = 35 kuis AI/ML mastery
+// 3. Validasi 9 x 5 = 45 kuis AI/ML mastery (termasuk PCD & CV Klasik)
 const masteryDir = path.join(SHARED_DIR, "quizzes", "mastery");
 const masteryFiles = fs.readdirSync(masteryDir).filter((f) => f.endsWith(".json")).sort();
-if (masteryFiles.length !== 7) {
-  errors.push(`Harus ada 7 file kuis mastery, ditemukan ${masteryFiles.length}`);
+if (masteryFiles.length !== 9) {
+  errors.push(`Harus ada 9 file kuis mastery, ditemukan ${masteryFiles.length}`);
 }
 let totalMasteryQ = 0;
 for (const file of masteryFiles) {
@@ -135,7 +135,7 @@ bigData.modules.forEach((m) => {
 });
 
 const masteryGuide = readJson(path.join(SHARED_DIR, "ai-ml-mastery.json"));
-if (masteryGuide.phases.length !== 7) errors.push(`AI/ML mastery harus 7 fase, ditemukan ${masteryGuide.phases.length}`);
+if (masteryGuide.phases.length !== 9) errors.push(`AI/ML mastery harus 9 fase, ditemukan ${masteryGuide.phases.length}`);
 masteryGuide.phases.forEach((p) => {
   checkProseNoHyphen(p.title, `mastery ${p.id}`);
   checkProseNoHyphen(p.summary, `mastery ${p.id} summary`);
@@ -145,10 +145,10 @@ const ghData = readJson(path.join(SHARED_DIR, "github-ai-ml-catalog.json"));
 if (ghData.repos.length !== 55) errors.push(`Katalog GitHub harus 55 repo, ditemukan ${ghData.repos.length}`);
 
 const dsData = readJson(path.join(SHARED_DIR, "datasets-catalog.json"));
-if (dsData.datasets.length !== 19) errors.push(`Katalog dataset harus 19, ditemukan ${dsData.datasets.length}`);
+if (dsData.datasets.length !== 21) errors.push(`Katalog dataset harus 21, ditemukan ${dsData.datasets.length}`);
 
 const advNbs = fs.readdirSync(path.join(SHARED_DIR, "advanced-notebooks")).filter((f) => f.endsWith(".ipynb"));
-if (advNbs.length !== 7) errors.push(`Notebook advanced harus 7, ditemukan ${advNbs.length}`);
+if (advNbs.length !== 9) errors.push(`Notebook advanced harus 9, ditemukan ${advNbs.length}`);
 
 if (errors.length > 0) {
   console.error(`VALIDASI GAGAL (${errors.length} temuan):`);

@@ -47,8 +47,8 @@ const NAV_GROUPS = [
     items: [
       { href: "/", label: "Beranda & Peta", icon: Home },
       { href: "/kurikulum", label: "Kurikulum 57 Minggu", icon: GraduationCap },
-      { href: "/notebook", label: "Notebook Lab (35)", icon: Code2 },
-      { href: "/datasets", label: "Dataset Hub (19)", icon: HardDrive },
+      { href: "/notebook", label: "Notebook Lab (37)", icon: Code2 },
+      { href: "/datasets", label: "Dataset Hub (21)", icon: HardDrive },
       { href: "/sql", label: "SQL Studio & Big Data", icon: Database },
       { href: "/kasus", label: "Kompetisi & Kasus", icon: Trophy },
     ],
@@ -59,7 +59,7 @@ const NAV_GROUPS = [
       { href: "/algoritma", label: "Algoritma & Arsitektur", icon: Brain },
       { href: "/bigdata", label: "Big Data & GPU Lab", icon: Flame },
       { href: "/mlops", label: "MLOps & HF Spaces", icon: Server },
-      { href: "/ai-ml-mastery", label: "AI & ML Full Maxing", icon: Layers },
+      { href: "/ai-ml-mastery", label: "CV, DL & AI Maxing", icon: Layers },
     ],
   },
   {

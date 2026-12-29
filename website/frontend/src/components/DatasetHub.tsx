@@ -52,7 +52,7 @@ export function DatasetHub({ datasets }: { datasets: DatasetEntry[] }) {
   const [loading, setLoading] = useState(false);
   const [errMsg, setErrMsg] = useState("");
 
-  const groups = ["Semua", "Asli Repo", "Kaggle API", "Big Data Parquet (Kaggle)"];
+  const groups = ["Semua", "Asli Repo", "Kaggle API", "Citra PCD dan CV Ringan", "Big Data Parquet (Kaggle)"];
 
   const filtered = datasets.filter((d) => {
     const okGroup = group === "Semua" || d.group === group;

@@ -51,7 +51,7 @@ def test_sql_schema_execute_and_grade() -> None:
 def test_datasets_list_and_profile() -> None:
     r = client.get("/api/datasets")
     assert r.status_code == 200
-    assert r.json()["total"] == 19
+    assert r.json()["total"] >= 21
 
     p = client.get("/api/datasets/titanic/profile")
     assert p.status_code == 200

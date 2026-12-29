@@ -19,6 +19,7 @@ COPY src ./src
 COPY data/raw ./data/raw
 COPY data/ara_practice ./data/ara_practice
 COPY data/kaggle ./data/kaggle
+COPY data/images_pcd ./data/images_pcd
 COPY data/processed ./data/processed
 COPY website/shared ./website/shared
 COPY website/frontend ./website/frontend

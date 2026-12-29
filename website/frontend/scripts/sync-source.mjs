@@ -63,6 +63,7 @@ function syncAll() {
   copyRecursive(path.join(REPO_ROOT, "data", "raw"), path.join(DEST_RUNTIME, "data", "raw"));
   copyRecursive(path.join(REPO_ROOT, "data", "ara_practice"), path.join(DEST_RUNTIME, "data", "ara_practice"));
   copyRecursive(path.join(REPO_ROOT, "data", "kaggle"), path.join(DEST_RUNTIME, "data", "kaggle"));
+  copyRecursive(path.join(REPO_ROOT, "data", "images_pcd"), path.join(DEST_RUNTIME, "data", "images_pcd"));
   copyRecursive(path.join(REPO_ROOT, "data", "processed"), path.join(DEST_RUNTIME, "data", "processed"));
   copyRecursive(path.join(REPO_ROOT, "src"), path.join(DEST_RUNTIME, "src"));
   copyRecursive(path.join(REPO_ROOT, "requirements.txt"), path.join(DEST_RUNTIME, "requirements.txt"));

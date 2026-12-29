@@ -15,6 +15,7 @@ export interface MasteryPhase {
   duration: string;
   title: string;
   summary: string;
+  formula_latex?: string;
   topics: string[];
   deliverable: string;
   repos: string[];
@@ -87,8 +88,15 @@ export function AiMlMasteryHub({
             <h2 className="text-xl font-bold">{active.title}</h2>
             <p className="text-sm leading-relaxed text-[var(--text-secondary)]">{active.summary}</p>
 
+            {active.formula_latex && (
+              <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5">
+                <p className="mb-1.5 text-xs font-bold uppercase text-[var(--accent)]">Rumus Inti Matematis</p>
+                <MarkdownViewer content={active.formula_latex} />
+              </div>
+            )}
+
             <div>
-              <p className="mb-1.5 text-xs font-bold uppercase text-[var(--text-secondary)]">Materi Inti & Arsitektur</p>
+              <p className="mb-1.5 text-xs font-bold uppercase text-[var(--text-secondary)]">Materi Inti & Arsitektur (Step by Step)</p>
               <ul className="list-disc space-y-1.5 pl-5 text-sm">
                 {active.topics.map((t, i) => (
                   <li key={i}>{t}</li>

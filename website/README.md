@@ -2,7 +2,7 @@
 
 Ruang belajar pribadi lengkap dari nol sampai tingkat lanjut (Data Science 1 tahun, SQLite & DuckDB Big Data 1,74 juta baris, Machine Learning, XGBoost/LightGBM/CatBoost, Deep Learning GPU RTX 4050, LLM/RAG/Agents, MLOps, dan Bot WhatsApp Pengingat 07:00 WIB). Seluruh materi 100 persen bersumber langsung dari repositori `belajar-data-science`.
 
-* **Web Produksi Live (Vercel 24 Jam)**: `https://frontend-rouge-alpha-xciuxi0ans.vercel.app`
+* **Web Produksi Live (Vercel 24 Jam)**: `https://gauzads-learning.vercel.app`
 * **Web Lokal (Docker Desktop + GPU RTX 4050)**: `http://localhost:3000`
 * **FastAPI Swagger UI Lokal**: `http://localhost:8000/docs`
 
@@ -62,7 +62,7 @@ Ruang belajar pribadi lengkap dari nol sampai tingkat lanjut (Data Science 1 tah
 ## Cara Menjalankan
 
 ### 1. Mode Cloud 24 Jam Tanpa Laptop (Vercel)
-Cukup buka `https://frontend-rouge-alpha-xciuxi0ans.vercel.app` dari HP atau laptop mana saja. Web berjalan penuh dalam mode **Browser WASM** (`Pyodide` Python + `sql.js` SQLite + OVHcloud AI Tutor) meski laptop dimatikan.
+Cukup buka `https://gauzads-learning.vercel.app` dari HP atau laptop mana saja. Web berjalan penuh dalam mode **Browser WASM** (`Pyodide` Python + `sql.js` SQLite + OVHcloud AI Tutor) meski laptop dimatikan.
 
 ### 2. Mode Penuh Lokal dengan Docker + GPU RTX 4050
 1. (Opsional jika dataset Big Data belum diunduh) jalankan dari root repo `belajar-data-science`:

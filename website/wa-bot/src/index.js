@@ -25,7 +25,7 @@ const AUTH_DIR = path.resolve(__dirname, "..", "auth_info");
 
 const BOT_NUMBER = (process.env.WA_BOT_NUMBER || "").replace(/\D/g, "");
 const TARGET_NUMBER = (process.env.WA_TARGET_NUMBER || "").replace(/\D/g, "");
-const SITE_URL = (process.env.SITE_URL || "https://frontend-rouge-alpha-xciuxi0ans.vercel.app").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://gauzads-learning.vercel.app").replace(/\/+$/, "");
 const CRON_SCHEDULE = process.env.CRON_SCHEDULE || "0 7 * * *";
 const TIMEZONE = process.env.TIMEZONE || "Asia/Jakarta";
 const USE_PAIRING = process.argv.includes("--pairing") || (process.env.WA_AUTH_MODE || "qr").toLowerCase() === "pairing";

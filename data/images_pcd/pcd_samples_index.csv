@@ -1,0 +1,7 @@
+filename,topik_pcd,mode,width,height
+data/images_pcd/pcd_samples/01_geometri_warna.png,"Akuisisi, RGB/HSV, Contours",RGB,192,192
+data/images_pcd/pcd_samples/02_low_contrast_gelap.png,"Gamma, Contrast Stretching, CLAHE",Grayscale,192,192
+data/images_pcd/pcd_samples/03_noise_salt_pepper.png,Median Filter vs Gaussian Blur,Grayscale,192,192
+data/images_pcd/pcd_samples/04_tekstur_garis_fft.png,"Sobel, Canny, FFT Frekuensi, GLCM",Grayscale,192,192
+data/images_pcd/pcd_samples/05_morfologi_biner.png,"Erosi, Dilasi, Opening, Closing",Binary,192,192
+data/images_pcd/pcd_samples/06_objek_segmentasi.png,"Otsu Threshold, Connected Components, Watershed",Grayscale,192,192
