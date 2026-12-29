@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import time
 from typing import Any, AsyncIterator
 
@@ -10,6 +11,60 @@ import httpx
 from app.config import OVH_AI_API_KEY, OVH_AI_BASE_URL, OVH_FREE_MODELS, POLLINATIONS_CHAT_URL
 
 _COOLDOWN_UNTIL: dict[str, float] = {}
+_THINK_BLOCK_RE = re.compile(r"<(?:think|thought)>[\s\S]*?</(?:think|thought)>", flags=re.IGNORECASE)
+_THINK_OPEN_RE = re.compile(r"<(?:think|thought)>", flags=re.IGNORECASE)
+_THINK_CLOSE_RE = re.compile(r"</(?:think|thought)>", flags=re.IGNORECASE)
+
+
+def _strip_thinking(text: str) -> str:
+    cleaned = _THINK_BLOCK_RE.sub("", text)
+    cleaned = re.sub(r"^[\s\S]*?</(?:think|thought)>\s*", "", cleaned, flags=re.IGNORECASE)
+    return cleaned.strip()
+
+
+class _ThinkStreamFilter:
+    """Menyembunyikan blok <think>...</think> atau <thought>...</thought> selama streaming."""
+
+    def __init__(self) -> None:
+        self.inside = False
+        self.pending = ""
+
+    def push(self, chunk: str) -> str:
+        self.pending += chunk
+        out: list[str] = []
+        while self.pending:
+            if self.inside:
+                m = _THINK_CLOSE_RE.search(self.pending)
+                if not m:
+                    if len(self.pending) > 12:
+                        self.pending = self.pending[-12:]
+                    break
+                self.pending = self.pending[m.end() :].lstrip()
+                self.inside = False
+            else:
+                m = _THINK_OPEN_RE.search(self.pending)
+                if m:
+                    out.append(self.pending[: m.start()])
+                    self.pending = self.pending[m.end() :]
+                    self.inside = True
+                else:
+                    last_lt = self.pending.rfind("<")
+                    if last_lt >= 0 and len(self.pending) - last_lt <= 10:
+                        out.append(self.pending[:last_lt])
+                        self.pending = self.pending[last_lt:]
+                    else:
+                        out.append(self.pending)
+                        self.pending = ""
+                    break
+        return "".join(out)
+
+    def flush(self) -> str:
+        if self.inside:
+            self.pending = ""
+            return ""
+        rem = self.pending
+        self.pending = ""
+        return rem
 
 
 def _is_cooling(model_id: str) -> bool:
@@ -104,7 +159,7 @@ async def stream_ovh_chat(
                 "model": model_id,
                 "messages": messages,
                 "temperature": temperature,
-                "max_tokens": 2200,
+                "max_tokens": 3000,
                 "stream": True,
             }
             try:
@@ -125,7 +180,7 @@ async def stream_ovh_chat(
                         continue
 
                     emitted_any = False
-                    reasoning_fallback: list[str] = []
+                    think_filter = _ThinkStreamFilter()
                     async for line in resp.aiter_lines():
                         if not line or not line.startswith("data:"):
                             continue
@@ -137,25 +192,28 @@ async def stream_ovh_chat(
                         except json.JSONDecodeError:
                             continue
                         delta = (chunk.get("choices") or [{}])[0].get("delta", {})
+                        # Hanya kirim konten jawaban akhir; abaikan delta.reasoning / thinking
                         token = delta.get("content")
                         if token:
-                            if not emitted_any:
-                                yield {"type": "meta", "model": model_id}
-                                emitted_any = True
-                            yield {"type": "token", "content": token}
-                        elif delta.get("reasoning") or delta.get("reasoning_content"):
-                            reasoning_fallback.append(delta.get("reasoning") or delta.get("reasoning_content"))
+                            clean_tok = think_filter.push(token)
+                            if clean_tok:
+                                if not emitted_any:
+                                    yield {"type": "meta", "model": model_id}
+                                    emitted_any = True
+                                yield {"type": "token", "content": clean_tok}
+
+                    tail = think_filter.flush()
+                    if tail.strip():
+                        if not emitted_any:
+                            yield {"type": "meta", "model": model_id}
+                            emitted_any = True
+                        yield {"type": "token", "content": tail}
 
                     if emitted_any:
                         yield {"type": "done", "model": model_id}
                         return
-                    if reasoning_fallback:
-                        yield {"type": "meta", "model": model_id}
-                        yield {"type": "token", "content": "".join(reasoning_fallback)}
-                        yield {"type": "done", "model": model_id}
-                        return
                     _mark_cooldown(model_id, 20.0)
-                    last_err = f"Model {model_id} selesai tanpa token konten"
+                    last_err = f"Model {model_id} selesai tanpa jawaban akhir"
                     continue
             except Exception as exc:
                 _mark_cooldown(model_id, 20.0)
@@ -172,7 +230,7 @@ async def stream_ovh_chat(
             if r_poll.status_code == 200:
                 d_poll = r_poll.json()
                 msg_obj = (d_poll.get("choices") or [{}])[0].get("message") or {}
-                txt = (msg_obj.get("content") or msg_obj.get("reasoning_content") or "").strip()
+                txt = _strip_thinking(str(msg_obj.get("content") or ""))
                 if txt:
                     real_name = str(d_poll.get("model") or "pollinations-openai").split("/")[-1]
                     label = f"Pollinations: {real_name}"

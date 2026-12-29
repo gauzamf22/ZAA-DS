@@ -5,7 +5,7 @@ import { buildOvhMessages, OVH_BASE_URL, OVH_FREE_MODELS, POLLINATIONS_CHAT_URL 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-// Memori cooldown 45 detik agar model yang baru terkena HTTP 429 langsung dilewati tanpa membuang waktu
+// Memori cooldown 50 detik agar model yang terkena HTTP 429 langsung dilewati tanpa jeda
 const modelCooldownUntil = new Map<string, number>();
 
 function isCoolingDown(modelId: string): boolean {
@@ -20,6 +20,76 @@ function isCoolingDown(modelId: string): boolean {
 
 function markCooldown(modelId: string, ms = 45_000): void {
   modelCooldownUntil.set(modelId, Date.now() + ms);
+}
+
+/**
+ * Hapus blok <think>...</think> atau <thought>...</thought> agar hanya hasil akhir yang tampil.
+ */
+function stripThinkingTags(text: string): string {
+  return text
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<thought>[\s\S]*?<\/thought>/gi, "")
+    .replace(/^[\s\S]*?<\/think>\s*/i, "")
+    .replace(/^[\s\S]*?<\/thought>\s*/i, "")
+    .trim();
+}
+
+/**
+ * Filter streaming agar tag <think>...</think> atau <thought>...</thought> tidak pernah terkirim ke pengguna.
+ */
+class ThinkStreamFilter {
+  private insideThink = false;
+  private pending = "";
+
+  push(chunk: string): string {
+    this.pending += chunk;
+    let out = "";
+
+    while (this.pending.length > 0) {
+      if (this.insideThink) {
+        const closeMatch = this.pending.match(/<\/(think|thought)>/i);
+        if (!closeMatch || closeMatch.index === undefined) {
+          // Simpan 12 karakter terakhir agar tag penutup terpotong tetap terdeteksi
+          if (this.pending.length > 12) {
+            this.pending = this.pending.slice(-12);
+          }
+          break;
+        }
+        this.pending = this.pending.slice(closeMatch.index + closeMatch[0].length);
+        this.insideThink = false;
+        this.pending = this.pending.replace(/^\s+/, "");
+      } else {
+        const openMatch = this.pending.match(/<(think|thought)>/i);
+        if (openMatch && openMatch.index !== undefined) {
+          out += this.pending.slice(0, openMatch.index);
+          this.pending = this.pending.slice(openMatch.index + openMatch[0].length);
+          this.insideThink = true;
+        } else {
+          // Tahan potensi awal tag '<' sampai 10 karakter di ujung buffer
+          const lastLt = this.pending.lastIndexOf("<");
+          if (lastLt >= 0 && this.pending.length - lastLt <= 10) {
+            out += this.pending.slice(0, lastLt);
+            this.pending = this.pending.slice(lastLt);
+          } else {
+            out += this.pending;
+            this.pending = "";
+          }
+          break;
+        }
+      }
+    }
+    return out;
+  }
+
+  flush(): string {
+    if (this.insideThink) {
+      this.pending = "";
+      return "";
+    }
+    const rem = this.pending;
+    this.pending = "";
+    return rem;
+  }
 }
 
 async function tryPollinationsFallback(
@@ -42,7 +112,8 @@ async function tryPollinationsFallback(
     if (!resp.ok) return null;
     const data = await resp.json();
     const msg = data?.choices?.[0]?.message;
-    const text = String(msg?.content || msg?.reasoning_content || "").trim();
+    // Hanya ambil jawaban akhir (content), bukan reasoning/thinking
+    const text = stripThinkingTags(String(msg?.content || ""));
     if (!text) return null;
     const realName = String(data?.model || "pollinations-openai").split("/").pop() || "pollinations-openai";
     return { text, modelLabel: `Pollinations: ${realName}` };
@@ -74,7 +145,6 @@ export async function POST(req: NextRequest) {
     if (idx >= 0) ordered.splice(idx, 1);
     ordered.unshift(body.model);
   }
-  // Dahulukan model yang sedang tidak cooldown, simpan yang cooldown di belakang sebagai cadangan
   const readyModels = ordered.filter((m) => !isCoolingDown(m));
   const coolingModels = ordered.filter((m) => isCoolingDown(m));
   const candidateModels = [...readyModels, ...coolingModels];
@@ -91,10 +161,10 @@ export async function POST(req: NextRequest) {
       const headers: Record<string, string> = { "Content-Type": "application/json" };
       if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
 
-      // Tier 1: Rotasi otomatis 16 model gratis OVHcloud dengan timeout cepat per model
+      // Tier 1: Rotasi otomatis 16 model gratis OVHcloud (hanya tampilkan hasil akhir, sembunyikan thinking)
       for (const modelId of candidateModels) {
         const abort = new AbortController();
-        const timeout = setTimeout(() => abort.abort(), 16_000);
+        const timeout = setTimeout(() => abort.abort(), 22_000);
         try {
           const resp = await fetch(`${OVH_BASE_URL}/chat/completions`, {
             method: "POST",
@@ -104,7 +174,7 @@ export async function POST(req: NextRequest) {
               model: modelId,
               messages: fullMessages,
               temperature: 0.35,
-              max_tokens: 2200,
+              max_tokens: 3000,
               stream: true,
             }),
           });
@@ -120,7 +190,7 @@ export async function POST(req: NextRequest) {
           }
 
           let emitted = false;
-          const reasoningBuf: string[] = [];
+          const thinkFilter = new ThinkStreamFilter();
           const reader = resp.body.getReader();
           const decoder = new TextDecoder();
           let buffer = "";
@@ -138,33 +208,37 @@ export async function POST(req: NextRequest) {
               try {
                 const parsed = JSON.parse(raw);
                 const delta = parsed?.choices?.[0]?.delta;
+                // Abaikan delta.reasoning / delta.reasoning_content sepenuhnya
                 const tok = delta?.content;
                 if (tok) {
-                  if (!emitted) {
-                    send({ type: "meta", model: modelId });
-                    emitted = true;
+                  const cleanTok = thinkFilter.push(tok);
+                  if (cleanTok) {
+                    if (!emitted) {
+                      send({ type: "meta", model: modelId });
+                      emitted = true;
+                    }
+                    send({ type: "token", content: cleanTok });
                   }
-                  send({ type: "token", content: tok });
-                } else if (delta?.reasoning || delta?.reasoning_content) {
-                  reasoningBuf.push(delta.reasoning || delta.reasoning_content);
                 }
               } catch {
                 // abaikan chunk tidak lengkap
               }
             }
           }
+          const tail = thinkFilter.flush();
+          if (tail.trim()) {
+            if (!emitted) {
+              send({ type: "meta", model: modelId });
+              emitted = true;
+            }
+            send({ type: "token", content: tail });
+          }
           if (emitted) {
             send({ type: "done", model: modelId });
             controller.close();
             return;
           }
-          if (reasoningBuf.length > 0) {
-            send({ type: "meta", model: modelId });
-            send({ type: "token", content: reasoningBuf.join("") });
-            send({ type: "done", model: modelId });
-            controller.close();
-            return;
-          }
+          // Model hanya mengeluarkan thinking tanpa jawaban akhir -> rotasi ke model berikutnya
           markCooldown(modelId, 20_000);
         } catch {
           clearTimeout(timeout);
@@ -172,7 +246,7 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // Tier 2: Rotasi otomatis ke Pollinations.ai gratis (terpisah penuh dari kuota OVHcloud, tanpa API key)
+      // Tier 2: Rotasi otomatis ke Pollinations.ai gratis (terpisah penuh dari kuota OVHcloud)
       const poll = await tryPollinationsFallback(fullMessages);
       if (poll) {
         send({ type: "meta", model: poll.modelLabel });
@@ -182,24 +256,21 @@ export async function POST(req: NextRequest) {
         return;
       }
 
-      // Tier 3: Cadangan sintesis langsung dari Knowledge Base lokal agar tidak pernah muncul error kosong
+      // Tier 3: Cadangan sintesis langsung dari Knowledge Base lokal
       if (citations.length > 0) {
         const localSummary = [
           "Server model cloud sedang padat sementara, berikut ringkasan langsung dari materi lokal repositori yang paling cocok dengan pertanyaanmu:",
           "",
           ...citations.slice(0, 3).map((c, i) => `**${i + 1}. ${c.title}**\n${c.excerpt}`),
         ].join("\n\n");
-        send({ type: "meta", model: "Knowledge Base Lokal (RAG)" });
+        send({ type: "meta", model: "Knowledge Base Lokal" });
         send({ type: "token", content: localSummary });
-        send({ type: "done", model: "Knowledge Base Lokal (RAG)" });
+        send({ type: "done", model: "Knowledge Base Lokal" });
         controller.close();
         return;
       }
 
-      send({
-        type: "meta",
-        model: "Mode Hemat",
-      });
+      send({ type: "meta", model: "Mode Hemat" });
       send({
         type: "token",
         content: "Seluruh server model gratis sedang sangat padat sesaat. Coba kirim ulang pertanyaanmu 10 detik lagi ya!",

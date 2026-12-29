@@ -37,8 +37,14 @@ function isCooling(m) {
   return true;
 }
 
-function stripHyphensInProse(text) {
-  return text.replace(/\s+[—–-]\s+/g, ", ");
+function stripThinkingAndHyphens(text) {
+  return text
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<thought>[\s\S]*?<\/thought>/gi, "")
+    .replace(/^[\s\S]*?<\/think>\s*/i, "")
+    .replace(/^[\s\S]*?<\/thought>\s*/i, "")
+    .replace(/\s+[—–-]\s+/g, ", ")
+    .trim();
 }
 
 async function tryLocalFastApi(question, weekContext) {
@@ -88,7 +94,7 @@ export async function askStudyAgent(question, currentMeeting) {
   // 1. Coba Backend FastAPI lokal (full 906 chunk RAG) jika Docker lokal sedang menyala
   const localAnswer = await tryLocalFastApi(question, weekContext);
   if (localAnswer) {
-    return `${stripHyphensInProse(localAnswer)}\n\n_Sumber: AI Tutor FastAPI Lokal (906 chunk RAG)_`;
+    return `${stripThinkingAndHyphens(localAnswer)}\n\n_Sumber: AI Tutor FastAPI Lokal (906 chunk RAG)_`;
   }
 
   const systemPrompt = [
@@ -134,9 +140,10 @@ export async function askStudyAgent(question, currentMeeting) {
 
       const data = await res.json();
       const msg = data?.choices?.[0]?.message;
-      const text = (msg?.content || msg?.reasoning_content || msg?.reasoning || "").trim();
+      // Hanya tampilkan hasil akhir (content), abaikan proses thinking/reasoning
+      const text = stripThinkingAndHyphens(String(msg?.content || ""));
       if (text) {
-        return `${stripHyphensInProse(text)}\n\n_Model AI: ${model} (OVHcloud Gratis)_`;
+        return `${text}\n\n_Model AI: ${model} (OVHcloud Gratis)_`;
       }
       cooldownUntil.set(model, Date.now() + 20000);
     } catch {
@@ -165,10 +172,10 @@ export async function askStudyAgent(question, currentMeeting) {
     clearTimeout(pollTimer);
     if (r.ok) {
       const d = await r.json();
-      const txt = (d?.choices?.[0]?.message?.content || "").trim();
+      const txt = stripThinkingAndHyphens(String(d?.choices?.[0]?.message?.content || ""));
       if (txt) {
         const realM = String(d?.model || "pollinations-openai").split("/").pop();
-        return `${stripHyphensInProse(txt)}\n\n_Model AI: Pollinations ${realM} (Gratis)_`;
+        return `${txt}\n\n_Model AI: Pollinations ${realM} (Gratis)_`;
       }
     }
   } catch {
