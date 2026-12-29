@@ -46,7 +46,7 @@ function MermaidDiagram({ chart }: { chart: string }) {
   }
   return (
     <div
-      className="my-4 flex justify-center overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
+      className="mermaid-wrap my-4 flex justify-center overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4"
       dangerouslySetInnerHTML={{ __html: svg }}
     />
   );
@@ -70,7 +70,7 @@ export function MarkdownViewer({
   onInsertCode?: (code: string, lang: string) => void;
 }) {
   return (
-    <div className="ds-prose max-w-none">
+    <div className="ds-prose min-w-0 max-w-full">
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeKatex]}

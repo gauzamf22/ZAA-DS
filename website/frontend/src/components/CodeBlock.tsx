@@ -50,8 +50,8 @@ export function CodeBlock({ code, language = "python", onInsert, insertLabel }: 
   };
 
   return (
-    <div className="my-3 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
-      <div className="flex items-center justify-between border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs">
+    <div className="my-3 min-w-0 max-w-full overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs">
         <span className="font-mono font-semibold uppercase tracking-wide text-[var(--text-secondary)]">
           {language || "kode"}
         </span>

@@ -283,13 +283,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={() => setBackendModal(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs hover:border-[var(--accent)] cursor-pointer"
+              className="inline-flex max-w-[185px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs hover:border-[var(--accent)] sm:max-w-none cursor-pointer"
               title="Pengaturan koneksi Backend Docker lokal dan Hugging Face Spaces Cloud"
             >
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2 w-2 shrink-0 rounded-full ${
                   health?.mode === "fastapi-local"
-                    ? "bg-emerald-500"
+                    ? "bg-[var(--accent)]"
                     : health?.mode === "fastapi-cloud"
                     ? "bg-sky-500"
                     : health?.mode === "waking-cloud"
@@ -298,13 +298,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 }`}
               />
               {health?.mode === "waking-cloud" ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-500" />
+                <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-sky-500" />
               ) : health?.mode === "fastapi-cloud" ? (
-                <Cloud className="h-3.5 w-3.5 text-sky-500" />
+                <Cloud className="h-3.5 w-3.5 shrink-0 text-sky-500" />
               ) : (
-                <Cpu className="h-3.5 w-3.5 text-[var(--accent)]" />
+                <Cpu className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
               )}
-              <span className="font-mono font-medium">
+              <span className="truncate font-mono font-medium">
                 {health?.mode === "fastapi-local"
                   ? health.gpu?.available
                     ? `LOKAL · ${health.gpu.name.replace("NVIDIA GeForce ", "")} (${health.latencyMs ?? 1} ms)`
@@ -328,7 +328,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">{children}</main>
+        <main className="mx-auto w-full min-w-0 max-w-[1440px] flex-1 overflow-x-clip px-3 py-5 sm:px-6 sm:py-6">{children}</main>
       </div>
 
       {/* Modal Pencarian Global */}

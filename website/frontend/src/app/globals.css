@@ -4,27 +4,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #fafaf8;
+  --bg-canvas: #f8faf8;
   --bg-surface: #ffffff;
-  --bg-subtle: #f4f4f0;
-  --border-subtle: #e4e4e0;
-  --text-primary: #18181b;
-  --text-secondary: #52525b;
-  --accent: #0f766e;
-  --accent-soft: #ccfbf1;
+  --bg-subtle: #f1f5f2;
+  --border-subtle: #dfe7e1;
+  --text-primary: #18201b;
+  --text-secondary: #4e5d54;
+  /* Hijau tua lembut (bukan neon) */
+  --accent: #2e6f54;
+  --accent-soft: #e6f2ec;
   --amber: #b45309;
 }
 
 .dark {
-  --bg-canvas: #0f1115;
-  --bg-surface: #161a22;
-  --bg-subtle: #1d222d;
-  --border-subtle: #2a303d;
-  --text-primary: #f4f4f5;
-  --text-secondary: #a1a1aa;
-  --accent: #2dd4bf;
-  --accent-soft: #134e4a;
-  --amber: #f59e0b;
+  --bg-canvas: #0e1311;
+  --bg-surface: #151c19;
+  --bg-subtle: #1c2622;
+  --border-subtle: #283630;
+  --text-primary: #edf3ef;
+  --text-secondary: #9fb1a6;
+  /* Hijau tua agak muda di mode gelap (tenang, tidak neon) */
+  --accent: #468f6f;
+  --accent-soft: #1b3a2c;
+  --amber: #d99b26;
 }
 
 html,
@@ -33,6 +35,13 @@ body {
   color: var(--text-primary);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Cegah kolom grid dan kartu meluber keluar pada seluruh halaman */
+.grid > * {
+  min-width: 0;
 }
 
 code,
@@ -41,12 +50,18 @@ pre,
   font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Shiki dual theme support */
+/* Shiki dual theme support & responsif */
+.shiki-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .shiki-wrap pre {
   margin: 0;
-  padding: 1rem 1.125rem;
+  padding: 0.9rem 1rem;
   overflow-x: auto;
-  font-size: 0.85rem;
+  max-width: 100%;
+  font-size: 0.84rem;
   line-height: 1.6;
   border-radius: 0.5rem;
 }
@@ -57,7 +72,39 @@ pre,
   background-color: var(--shiki-dark-bg) !important;
 }
 
+/* CodeMirror editor responsif tidak keluar kartu */
+.cm-editor {
+  max-width: 100% !important;
+}
+
+.cm-scroller {
+  overflow-x: auto !important;
+}
+
+/* Mermaid & KaTeX responsif di dalam kartu */
+.mermaid-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.mermaid-wrap svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 0.25rem;
+}
+
 /* Pandas DataFrame HTML Output styling */
+.df-output {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .df-output table {
   border-collapse: collapse;
   font-size: 0.8rem;
@@ -83,21 +130,29 @@ pre,
 }
 
 .df-output tr:hover td {
-  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+  background-color: color-mix(in srgb, var(--accent) 7%, transparent);
 }
 
-/* Markdown prose clean editorial formatting */
-.ds-prose h1 { font-size: 1.75rem; font-weight: 700; margin: 0 0 1rem; letter-spacing: -0.02em; }
-.ds-prose h2 { font-size: 1.3rem; font-weight: 700; margin: 1.75rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border-subtle); }
-.ds-prose h3 { font-size: 1.08rem; font-weight: 600; margin: 1.35rem 0 0.5rem; }
-.ds-prose p { line-height: 1.72; margin: 0.65rem 0; color: var(--text-primary); }
-.ds-prose ul { list-style: disc; padding-left: 1.4rem; margin: 0.6rem 0; }
-.ds-prose ol { list-style: decimal; padding-left: 1.4rem; margin: 0.6rem 0; }
+/* Markdown prose clean editorial formatting + anti overflow */
+.ds-prose {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ds-prose h1 { font-size: 1.65rem; font-weight: 700; margin: 0 0 1rem; letter-spacing: -0.02em; }
+.ds-prose h2 { font-size: 1.25rem; font-weight: 700; margin: 1.65rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border-subtle); }
+.ds-prose h3 { font-size: 1.05rem; font-weight: 600; margin: 1.25rem 0 0.5rem; }
+.ds-prose p { line-height: 1.7; margin: 0.6rem 0; color: var(--text-primary); }
+.ds-prose ul { list-style: disc; padding-left: 1.35rem; margin: 0.55rem 0; }
+.ds-prose ol { list-style: decimal; padding-left: 1.35rem; margin: 0.55rem 0; }
 .ds-prose li { margin: 0.3rem 0; line-height: 1.65; }
-.ds-prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; display: block; overflow-x: auto; }
-.ds-prose th, .ds-prose td { border: 1px solid var(--border-subtle); padding: 0.5rem 0.75rem; text-align: left; }
+.ds-prose pre { max-width: 100%; overflow-x: auto; }
+.ds-prose table { width: 100%; max-width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; display: block; overflow-x: auto; }
+.ds-prose th, .ds-prose td { border: 1px solid var(--border-subtle); padding: 0.5rem 0.7rem; text-align: left; }
 .ds-prose th { background-color: var(--bg-subtle); font-weight: 600; }
 .ds-prose blockquote { border-left: 3px solid var(--accent); padding: 0.4rem 1rem; margin: 0.9rem 0; background: var(--bg-subtle); border-radius: 0 0.375rem 0.375rem 0; }
-.ds-prose :not(pre) > code { background: var(--bg-subtle); border: 1px solid var(--border-subtle); padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.84em; color: var(--accent); }
+.ds-prose :not(pre) > code { background: var(--bg-subtle); border: 1px solid var(--border-subtle); padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.84em; color: var(--accent); overflow-wrap: anywhere; word-break: break-word; }
 .ds-prose img { max-width: 100%; height: auto; border-radius: 0.5rem; border: 1px solid var(--border-subtle); margin: 0.75rem 0; background: #fff; }
-.ds-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.ds-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }

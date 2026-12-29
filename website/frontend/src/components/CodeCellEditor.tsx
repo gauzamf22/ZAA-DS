@@ -48,7 +48,7 @@ export function CodeCellEditor({
           onRunShortcut();
         }
       }}
-      className="overflow-hidden rounded-md border border-[var(--border-subtle)] text-[13px]"
+      className="min-w-0 max-w-full overflow-hidden rounded-md border border-[var(--border-subtle)] text-[13px]"
     >
       <ReactCodeMirror
         value={value}

@@ -12,7 +12,7 @@ export function CellOutputRenderer({ outputs, onDebugError }: CellOutputRenderer
   if (!outputs || outputs.length === 0) return null;
 
   return (
-    <div className="mt-2.5 space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
+    <div className="mt-2.5 min-w-0 max-w-full space-y-2 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3">
       {outputs.map((out, idx) => {
         if (out.output_type === "stream") {
           const isErr = out.name === "stderr";
@@ -33,7 +33,7 @@ export function CellOutputRenderer({ outputs, onDebugError }: CellOutputRenderer
           return (
             <div key={idx} className="rounded-lg border border-rose-500/40 bg-rose-500/10 p-3">
               <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold text-rose-700 dark:text-rose-300">
+                <span className="min-w-0 break-words font-mono text-xs font-bold text-rose-700 dark:text-rose-300">
                   {out.ename}: {out.evalue}
                 </span>
                 {onDebugError && (
