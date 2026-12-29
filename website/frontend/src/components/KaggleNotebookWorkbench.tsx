@@ -85,7 +85,7 @@ export function KaggleNotebookWorkbench({
 }: KaggleNotebookWorkbenchProps) {
   const [cells, setCells] = useState<NbCell[]>(() => normalizeCells(initialNotebook));
   const [activeCellId, setActiveCellId] = useState<string>("");
-  const [engineMode, setEngineMode] = useState<"fastapi-local" | "browser-wasm">("fastapi-local");
+  const [engineMode, setEngineMode] = useState<"fastapi-local" | "browser-wasm">("browser-wasm");
   const [statusBanner, setStatusBanner] = useState<string>("Mengecek kernel lokal...");
   const [isModified, setIsModified] = useState(false);
   const [rightTab, setRightTab] = useState<"ai" | "vars" | "data">("ai");
@@ -201,13 +201,14 @@ export function KaggleNotebookWorkbench({
         }
       };
       ws.onerror = async () => {
-        // Fallback HTTP REST jika WS diblokir proxy
+        // Fallback HTTP REST jika WS diblokir proxy, lalu otomatis jatuh ke Pyodide WASM bila backend offline
         try {
           const resp = await fetch(`${getBackendUrl()}/api/kernel/execute`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ session_id: relPath, code }),
           });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           const data = await resp.json();
           setCells((prev) =>
             prev.map((c) =>
@@ -223,18 +224,37 @@ export function KaggleNotebookWorkbench({
             )
           );
           void refreshVariables();
-        } catch (err) {
-          setCells((prev) =>
-            prev.map((c) =>
-              c.id === cellId
-                ? {
-                    ...c,
-                    running: false,
-                    outputs: [{ output_type: "error", ename: "ConnectionError", evalue: String(err), traceback: [] }],
-                  }
-                : c
-            )
-          );
+        } catch {
+          setEngineMode("browser-wasm");
+          setStatusBanner("Mode Vercel: Browser Pyodide WASM Aktif");
+          try {
+            const pyRes = await runPyodideCell(code, (msg) => setStatusBanner(msg));
+            setCells((prev) =>
+              prev.map((c) =>
+                c.id === cellId
+                  ? {
+                      ...c,
+                      running: false,
+                      outputs: pyRes.outputs,
+                      execution_count: pyRes.execution_count,
+                      elapsed_ms: pyRes.elapsed_ms,
+                    }
+                  : c
+              )
+            );
+          } catch (pyErr) {
+            setCells((prev) =>
+              prev.map((c) =>
+                c.id === cellId
+                  ? {
+                      ...c,
+                      running: false,
+                      outputs: [{ output_type: "error", ename: "PyodideError", evalue: String(pyErr), traceback: [] }],
+                    }
+                  : c
+              )
+            );
+          }
         }
         done();
       };
@@ -352,11 +372,15 @@ export function KaggleNotebookWorkbench({
   const handleRestartKernel = async () => {
     if (engineMode === "fastapi-local") {
       setStatusBanner("Merestart kernel...");
-      await fetch(`${getBackendUrl()}/api/kernel/restart`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: relPath }),
-      });
+      try {
+        await fetch(`${getBackendUrl()}/api/kernel/restart`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: relPath }),
+        });
+      } catch {
+        setEngineMode("browser-wasm");
+      }
       setVariables([]);
       setStatusBanner("Kernel bersih siap dipakai.");
     }
@@ -365,11 +389,15 @@ export function KaggleNotebookWorkbench({
 
   const handleInterrupt = async () => {
     if (engineMode === "fastapi-local") {
-      await fetch(`${getBackendUrl()}/api/kernel/interrupt`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ session_id: relPath }),
-      });
+      try {
+        await fetch(`${getBackendUrl()}/api/kernel/interrupt`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: relPath }),
+        });
+      } catch {
+        // abaikan jika backend sudah tidak aktif
+      }
     }
   };
 

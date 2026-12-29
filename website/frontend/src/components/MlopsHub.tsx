@@ -43,19 +43,24 @@ export function MlopsHub({
     setRunning(true);
     setOutputs([]);
     try {
-      const h = await probeBackendHealth();
+      const h = await probeBackendHealth(1400);
       if (h.ok) {
-        const res = await fetch(`${getBackendUrl()}/api/kernel/execute`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ session_id: `mlops-${active.id}`, code }),
-        });
-        const data = await res.json();
-        setOutputs(data.outputs || []);
-      } else {
-        const res = await runPyodideCell(code);
-        setOutputs(res.outputs);
+        try {
+          const res = await fetch(`${getBackendUrl()}/api/kernel/execute`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ session_id: `mlops-${active.id}`, code }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          setOutputs(data.outputs || []);
+          return;
+        } catch {
+          // fallback ke Pyodide WASM
+        }
       }
+      const res = await runPyodideCell(code);
+      setOutputs(res.outputs);
     } catch (err) {
       setOutputs([{ output_type: "error", ename: "ExecError", evalue: String(err), traceback: [] }]);
     } finally {

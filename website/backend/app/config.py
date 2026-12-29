@@ -31,9 +31,14 @@ OVH_AI_BASE_URL: str = os.environ.get(
 OVH_AI_API_KEY: str = os.environ.get("OVH_AI_API_KEY", "").strip()
 
 OVH_FREE_MODELS: list[str] = [
-    "Meta-Llama-3_3-70B-Instruct",
-    "Mistral-Small-3.2-24B-Instruct-2506",
     "Qwen2.5-VL-72B-Instruct",
+    "Mistral-Small-3.2-24B-Instruct-2506",
+    "Meta-Llama-3_3-70B-Instruct",
+    "Qwen3.5-397B-A17B",
+    "qwen3.6-35b-a3b",
+    "qwen3-vl-30b-a3b",
+    "nemotron3-nano-30b",
+    "nemotron3-omni-30b",
     "Qwen3.5-9B",
     "gemma-4-26b-a4b",
     "Qwen3.6-27B",
@@ -41,7 +46,10 @@ OVH_FREE_MODELS: list[str] = [
     "gpt-oss-20b",
     "gpt-oss-120b",
     "DeepSeek-V4.1-Flash-1017",
+    "Olala-v1.0-mini-7A1B",
 ]
+
+POLLINATIONS_CHAT_URL: str = "https://text.pollinations.ai/openai"
 
 KERNEL_EXEC_TIMEOUT: int = int(os.environ.get("KERNEL_EXEC_TIMEOUT", "180"))
 PREWARM_KERNEL: bool = os.environ.get("PREWARM_KERNEL", "true").lower() == "true"

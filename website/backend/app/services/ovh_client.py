@@ -2,11 +2,26 @@
 from __future__ import annotations
 
 import json
+import time
 from typing import Any, AsyncIterator
 
 import httpx
 
-from app.config import OVH_AI_API_KEY, OVH_AI_BASE_URL, OVH_FREE_MODELS
+from app.config import OVH_AI_API_KEY, OVH_AI_BASE_URL, OVH_FREE_MODELS, POLLINATIONS_CHAT_URL
+
+_COOLDOWN_UNTIL: dict[str, float] = {}
+
+
+def _is_cooling(model_id: str) -> bool:
+    until = _COOLDOWN_UNTIL.get(model_id, 0.0)
+    if time.monotonic() >= until:
+        _COOLDOWN_UNTIL.pop(model_id, None)
+        return False
+    return True
+
+
+def _mark_cooldown(model_id: str, seconds: float = 45.0) -> None:
+    _COOLDOWN_UNTIL[model_id] = time.monotonic() + seconds
 
 MODE_INSTRUCTIONS = {
     "guide": (
@@ -67,25 +82,29 @@ async def stream_ovh_chat(
     preferred_model: str | None = None,
     temperature: float = 0.35,
 ) -> AsyncIterator[dict[str, Any]]:
-    models = list(OVH_FREE_MODELS)
-    if preferred_model and preferred_model in models:
-        models.remove(preferred_model)
-        models.insert(0, preferred_model)
-    elif preferred_model:
-        models.insert(0, preferred_model)
+    ordered = list(OVH_FREE_MODELS)
+    if preferred_model and preferred_model != "auto":
+        if preferred_model in ordered:
+            ordered.remove(preferred_model)
+        ordered.insert(0, preferred_model)
+
+    ready = [m for m in ordered if not _is_cooling(m)]
+    cooling = [m for m in ordered if _is_cooling(m)]
+    models = ready + cooling
 
     headers = {"Content-Type": "application/json"}
     if OVH_AI_API_KEY:
         headers["Authorization"] = f"Bearer {OVH_AI_API_KEY}"
 
     last_err = ""
-    async with httpx.AsyncClient(timeout=httpx.Timeout(60.0, connect=15.0)) as client:
+    async with httpx.AsyncClient(timeout=httpx.Timeout(22.0, connect=8.0)) as client:
+        # Tier 1: Rotasi cepat 16 model gratis OVHcloud dengan cooldown otomatis saat 429
         for model_id in models:
             payload = {
                 "model": model_id,
                 "messages": messages,
                 "temperature": temperature,
-                "max_tokens": 2400,
+                "max_tokens": 2200,
                 "stream": True,
             }
             try:
@@ -96,9 +115,11 @@ async def stream_ovh_chat(
                     json=payload,
                 ) as resp:
                     if resp.status_code in (429, 500, 502, 503, 504):
+                        _mark_cooldown(model_id, 50.0 if resp.status_code == 429 else 20.0)
                         last_err = f"Model {model_id} mengembalikan HTTP {resp.status_code}"
                         continue
                     if resp.status_code >= 400:
+                        _mark_cooldown(model_id, 30.0)
                         body = await resp.aread()
                         last_err = f"Model {model_id} HTTP {resp.status_code}: {body.decode('utf-8', 'ignore')[:200]}"
                         continue
@@ -133,13 +154,41 @@ async def stream_ovh_chat(
                         yield {"type": "token", "content": "".join(reasoning_fallback)}
                         yield {"type": "done", "model": model_id}
                         return
+                    _mark_cooldown(model_id, 20.0)
                     last_err = f"Model {model_id} selesai tanpa token konten"
                     continue
             except Exception as exc:
+                _mark_cooldown(model_id, 20.0)
                 last_err = f"Model {model_id} gagal dihubungi: {exc}"
                 continue
 
+        # Tier 2: Rotasi otomatis ke Pollinations.ai gratis (terpisah penuh dari kuota OVHcloud)
+        try:
+            r_poll = await client.post(
+                POLLINATIONS_CHAT_URL,
+                headers={"Content-Type": "application/json", "User-Agent": "BelajarDS-Backend/1.0"},
+                json={"model": "openai", "messages": messages, "temperature": temperature},
+            )
+            if r_poll.status_code == 200:
+                d_poll = r_poll.json()
+                msg_obj = (d_poll.get("choices") or [{}])[0].get("message") or {}
+                txt = (msg_obj.get("content") or msg_obj.get("reasoning_content") or "").strip()
+                if txt:
+                    real_name = str(d_poll.get("model") or "pollinations-openai").split("/")[-1]
+                    label = f"Pollinations: {real_name}"
+                    yield {"type": "meta", "model": label}
+                    yield {"type": "token", "content": txt}
+                    yield {"type": "done", "model": label}
+                    return
+        except Exception as exc:
+            last_err = f"Pollinations fallback: {exc}"
+
     yield {
-        "type": "error",
-        "message": f"Seluruh model OVHcloud AI sedang sibuk atau terkena batas laju. Detail terakhir: {last_err}",
+        "type": "meta",
+        "model": "Mode Hemat",
     }
+    yield {
+        "type": "token",
+        "content": f"Seluruh server model AI gratis sedang sangat padat sesaat. Coba kirim ulang 10 detik lagi ya. ({last_err})",
+    }
+    yield {"type": "done", "model": "Mode Hemat"}

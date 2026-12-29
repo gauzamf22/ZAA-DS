@@ -59,8 +59,15 @@ export function BigDataHub({
       });
       const data = await res.json();
       setOutputs(data.outputs || []);
-    } catch (err) {
-      setOutputs([{ output_type: "error", ename: "ExecError", evalue: String(err), traceback: [] }]);
+    } catch {
+      setOutputs([
+        {
+          output_type: "error",
+          ename: "LocalBackendRequired",
+          evalue: "Benchmark Big Data 1,74 juta baris Parquet dan GPU RTX 4050 memerlukan Backend Docker lokal menyala (docker compose up).",
+          traceback: [],
+        },
+      ]);
     } finally {
       setRunning(false);
     }

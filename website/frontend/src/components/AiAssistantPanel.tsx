@@ -62,9 +62,15 @@ interface AiAssistantPanelProps {
 }
 
 const MODELS = [
-  "Meta-Llama-3_3-70B-Instruct",
-  "Mistral-Small-3.2-24B-Instruct-2506",
+  "auto",
   "Qwen2.5-VL-72B-Instruct",
+  "Mistral-Small-3.2-24B-Instruct-2506",
+  "Meta-Llama-3_3-70B-Instruct",
+  "Qwen3.5-397B-A17B",
+  "qwen3.6-35b-a3b",
+  "qwen3-vl-30b-a3b",
+  "nemotron3-nano-30b",
+  "nemotron3-omni-30b",
   "Qwen3.5-9B",
   "gemma-4-26b-a4b",
   "Qwen3.6-27B",
@@ -632,7 +638,7 @@ export function AiAssistantPanel({
             >
               {MODELS.map((m) => (
                 <option key={m} value={m}>
-                  {m}
+                  {m === "auto" ? "Auto (17 Model Gratis)" : m}
                 </option>
               ))}
             </select>

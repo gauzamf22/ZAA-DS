@@ -43,7 +43,7 @@ export function SqlStudio({ schemaSql, referenceQueries, challenges }: SqlStudio
   const [showHint, setShowHint] = useState<number>(0);
   const [showSolution, setShowSolution] = useState(false);
   const [running, setRunning] = useState(false);
-  const [hasFastApi, setHasFastApi] = useState(true);
+  const [hasFastApi, setHasFastApi] = useState(false);
   const [tables, setTables] = useState<Array<{ name: string; rows: number; columns: Array<{ name: string; type: string }> }>>([]);
   const [aiTrigger, setAiTrigger] = useState<{ text: string; mode?: "guide" | "code" | "debug"; nonce: number } | null>(null);
 
@@ -105,13 +105,20 @@ export function SqlStudio({ schemaSql, referenceQueries, challenges }: SqlStudio
     setGradeStatus(null);
     try {
       if (hasFastApi) {
-        const res = await fetch(`${getBackendUrl()}/api/sql/execute`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sql: q, engine, database }),
-        });
-        setResult(await res.json());
-      } else if (engine === "sqlite") {
+        try {
+          const res = await fetch(`${getBackendUrl()}/api/sql/execute`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ sql: q, engine, database }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          setResult(await res.json());
+          return;
+        } catch {
+          setHasFastApi(false);
+        }
+      }
+      if (engine === "sqlite") {
         setResult(await runBrowserSql(q, database));
       } else {
         setResult({
@@ -120,7 +127,7 @@ export function SqlStudio({ schemaSql, referenceQueries, challenges }: SqlStudio
           rows: [],
           row_count: 0,
           elapsed_ms: 0,
-          error: "DuckDB Big Data (1,74 juta baris Parquet) membutuhkan Backend FastAPI lokal menyala (docker compose up).",
+          error: "DuckDB Big Data (1,74 juta baris Parquet) membutuhkan Backend Docker lokal menyala (docker compose up).",
         });
       }
     } catch (err) {
@@ -135,19 +142,26 @@ export function SqlStudio({ schemaSql, referenceQueries, challenges }: SqlStudio
     setRunning(true);
     try {
       if (hasFastApi) {
-        const res = await fetch(`${getBackendUrl()}/api/sql/grade`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ challenge_id: activeChallenge.id, sql: sqlCode }),
-        });
-        const data = await res.json();
-        setGradeStatus({ passed: Boolean(data.passed), feedback: data.feedback });
-        if (data.user_result) setResult(data.user_result);
-        if (data.passed) {
-          setPassedIds((prev) => ({ ...prev, [activeChallenge.id]: true }));
-          await saveProgressHybrid("sql", activeChallenge.id, { passed: true });
+        try {
+          const res = await fetch(`${getBackendUrl()}/api/sql/grade`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ challenge_id: activeChallenge.id, sql: sqlCode }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          setGradeStatus({ passed: Boolean(data.passed), feedback: data.feedback });
+          if (data.user_result) setResult(data.user_result);
+          if (data.passed) {
+            setPassedIds((prev) => ({ ...prev, [activeChallenge.id]: true }));
+            await saveProgressHybrid("sql", activeChallenge.id, { passed: true });
+          }
+          return;
+        } catch {
+          setHasFastApi(false);
         }
-      } else if (activeChallenge.engine === "sqlite") {
+      }
+      if (activeChallenge.engine === "sqlite") {
         const uRes = await runBrowserSql(sqlCode, activeChallenge.database);
         const eRes = await runBrowserSql(activeChallenge.solution_sql, activeChallenge.database);
         setResult(uRes);
@@ -166,6 +180,11 @@ export function SqlStudio({ schemaSql, referenceQueries, challenges }: SqlStudio
           setPassedIds((prev) => ({ ...prev, [activeChallenge.id]: true }));
           await saveProgressHybrid("sql", activeChallenge.id, { passed: true });
         }
+      } else {
+        setGradeStatus({
+          passed: false,
+          feedback: "Auto Grader DuckDB Big Data (1,74 juta baris Parquet) memerlukan Backend Docker lokal menyala (docker compose up).",
+        });
       }
     } finally {
       setRunning(false);

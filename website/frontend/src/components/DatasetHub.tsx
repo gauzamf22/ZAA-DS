@@ -65,21 +65,123 @@ export function DatasetHub({ datasets }: { datasets: DatasetEntry[] }) {
     return okGroup && okQ;
   });
 
+  const parseCsvInBrowser = (csvText: string, ds: DatasetEntry): ProfileResponse => {
+    const parseLine = (line: string): string[] => {
+      const cells: string[] = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i += 1) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i += 1;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          cells.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      cells.push(cur);
+      return cells;
+    };
+
+    const rawLines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+    const columns = rawLines.length > 0 ? parseLine(rawLines[0]) : [];
+    const dataLines = rawLines.slice(1);
+    const sampleLimit = Math.min(dataLines.length, 2000);
+    const parsedRows = dataLines.slice(0, sampleLimit).map((l) => parseLine(l));
+
+    const profile = columns.map((col, ci) => {
+      let missing = 0;
+      const uniq = new Set<string>();
+      const nums: number[] = [];
+      const freq = new Map<string, number>();
+      for (const r of parsedRows) {
+        const raw = (r[ci] ?? "").trim();
+        if (!raw || raw.toLowerCase() === "nan" || raw.toLowerCase() === "null") {
+          missing += 1;
+          continue;
+        }
+        uniq.add(raw);
+        freq.set(raw, (freq.get(raw) || 0) + 1);
+        const n = Number(raw);
+        if (!Number.isNaN(n)) nums.push(n);
+      }
+      const isNum = nums.length > 0 && nums.length >= (sampleLimit - missing) * 0.85;
+      const base = {
+        name: col,
+        dtype: isNum ? "float64/int64" : "string",
+        missing,
+        missing_pct: sampleLimit > 0 ? Number(((missing / sampleLimit) * 100).toFixed(1)) : 0,
+        unique: uniq.size,
+      };
+      if (isNum) {
+        const min = Math.min(...nums);
+        const max = Math.max(...nums);
+        const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+        return { ...base, min: Number(min.toFixed(2)), mean: Number(mean.toFixed(2)), max: Number(max.toFixed(2)) };
+      }
+      const top = [...freq.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([k]) => k);
+      return { ...base, top_values: top };
+    });
+
+    const preview = parsedRows.slice(0, 25).map((r) => columns.map((_, ci) => (r[ci] === "" ? null : r[ci] ?? null)));
+    return {
+      total_rows: dataLines.length,
+      total_cols: columns.length,
+      columns,
+      profile,
+      preview,
+      python_snippet: `import pandas as pd\ndf = pd.read_csv(ROOT / '${ds.path}')\ndf.head()`,
+    };
+  };
+
   const inspectDataset = async (ds: DatasetEntry) => {
     setSelected(ds);
     setProfile(null);
     setErrMsg("");
     setLoading(true);
     try {
-      const res = await fetch(`${getBackendUrl()}/api/datasets/${ds.id}/profile?limit=25`);
-      if (res.ok) {
-        setProfile(await res.json());
-      } else {
-        const body = await res.json().catch(() => ({}));
-        setErrMsg(body.detail || "Profil live membutuhkan Backend FastAPI lokal menyala.");
+      try {
+        const controller = new AbortController();
+        const t = setTimeout(() => controller.abort(), 1600);
+        const res = await fetch(`${getBackendUrl()}/api/datasets/${ds.id}/profile?limit=25`, { signal: controller.signal });
+        clearTimeout(t);
+        if (res.ok) {
+          setProfile(await res.json());
+          return;
+        }
+      } catch {
+        // lanjut ke profiler browser
       }
-    } catch {
-      setErrMsg("Mode Vercel: jalankan Docker backend lokal untuk pratinjau profiler kolom penuh, atau langsung unduh file CSV di tombol sebelah.");
+
+      // Fallback profiler langsung di browser untuk seluruh dataset CSV di Vercel
+      if (ds.format !== "parquet") {
+        try {
+          const csvRes = await fetch(`/ds-runtime/${ds.path}`);
+          if (csvRes.ok) {
+            const text = await csvRes.text();
+            setProfile(parseCsvInBrowser(text, ds));
+            return;
+          }
+        } catch {
+          // abaikan
+        }
+      }
+
+      setErrMsg(
+        ds.format === "parquet"
+          ? "Dataset Big Data Parquet (1,74 juta baris) aktif saat Docker backend lokal menyala (docker compose up)."
+          : "Pratinjau dataset sementara tidak tersedia. Kamu tetap bisa mengunduh file CSV lewat tombol Unduh di atas."
+      );
     } finally {
       setLoading(false);
     }

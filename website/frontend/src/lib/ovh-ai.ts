@@ -4,10 +4,21 @@ export const OVH_BASE_URL = (
   process.env.OVH_AI_BASE_URL || "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1"
 ).replace(/\/$/, "");
 
+export const POLLINATIONS_CHAT_URL = "https://text.pollinations.ai/openai";
+
+/**
+ * 16 model chat LLM gratis aktif pada OVHcloud AI Endpoints (terverifikasi dari /v1/models).
+ * Model yang cepat dan non-reasoning diletakkan lebih dulu untuk latensi terendah.
+ */
 export const OVH_FREE_MODELS = [
-  "Meta-Llama-3_3-70B-Instruct",
-  "Mistral-Small-3.2-24B-Instruct-2506",
   "Qwen2.5-VL-72B-Instruct",
+  "Mistral-Small-3.2-24B-Instruct-2506",
+  "Meta-Llama-3_3-70B-Instruct",
+  "Qwen3.5-397B-A17B",
+  "qwen3.6-35b-a3b",
+  "qwen3-vl-30b-a3b",
+  "nemotron3-nano-30b",
+  "nemotron3-omni-30b",
   "Qwen3.5-9B",
   "gemma-4-26b-a4b",
   "Qwen3.6-27B",
@@ -15,6 +26,7 @@ export const OVH_FREE_MODELS = [
   "gpt-oss-20b",
   "gpt-oss-120b",
   "DeepSeek-V4.1-Flash-1017",
+  "Olala-v1.0-mini-7A1B",
 ];
 
 const MODE_PROMPTS: Record<string, string> = {
@@ -30,7 +42,7 @@ const SYSTEM_BASE = `Anda adalah Tutor Pribadi Data Science, Machine Learning, D
 Aturan ketat gaya bahasa:
 1. Jawab dengan Bahasa Indonesia yang jelas, lugas, dan tanpa kalimat pembuka kosong.
 2. Dilarang memakai tanda hubung (-), em dash, atau en dash sebagai penghubung antar kata maupun kalimat pada prosa. Pakai koma, titik, kurung, titik dua, atau kata "yaitu". Daftar memakai tanda bintang (*) atau angka. Tanda hubung hanya diizinkan di dalam backtick atau blok kode.
-3. Dasarkan jawaban pada kutipan Knowledge Base lokal di bawah dan sertakan rujukan sumber lokal.`;
+3. Dasarkan jawaban pada kutipan Knowledge Base lokal di bawah dan sertakan rujukan sumber lokal bila pertanyaan terkait materi belajar.`;
 
 export function buildOvhMessages(
   messages: Array<{ role: string; content: string }>,
