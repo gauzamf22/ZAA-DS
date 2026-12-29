@@ -11,12 +11,11 @@ export const POLLINATIONS_CHAT_URL = "https://text.pollinations.ai/openai";
  * Model yang cepat dan non-reasoning diletakkan lebih dulu untuk latensi terendah.
  */
 export const OVH_FREE_MODELS = [
-  "Qwen2.5-VL-72B-Instruct",
   "Mistral-Small-3.2-24B-Instruct-2506",
   "Meta-Llama-3_3-70B-Instruct",
-  "Qwen3.5-397B-A17B",
-  "qwen3.6-35b-a3b",
+  "Qwen2.5-VL-72B-Instruct",
   "qwen3-vl-30b-a3b",
+  "qwen3.6-35b-a3b",
   "nemotron3-nano-30b",
   "nemotron3-omni-30b",
   "Qwen3.5-9B",
@@ -26,7 +25,7 @@ export const OVH_FREE_MODELS = [
   "gpt-oss-20b",
   "gpt-oss-120b",
   "DeepSeek-V4.1-Flash-1017",
-  "Olala-v1.0-mini-7A1B",
+  "Qwen3.5-397B-A17B",
 ];
 
 const MODE_PROMPTS: Record<string, string> = {
@@ -59,12 +58,12 @@ export function buildOvhMessages(
   }
   if (citations.length > 0) {
     parts.push("\nKutipan Knowledge Base lokal:");
-    citations.forEach((c, i) => {
-      parts.push(`[${i + 1}] ${c.title} (${c.url}):\n${c.excerpt}`);
+    citations.slice(0, 3).forEach((c, i) => {
+      parts.push(`[${i + 1}] ${c.title}:\n${c.excerpt.slice(0, 520)}`);
     });
   }
   return [
     { role: "system", content: parts.join("\n") },
-    ...messages.slice(-10).filter((m) => m.role === "user" || m.role === "assistant"),
+    ...messages.slice(-8).filter((m) => m.role === "user" || m.role === "assistant"),
   ];
 }

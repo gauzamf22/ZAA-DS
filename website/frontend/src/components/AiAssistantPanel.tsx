@@ -18,7 +18,7 @@ import {
   User,
   X,
 } from "lucide-react";
-import { getBackendUrl } from "@/lib/backend-client";
+import { getBackendUrl, isBackendOnlineCached } from "@/lib/backend-client";
 import { MarkdownViewer } from "./MarkdownViewer";
 
 export interface AiCitation {
@@ -372,7 +372,7 @@ export function AiAssistantPanel({
       mode: activeMode,
       model,
       active_context: activeContext || {},
-      top_k: 6,
+      top_k: 3,
     };
 
     const tryFetch = async (url: string) =>
@@ -394,10 +394,15 @@ export function AiAssistantPanel({
 
     try {
       let resp: Response;
-      try {
-        resp = await tryFetch(`${getBackendUrl()}/api/ai/chat`);
-        if (!resp.ok) throw new Error("backend unavailable");
-      } catch {
+      // Jangan buang 2 sampai 4 detik mencoba localhost:8000 bila backend lokal sedang mati
+      if (isBackendOnlineCached()) {
+        try {
+          resp = await tryFetch(`${getBackendUrl()}/api/ai/chat`);
+          if (!resp.ok) throw new Error("backend unavailable");
+        } catch {
+          resp = await tryFetch("/api/ai/chat");
+        }
+      } else {
         resp = await tryFetch("/api/ai/chat");
       }
 

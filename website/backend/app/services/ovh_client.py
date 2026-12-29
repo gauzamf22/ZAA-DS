@@ -11,6 +11,7 @@ import httpx
 from app.config import OVH_AI_API_KEY, OVH_AI_BASE_URL, OVH_FREE_MODELS, POLLINATIONS_CHAT_URL
 
 _COOLDOWN_UNTIL: dict[str, float] = {}
+_OVH_IP_COOLDOWN_UNTIL: float = 0.0
 _THINK_BLOCK_RE = re.compile(r"<(?:think|thought)>[\s\S]*?</(?:think|thought)>", flags=re.IGNORECASE)
 _THINK_OPEN_RE = re.compile(r"<(?:think|thought)>", flags=re.IGNORECASE)
 _THINK_CLOSE_RE = re.compile(r"</(?:think|thought)>", flags=re.IGNORECASE)
@@ -137,6 +138,7 @@ async def stream_ovh_chat(
     preferred_model: str | None = None,
     temperature: float = 0.35,
 ) -> AsyncIterator[dict[str, Any]]:
+    global _OVH_IP_COOLDOWN_UNTIL
     ordered = list(OVH_FREE_MODELS)
     if preferred_model and preferred_model != "auto":
         if preferred_model in ordered:
@@ -145,99 +147,123 @@ async def stream_ovh_chat(
 
     ready = [m for m in ordered if not _is_cooling(m)]
     cooling = [m for m in ordered if _is_cooling(m)]
-    models = ready + cooling
+    models = (ready + cooling)[:6]
 
     headers = {"Content-Type": "application/json"}
     if OVH_AI_API_KEY:
         headers["Authorization"] = f"Bearer {OVH_AI_API_KEY}"
 
     last_err = ""
-    async with httpx.AsyncClient(timeout=httpx.Timeout(22.0, connect=8.0)) as client:
-        # Tier 1: Rotasi cepat 16 model gratis OVHcloud dengan cooldown otomatis saat 429
-        for model_id in models:
-            payload = {
-                "model": model_id,
-                "messages": messages,
-                "temperature": temperature,
-                "max_tokens": 3000,
-                "stream": True,
-            }
-            try:
-                async with client.stream(
-                    "POST",
-                    f"{OVH_AI_BASE_URL}/chat/completions",
-                    headers=headers,
-                    json=payload,
-                ) as resp:
-                    if resp.status_code in (429, 500, 502, 503, 504):
-                        _mark_cooldown(model_id, 50.0 if resp.status_code == 429 else 20.0)
-                        last_err = f"Model {model_id} mengembalikan HTTP {resp.status_code}"
-                        continue
-                    if resp.status_code >= 400:
-                        _mark_cooldown(model_id, 30.0)
-                        body = await resp.aread()
-                        last_err = f"Model {model_id} HTTP {resp.status_code}: {body.decode('utf-8', 'ignore')[:200]}"
-                        continue
+    async with httpx.AsyncClient(timeout=httpx.Timeout(14.0, connect=5.0)) as client:
+        # Tier 1: OVHcloud gratis (short circuit setelah 2x 429 beruntun agar super cepat)
+        if time.monotonic() >= _OVH_IP_COOLDOWN_UNTIL or bool(OVH_AI_API_KEY):
+            consecutive_429 = 0
+            for model_id in models:
+                payload = {
+                    "model": model_id,
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_tokens": 1600,
+                    "stream": True,
+                }
+                try:
+                    async with client.stream(
+                        "POST",
+                        f"{OVH_AI_BASE_URL}/chat/completions",
+                        headers=headers,
+                        json=payload,
+                    ) as resp:
+                        if resp.status_code == 429:
+                            _mark_cooldown(model_id, 45.0)
+                            consecutive_429 += 1
+                            last_err = f"Model {model_id} HTTP 429"
+                            if consecutive_429 >= 2 and not OVH_AI_API_KEY:
+                                _OVH_IP_COOLDOWN_UNTIL = time.monotonic() + 25.0
+                                break
+                            continue
+                        if resp.status_code >= 400:
+                            _mark_cooldown(model_id, 25.0)
+                            last_err = f"Model {model_id} HTTP {resp.status_code}"
+                            continue
 
-                    emitted_any = False
-                    think_filter = _ThinkStreamFilter()
-                    async for line in resp.aiter_lines():
+                        emitted_any = False
+                        think_filter = _ThinkStreamFilter()
+                        async for line in resp.aiter_lines():
+                            if not line or not line.startswith("data:"):
+                                continue
+                            raw = line[5:].strip()
+                            if raw == "[DONE]":
+                                break
+                            try:
+                                chunk = json.loads(raw)
+                            except json.JSONDecodeError:
+                                continue
+                            delta = (chunk.get("choices") or [{}])[0].get("delta", {})
+                            token = delta.get("content")
+                            if token:
+                                clean_tok = think_filter.push(token)
+                                if clean_tok:
+                                    if not emitted_any:
+                                        yield {"type": "meta", "model": model_id}
+                                        emitted_any = True
+                                    yield {"type": "token", "content": clean_tok}
+
+                        tail = think_filter.flush()
+                        if tail.strip():
+                            if not emitted_any:
+                                yield {"type": "meta", "model": model_id}
+                                emitted_any = True
+                            yield {"type": "token", "content": tail}
+
+                        if emitted_any:
+                            yield {"type": "done", "model": model_id}
+                            return
+                        _mark_cooldown(model_id, 20.0)
+                        continue
+                except Exception as exc:
+                    _mark_cooldown(model_id, 20.0)
+                    last_err = f"Model {model_id}: {exc}"
+                    continue
+
+        # Tier 2: Streaming Pollinations.ai gratis (token langsung mengalir)
+        try:
+            async with client.stream(
+                "POST",
+                POLLINATIONS_CHAT_URL,
+                headers={"Content-Type": "application/json", "User-Agent": "BelajarDS-Backend/1.0"},
+                json={"model": "openai", "messages": messages, "temperature": temperature, "stream": True},
+            ) as r_poll:
+                if r_poll.status_code == 200:
+                    emitted_poll = False
+                    pf = _ThinkStreamFilter()
+                    label = "Pollinations: Fast AI"
+                    async for line in r_poll.aiter_lines():
                         if not line or not line.startswith("data:"):
                             continue
                         raw = line[5:].strip()
                         if raw == "[DONE]":
                             break
                         try:
-                            chunk = json.loads(raw)
+                            ch = json.loads(raw)
                         except json.JSONDecodeError:
                             continue
-                        delta = (chunk.get("choices") or [{}])[0].get("delta", {})
-                        # Hanya kirim konten jawaban akhir; abaikan delta.reasoning / thinking
-                        token = delta.get("content")
-                        if token:
-                            clean_tok = think_filter.push(token)
-                            if clean_tok:
-                                if not emitted_any:
-                                    yield {"type": "meta", "model": model_id}
-                                    emitted_any = True
-                                yield {"type": "token", "content": clean_tok}
-
-                    tail = think_filter.flush()
-                    if tail.strip():
-                        if not emitted_any:
-                            yield {"type": "meta", "model": model_id}
-                            emitted_any = True
-                        yield {"type": "token", "content": tail}
-
-                    if emitted_any:
-                        yield {"type": "done", "model": model_id}
+                        tok = ((ch.get("choices") or [{}])[0].get("delta") or {}).get("content")
+                        if tok:
+                            ct = pf.push(tok)
+                            if ct:
+                                if not emitted_poll:
+                                    yield {"type": "meta", "model": label}
+                                    emitted_poll = True
+                                yield {"type": "token", "content": ct}
+                    tail_p = pf.flush()
+                    if tail_p.strip():
+                        if not emitted_poll:
+                            yield {"type": "meta", "model": label}
+                            emitted_poll = True
+                        yield {"type": "token", "content": tail_p}
+                    if emitted_poll:
+                        yield {"type": "done", "model": label}
                         return
-                    _mark_cooldown(model_id, 20.0)
-                    last_err = f"Model {model_id} selesai tanpa jawaban akhir"
-                    continue
-            except Exception as exc:
-                _mark_cooldown(model_id, 20.0)
-                last_err = f"Model {model_id} gagal dihubungi: {exc}"
-                continue
-
-        # Tier 2: Rotasi otomatis ke Pollinations.ai gratis (terpisah penuh dari kuota OVHcloud)
-        try:
-            r_poll = await client.post(
-                POLLINATIONS_CHAT_URL,
-                headers={"Content-Type": "application/json", "User-Agent": "BelajarDS-Backend/1.0"},
-                json={"model": "openai", "messages": messages, "temperature": temperature},
-            )
-            if r_poll.status_code == 200:
-                d_poll = r_poll.json()
-                msg_obj = (d_poll.get("choices") or [{}])[0].get("message") or {}
-                txt = _strip_thinking(str(msg_obj.get("content") or ""))
-                if txt:
-                    real_name = str(d_poll.get("model") or "pollinations-openai").split("/")[-1]
-                    label = f"Pollinations: {real_name}"
-                    yield {"type": "meta", "model": label}
-                    yield {"type": "token", "content": txt}
-                    yield {"type": "done", "model": label}
-                    return
         except Exception as exc:
             last_err = f"Pollinations fallback: {exc}"
 
