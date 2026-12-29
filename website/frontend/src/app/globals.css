@@ -4,29 +4,29 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg-canvas: #f8faf8;
+  --bg-canvas: #fafaf8;
   --bg-surface: #ffffff;
-  --bg-subtle: #f1f5f2;
-  --border-subtle: #dfe7e1;
-  --text-primary: #18201b;
-  --text-secondary: #4e5d54;
-  /* Hijau tua lembut (bukan neon) */
+  --bg-subtle: #f4f4f0;
+  --border-subtle: #e4e4e0;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  /* Hanya warna aksen dan tombol: hijau tua agak muda (bukan neon) */
   --accent: #2e6f54;
   --accent-soft: #e6f2ec;
   --amber: #b45309;
 }
 
 .dark {
-  --bg-canvas: #0e1311;
-  --bg-surface: #151c19;
-  --bg-subtle: #1c2622;
-  --border-subtle: #283630;
-  --text-primary: #edf3ef;
-  --text-secondary: #9fb1a6;
-  /* Hijau tua agak muda di mode gelap (tenang, tidak neon) */
-  --accent: #468f6f;
-  --accent-soft: #1b3a2c;
-  --amber: #d99b26;
+  --bg-canvas: #0f1115;
+  --bg-surface: #161a22;
+  --bg-subtle: #1d222d;
+  --border-subtle: #2a303d;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  /* Background tetap hitam gelap, hanya tombol dan aksen jadi hijau tua agak muda (bukan neon) */
+  --accent: #2f7d57;
+  --accent-soft: #1a382a;
+  --amber: #f59e0b;
 }
 
 html,

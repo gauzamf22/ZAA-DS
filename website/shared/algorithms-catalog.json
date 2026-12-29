@@ -1,6 +1,6 @@
 {
-  "title": "Ensiklopedia Lengkap Algoritma dan Arsitektur AI/ML (Dari Nol sampai Advanced)",
-  "subtitle": "Setiap algoritma dilengkapi empat lapis penjelasan (definisi, analogi, arsitektur dan rumus, kode langsung jalan, hyperparameter kunci, serta kesalahan umum).",
+  "title": "Ensiklopedia Lengkap Algoritma, Rumus Statistika, dan Arsitektur AI/ML",
+  "subtitle": "Setiap algoritma dilengkapi empat lapis penjelasan (definisi, analogi, rumus matematis KaTeX dan peta sintaks Python, diagram arsitektur, kode langsung jalan, serta kesalahan umum).",
   "categories": [
     "Linear dan Probabilitas",
     "Pohon dan Gradient Boosting",
@@ -17,7 +17,13 @@
       "level": "Pemula",
       "definition": "Model regresi linear memprediksi nilai kontinu sebagai kombinasi linier terbobot dari fitur. Ridge menambahkan penalti kuadrat bobot (L2) untuk meredam multikolinearitas, sedangkan Lasso menambahkan penalti nilai absolut (L1) untuk melakukan seleksi fitur otomatis.",
       "analogy": "Seperti menarik garis lurus terbaik di tengah sebaran titik harga rumah, sementara Ridge menahan agar tidak ada satu ruangan pun yang diberi bobot terlalu ekstrem, dan Lasso berani mencoret fitur yang tidak berguna menjadi nol.",
-      "formula": "y_hat = w0 + sum(wi * xi); Loss Ridge = MSE + alpha * sum(wi^2); Loss Lasso = MSE + alpha * sum(|wi|)",
+      "formula": "$$\\hat{y} = w_0 + \\sum_{i=1}^{p} w_i x_i$$\n\n$$\\mathcal{L}_{\\text{Ridge}} = \\frac{1}{n}\\sum_{j=1}^{n}(y_j - \\hat{y}_j)^2 + \\alpha \\sum_{i=1}^{p} w_i^2$$\n\n$$\\mathcal{L}_{\\text{Lasso}} = \\frac{1}{n}\\sum_{j=1}^{n}(y_j - \\hat{y}_j)^2 + \\alpha \\sum_{i=1}^{p} |w_i|$$",
+      "formula_breakdown": [
+        { "symbol": "$\\hat{y}$", "meaning": "Nilai prediksi model untuk setiap baris data", "python_syntax": "model.predict(X)" },
+        { "symbol": "$w_0$", "meaning": "Intercept atau bias awal saat seluruh fitur bernilai nol", "python_syntax": "model.intercept_" },
+        { "symbol": "$w_i$", "meaning": "Bobot atau koefisien masing masing fitur ke i", "python_syntax": "model.coef_" },
+        { "symbol": "$\\alpha$", "meaning": "Kekuatan penalti regularisasi L2 (Ridge) atau L1 (Lasso)", "python_syntax": "Ridge(alpha=10.0) / Lasso(alpha=1.0)" }
+      ],
       "mermaid": "flowchart LR\n    X[Fitur Terstandarisasi] --> W[Perkalian Bobot w]\n    W --> S[Penjumlahan + Bias b]\n    S --> Y[Prediksi Kontinu y_hat]\n    Y --> L[MSE + Penalti L1 atau L2]\n    L --> U[Pembaruan Bobot Optimal]",
       "when_to_use": "Baseline wajib untuk regresi, hubungan fitur mendekati linear, butuh interpretasi koefisien langsung, atau fitur berkorelasi tinggi (pakai Ridge).",
       "hyperparameters": ["alpha (kekuatan regularisasi)", "l1_ratio (pada ElasticNet)"],
@@ -31,7 +37,13 @@
       "level": "Pemula",
       "definition": "Model klasifikasi linier yang memetakan skor linier (log odds) melalui fungsi sigmoid menjadi probabilitas terkalibrasi antara 0 sampai 1 dengan optimasi log loss (binary cross entropy).",
       "analogy": "Seperti menghitung skor risiko total nasabah lalu menekannya melewati kurva S halus agar keluar sebagai peluang persen antara 0 sampai 100 persen.",
-      "formula": "p(y=1|x) = 1 / (1 + exp(-(w^T x + b)))",
+      "formula": "$$P(y = 1 \\mid \\mathbf{x}) = \\sigma(z) = \\frac{1}{1 + e^{-(\\mathbf{w}^\\top \\mathbf{x} + b)}}$$\n\n$$\\mathcal{L}_{\\text{BCE}} = -\\frac{1}{n}\\sum_{i=1}^{n}\\Big[y_i \\log(p_i) + (1 - y_i)\\log(1 - p_i)\\Big]$$",
+      "formula_breakdown": [
+        { "symbol": "$z = \\mathbf{w}^\\top \\mathbf{x} + b$", "meaning": "Skor log odds linear sebelum masuk fungsi sigmoid", "python_syntax": "clf.decision_function(X)" },
+        { "symbol": "$P(y=1 \\mid \\mathbf{x})$", "meaning": "Probabilitas terkalibrasi kelas positif antara 0 sampai 1", "python_syntax": "clf.predict_proba(X)[:, 1]" },
+        { "symbol": "$\\mathcal{L}_{\\text{BCE}}$", "meaning": "Binary Cross Entropy atau Log Loss yang diminimalkan saat latih", "python_syntax": "log_loss(y_true, y_prob)" },
+        { "symbol": "$C = 1/\\alpha$", "meaning": "Kebalikan kekuatan regularisasi L2 (C kecil berarti penalti kuat)", "python_syntax": "LogisticRegression(C=1.0)" }
+      ],
       "mermaid": "flowchart LR\n    X[Fitur] --> Z[Skor Linear z = wTx + b]\n    Z --> Sig[Fungsi Sigmoid 1 / 1+e^-z]\n    Sig --> P[Probabilitas 0 sampai 1]\n    P --> T[Threshold Bisnis t]\n    T --> C[Keputusan Kelas 0 atau 1]",
       "when_to_use": "Baseline pertama untuk semua masalah klasifikasi biner, data teks TF IDF berdimensi tinggi, dan kebutuhan probabilitas terkalibrasi yang mudah diaudit.",
       "hyperparameters": ["C (kebalikan regularisasi)", "class_weight ('balanced' untuk imbalance)", "max_iter"],
@@ -45,7 +57,12 @@
       "level": "Pemula sampai Menengah",
       "definition": "KNN memprediksi berdasarkan K tetangga terdekat, SVM mencari hyperplane dengan margin pemisah maksimum (didukung kernel RBF untuk pola non linear), dan Naive Bayes memakai teorema Bayes dengan asumsi independensi bersyarat antar fitur.",
       "analogy": "KNN seperti bertanya pada 5 tetangga terdekat, SVM seperti memasang jalan tol selebar mungkin di antara dua kompleks perumahan, dan Naive Bayes seperti menilai bukti secara terpisah lalu mengalikan peluangnya.",
-      "formula": "SVM Margin = 2 / ||w||; RBF Kernel K(x,z) = exp(-gamma ||x - z||^2)",
+      "formula": "$$d_{\\text{Euclidean}}(\\mathbf{x}, \\mathbf{z}) = \\sqrt{\\sum_{i=1}^{p}(x_i - z_i)^2}$$\n\n$$\\text{Margin}_{\\text{SVM}} = \\frac{2}{\\|\\mathbf{w}\\|}, \\quad K_{\\text{RBF}}(\\mathbf{x}, \\mathbf{z}) = \\exp\\big(-\\gamma \\|\\mathbf{x} - \\mathbf{z}\\|^2\\big)$$\n\n$$P(y \\mid \\mathbf{x}) \\propto P(y)\\prod_{i=1}^{p} P(x_i \\mid y)$$",
+      "formula_breakdown": [
+        { "symbol": "$K$ / $d_{\\text{Euclidean}}$", "meaning": "Jumlah tetangga terdekat yang dihitung jaraknya oleh KNN", "python_syntax": "KNeighborsClassifier(n_neighbors=5)" },
+        { "symbol": "$\\gamma$", "meaning": "Lebar pengaruh kurva kernel RBF pada SVM", "python_syntax": "SVC(C=2.0, kernel='rbf', gamma='scale')" },
+        { "symbol": "$P(y) \\prod P(x_i \\mid y)$", "meaning": "Prior kelas dikalikan peluang masing masing fitur (Teorema Bayes)", "python_syntax": "GaussianNB() / MultinomialNB(alpha=1.0)" }
+      ],
       "mermaid": "flowchart TD\n    D[Data Terstandarisasi] --> KNN[KNN: Jarak K Tetangga]\n    D --> SVM[SVM: Margin Maksimum + Kernel RBF]\n    D --> NB[Naive Bayes: Peluang Prior x Likelihood]",
       "when_to_use": "SVM cocok pada dataset kecil sampai menengah berdimensi tinggi; Naive Bayes super cepat sebagai baseline NLP spam/teks; KNN cocok untuk pola lokal kecil.",
       "hyperparameters": ["n_neighbors (KNN)", "C dan gamma (SVM)", "alpha smoothing (MultinomialNB)"],
@@ -59,7 +76,12 @@
       "level": "Pemula sampai Menengah",
       "definition": "Decision Tree memecah data dengan aturan jika maka berdasarkan pengurangan impurity (Gini atau Entropy). Random Forest membangun ratusan pohon secara paralel di atas sampel bootstrap dan subset fitur acak (bagging) untuk menurunkan variance secara drastis.",
       "analogy": "Satu pohon keputusan seperti satu dokter yang mudah terpaku pada satu gejala. Random Forest seperti konsil 300 dokter yang masing masing melihat sampel pasien sedikit berbeda lalu mengambil suara mayoritas.",
-      "formula": "Gini = 1 - sum(pk^2); Prediksi RF = rata rata dari B pohon independen",
+      "formula": "$$\\text{Gini}(D) = 1 - \\sum_{k=1}^{K} p_k^2, \\qquad H(D) = -\\sum_{k=1}^{K} p_k \\log_2(p_k)$$\n\n$$\\hat{y}_{\\text{RF}}(\\mathbf{x}) = \\frac{1}{B}\\sum_{b=1}^{B} T_b(\\mathbf{x})$$",
+      "formula_breakdown": [
+        { "symbol": "$\\text{Gini}(D)$ / $H(D)$", "meaning": "Ukuran ketidakmurnian kelas pada simpul pohon (makin kecil makin murni)", "python_syntax": "DecisionTreeClassifier(criterion='gini')" },
+        { "symbol": "$B$", "meaning": "Jumlah pohon independen yang dirata ratakan pada Random Forest", "python_syntax": "RandomForestClassifier(n_estimators=200)" },
+        { "symbol": "$T_b(\\mathbf{x})$", "meaning": "Prediksi pohon ke b yang dilatih di sampel bootstrap acak", "python_syntax": "model.estimators_" }
+      ],
       "mermaid": "flowchart TD\n    Data[Data Latih] --> B1[Bootstrap 1 -> Pohon 1]\n    Data --> B2[Bootstrap 2 -> Pohon 2]\n    Data --> B3[Bootstrap N -> Pohon N]\n    B1 --> Agg[Voting atau Rata Rata]\n    B2 --> Agg\n    B3 --> Agg",
       "when_to_use": "Data tabular non linear yang butuh baseline kuat tanpa perlu scaling fitur dan tahan terhadap outlier skala.",
       "hyperparameters": ["n_estimators", "max_depth", "min_samples_leaf", "max_features"],
@@ -73,7 +95,13 @@
       "level": "Menengah sampai Lanjut",
       "definition": "XGBoost membangun pohon keputusan secara berurutan di mana setiap pohon baru memprediksi gradien dan Hessian (turunan kedua) dari kesalahan pohon sebelumnya, dilengkapi regularisasi L1/L2 pada bobot daun, penanganan missing value otomatis, dan akselerasi GPU histogram.",
       "analogy": "Seperti tim pelari estafet perbaikan: pelari pertama membuat tebakan awal, pelari kedua fokus memperbaiki sisa kesalahan pelari pertama dengan langkah kecil terkendali, hingga kesalahan makin tipis.",
-      "formula": "Obj = sum(L(yi, y_hat_i)) + sum(gamma * T + 0.5 * lambda * ||w||^2)",
+      "formula": "$$\\mathcal{L}^{(t)} = \\sum_{i=1}^{n} \\Big[g_i f_t(\\mathbf{x}_i) + \\frac{1}{2} h_i f_t^2(\\mathbf{x}_i)\\Big] + \\gamma T + \\frac{1}{2}\\lambda \\sum_{j=1}^{T} w_j^2$$\n\n$$w_j^* = -\\frac{\\sum_{i \\in I_j} g_i}{\\sum_{i \\in I_j} h_i + \\lambda}$$",
+      "formula_breakdown": [
+        { "symbol": "$g_i, h_i$", "meaning": "Gradien (turunan pertama) dan Hessian (turunan kedua) dari fungsi loss", "python_syntax": "eval_metric='logloss'" },
+        { "symbol": "$\\gamma T$", "meaning": "Penalti jumlah daun T agar pohon tidak memecah cabang yang tidak perlu", "python_syntax": "XGBClassifier(gamma=0.1, max_depth=4)" },
+        { "symbol": "$\\lambda$", "meaning": "Regularisasi L2 pada bobot daun w_j untuk meredam overfitting", "python_syntax": "XGBClassifier(reg_lambda=1.0, reg_alpha=0.0)" },
+        { "symbol": "$\\eta$", "meaning": "Langkah pembaruan bobot (learning rate) setiap pohon baru", "python_syntax": "XGBClassifier(learning_rate=0.05)" }
+      ],
       "mermaid": "flowchart LR\n    Init[Prediksi Awal F0] --> T1[Pohon 1: Gradien & Hessian]\n    T1 --> F1[F1 = F0 + lr * T1]\n    F1 --> T2[Pohon 2: Perbaiki Sisa Error]\n    T2 --> Fn[Ensemble Final + Regularisasi L1/L2]",
       "when_to_use": "Raja kompetisi tabular Kaggle dan ARA, regresi dan klasifikasi berkecepatan tinggi, mendukung akselerasi GPU RTX 4050 (tree_method='hist', device='cuda').",
       "hyperparameters": ["n_estimators", "learning_rate", "max_depth", "subsample", "colsample_bytree", "reg_alpha", "reg_lambda", "scale_pos_weight"],
@@ -87,7 +115,12 @@
       "level": "Menengah sampai Lanjut",
       "definition": "LightGBM mempercepat gradient boosting menggunakan algoritma berbasis histogram, pertumbuhan pohon leaf wise (memecah daun dengan penurunan loss terbesar), serta dukungan fitur kategorikal asli yang hemat RAM.",
       "analogy": "Alih alih memangkas seluruh dahan pohon secara merata, LightGBM langsung menumbuhkan satu cabang yang paling cepat mengurangi kesalahan sehingga sangat kencang di data besar.",
-      "formula": "F_m(x) = F_{m-1}(x) + eta * h_m(x) dengan pemilihan split histogram leaf wise",
+      "formula": "$$F_m(\\mathbf{x}) = F_{m-1}(\\mathbf{x}) + \\eta \\, h_m(\\mathbf{x})$$\n\n$$\\text{Gain} = \\frac{1}{2}\\left[\\frac{G_L^2}{H_L + \\lambda} + \\frac{G_R^2}{H_R + \\lambda} - \\frac{(G_L + G_R)^2}{H_L + H_R + \\lambda}\\right] - \\gamma$$",
+      "formula_breakdown": [
+        { "symbol": "$F_m(\\mathbf{x})$", "meaning": "Prediksi kumulatif sampai iterasi pohon ke m", "python_syntax": "LGBMClassifier(n_estimators=250)" },
+        { "symbol": "$\\eta$", "meaning": "Learning rate yang menskalakan kontribusi tiap pohon baru h_m", "python_syntax": "LGBMClassifier(learning_rate=0.05)" },
+        { "symbol": "$\\text{Gain}$", "meaning": "Penurunan loss saat satu daun dipecah ke kiri (L) dan kanan (R) secara leaf wise", "python_syntax": "num_leaves=15, min_child_samples=20" }
+      ],
       "mermaid": "flowchart TD\n    H[Binning Histogram Fitur] --> LW[Pilih Daun dengan Gain Terbesar]\n    LW --> Split[Pecah Daun Terpilih + Kontrol num_leaves]\n    Split --> Iter[Ulangi Sampai Early Stopping]",
       "when_to_use": "Dataset tabular besar, eksperimen cepat saat lomba ARA dan Kaggle, serta forecasting time series berbasis fitur lag dan rolling.",
       "hyperparameters": ["num_leaves (kontrol utama overfitting)", "min_child_samples", "learning_rate", "feature_fraction", "bagging_fraction"],
@@ -101,7 +134,12 @@
       "level": "Menengah sampai Lanjut",
       "definition": "CatBoost menggunakan pohon simetris (oblivious trees) di mana seluruh simpul pada kedalaman yang sama memakai aturan split identik, serta ordered target statistics untuk menangani fitur kategorikal berkardinalitas tinggi tanpa target leakage.",
       "analogy": "Seperti menyusun tabel keputusan simetris yang sangat teratur sehingga setiap prediksi cepat dijalankan dan tidak mudah menghafal kebisingan data.",
-      "formula": "Ordered Target Encoding per permutasi acak + Pohon Simetris kedalaman d (2^d daun)",
+      "formula": "$$\\hat{x}_k^{i} = \\frac{\\sum_{j < i} \\mathbb{I}(x_k^{j} = x_k^{i}) \\cdot y_j + a \\cdot P}{\\sum_{j < i} \\mathbb{I}(x_k^{j} = x_k^{i}) + a}$$",
+      "formula_breakdown": [
+        { "symbol": "$j < i$", "meaning": "Hanya memakai baris sebelum baris i pada permutasi acak agar bebas target leakage", "python_syntax": "CatBoostClassifier(cat_features=[...])" },
+        { "symbol": "$a \\cdot P$", "meaning": "Smoothing prior P (rata rata target global) agar kategori jarang tidak ekstrem", "python_syntax": "l2_leaf_reg=3.0" },
+        { "symbol": "$2^d$ daun", "meaning": "Jumlah daun simetris pada oblivious tree dengan kedalaman d", "python_syntax": "CatBoostClassifier(depth=5, iterations=250)" }
+      ],
       "mermaid": "flowchart LR\n    Cat[Fitur Kategorikal Asli] --> OTE[Ordered Target Statistics Anti Leakage]\n    OTE --> Sym[Pohon Simetris Oblivious Tree]\n    Sym --> GPU[Akselerasi CPU atau CUDA GPU]",
       "when_to_use": "Data tabular dengan banyak kolom kategori, ingin baseline GBDT sangat kuat hampir tanpa tuning berat, dan sebagai pasangan blend bersama XGBoost serta LightGBM.",
       "hyperparameters": ["iterations", "depth (umumnya 4 sampai 8)", "learning_rate", "l2_leaf_reg", "cat_features"],
@@ -115,7 +153,12 @@
       "level": "Lanjut",
       "definition": "Blending menggabungkan probabilitas OOF beberapa keluarga model berbeda dengan bobot optimal, sedangkan Stacking melatih meta model (misal Ridge atau Logistic Regression) di atas prediksi OOF level 1.",
       "analogy": "Menggabungkan ahli dari tiga disiplin ilmu berbeda (Linear, GBDT, dan Neural Net) lebih akurat daripada menggabungkan tiga ahli yang selalu berpikir persis sama.",
-      "formula": "p_blend = sum(wi * p_oof_i) dengan sum(wi) = 1; Stacking: y_hat = g(p_oof_1, ..., p_oof_k)",
+      "formula": "$$\\hat{p}_{\\text{blend}} = \\sum_{k=1}^{M} w_k \\, \\hat{p}_{\\text{OOF}}^{(k)}, \\quad \\sum_{k=1}^{M} w_k = 1$$\n\n$$\\hat{y}_{\\text{stack}} = g\\Big(\\hat{p}_{\\text{OOF}}^{(1)}, \\dots, \\hat{p}_{\\text{OOF}}^{(M)}\\Big)$$",
+      "formula_breakdown": [
+        { "symbol": "$\\hat{p}_{\\text{OOF}}^{(k)}$", "meaning": "Prediksi Out of Fold (validasi silang) dari model dasar ke k agar bebas bocor", "python_syntax": "oof_predict(model, X, y, cv)" },
+        { "symbol": "$w_k$", "meaning": "Bobot kombinasi masing masing model pada Blending", "python_syntax": "0.4 * oof_lgb + 0.4 * oof_xgb + 0.2 * oof_lr" },
+        { "symbol": "$g(\\cdot)$", "meaning": "Meta model level 2 yang mempelajari cara terbaik menggabungkan prediksi level 1", "python_syntax": "StackingClassifier(estimators=..., final_estimator=LogisticRegression())" }
+      ],
       "mermaid": "flowchart LR\n    Data[CV 5 Fold] --> M1[XGBoost OOF]\n    Data --> M2[LightGBM OOF]\n    Data --> M3[CatBoost OOF]\n    M1 --> Meta[Meta Model atau Bobot Optimal]\n    M2 --> Meta\n    M3 --> Meta\n    Meta --> Out[Prediksi Final Lebih Stabil]",
       "when_to_use": "Tahap akhir kompetisi Kaggle/ARA setelah setiap model tunggal sudah bersih dan punya korelasi kesalahan yang beragam.",
       "hyperparameters": ["weights (bobot blend)", "meta_estimator (regularisasi kuat agar tidak overfit)"],
@@ -129,7 +172,12 @@
       "level": "Menengah",
       "definition": "K Means mengelompokkan titik ke K centroid terdekat, DBSCAN menemukan klaster berbentuk bebas berdasarkan kepadatan sekaligus menandai noise, PCA memproyeksikan fitur ke arah varians maksimum, dan Isolation Forest mendeteksi anomali karena titik aneh lebih cepat terisolasi di pohon acak.",
       "analogy": "K Means seperti menaruh K magnet di peta pelanggan; Isolation Forest seperti mencari tamu berpakaian mencolok di pesta karena cukup 2 pertanyaan untuk memisahkannya dari kerumunan.",
-      "formula": "K Means Inertia = sum(||xi - mu_k||^2); PCA mencari eigenvector kovarians Sigma v = lambda v",
+      "formula": "$$J_{\\text{KMeans}} = \\sum_{k=1}^{K} \\sum_{\\mathbf{x}_i \\in C_k} \\|\\mathbf{x}_i - \\boldsymbol{\\mu}_k\\|^2$$\n\n$$\\boldsymbol{\\Sigma}\\mathbf{v} = \\lambda \\mathbf{v}, \\qquad s(\\mathbf{x}, n) = 2^{-\\frac{E(h(\\mathbf{x}))}{c(n)}}$$",
+      "formula_breakdown": [
+        { "symbol": "$\\boldsymbol{\\mu}_k$", "meaning": "Titik pusat (centroid) klaster ke k yang diminimalkan jaraknya (inertia)", "python_syntax": "KMeans(n_clusters=3).fit(Xs).cluster_centers_" },
+        { "symbol": "$\\boldsymbol{\\Sigma}\\mathbf{v} = \\lambda \\mathbf{v}$", "meaning": "Eigenvector v (arah komponen utama) dan eigenvalue lambda (besar varians PCA)", "python_syntax": "PCA(n_components=2).fit(Xs).explained_variance_ratio_" },
+        { "symbol": "$s(\\mathbf{x}, n)$", "meaning": "Skor anomali Isolation Forest (makin dangkal kedalaman pohon h(x), makin aneh)", "python_syntax": "IsolationForest(contamination=0.05).fit_predict(Xs)" }
+      ],
       "mermaid": "flowchart TD\n    U[Data Tanpa Label + Scaling] --> KM[K Means / DBSCAN: Segmentasi]\n    U --> PCA[PCA: Reduksi Dimensi]\n    U --> ISO[Isolation Forest: Skor Anomali]",
       "when_to_use": "Segmentasi pelanggan, kompresi dimensi visualisasi 2D/3D, dan deteksi transaksi atau sensor tidak wajar tanpa label.",
       "hyperparameters": ["n_clusters (K Means)", "eps dan min_samples (DBSCAN)", "n_components (PCA)", "contamination (Isolation Forest)"],
@@ -143,7 +191,12 @@
       "level": "Menengah sampai Lanjut",
       "definition": "SARIMA memodelkan autokorelasi (AR), diferensiasi stasioneritas (I), rata rata error masa lalu (MA), dan musiman (S). Pendekatan modern memakai fitur kalender, lag, dan rolling window (digeser shift 1) di dalam LightGBM/XGBoost dengan Walk Forward Validation.",
       "analogy": "Memprediksi penjualan besok dengan menggabungkan tren tahunan, pola akhir pekan, dan penjualan kemarin tanpa pernah mengintip kalender esok hari.",
-      "formula": "y_t = c + sum(phi_i y_{t-i}) + sum(theta_j e_{t-j}) + e_t",
+      "formula": "$$y_t = c + \\sum_{i=1}^{p} \\phi_i y_{t-i} + \\sum_{j=1}^{q} \\theta_j \\varepsilon_{t-j} + \\varepsilon_t$$",
+      "formula_breakdown": [
+        { "symbol": "$y_{t-i}$", "meaning": "Nilai target pada i langkah waktu sebelumnya (fitur lag)", "python_syntax": "df['sales'].shift(1) / shift(7)" },
+        { "symbol": "$\\phi_i, \\theta_j$", "meaning": "Koefisien AutoRegressive (AR orde p) dan Moving Average (MA orde q)", "python_syntax": "SARIMAX(y, order=(p, d, q))" },
+        { "symbol": "$\\text{Rolling}_{t-1}$", "meaning": "Rata rata bergerak masa lalu yang digeser 1 langkah agar bebas bocor masa depan", "python_syntax": "df['sales'].shift(1).rolling(7).mean()" }
+      ],
       "mermaid": "flowchart LR\n    TS[Deret Waktu Terurut] --> Split[TimeSeriesSplit / Walk Forward]\n    Split --> Stat[SARIMA: Tren & Musiman]\n    Split --> ML[Fitur Lag + Rolling shift 1 -> LightGBM]\n    Stat --> Eval[Backtest MAE, RMSE, MAPE]\n    ML --> Eval",
       "when_to_use": "Forecasting penjualan, permintaan stok, beban server, atau trafik harian.",
       "hyperparameters": ["order (p,d,q)", "seasonal_order (P,D,Q,s)", "lags dan rolling window"],
@@ -157,7 +210,12 @@
       "level": "Lanjut",
       "definition": "SHAP menguraikan kontribusi tiap fitur pada satu prediksi memakai teori permainan Shapley; Optuna mencari hyperparameter optimal lewat Bayesian TPE Sampler dan Pruning; Kalibrasi (Platt/Isotonic) menyelaraskan skor probabilitas model dengan frekuensi nyata.",
       "analogy": "SHAP seperti rincian tagihan yang menjelaskan tepat berapa rupiah sumbangan tiap item; Optuna seperti penjelajah pintar yang langsung fokus mencari emas di area yang terbukti subur.",
-      "formula": "f(x) = E[f(X)] + sum(phi_i(x)); Brier Score = mean((p_i - y_i)^2)",
+      "formula": "$$f(\\mathbf{x}) = \\mathbb{E}[f(X)] + \\sum_{i=1}^{p} \\phi_i(\\mathbf{x}), \\qquad \\text{Brier} = \\frac{1}{n}\\sum_{i=1}^{n}(p_i - y_i)^2$$",
+      "formula_breakdown": [
+        { "symbol": "$\\mathbb{E}[f(X)]$", "meaning": "Nilai dasar rata rata prediksi seluruh dataset (base value)", "python_syntax": "explainer.expected_value" },
+        { "symbol": "$\\phi_i(\\mathbf{x})$", "meaning": "Nilai kontribusi fitur ke i untuk mendorong prediksi naik atau turun", "python_syntax": "shap.TreeExplainer(clf).shap_values(X)" },
+        { "symbol": "$\\text{Brier}$", "meaning": "Rata rata kuadrat selisih probabilitas p_i terhadap label asli y_i (makin kecil makin terkalibrasi)", "python_syntax": "brier_score_loss(y_true, y_prob)" }
+      ],
       "mermaid": "flowchart LR\n    Base[Model Baseline CV] --> Opt[Optuna TPE + Pruner]\n    Opt --> Cal[CalibratedClassifierCV]\n    Cal --> Shap[SHAP TreeExplainer]\n    Shap --> Biz[Keputusan Bisnis & Audit]",
       "when_to_use": "Wajib pada proyek industri teregulasi (kredit, medis), lomba ARA (rubrik explainability), dan ketika probabilitas dipakai menghitung ekspektasi biaya.",
       "hyperparameters": ["n_trials dan sampler (Optuna)", "method ('sigmoid' atau 'isotonic' pada kalibrasi)"],
@@ -171,7 +229,12 @@
       "level": "Menengah sampai Lanjut",
       "definition": "MLP menyusun lapisan neuron terhubung penuh dengan aktivasi non linear (ReLU/GELU); CNN memakai filter konvolusi lokal dan skip connection (ResNet) untuk citra serta variasi deteksi (YOLO) dan segmentasi (U Net); RNN/LSTM menjaga memori berurutan lintas langkah waktu.",
       "analogy": "CNN seperti mata manusia yang mula mula mengenali tepi, lalu bentuk, lalu objek utuh secara bertingkat; LSTM seperti pembaca buku yang memakai catatan pinggir untuk mengingat tokoh penting dari bab awal.",
-      "formula": "h = ReLU(Wx + b); ResNet: y = F(x) + x; Backprop: dL/dW = dL/dy * dy/dW",
+      "formula": "$$\\mathbf{h} = \\text{ReLU}(\\mathbf{W}\\mathbf{x} + \\mathbf{b}), \\qquad \\mathbf{y}_{\\text{ResNet}} = \\mathcal{F}(\\mathbf{x}) + \\mathbf{x}$$\n\n$$\\mathbf{W}_{t+1} = \\mathbf{W}_t - \\eta \\frac{\\partial \\mathcal{L}}{\\partial \\mathbf{W}}$$",
+      "formula_breakdown": [
+        { "symbol": "$\\mathbf{W}\\mathbf{x} + \\mathbf{b}$", "meaning": "Transformasi linear lapisan neuron atau filter konvolusi", "python_syntax": "nn.Linear(in_f, out_f) / nn.Conv2d(...)" },
+        { "symbol": "$\\mathcal{F}(\\mathbf{x}) + \\mathbf{x}$", "meaning": "Skip connection ResNet agar gradien tetap lancar pada jaringan sangat dalam", "python_syntax": "torch.relu(self.net(x) + x)" },
+        { "symbol": "$\\frac{\\partial \\mathcal{L}}{\\partial \\mathbf{W}}$", "meaning": "Gradien backpropagation untuk memperbarui bobot jaringan", "python_syntax": "loss.backward(); optimizer.step()" }
+      ],
       "mermaid": "flowchart LR\n    In[Input Citra atau Urutan] --> Conv[CNN: Conv + Norm + ReLU + Skip]\n    Conv --> Head1[Klasifikasi / YOLO Box / U Net Mask]\n    In --> Seq[RNN / LSTM: Hidden State h_t]\n    Seq --> Head2[Prediksi Urutan]",
       "when_to_use": "Data tidak terstruktur seperti gambar, audio, sinyal sensor panjang, dan teks sebelum beralih ke Transformer.",
       "hyperparameters": ["learning_rate", "batch_size", "weight_decay", "dropout", "early_stopping"],
@@ -185,7 +248,12 @@
       "level": "Advanced",
       "definition": "Transformer menggantikan rekurensi dengan mekanisme Multi Head Self Attention paralel, diperkuat RoPE untuk posisi relatif, GQA dan KV Cache untuk efisiensi memori, LoRA/QLoRA untuk fine tuning hemat VRAM, RAG untuk membumikan fakta eksternal, serta DPO/GRPO untuk alignment dan penalaran.",
       "analogy": "Self Attention seperti ruang rapat tempat setiap kata bisa langsung menoleh dan memberi bobot perhatian ke kata lain yang paling relevan dalam kalimat; RAG seperti memberi buku referensi terbuka sebelum menjawab ujian.",
-      "formula": "Attention(Q,K,V) = softmax(Q K^T / sqrt(d_k)) V; LoRA: W' = W + (alpha/r) * B A",
+      "formula": "$$\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{Q K^\\top}{\\sqrt{d_k}}\\right) V$$\n\n$$W' = W + \\frac{\\alpha}{r} B A \\quad (\\text{LoRA: } B \\in \\mathbb{R}^{d \\times r},\\; A \\in \\mathbb{R}^{r \\times k})$$",
+      "formula_breakdown": [
+        { "symbol": "$\\frac{QK^\\top}{\\sqrt{d_k}}$", "meaning": "Skor kemiripan antar token Query dan Key yang diskalakan agar softmax stabil", "python_syntax": "(Q @ K.T) / np.sqrt(d_k)" },
+        { "symbol": "$\\text{softmax}(\\cdot) V$", "meaning": "Bobot perhatian probabilistik dikalikan vektor nilai Value", "python_syntax": "weights @ V" },
+        { "symbol": "$\\frac{\\alpha}{r} BA$", "meaning": "Pembaruan matriks berperingkat rendah (LoRA) sehingga fine tuning hemat VRAM", "python_syntax": "LoraConfig(r=16, lora_alpha=32)" }
+      ],
       "mermaid": "flowchart TD\n    Tok[BPE Tokenizer + Embedding] --> Norm[Pre RMSNorm]\n    Norm --> Attn[Grouped Query Attention + RoPE + KV Cache]\n    Attn --> Add1[Residual + Pre RMSNorm]\n    Add1 --> FFN[SwiGLU Feed Forward]\n    FFN --> Out[Logits Next Token]\n    Out --> Post[SFT + LoRA + DPO / GRPO + RAG + Agent]",
       "when_to_use": "Pemrosesan bahasa modern, pencarian semantik dan tanya jawab dokumen, asisten penulisan kode, penalaran multi langkah, serta sistem multimodal.",
       "hyperparameters": ["d_model, n_heads, n_kv_heads", "LoRA rank r dan alpha", "temperature, top_p", "RAG top_k dan chunk_size"],
