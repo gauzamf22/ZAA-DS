@@ -26,7 +26,8 @@ const TARGET_NUMBER = (process.env.WA_TARGET_NUMBER || "").replace(/\D/g, "");
 const SITE_URL = (process.env.SITE_URL || "https://frontend-rouge-alpha-xciuxi0ans.vercel.app").replace(/\/+$/, "");
 const CRON_SCHEDULE = process.env.CRON_SCHEDULE || "0 7 * * *";
 const TIMEZONE = process.env.TIMEZONE || "Asia/Jakarta";
-const USE_QR = process.argv.includes("--qr") || (process.env.WA_AUTH_MODE || "pairing").toLowerCase() === "qr";
+const USE_PAIRING = process.argv.includes("--pairing") || (process.env.WA_AUTH_MODE || "qr").toLowerCase() === "pairing";
+const USE_QR = !USE_PAIRING || process.argv.includes("--qr");
 const PREVIEW_MODE = process.argv.includes("--preview");
 const SEND_NOW_MODE = process.argv.includes("--send-now");
 
