@@ -14,7 +14,6 @@ interface QuizWidgetProps {
 
 export function QuizWidget({ quizId, title, questions, onAskAi }: QuizWidgetProps) {
   const [selected, setSelected] = useState<Record<string, number>>({});
-  const [submitted, setSubmitted] = useState(false);
   const [bestScore, setBestScore] = useState<number | null>(null);
 
   useEffect(() => {
@@ -33,24 +32,31 @@ export function QuizWidget({ quizId, title, questions, onAskAi }: QuizWidgetProp
     return null;
   }
 
+  const answeredCount = Object.keys(selected).length;
   const score = questions.reduce((acc, q) => acc + (selected[q.id] === q.correctIndex ? 1 : 0), 0);
-  const allAnswered = questions.every((q) => typeof selected[q.id] === "number");
+  const allAnswered = answeredCount === questions.length;
 
-  const handleSubmit = async () => {
-    setSubmitted(true);
-    const nextBest = bestScore === null ? score : Math.max(bestScore, score);
-    setBestScore(nextBest);
-    await saveProgressHybrid("quiz", quizId, {
-      lastScore: score,
-      bestScore: nextBest,
-      total: questions.length,
-      passed: score >= Math.ceil(questions.length * 0.8),
-    });
+  const handlePickOption = async (qId: string, optionIdx: number) => {
+    if (typeof selected[qId] === "number") return;
+    const nextSelected = { ...selected, [qId]: optionIdx };
+    setSelected(nextSelected);
+
+    const nextAnswered = Object.keys(nextSelected).length;
+    if (nextAnswered === questions.length) {
+      const nextScore = questions.reduce((acc, q) => acc + (nextSelected[q.id] === q.correctIndex ? 1 : 0), 0);
+      const nextBest = bestScore === null ? nextScore : Math.max(bestScore, nextScore);
+      setBestScore(nextBest);
+      await saveProgressHybrid("quiz", quizId, {
+        lastScore: nextScore,
+        bestScore: nextBest,
+        total: questions.length,
+        passed: nextScore >= Math.ceil(questions.length * 0.8),
+      });
+    }
   };
 
   const handleReset = () => {
     setSelected({});
-    setSubmitted(false);
   };
 
   return (
@@ -59,7 +65,7 @@ export function QuizWidget({ quizId, title, questions, onAskAi }: QuizWidgetProp
         <div>
           <h3 className="text-base font-bold text-[var(--text-primary)]">{title}</h3>
           <p className="text-xs text-[var(--text-secondary)]">
-            {questions.length} soal pilihan ganda berbasis materi asli
+            {questions.length} soal pilihan ganda (klik jawaban untuk lihat benar/salah dan pembahasan langsung)
             {bestScore !== null ? ` | Skor terbaik: ${bestScore}/${questions.length}` : ""}
           </p>
         </div>
@@ -78,7 +84,7 @@ export function QuizWidget({ quizId, title, questions, onAskAi }: QuizWidgetProp
               <span>Soal Ekstra AI</span>
             </button>
           )}
-          {submitted && (
+          {answeredCount > 0 && (
             <button
               type="button"
               onClick={handleReset}
@@ -94,7 +100,10 @@ export function QuizWidget({ quizId, title, questions, onAskAi }: QuizWidgetProp
       <div className="space-y-5">
         {questions.map((q, qIdx) => {
           const picked = selected[q.id];
-          const isCorrect = picked === q.correctIndex;
+          const isAnswered = typeof picked === "number";
+          const isCorrect = isAnswered && picked === q.correctIndex;
+          const correctLetter = String.fromCharCode(65 + q.correctIndex);
+
           return (
             <div key={q.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
               <p className="mb-3 text-sm font-semibold leading-relaxed text-[var(--text-primary)]">
@@ -106,39 +115,68 @@ export function QuizWidget({ quizId, title, questions, onAskAi }: QuizWidgetProp
                   const isRightOpt = q.correctIndex === oIdx;
                   let cls =
                     "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)]";
-                  if (submitted) {
-                    if (isRightOpt) cls = "border-emerald-500 bg-emerald-500/10 text-[var(--text-primary)]";
-                    else if (isPicked && !isRightOpt) cls = "border-rose-500 bg-rose-500/10 text-[var(--text-primary)]";
-                  } else if (isPicked) {
-                    cls = "border-[var(--accent)] bg-[var(--accent)]/10";
+                  let badgeCls = "border-current";
+
+                  if (isAnswered) {
+                    if (isRightOpt) {
+                      cls = "border-green-600 bg-green-600/15 text-[var(--text-primary)] font-medium";
+                      badgeCls = "border-green-600 bg-green-600 text-white";
+                    } else if (isPicked && !isRightOpt) {
+                      cls = "border-red-600 bg-red-600/15 text-[var(--text-primary)] font-medium";
+                      badgeCls = "border-red-600 bg-red-600 text-white";
+                    } else {
+                      cls = "border-[var(--border-subtle)] bg-[var(--bg-surface)] opacity-60";
+                    }
                   }
+
                   return (
                     <button
                       key={oIdx}
                       type="button"
-                      disabled={submitted}
-                      onClick={() => setSelected((prev) => ({ ...prev, [q.id]: oIdx }))}
-                      className={`flex w-full items-start gap-2.5 rounded-lg border px-3 py-2 text-left text-sm transition cursor-pointer disabled:cursor-default ${cls}`}
+                      disabled={isAnswered}
+                      onClick={() => void handlePickOption(q.id, oIdx)}
+                      className={`flex w-full items-start justify-between gap-2.5 rounded-lg border px-3 py-2.5 text-left text-sm transition cursor-pointer disabled:cursor-default ${cls}`}
                     >
-                      <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-current text-xs font-semibold">
-                        {String.fromCharCode(65 + oIdx)}
-                      </span>
-                      <span className="leading-relaxed">{opt}</span>
+                      <div className="flex min-w-0 items-start gap-2.5">
+                        <span
+                          className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${badgeCls}`}
+                        >
+                          {String.fromCharCode(65 + oIdx)}
+                        </span>
+                        <span className="break-words leading-relaxed">{opt}</span>
+                      </div>
+                      {isAnswered && isRightOpt && (
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600 dark:text-green-400" />
+                      )}
+                      {isAnswered && isPicked && !isRightOpt && (
+                        <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
+                      )}
                     </button>
                   );
                 })}
               </div>
-              {submitted && (
+
+              {isAnswered && (
                 <div
-                  className={`mt-3 flex items-start gap-2 rounded-lg p-3 text-xs leading-relaxed ${
-                    isCorrect ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-200" : "bg-amber-500/10 text-amber-900 dark:text-amber-200"
+                  className={`mt-3 flex items-start gap-2.5 rounded-lg border p-3 text-xs leading-relaxed ${
+                    isCorrect
+                      ? "border-green-600/40 bg-green-600/12 text-green-900 dark:text-green-200"
+                      : "border-red-600/40 bg-red-600/12 text-red-900 dark:text-red-200"
                   }`}
                 >
-                  {isCorrect ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0" />}
-                  <div>
-                    <p className="font-semibold">{isCorrect ? "Jawaban tepat." : "Belum tepat."}</p>
-                    <p className="mt-0.5">{q.explanation}</p>
-                    <p className="mt-1 font-mono text-[11px] opacity-80">Rujukan: {q.reference}</p>
+                  {isCorrect ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-600 dark:text-green-400" />
+                  ) : (
+                    <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-bold">
+                      {isCorrect
+                        ? "Benar! Jawaban kamu tepat."
+                        : `Salah. Jawaban benar adalah opsi ${correctLetter}.`}
+                    </p>
+                    <p className="mt-1 text-[var(--text-primary)]">{q.explanation}</p>
+                    <p className="mt-1 font-mono text-[11px] opacity-80">Sumber materi: {q.reference}</p>
                   </div>
                 </div>
               )}
@@ -147,29 +185,27 @@ export function QuizWidget({ quizId, title, questions, onAskAi }: QuizWidgetProp
         })}
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        {submitted ? (
-          <div className="text-sm font-semibold">
-            Skor Anda:{" "}
-            <span className={score >= 4 ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}>
-              {score} / {questions.length} ({Math.round((score / questions.length) * 100)}%)
-            </span>
-          </div>
-        ) : (
-          <p className="text-xs text-[var(--text-secondary)]">
-            Terjawab {Object.keys(selected).length} dari {questions.length} soal
-          </p>
-        )}
-        {!submitted && (
-          <button
-            type="button"
-            disabled={!allAnswered}
-            onClick={handleSubmit}
-            className="rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-40 cursor-pointer"
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-3">
+        <div className="text-sm font-semibold">
+          Skor Saat Ini:{" "}
+          <span
+            className={
+              answeredCount === 0
+                ? "text-[var(--text-secondary)]"
+                : score >= Math.ceil(questions.length * 0.8)
+                  ? "text-green-600 dark:text-green-400"
+                  : "text-red-600 dark:text-red-400"
+            }
           >
-            Periksa Jawaban
-          </button>
-        )}
+            {score} / {questions.length}
+            {allAnswered ? ` (${Math.round((score / questions.length) * 100)}%)` : ""}
+          </span>
+        </div>
+        <p className="text-xs text-[var(--text-secondary)]">
+          {allAnswered
+            ? "Semua soal selesai dijawab dan skor otomatis tersimpan."
+            : `Terjawab ${answeredCount} dari ${questions.length} soal`}
+        </p>
       </div>
     </section>
   );
