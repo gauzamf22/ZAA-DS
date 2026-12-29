@@ -1,8 +1,24 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Bot, Bug, Code2, Compass, Send, Trash2 } from "lucide-react";
+import {
+  Bot,
+  Bug,
+  Check,
+  Code2,
+  Compass,
+  Copy,
+  History,
+  MessageSquare,
+  Pencil,
+  Plus,
+  Search,
+  Send,
+  Trash2,
+  User,
+  X,
+} from "lucide-react";
 import { getBackendUrl } from "@/lib/backend-client";
 import { MarkdownViewer } from "./MarkdownViewer";
 
@@ -15,11 +31,24 @@ export interface AiCitation {
   excerpt: string;
 }
 
-interface ChatItem {
+interface ChatMessage {
+  id: string;
   role: "user" | "assistant";
   content: string;
   model?: string;
   citations?: AiCitation[];
+  createdAt: string;
+}
+
+interface ChatSession {
+  id: string;
+  title: string;
+  contextKey: string;
+  mode: "guide" | "code" | "debug";
+  model: string;
+  messages: ChatMessage[];
+  createdAt: number;
+  updatedAt: number;
 }
 
 interface AiAssistantPanelProps {
@@ -29,35 +58,254 @@ interface AiAssistantPanelProps {
   onInsertCode?: (code: string, lang: string) => void;
   quickPrompts?: Array<{ label: string; prompt: string; mode: "guide" | "code" | "debug" }>;
   compact?: boolean;
+  fullPage?: boolean;
 }
 
 const MODELS = [
   "Meta-Llama-3_3-70B-Instruct",
-  "Qwen3.6-27B",
   "Mistral-Small-3.2-24B-Instruct-2506",
-  "gemma-4-26b-a4b",
+  "Qwen2.5-VL-72B-Instruct",
   "Qwen3.5-9B",
+  "gemma-4-26b-a4b",
+  "Qwen3.6-27B",
+  "Qwen3.8-27B",
+  "gpt-oss-20b",
+  "gpt-oss-120b",
   "DeepSeek-V4.1-Flash-1017",
 ];
 
+const SESSIONS_STORAGE_KEY = "ds_ai_chat_sessions_v1";
+const ACTIVE_SESSION_PREFIX = "ds_ai_active_session_";
+
+function makeId(): string {
+  return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function nowClock(): string {
+  return new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false });
+}
+
+function formatSessionTime(ts: number): string {
+  const d = new Date(ts);
+  const now = new Date();
+  const sameDay =
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate();
+  if (sameDay) {
+    return d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", hour12: false });
+  }
+  return d.toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+}
+
+/**
+ * Buat judul session otomatis dari pesan pertama pengguna (ringkas, rapi, tanpa tanda hubung berlebih).
+ */
+function deriveSessionTitle(text: string): string {
+  const cleaned = text
+    .replace(/```[\s\S]*?```/g, " kode ")
+    .replace(/[#*_`>\[\]\n\r]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!cleaned) return "Chat Baru";
+  const capitalized = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+  if (capitalized.length <= 44) return capitalized;
+  const sliced = capitalized.slice(0, 44);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return `${(lastSpace > 18 ? sliced.slice(0, lastSpace) : sliced).trim()}...`;
+}
+
+/**
+ * Hilangkan rujukan duplikat (judul/URL sama) dan sembunyikan rujukan yang skornya tidak relevan.
+ */
+function dedupeRelevantCitations(citations?: AiCitation[]): AiCitation[] {
+  if (!citations || citations.length === 0) return [];
+  const seen = new Set<string>();
+  const unique: AiCitation[] = [];
+  for (const c of citations) {
+    if (typeof c.score === "number" && c.score < 3.5) continue;
+    const key = `${(c.url || "").trim().toLowerCase()}::${(c.title || "").trim().toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    unique.push(c);
+    if (unique.length >= 3) break;
+  }
+  return unique;
+}
+
+function loadAllSessions(): ChatSession[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(SESSIONS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveAllSessions(sessions: ChatSession[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(sessions.slice(0, 60)));
+  } catch {
+    // abaikan jika kuota storage penuh
+  }
+}
+
+function createBlankSession(contextKey: string, defaultMode: "guide" | "code" | "debug" = "guide", defaultModel = MODELS[0]): ChatSession {
+  const now = Date.now();
+  return {
+    id: makeId(),
+    title: "Chat Baru",
+    contextKey,
+    mode: defaultMode,
+    model: defaultModel,
+    messages: [],
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
 export function AiAssistantPanel({
-  title = "AI Tutor OVHcloud (Gratis)",
+  title = "AI Tutor OVHcloud",
   activeContext,
   externalPrompt,
   onInsertCode,
   quickPrompts,
   compact = false,
+  fullPage = false,
 }: AiAssistantPanelProps) {
-  const [messages, setMessages] = useState<ChatItem[]>([]);
+  const contextKey = useMemo(() => {
+    const p = activeContext?.page || activeContext?.notebook || "global";
+    return String(p);
+  }, [activeContext]);
+
+  const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const [activeSessionId, setActiveSessionId] = useState<string>("");
+  const [hydrated, setHydrated] = useState(false);
+
   const [input, setInput] = useState("");
   const [mode, setMode] = useState<"guide" | "code" | "debug">("guide");
   const [model, setModel] = useState(MODELS[0]);
   const [loading, setLoading] = useState(false);
+
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const [historySearch, setHistorySearch] = useState("");
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editingTitle, setEditingTitle] = useState("");
+  const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
+
   const bottomRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // Muat seluruh riwayat session dari localStorage saat pertama kali dibuka
+  useEffect(() => {
+    const stored = loadAllSessions().sort((a, b) => b.updatedAt - a.updatedAt);
+    const savedActive = window.localStorage.getItem(`${ACTIVE_SESSION_PREFIX}${contextKey}`);
+    const match = stored.find((s) => s.id === savedActive) || stored.find((s) => s.contextKey === contextKey) || stored[0];
+
+    if (match) {
+      setSessions(stored);
+      setActiveSessionId(match.id);
+      setMode(match.mode || "guide");
+      setModel(match.model || MODELS[0]);
+    } else {
+      const fresh = createBlankSession(contextKey);
+      const nextList = [fresh, ...stored];
+      setSessions(nextList);
+      setActiveSessionId(fresh.id);
+      saveAllSessions(nextList);
+    }
+    setHydrated(true);
+  }, [contextKey]);
+
+  // Simpan setiap perubahan session ke localStorage otomatis
+  useEffect(() => {
+    if (!hydrated || sessions.length === 0) return;
+    saveAllSessions(sessions);
+    if (activeSessionId) {
+      window.localStorage.setItem(`${ACTIVE_SESSION_PREFIX}${contextKey}`, activeSessionId);
+    }
+  }, [sessions, activeSessionId, hydrated, contextKey]);
+
+  const activeSession = useMemo(
+    () => sessions.find((s) => s.id === activeSessionId) || sessions[0] || null,
+    [sessions, activeSessionId]
+  );
+
+  const messages = activeSession?.messages || [];
+
+  const filteredSessions = useMemo(() => {
+    const q = historySearch.trim().toLowerCase();
+    const sorted = [...sessions].sort((a, b) => b.updatedAt - a.updatedAt);
+    if (!q) return sorted;
+    return sorted.filter(
+      (s) =>
+        s.title.toLowerCase().includes(q) ||
+        s.messages.some((m) => m.content.toLowerCase().includes(q))
+    );
+  }, [sessions, historySearch]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading]);
+  }, [messages.length, loading, activeSessionId]);
+
+  const startNewSession = () => {
+    // Jika session aktif saat ini masih kosong, tetap pakai session itu
+    if (activeSession && activeSession.messages.length === 0) {
+      setHistoryOpen(false);
+      textareaRef.current?.focus();
+      return;
+    }
+    const fresh = createBlankSession(contextKey, mode, model);
+    setSessions((prev) => [fresh, ...prev]);
+    setActiveSessionId(fresh.id);
+    setHistoryOpen(false);
+    textareaRef.current?.focus();
+  };
+
+  const selectSession = (s: ChatSession) => {
+    setActiveSessionId(s.id);
+    setMode(s.mode || "guide");
+    setModel(s.model || MODELS[0]);
+    setHistoryOpen(false);
+  };
+
+  const deleteSession = (id: string) => {
+    setSessions((prev) => {
+      const remaining = prev.filter((s) => s.id !== id);
+      if (remaining.length === 0) {
+        const fresh = createBlankSession(contextKey, mode, model);
+        setActiveSessionId(fresh.id);
+        return [fresh];
+      }
+      if (id === activeSessionId) {
+        setActiveSessionId(remaining[0].id);
+      }
+      return remaining;
+    });
+  };
+
+  const commitRename = (id: string) => {
+    const clean = editingTitle.trim();
+    if (clean) {
+      setSessions((prev) => prev.map((s) => (s.id === id ? { ...s, title: clean } : s)));
+    }
+    setEditingId(null);
+    setEditingTitle("");
+  };
+
+  const copyMessage = async (msgId: string, content: string) => {
+    try {
+      await navigator.clipboard.writeText(content);
+      setCopiedMsgId(msgId);
+      setTimeout(() => setCopiedMsgId(null), 1600);
+    } catch {
+      // abaikan
+    }
+  };
 
   const sendMessage = async (text: string, overrideMode?: "guide" | "code" | "debug") => {
     const trimmed = text.trim();
@@ -65,9 +313,53 @@ export function AiAssistantPanel({
     const activeMode = overrideMode || mode;
     if (overrideMode) setMode(overrideMode);
 
-    const nextHistory: ChatItem[] = [...messages, { role: "user", content: trimmed }];
-    setMessages([...nextHistory, { role: "assistant", content: "" }]);
+    let targetId = activeSession?.id;
+    let existingMessages = activeSession?.messages || [];
+
+    if (!targetId) {
+      const fresh = createBlankSession(contextKey, activeMode, model);
+      targetId = fresh.id;
+      existingMessages = [];
+      setSessions((prev) => [fresh, ...prev]);
+      setActiveSessionId(fresh.id);
+    }
+
+    const userMsg: ChatMessage = {
+      id: makeId(),
+      role: "user",
+      content: trimmed,
+      createdAt: nowClock(),
+    };
+    const assistantMsgId = makeId();
+    const placeholderAssistant: ChatMessage = {
+      id: assistantMsgId,
+      role: "assistant",
+      content: "",
+      createdAt: nowClock(),
+    };
+
+    const nextHistory = [...existingMessages, userMsg];
+    const autoTitle = existingMessages.length === 0 ? deriveSessionTitle(trimmed) : null;
+
+    setSessions((prev) =>
+      prev.map((s) =>
+        s.id === targetId
+          ? {
+              ...s,
+              title: autoTitle || (s.title === "Chat Baru" ? deriveSessionTitle(trimmed) : s.title),
+              mode: activeMode,
+              model,
+              messages: [...nextHistory, placeholderAssistant],
+              updatedAt: Date.now(),
+            }
+          : s
+      )
+    );
+
     setInput("");
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto";
+    }
     setLoading(true);
 
     const payload = {
@@ -85,8 +377,17 @@ export function AiAssistantPanel({
         body: JSON.stringify(payload),
       });
 
+    const updateAssistantMessage = (patch: Partial<ChatMessage>) => {
+      setSessions((prev) =>
+        prev.map((s) => {
+          if (s.id !== targetId) return s;
+          const updated = s.messages.map((m) => (m.id === assistantMsgId ? { ...m, ...patch } : m));
+          return { ...s, messages: updated, updatedAt: Date.now() };
+        })
+      );
+    };
+
     try {
-      // Coba backend FastAPI lokal lebih dulu untuk RAG penuh 100%, fallback ke rute Next.js saat di Vercel
       let resp: Response;
       try {
         resp = await tryFetch(`${getBackendUrl()}/api/ai/chat`);
@@ -120,7 +421,7 @@ export function AiAssistantPanel({
           try {
             const ev = JSON.parse(raw);
             if (ev.type === "citations") {
-              accCitations = ev.citations || [];
+              accCitations = dedupeRelevantCitations(ev.citations || []);
             } else if (ev.type === "meta" && ev.model) {
               accModel = ev.model;
             } else if (ev.type === "token" && ev.content) {
@@ -128,15 +429,10 @@ export function AiAssistantPanel({
             } else if (ev.type === "error") {
               accText += `\n\n**Catatan:** ${ev.message}`;
             }
-            setMessages((prev) => {
-              const copy = [...prev];
-              copy[copy.length - 1] = {
-                role: "assistant",
-                content: accText,
-                model: accModel,
-                citations: accCitations,
-              };
-              return copy;
+            updateAssistantMessage({
+              content: accText,
+              model: accModel,
+              citations: accCitations,
             });
           } catch {
             // abaikan potongan json tidak lengkap
@@ -144,13 +440,8 @@ export function AiAssistantPanel({
         }
       }
     } catch (err) {
-      setMessages((prev) => {
-        const copy = [...prev];
-        copy[copy.length - 1] = {
-          role: "assistant",
-          content: `Terjadi kendala saat menghubungi OVHcloud AI Endpoints: ${err instanceof Error ? err.message : String(err)}. Silakan coba lagi beberapa detik lagi.`,
-        };
-        return copy;
+      updateAssistantMessage({
+        content: `Terjadi kendala saat menghubungi OVHcloud AI Endpoints: ${err instanceof Error ? err.message : String(err)}. Silakan coba kirim ulang beberapa detik lagi.`,
       });
     } finally {
       setLoading(false);
@@ -158,25 +449,186 @@ export function AiAssistantPanel({
   };
 
   useEffect(() => {
-    if (externalPrompt && externalPrompt.text) {
+    if (externalPrompt && externalPrompt.text && hydrated) {
       void sendMessage(externalPrompt.text, externalPrompt.mode || "guide");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [externalPrompt?.nonce]);
+  }, [externalPrompt?.nonce, hydrated]);
+
+  const showSidebar = fullPage && !compact;
+
+  const renderSessionList = () => (
+    <div className="flex h-full flex-col bg-[var(--bg-surface)]">
+      <div className="border-b border-[var(--border-subtle)] p-3">
+        <button
+          type="button"
+          onClick={startNewSession}
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white shadow-sm transition hover:opacity-95 cursor-pointer"
+        >
+          <Plus className="h-4 w-4" />
+          <span>Chat Baru</span>
+        </button>
+        <div className="relative mt-2.5">
+          <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-[var(--text-secondary)]" />
+          <input
+            type="text"
+            value={historySearch}
+            onChange={(e) => setHistorySearch(e.target.value)}
+            placeholder="Cari riwayat chat..."
+            className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-1.5 pl-8 pr-2.5 text-xs outline-none focus:border-[var(--accent)]"
+          />
+        </div>
+      </div>
+
+      <div className="flex-1 space-y-1 overflow-y-auto p-2">
+        <p className="px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+          Riwayat Sesi ({filteredSessions.length})
+        </p>
+        {filteredSessions.length === 0 ? (
+          <p className="px-2 py-4 text-center text-xs text-[var(--text-secondary)]">
+            Belum ada riwayat cocok.
+          </p>
+        ) : (
+          filteredSessions.map((s) => {
+            const isActive = s.id === activeSession?.id;
+            const isEditing = editingId === s.id;
+            return (
+              <div
+                key={s.id}
+                onClick={() => {
+                  if (!isEditing) selectSession(s);
+                }}
+                className={`group flex items-start gap-2 rounded-xl px-2.5 py-2 text-left transition cursor-pointer ${
+                  isActive
+                    ? "bg-[var(--accent)]/12 text-[var(--accent)]"
+                    : "hover:bg-[var(--bg-subtle)] text-[var(--text-primary)]"
+                }`}
+              >
+                <MessageSquare className="mt-0.5 h-3.5 w-3.5 shrink-0 opacity-75" />
+                <div className="min-w-0 flex-1">
+                  {isEditing ? (
+                    <input
+                      autoFocus
+                      type="text"
+                      value={editingTitle}
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => setEditingTitle(e.target.value)}
+                      onBlur={() => commitRename(s.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") commitRename(s.id);
+                        if (e.key === "Escape") setEditingId(null);
+                      }}
+                      className="w-full rounded border border-[var(--accent)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-xs text-[var(--text-primary)] outline-none"
+                    />
+                  ) : (
+                    <p className="truncate text-xs font-semibold">{s.title}</p>
+                  )}
+                  <p className="mt-0.5 text-[10px] text-[var(--text-secondary)]">
+                    {s.messages.length} pesan · {formatSessionTime(s.updatedAt)}
+                  </p>
+                </div>
+                {!isEditing && (
+                  <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition group-hover:opacity-100">
+                    <button
+                      type="button"
+                      title="Ubah nama sesi"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setEditingId(s.id);
+                        setEditingTitle(s.title);
+                      }}
+                      className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--text-primary)] cursor-pointer"
+                    >
+                      <Pencil className="h-3 w-3" />
+                    </button>
+                    <button
+                      type="button"
+                      title="Hapus sesi"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        deleteSession(s.id);
+                      }}
+                      className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] hover:text-rose-500 cursor-pointer"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
+    </div>
+  );
 
   return (
-    <div className={`flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] ${compact ? "h-[640px]" : "h-[74vh]"}`}>
-      <div className="border-b border-[var(--border-subtle)] p-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Bot className="h-4 w-4 text-[var(--accent)]" />
-            <span className="text-sm font-bold">{title}</span>
+    <div
+      className={`relative flex overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm ${
+        fullPage ? "h-[calc(100vh-8.5rem)] min-h-[560px]" : compact ? "h-[640px]" : "h-[76vh]"
+      }`}
+    >
+      {/* Sidebar Riwayat Sesi (Desktop Full Page) */}
+      {showSidebar && (
+        <aside className="hidden w-72 shrink-0 border-r border-[var(--border-subtle)] md:block">
+          {renderSessionList()}
+        </aside>
+      )}
+
+      {/* Drawer Riwayat Sesi (Mobile & Mode Compact) */}
+      {historyOpen && (
+        <div className="absolute inset-0 z-30 flex">
+          <div className="w-72 max-w-[85%] border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl">
+            <div className="flex items-center justify-between border-b border-[var(--border-subtle)] px-3 py-2.5">
+              <span className="text-xs font-bold">Riwayat Sesi Chat</span>
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(false)}
+                className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="h-[calc(100%-41px)]">{renderSessionList()}</div>
           </div>
+          <div className="flex-1 bg-black/35" onClick={() => setHistoryOpen(false)} />
+        </div>
+      )}
+
+      {/* Area Utama Chatting */}
+      <div className="flex min-w-0 flex-1 flex-col bg-[var(--bg-canvas)]/50">
+        {/* Top Bar Ruang Chat */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-2.5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setHistoryOpen(true)}
+              title="Buka riwayat sesi chat"
+              className={`rounded-lg border border-[var(--border-subtle)] p-1.5 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer ${
+                showSidebar ? "md:hidden" : ""
+              }`}
+            >
+              <History className="h-4 w-4" />
+            </button>
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]">
+              <Bot className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-bold leading-tight">
+                {activeSession?.title && activeSession.title !== "Chat Baru" ? activeSession.title : title}
+              </p>
+              <p className="truncate text-[11px] text-[var(--text-secondary)]">
+                OVHcloud AI Gratis · Riwayat tersimpan otomatis
+              </p>
+            </div>
+          </div>
+
           <div className="flex items-center gap-1.5">
             <select
               value={model}
               onChange={(e) => setModel(e.target.value)}
-              className="max-w-[175px] rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] font-mono outline-none"
+              title="Pilih model AI gratis OVHcloud"
+              className="max-w-[165px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 font-mono text-[11px] outline-none focus:border-[var(--accent)]"
             >
               {MODELS.map((m) => (
                 <option key={m} value={m}>
@@ -184,150 +636,208 @@ export function AiAssistantPanel({
                 </option>
               ))}
             </select>
-            {messages.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setMessages([])}
-                title="Bersihkan percakapan"
-                className="rounded-md border border-[var(--border-subtle)] p-1 text-[var(--text-secondary)] hover:text-rose-500 cursor-pointer"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </button>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-2.5 grid grid-cols-3 gap-1.5 text-xs">
-          {(
-            [
-              ["guide", "Mode Guide", Compass],
-              ["code", "Tulis Kode", Code2],
-              ["debug", "Debug Error", Bug],
-            ] as const
-          ).map(([id, label, Icon]) => (
             <button
-              key={id}
               type="button"
-              onClick={() => setMode(id)}
-              className={`inline-flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 font-medium transition cursor-pointer ${
-                mode === id
-                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
-                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              }`}
+              onClick={startNewSession}
+              title="Mulai sesi chat baru"
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
             >
-              <Icon className="h-3.5 w-3.5" />
-              <span>{label}</span>
+              <Plus className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Baru</span>
             </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="flex-1 space-y-3 overflow-y-auto p-3 text-sm">
-        {messages.length === 0 && (
-          <div className="space-y-3 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs text-[var(--text-secondary)]">
-            <p className="font-semibold text-[var(--text-primary)]">
-              Tanya apa saja berbasis 100 persen materi repositori ini.
-            </p>
-            <p>
-              Pilih <b>Mode Guide</b> untuk bimbingan bertahap, <b>Tulis Kode</b> agar AI menulis kode siap sisip ke editor, atau <b>Debug Error</b> untuk membedah pesan kesalahan.
-            </p>
-            <div className="flex flex-wrap gap-1.5 pt-1">
-              {(
-                quickPrompts || [
-                  { label: "Jelaskan alur materi ini", prompt: "Jelaskan alur konsep utama yang sedang saya buka dalam empat lapis.", mode: "guide" as const },
-                  { label: "Buatkan kode latihan", prompt: "Buatkan contoh kode Python siap dijalankan untuk mempraktikkan topik ini.", mode: "code" as const },
-                  { label: "Kesalahan umum pemula", prompt: "Apa 3 kesalahan umum pemula di topik ini dan bagaimana cara menghindarinya?", mode: "guide" as const },
-                ]
-              ).map((qp, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => void sendMessage(qp.prompt, qp.mode)}
-                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-left text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--accent)] cursor-pointer"
-                >
-                  {qp.label}
-                </button>
-              ))}
-            </div>
           </div>
-        )}
+        </div>
 
-        {messages.map((m, idx) => (
-          <div
-            key={idx}
-            className={`rounded-xl p-3 ${
-              m.role === "user"
-                ? "ml-6 bg-[var(--accent)] text-white"
-                : "mr-2 border border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
-            }`}
-          >
-            {m.role === "user" ? (
-              <p className="whitespace-pre-wrap text-sm">{m.content}</p>
-            ) : (
-              <div>
-                {m.model && (
-                  <div className="mb-1.5 flex items-center justify-between text-[11px] font-mono text-[var(--text-secondary)]">
-                    <span>OVHcloud: {m.model}</span>
-                  </div>
-                )}
-                {m.content ? (
-                  <MarkdownViewer content={m.content} onInsertCode={onInsertCode} />
-                ) : (
-                  <span className="text-xs text-[var(--text-secondary)]">Menyusun jawaban dari Knowledge Base lokal...</span>
-                )}
-                {m.citations && m.citations.length > 0 && (
-                  <div className="mt-3 border-t border-[var(--border-subtle)] pt-2">
-                    <p className="mb-1 text-[11px] font-semibold text-[var(--text-secondary)]">Rujukan Lokal:</p>
-                    <div className="flex flex-wrap gap-1">
-                      {m.citations.slice(0, 4).map((c) => (
-                        <Link
-                          key={c.chunk_id}
-                          href={c.url}
-                          className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--accent)] hover:underline"
-                        >
-                          {c.title}
-                        </Link>
-                      ))}
+        {/* Gelembung Percakapan */}
+        <div className="flex-1 space-y-4 overflow-y-auto px-3.5 py-4 sm:px-5">
+          {messages.length === 0 ? (
+            <div className="mx-auto flex max-w-xl flex-col items-center justify-center py-8 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent)]/12 text-[var(--accent)]">
+                <Bot className="h-6 w-6" />
+              </div>
+              <h2 className="mt-3 text-base font-bold">Halo! Mau ngobrol atau belajar apa hari ini?</h2>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+                Setiap percakapan otomatis tersimpan sebagai sesi terpisah dan dinamai dari pesan pertamamu. Kamu bisa tanya materi kurikulum, minta tulis kode Python/SQL, debug error, atau ngobrol santai.
+              </p>
+              <div className="mt-5 grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
+                {(
+                  quickPrompts || [
+                    { label: "Jelaskan alur materi ini", prompt: "Jelaskan alur konsep utama yang sedang saya buka dalam empat lapis.", mode: "guide" as const },
+                    { label: "Buatkan kode latihan", prompt: "Buatkan contoh kode Python siap dijalankan untuk mempraktikkan topik ini.", mode: "code" as const },
+                    { label: "Kesalahan umum pemula", prompt: "Apa 3 kesalahan umum pemula di topik ini dan bagaimana cara menghindarinya?", mode: "guide" as const },
+                  ]
+                ).map((qp, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => void sendMessage(qp.prompt, qp.mode)}
+                    className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5 text-left text-xs font-medium text-[var(--text-primary)] shadow-2xs transition hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                  >
+                    {qp.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            messages.map((m) => {
+              const isUser = m.role === "user";
+              const cleanCitations = dedupeRelevantCitations(m.citations);
+
+              if (isUser) {
+                return (
+                  <div key={m.id} className="flex items-end justify-end gap-2">
+                    <div className="max-w-[82%] sm:max-w-[74%]">
+                      <div className="rounded-2xl rounded-br-sm bg-[var(--accent)] px-4 py-2.5 text-sm text-white shadow-xs">
+                        <p className="whitespace-pre-wrap leading-relaxed">{m.content}</p>
+                      </div>
+                      <p className="mt-1 pr-1 text-right text-[10px] text-[var(--text-secondary)]">
+                        Kamu · {m.createdAt}
+                      </p>
+                    </div>
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)] text-white">
+                      <User className="h-3.5 w-3.5" />
                     </div>
                   </div>
-                )}
-              </div>
-            )}
-          </div>
-        ))}
-        <div ref={bottomRef} />
-      </div>
+                );
+              }
 
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          void sendMessage(input);
-        }}
-        className="border-t border-[var(--border-subtle)] p-2.5"
-      >
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={
-              mode === "code"
-                ? "Minta AI menulis kode Python atau SQL..."
-                : mode === "debug"
-                  ? "Tempel pesan error atau tanya penyebab bug..."
-                  : "Tanya konsep, rumus, atau langkah latihan..."
-            }
-            className="flex-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-sm outline-none focus:border-[var(--accent)]"
-          />
-          <button
-            type="submit"
-            disabled={loading || !input.trim()}
-            className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-40 cursor-pointer"
-          >
-            <Send className="h-4 w-4" />
-          </button>
+              return (
+                <div key={m.id} className="flex items-start justify-start gap-2.5">
+                  <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[var(--accent)]/15 text-[var(--accent)]">
+                    <Bot className="h-3.5 w-3.5" />
+                  </div>
+                  <div className="min-w-0 max-w-[88%] sm:max-w-[80%]">
+                    <div className="rounded-2xl rounded-tl-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 text-sm shadow-2xs">
+                      <div className="mb-1.5 flex items-center justify-between gap-2 text-[10px] text-[var(--text-secondary)]">
+                        <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 font-mono">
+                          {m.model || model}
+                        </span>
+                        {m.content && (
+                          <button
+                            type="button"
+                            onClick={() => void copyMessage(m.id, m.content)}
+                            className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer"
+                          >
+                            {copiedMsgId === m.id ? (
+                              <>
+                                <Check className="h-3 w-3 text-emerald-500" />
+                                <span>Disalin</span>
+                              </>
+                            ) : (
+                              <>
+                                <Copy className="h-3 w-3" />
+                                <span>Salin</span>
+                              </>
+                            )}
+                          </button>
+                        )}
+                      </div>
+
+                      {m.content ? (
+                        <MarkdownViewer content={m.content} onInsertCode={onInsertCode} />
+                      ) : (
+                        <div className="flex items-center gap-1.5 py-1 text-xs text-[var(--text-secondary)]">
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--accent)]" />
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--accent)] [animation-delay:120ms]" />
+                          <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--accent)] [animation-delay:240ms]" />
+                          <span className="ml-1">Mengetik jawaban...</span>
+                        </div>
+                      )}
+
+                      {cleanCitations.length > 0 && (
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-2">
+                          <span className="text-[10px] font-semibold text-[var(--text-secondary)]">Rujukan:</span>
+                          {cleanCitations.map((c) => (
+                            <Link
+                              key={c.chunk_id}
+                              href={c.url}
+                              className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--accent)] hover:border-[var(--accent)]"
+                            >
+                              {c.title}
+                            </Link>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                    <p className="mt-1 pl-1 text-[10px] text-[var(--text-secondary)]">
+                      AI Tutor · {m.createdAt}
+                    </p>
+                  </div>
+                </div>
+              );
+            })
+          )}
+          <div ref={bottomRef} />
         </div>
-      </form>
+
+        {/* Kolom Input Chatting di Bawah */}
+        <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2.5">
+          <div className="mb-2 flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                ["guide", "Guide", Compass],
+                ["code", "Tulis Kode", Code2],
+                ["debug", "Debug Error", Bug],
+              ] as const
+            ).map(([id, label, Icon]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setMode(id)}
+                className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition cursor-pointer ${
+                  mode === id
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <Icon className="h-3 w-3" />
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              void sendMessage(input);
+            }}
+            className="flex items-end gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 focus-within:border-[var(--accent)]"
+          >
+            <textarea
+              ref={textareaRef}
+              rows={1}
+              value={input}
+              onChange={(e) => {
+                setInput(e.target.value);
+                e.target.style.height = "auto";
+                e.target.style.height = `${Math.min(e.target.scrollHeight, 140)}px`;
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  void sendMessage(input);
+                }
+              }}
+              placeholder={
+                mode === "code"
+                  ? "Ketik kode Python atau SQL yang ingin dibuat... (Enter kirim)"
+                  : mode === "debug"
+                    ? "Tempel pesan error di sini... (Enter kirim)"
+                    : "Ketik pesan atau pertanyaanmu di sini... (Enter kirim, Shift+Enter baris baru)"
+              }
+              className="max-h-36 flex-1 resize-none bg-transparent py-1 text-sm leading-relaxed outline-none"
+            />
+            <button
+              type="submit"
+              disabled={loading || !input.trim()}
+              title="Kirim pesan"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--accent)] text-white transition hover:opacity-90 disabled:opacity-40 cursor-pointer"
+            >
+              <Send className="h-4 w-4" />
+            </button>
+          </form>
+        </div>
+      </div>
     </div>
   );
 }
