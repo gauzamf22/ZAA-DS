@@ -30,6 +30,7 @@ import {
 import {
   BackendHealth,
   BackendPreference,
+  DualBackendTrace,
   getBackendPreference,
   getCloudBackendUrl,
   getLocalBackendUrl,
@@ -37,6 +38,7 @@ import {
   setBackendPreference,
   setCloudBackendUrl,
   setLocalBackendUrl,
+  traceAllBackends,
 } from "@/lib/backend-client";
 
 const NAV_GROUPS = [
@@ -85,6 +87,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [localInput, setLocalInput] = useState("http://localhost:8000");
   const [cloudInput, setCloudInput] = useState("");
   const [testingBackend, setTestingBackend] = useState(false);
+  const [traceInfo, setTraceInfo] = useState<DualBackendTrace | null>(null);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("ds_theme");
@@ -149,6 +152,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }, 180);
     return () => clearTimeout(timer);
   }, [searchQ]);
+
+  const runLiveTrace = async () => {
+    setTestingBackend(true);
+    const [tr, h] = await Promise.all([traceAllBackends(), probeBackendHealth(6000)]);
+    setTraceInfo(tr);
+    setHealth(h);
+    setTestingBackend(false);
+  };
+
+  useEffect(() => {
+    if (backendModal) {
+      void runLiveTrace();
+    }
+  }, [backendModal]);
 
   const toggleTheme = () => {
     const next = !dark;
@@ -290,13 +307,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span className="font-mono font-medium">
                 {health?.mode === "fastapi-local"
                   ? health.gpu?.available
-                    ? `${health.gpu.name.replace("NVIDIA GeForce ", "")} (${health.gpu.vram_used_mb}/${health.gpu.vram_total_mb} MB)`
-                    : "Docker Lokal Aktif"
+                    ? `LOKAL · ${health.gpu.name.replace("NVIDIA GeForce ", "")} (${health.latencyMs ?? 1} ms)`
+                    : `LOKAL · Docker Aktif (${health.latencyMs ?? 1} ms)`
                   : health?.mode === "fastapi-cloud"
-                  ? `HF Spaces Cloud${health.ram_total_gb ? ` (${health.ram_total_gb} GB)` : ""}`
+                  ? `CLOUD · ${/hf\.space/i.test(health.backendUrl) ? "HF Spaces" : "Server"} (${health.latencyMs ?? 0} ms)`
                   : health?.mode === "waking-cloud"
-                  ? "Membangunkan HF Spaces..."
-                  : "Browser WASM (Vercel)"}
+                  ? "CLOUD · Membangunkan..."
+                  : "WASM · Browser (Vercel)"}
               </span>
             </button>
 
@@ -425,13 +442,53 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {health && (
-              <div className="mt-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
-                Status aktif: <strong className="font-mono text-[var(--text-primary)]">{health.mode}</strong> ({health.backendUrl})
+            {traceInfo && (
+              <div className="mt-3 space-y-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-[11px]">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-[var(--text-primary)]">Trace Koneksi Real Time</span>
+                  <span className="font-mono text-[10px] text-[var(--text-secondary)]">Cek: {traceInfo.checkedAt}</span>
+                </div>
+                {[traceInfo.local, traceInfo.cloud].map((item) => (
+                  <div key={item.label} className="flex items-start justify-between gap-2 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-[var(--text-primary)]">{item.label}</p>
+                      <p className="truncate font-mono text-[10px] text-[var(--text-secondary)]">{item.url}</p>
+                      <p className="text-[10px] text-[var(--text-secondary)]">{item.detail}</p>
+                    </div>
+                    <span
+                      className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                        item.status === "online"
+                          ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                          : item.status === "waking"
+                          ? "bg-sky-500/15 text-sky-600 dark:text-sky-400"
+                          : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                      }`}
+                    >
+                      {item.status === "online"
+                        ? `ONLINE ${item.latencyMs} ms`
+                        : item.status === "waking"
+                        ? "BANGUN..."
+                        : item.status === "unconfigured"
+                        ? "BELUM DISET"
+                        : "OFFLINE"}
+                    </span>
+                  </div>
+                ))}
+                <div className="pt-0.5 text-[10px] text-[var(--text-secondary)]">
+                  Jalur aktif sekarang: <strong className="font-mono text-[var(--accent)]">{traceInfo.activeMode}</strong> ({traceInfo.activeUrl})
+                </div>
               </div>
             )}
 
             <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                disabled={testingBackend}
+                onClick={() => void runLiveTrace()}
+                className="rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium cursor-pointer disabled:opacity-60"
+              >
+                {testingBackend ? "Melacak..." : "Trace Ulang"}
+              </button>
               <button
                 type="button"
                 onClick={() => setBackendModal(false)}
@@ -447,16 +504,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   setBackendPreference(backendPref);
                   setLocalBackendUrl(localInput);
                   setCloudBackendUrl(cloudInput);
-                  const res = await probeBackendHealth(6000);
+                  const [tr, res] = await Promise.all([traceAllBackends(), probeBackendHealth(6000)]);
+                  setTraceInfo(tr);
                   setHealth(res);
                   setTestingBackend(false);
-                  if (res.ok || res.mode === "waking-cloud") {
-                    setBackendModal(false);
-                  }
                 }}
                 className="rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-60"
               >
-                {testingBackend ? "Menguji Koneksi..." : "Simpan dan Uji Koneksi"}
+                {testingBackend ? "Menguji..." : "Simpan dan Uji"}
               </button>
             </div>
           </div>

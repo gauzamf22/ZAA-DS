@@ -1,0 +1,40 @@
+FROM python:3.13-slim
+
+WORKDIR /app
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    MPLBACKEND=module://matplotlib_inline.backend_inline \
+    SOURCE_ROOT=/app/source \
+    WEBSITE_ROOT=/app/source/website \
+    SHARED_DIR=/app/source/website/shared \
+    APP_DATA_DIR=/tmp/app-data \
+    BACKEND_MODE=fastapi-cloud \
+    PREWARM_KERNEL=false \
+    PORT=10000
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY website/backend/requirements.render.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY website/backend/app /app/app
+COPY requirements.txt /app/source/requirements.txt
+COPY kurikulum /app/source/kurikulum
+COPY notebooks /app/source/notebooks
+COPY docs /app/source/docs
+COPY sql /app/source/sql
+COPY src /app/source/src
+COPY data/kaggle /app/source/data/kaggle
+COPY data/raw /app/source/data/raw
+COPY data/processed /app/source/data/processed
+COPY website/shared /app/source/website/shared
+
+RUN mkdir -p /tmp/app-data
+
+EXPOSE 10000
+
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]

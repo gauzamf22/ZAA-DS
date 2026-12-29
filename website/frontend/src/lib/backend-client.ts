@@ -1,9 +1,9 @@
 "use client";
 
 /**
- * Klien pintar 3 lapis untuk koneksi otomatis ke:
+ * Klien pintar 3 lapis dengan fitur trace latensi untuk koneksi otomatis ke:
  * 1. Backend FastAPI Docker lokal (http://localhost:8000) saat Docker Desktop dinyalakan manual
- * 2. Backend Cloud Hugging Face Spaces (https://...hf.space) dengan bangun otomatis (auto wake)
+ * 2. Backend Cloud (Hugging Face Spaces / Render / VPS) dengan bangun otomatis
  * 3. Fallback instan Browser WASM (Pyodide + sql.js) saat offline atau sambil menunggu cloud bangun
  */
 
@@ -15,6 +15,8 @@ export interface BackendHealth {
   mode: BackendMode;
   backendUrl: string;
   waking?: boolean;
+  latencyMs?: number;
+  checkedAt?: string;
   python?: string;
   ram_total_gb?: number;
   cpu_count?: number;
@@ -33,6 +35,22 @@ export interface BackendHealth {
   knowledge_chunks?: number;
 }
 
+export interface EndpointTraceItem {
+  label: string;
+  url: string;
+  status: "online" | "waking" | "offline" | "unconfigured";
+  latencyMs: number;
+  detail: string;
+}
+
+export interface DualBackendTrace {
+  checkedAt: string;
+  activeMode: BackendMode;
+  activeUrl: string;
+  local: EndpointTraceItem;
+  cloud: EndpointTraceItem;
+}
+
 const STORAGE_LEGACY_KEY = "ds_custom_backend_url";
 const STORAGE_LOCAL_KEY = "ds_local_backend_url";
 const STORAGE_CLOUD_KEY = "ds_cloud_backend_url";
@@ -46,6 +64,10 @@ function cleanUrl(url: string | undefined | null): string {
 
 function isLocalhostUrl(url: string): boolean {
   return /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleanUrl(url));
+}
+
+function nowTimeLabel(): string {
+  return new Date().toLocaleTimeString("id-ID", { hour12: false });
 }
 
 export function getLocalBackendUrl(): string {
@@ -138,35 +160,39 @@ export function getWsUrl(path: string): string {
 
 interface SingleProbeResult {
   status: "ready" | "waking" | "offline";
+  latencyMs: number;
   data?: Record<string, unknown>;
 }
 
 async function probeSingleEndpoint(url: string, timeoutMs: number, treatSlowAsWaking: boolean): Promise<SingleProbeResult> {
+  const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(`${url}/api/health`, { signal: controller.signal, cache: "no-store" });
     clearTimeout(timer);
+    const latencyMs = Math.max(1, Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0));
     const contentType = res.headers.get("content-type") || "";
     if (res.ok && contentType.includes("application/json")) {
       const data = (await res.json()) as Record<string, unknown>;
       if (data && data.ok) {
-        return { status: "ready", data };
+        return { status: "ready", latencyMs, data };
       }
     }
     if (
       treatSlowAsWaking &&
       (res.status === 502 || res.status === 503 || res.status === 504 || contentType.includes("text/html"))
     ) {
-      return { status: "waking" };
+      return { status: "waking", latencyMs };
     }
-    return { status: "offline" };
+    return { status: "offline", latencyMs };
   } catch (err) {
     clearTimeout(timer);
+    const latencyMs = Math.max(1, Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0));
     if (treatSlowAsWaking && err instanceof DOMException && err.name === "AbortError") {
-      return { status: "waking" };
+      return { status: "waking", latencyMs };
     }
-    return { status: "offline" };
+    return { status: "offline", latencyMs };
   }
 }
 
@@ -174,7 +200,8 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
   const pref = getBackendPreference();
   const localUrl = getLocalBackendUrl();
   const cloudUrl = getCloudBackendUrl();
-  const isHfCloud = /hf\.space|huggingface\.co/i.test(cloudUrl);
+  const isWakeableCloud = /hf\.space|huggingface\.co|onrender\.com|koyeb\.app/i.test(cloudUrl);
+  const checkedAt = nowTimeLabel();
 
   // 1. Coba Docker lokal terlebih dahulu bila mode auto atau local
   if (pref === "auto" || pref === "local") {
@@ -186,13 +213,15 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
         ok: true,
         mode: "fastapi-local",
         backendUrl: localUrl,
+        latencyMs: localProbe.latencyMs,
+        checkedAt,
       };
     }
   }
 
-  // 2. Jika Docker lokal tidak menyala, otomatis pakai Backend Cloud Hugging Face Spaces
+  // 2. Jika Docker lokal tidak menyala, otomatis pakai Backend Cloud (HF Spaces / Render / VPS)
   if ((pref === "auto" || pref === "cloud") && cloudUrl) {
-    const cloudProbe = await probeSingleEndpoint(cloudUrl, Math.max(timeoutMs, 5500), isHfCloud);
+    const cloudProbe = await probeSingleEndpoint(cloudUrl, Math.max(timeoutMs, 5500), isWakeableCloud);
     if (cloudProbe.status === "ready" && cloudProbe.data) {
       _activeBackendUrl = cloudUrl;
       return {
@@ -200,6 +229,8 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
         ok: true,
         mode: "fastapi-cloud",
         backendUrl: cloudUrl,
+        latencyMs: cloudProbe.latencyMs,
+        checkedAt,
       };
     }
     if (cloudProbe.status === "waking") {
@@ -209,7 +240,9 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
         waking: true,
         mode: "waking-cloud",
         backendUrl: cloudUrl,
-        gpu: { available: false, name: "Membangunkan HF Spaces", vram_used_mb: 0, vram_total_mb: 0, utilization_pct: 0 },
+        latencyMs: cloudProbe.latencyMs,
+        checkedAt,
+        gpu: { available: false, name: "Membangunkan Cloud", vram_used_mb: 0, vram_total_mb: 0, utilization_pct: 0 },
       };
     }
   }
@@ -219,6 +252,87 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
     ok: false,
     mode: "browser-wasm",
     backendUrl: cloudUrl || localUrl,
+    checkedAt,
     gpu: { available: false, name: "Browser WASM", vram_used_mb: 0, vram_total_mb: 0, utilization_pct: 0 },
   };
+}
+
+export async function traceAllBackends(): Promise<DualBackendTrace> {
+  const localUrl = getLocalBackendUrl();
+  const cloudUrl = getCloudBackendUrl();
+  const isWakeableCloud = /hf\.space|huggingface\.co|onrender\.com|koyeb\.app/i.test(cloudUrl);
+  const checkedAt = nowTimeLabel();
+
+  const [localRes, cloudRes] = await Promise.all([
+    probeSingleEndpoint(localUrl, 1600, false),
+    cloudUrl ? probeSingleEndpoint(cloudUrl, 5500, isWakeableCloud) : Promise.resolve(null),
+  ]);
+
+  const localGpu = (localRes.data?.gpu as BackendHealth["gpu"]) || undefined;
+  const localItem: EndpointTraceItem = {
+    label: "Docker Lokal",
+    url: localUrl,
+    status: localRes.status === "ready" ? "online" : "offline",
+    latencyMs: localRes.latencyMs,
+    detail:
+      localRes.status === "ready"
+        ? localGpu?.available
+          ? `${localGpu.name} (${localGpu.vram_used_mb}/${localGpu.vram_total_mb} MB) | ${localRes.data?.knowledge_chunks ?? 0} chunk RAG`
+          : `Python ${localRes.data?.python ?? "3.13"} | ${localRes.data?.knowledge_chunks ?? 0} chunk RAG`
+        : "Docker Desktop mati atau kontainer belum menyala",
+  };
+
+  let cloudItem: EndpointTraceItem;
+  if (!cloudUrl) {
+    cloudItem = {
+      label: "Cloud Backend (HF / Render)",
+      url: "Belum diset",
+      status: "unconfigured",
+      latencyMs: 0,
+      detail: "Isi URL Cloud Backend untuk mengaktifkan mode cloud otomatis",
+    };
+  } else if (cloudRes?.status === "ready") {
+    cloudItem = {
+      label: "Cloud Backend (HF / Render)",
+      url: cloudUrl,
+      status: "online",
+      latencyMs: cloudRes.latencyMs,
+      detail: `Python ${cloudRes.data?.python ?? "3.13"} | RAM ${cloudRes.data?.ram_total_gb ?? "?"} GB | ${cloudRes.data?.knowledge_chunks ?? 0} chunk RAG`,
+    };
+  } else if (cloudRes?.status === "waking") {
+    cloudItem = {
+      label: "Cloud Backend (HF / Render)",
+      url: cloudUrl,
+      status: "waking",
+      latencyMs: cloudRes.latencyMs,
+      detail: "Server cloud sedang bangun otomatis (tunggu 20 sampai 40 detik)",
+    };
+  } else {
+    cloudItem = {
+      label: "Cloud Backend (HF / Render)",
+      url: cloudUrl,
+      status: "offline",
+      latencyMs: cloudRes?.latencyMs ?? 0,
+      detail: "Tidak terjangkau atau endpoint /api/health belum aktif",
+    };
+  }
+
+  const pref = getBackendPreference();
+  let activeMode: BackendMode = "browser-wasm";
+  let activeUrl = cloudUrl || localUrl;
+  if ((pref === "auto" || pref === "local") && localItem.status === "online") {
+    activeMode = "fastapi-local";
+    activeUrl = localUrl;
+    _activeBackendUrl = localUrl;
+  } else if ((pref === "auto" || pref === "cloud") && cloudItem.status === "online") {
+    activeMode = "fastapi-cloud";
+    activeUrl = cloudUrl;
+    _activeBackendUrl = cloudUrl;
+  } else if ((pref === "auto" || pref === "cloud") && cloudItem.status === "waking") {
+    activeMode = "waking-cloud";
+    activeUrl = cloudUrl;
+    _activeBackendUrl = cloudUrl;
+  }
+
+  return { checkedAt, activeMode, activeUrl, local: localItem, cloud: cloudItem };
 }

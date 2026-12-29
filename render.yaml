@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: belajar-data-science-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./website/backend/Dockerfile.render
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: BACKEND_MODE
+        value: fastapi-cloud
+      - key: PREWARM_KERNEL
+        value: "false"
+      - key: OVH_AI_BASE_URL
+        value: https://oai.endpoints.kepler.ai.cloud.ovh.net/v1
