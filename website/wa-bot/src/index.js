@@ -199,6 +199,57 @@ async function runPreview() {
   console.log(aiReply);
 }
 
+function extractDigits(jid) {
+  if (!jid || typeof jid !== "string") return "";
+  return jid.split("@")[0].split(":")[0].replace(/\D/g, "");
+}
+
+function extractMessageText(message) {
+  if (!message) return "";
+  const inner =
+    message.ephemeralMessage?.message ||
+    message.viewOnceMessage?.message ||
+    message.viewOnceMessageV2?.message ||
+    message;
+  return (
+    inner.conversation ||
+    inner.extendedTextMessage?.text ||
+    inner.imageMessage?.caption ||
+    inner.videoMessage?.caption ||
+    ""
+  );
+}
+
+async function isFromTargetOwner(sock, msg, knownTargetLid) {
+  const remoteJid = msg.key.remoteJid || "";
+  if (!remoteJid || remoteJid.endsWith("@g.us") || remoteJid === "status@broadcast") {
+    return false;
+  }
+
+  const candidates = [
+    remoteJid,
+    msg.key.remoteJidAlt,
+    msg.key.participant,
+    msg.key.participantAlt,
+  ].filter(Boolean);
+
+  for (const jid of candidates) {
+    if (extractDigits(jid) === TARGET_NUMBER) return true;
+    if (knownTargetLid && extractDigits(jid) === extractDigits(knownTargetLid)) return true;
+  }
+
+  // Baileys v7 memakai @lid untuk chat pribadi: ubah LID ke nomor HP (PN)
+  if (remoteJid.endsWith("@lid")) {
+    try {
+      const pn = await sock.signalRepository?.lidMapping?.getPNForLID(remoteJid);
+      if (pn && extractDigits(pn) === TARGET_NUMBER) return true;
+    } catch {
+      // abaikan jika mapping belum ada
+    }
+  }
+  return false;
+}
+
 async function startBot() {
   if (!TARGET_NUMBER) {
     console.error("[ERROR] WA_TARGET_NUMBER belum diisi di website/wa-bot/.env");
@@ -208,6 +259,7 @@ async function startBot() {
   const { state: authState, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
   const { version } = await fetchLatestBaileysVersion();
   const targetJid = `${TARGET_NUMBER}@s.whatsapp.net`;
+  let knownTargetLid = "";
 
   const sock = makeWASocket({
     version,
@@ -246,7 +298,14 @@ async function startBot() {
     }
 
     if (connection === "open") {
+      try {
+        const lid = await sock.signalRepository?.lidMapping?.getLIDForPN(targetJid);
+        if (lid) knownTargetLid = lid;
+      } catch {
+        // abaikan
+      }
       console.log(`[WA BOT] Terhubung! Jadwal pengingat aktif: "${CRON_SCHEDULE}" (${TIMEZONE}) -> ${TARGET_NUMBER}`);
+      console.log(`[WA BOT] Siap menerima balasan chat dari ${TARGET_NUMBER} (LID: ${knownTargetLid || "auto"})`);
 
       if (SEND_NOW_MODE) {
         const msg = buildDailyReminderMessage(meetings, loadState(), SITE_URL);
@@ -294,21 +353,21 @@ async function startBot() {
     for (const msg of messages) {
       if (!msg.message || msg.key.fromMe) continue;
       const remoteJid = msg.key.remoteJid || "";
-      const senderDigits = remoteJid.split("@")[0].replace(/\D/g, "");
-      if (senderDigits !== TARGET_NUMBER) continue;
+      const text = extractMessageText(msg.message).trim();
+      if (!text) continue;
 
-      const text =
-        msg.message.conversation ||
-        msg.message.extendedTextMessage?.text ||
-        msg.message.imageMessage?.caption ||
-        "";
-      if (!text.trim()) continue;
+      const allowed = await isFromTargetOwner(sock, msg, knownTargetLid);
+      if (!allowed) {
+        console.log(`[WA SKIP] Pesan dari ${remoteJid} (alt: ${msg.key.remoteJidAlt || "-"}) diabaikan.`);
+        continue;
+      }
 
-      console.log(`[WA MASUK] ${senderDigits}: ${text}`);
+      console.log(`[WA MASUK] ${remoteJid}: ${text}`);
       try {
         await sock.sendPresenceUpdate("composing", remoteJid);
         const reply = await handleOwnerText(text);
         await sock.sendMessage(remoteJid, { text: reply }, { quoted: msg });
+        console.log(`[WA BALAS] Terkirim (${reply.length} karakter)`);
       } catch (err) {
         console.error("[WA ERROR]", err?.message || err);
       }
