@@ -1,4 +1,5 @@
 import "dotenv/config";
+import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import cron from "node-cron";
@@ -17,6 +18,7 @@ import {
   saveState,
 } from "./curriculum.js";
 import { askStudyAgent } from "./ai-agent.js";
+import { restoreAuthBundleIfPresent } from "./auth-bundle.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const AUTH_DIR = path.resolve(__dirname, "..", "auth_info");
@@ -250,11 +252,47 @@ async function isFromTargetOwner(sock, msg, knownTargetLid) {
   return false;
 }
 
+let isWaConnected = false;
+let healthServerStarted = false;
+
+function startHealthServer() {
+  if (healthServerStarted || PREVIEW_MODE || SEND_NOW_MODE) return;
+  healthServerStarted = true;
+  const port = Number(process.env.PORT || 3001);
+  const server = http.createServer((req, res) => {
+    if (req.url === "/" || req.url === "/health") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(
+        JSON.stringify({
+          ok: true,
+          service: "belajar-ds-wa-bot",
+          connected: isWaConnected,
+          schedule: CRON_SCHEDULE,
+          timezone: TIMEZONE,
+          site_url: SITE_URL,
+        })
+      );
+      return;
+    }
+    res.writeHead(404, { "Content-Type": "application/json" });
+    res.end(JSON.stringify({ ok: false, error: "not_found" }));
+  });
+  server.on("error", (err) => {
+    console.warn("[WA BOT] Health server dilewati:", err?.message || err);
+  });
+  server.listen(port, "0.0.0.0", () => {
+    console.log(`[WA BOT] Healthcheck HTTP aktif di port ${port} (/health)`);
+  });
+}
+
 async function startBot() {
   if (!TARGET_NUMBER) {
     console.error("[ERROR] WA_TARGET_NUMBER belum diisi di website/wa-bot/.env");
     process.exit(1);
   }
+
+  startHealthServer();
+  restoreAuthBundleIfPresent(AUTH_DIR);
 
   const { state: authState, saveCreds } = await useMultiFileAuthState(AUTH_DIR);
   const { version } = await fetchLatestBaileysVersion();
@@ -298,6 +336,7 @@ async function startBot() {
     }
 
     if (connection === "open") {
+      isWaConnected = true;
       try {
         const lid = await sock.signalRepository?.lidMapping?.getLIDForPN(targetJid);
         if (lid) knownTargetLid = lid;
@@ -333,6 +372,7 @@ async function startBot() {
     }
 
     if (connection === "close") {
+      isWaConnected = false;
       if (cronTask) {
         cronTask.stop();
         cronTask = null;
