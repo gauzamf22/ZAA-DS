@@ -14,5 +14,9 @@ website/frontend/content/source
 website/frontend/public/ds-runtime
 website/backend/.venv
 website/backend/.pytest_cache
+website/wa-bot/node_modules
+website/wa-bot/auth_info
+website/wa-bot/data
+website/wa-bot/.env
 **/__pycache__
 **/*.pyc
