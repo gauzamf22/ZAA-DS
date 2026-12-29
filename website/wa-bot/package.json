@@ -1,0 +1,20 @@
+{
+  "name": "belajar-ds-wa-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bot WhatsApp Pengingat Jadwal Belajar 07:00 WIB dan AI Tutor Agent OVHcloud",
+  "scripts": {
+    "start": "node src/index.js",
+    "start:qr": "node src/index.js --qr",
+    "preview": "node src/index.js --preview",
+    "send-now": "node src/index.js --send-now"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^7.3.1",
+    "dotenv": "^16.4.7",
+    "node-cron": "^3.0.3",
+    "pino": "^9.6.0",
+    "qrcode-terminal": "^0.12.0"
+  }
+}

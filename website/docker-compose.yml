@@ -47,3 +47,19 @@ services:
       backend:
         condition: service_healthy
     restart: unless-stopped
+
+  wa-bot:
+    build:
+      context: ..
+      dockerfile: website/wa-bot/Dockerfile
+    container_name: ds_lab_wa_bot
+    profiles: ["bot"]
+    env_file:
+      - ./wa-bot/.env
+    environment:
+      - LOCAL_BACKEND_URL=http://backend:8000
+      - SOURCE_ROOT=/repo
+    volumes:
+      - ./wa-bot/auth_info:/app/auth_info
+      - ./wa-bot/data:/app/data
+    restart: unless-stopped
