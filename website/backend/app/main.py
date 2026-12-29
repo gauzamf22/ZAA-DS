@@ -1,6 +1,7 @@
 """Entrypoint utama FastAPI Backend Platform Belajar Data Science (GPU Ready + Zero Delay)."""
 from __future__ import annotations
 
+import os
 import platform
 import subprocess
 from contextlib import asynccontextmanager
@@ -81,7 +82,7 @@ app.add_middleware(
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ],
-    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_origin_regex=r"https://.*\.(vercel\.app|hf\.space)",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -96,16 +97,31 @@ app.include_router(progress.router)
 app.include_router(ai.router)
 
 
+@app.get("/")
+def root_status() -> dict[str, Any]:
+    return {
+        "ok": True,
+        "service": "Belajar Data Science & AI Backend API",
+        "mode": "fastapi-cloud" if (os.environ.get("SPACE_ID") or os.environ.get("BACKEND_MODE") == "fastapi-cloud") else "fastapi-local",
+        "docs": "/docs",
+        "health": "/api/health",
+    }
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     if not knowledge_index._built:
         knowledge_index.build()
     gpu = _gpu_info()
+    vm = psutil.virtual_memory()
+    is_cloud = bool(os.environ.get("SPACE_ID") or os.environ.get("BACKEND_MODE") == "fastapi-cloud")
     return {
         "ok": True,
-        "mode": "fastapi-local",
+        "mode": "fastapi-cloud" if is_cloud else "fastapi-local",
         "python": platform.python_version(),
         "source_root": str(SOURCE_ROOT),
+        "ram_total_gb": round(vm.total / (1024**3), 1),
+        "cpu_count": psutil.cpu_count(logical=True),
         "gpu": gpu,
         "kernel": kernel_pool.status_summary(),
         "knowledge_chunks": len(knowledge_index.chunks),

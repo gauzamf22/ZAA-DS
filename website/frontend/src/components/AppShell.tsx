@@ -7,6 +7,7 @@ import {
   BookOpen,
   Bot,
   Brain,
+  Cloud,
   Code2,
   Cpu,
   Database,
@@ -17,6 +18,7 @@ import {
   HardDrive,
   Home,
   Layers,
+  Loader2,
   Menu,
   Moon,
   Search,
@@ -25,7 +27,17 @@ import {
   Trophy,
   X,
 } from "lucide-react";
-import { BackendHealth, getBackendUrl, probeBackendHealth, setCustomBackendUrl } from "@/lib/backend-client";
+import {
+  BackendHealth,
+  BackendPreference,
+  getBackendPreference,
+  getCloudBackendUrl,
+  getLocalBackendUrl,
+  probeBackendHealth,
+  setBackendPreference,
+  setCloudBackendUrl,
+  setLocalBackendUrl,
+} from "@/lib/backend-client";
 
 const NAV_GROUPS = [
   {
@@ -69,14 +81,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [searchQ, setSearchQ] = useState("");
   const [searchResults, setSearchResults] = useState<Array<{ title: string; url: string; excerpt: string; source_type: string }>>([]);
   const [backendModal, setBackendModal] = useState(false);
-  const [backendInput, setBackendInput] = useState("http://localhost:8000");
+  const [backendPref, setBackendPref] = useState<BackendPreference>("auto");
+  const [localInput, setLocalInput] = useState("http://localhost:8000");
+  const [cloudInput, setCloudInput] = useState("");
+  const [testingBackend, setTestingBackend] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("ds_theme");
     const isDark = saved === "dark";
     setDark(isDark);
     document.documentElement.classList.toggle("dark", isDark);
-    setBackendInput(getBackendUrl());
+    setBackendPref(getBackendPreference());
+    setLocalInput(getLocalBackendUrl());
+    setCloudInput(getCloudBackendUrl());
 
     const check = () => void probeBackendHealth().then(setHealth);
     check();
@@ -98,6 +115,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       window.removeEventListener("keydown", onKey);
     };
   }, []);
+
+  // Coba ulang otomatis tiap 3 detik saat Hugging Face Spaces sedang bangun (20 sampai 40 detik)
+  useEffect(() => {
+    if (health?.mode !== "waking-cloud") return;
+    let attempts = 0;
+    const wakeTimer = setInterval(async () => {
+      attempts += 1;
+      const next = await probeBackendHealth(6000);
+      setHealth(next);
+      if (next.ok || attempts >= 22) {
+        clearInterval(wakeTimer);
+      }
+    }, 3000);
+    return () => clearInterval(wakeTimer);
+  }, [health?.mode]);
 
   useEffect(() => {
     if (!searchQ.trim()) {
@@ -230,24 +262,40 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Status Accelerator / Backend Lokal Ala Kaggle */}
+            {/* Status Accelerator / Backend Hibrida (Docker Lokal + HF Spaces Cloud + WASM) */}
             <button
               type="button"
               onClick={() => setBackendModal(true)}
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs hover:border-[var(--accent)] cursor-pointer"
-              title="Pengaturan koneksi Backend FastAPI lokal dan akselerator GPU"
+              title="Pengaturan koneksi Backend Docker lokal dan Hugging Face Spaces Cloud"
             >
               <span
                 className={`h-2 w-2 rounded-full ${
-                  health?.ok ? "bg-emerald-500" : "bg-amber-500"
+                  health?.mode === "fastapi-local"
+                    ? "bg-emerald-500"
+                    : health?.mode === "fastapi-cloud"
+                    ? "bg-sky-500"
+                    : health?.mode === "waking-cloud"
+                    ? "animate-pulse bg-sky-400"
+                    : "bg-amber-500"
                 }`}
               />
-              <Cpu className="h-3.5 w-3.5 text-[var(--accent)]" />
+              {health?.mode === "waking-cloud" ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-sky-500" />
+              ) : health?.mode === "fastapi-cloud" ? (
+                <Cloud className="h-3.5 w-3.5 text-sky-500" />
+              ) : (
+                <Cpu className="h-3.5 w-3.5 text-[var(--accent)]" />
+              )}
               <span className="font-mono font-medium">
-                {health?.ok
+                {health?.mode === "fastapi-local"
                   ? health.gpu?.available
                     ? `${health.gpu.name.replace("NVIDIA GeForce ", "")} (${health.gpu.vram_used_mb}/${health.gpu.vram_total_mb} MB)`
-                    : "FastAPI Lokal Aktif"
+                    : "Docker Lokal Aktif"
+                  : health?.mode === "fastapi-cloud"
+                  ? `HF Spaces Cloud${health.ram_total_gb ? ` (${health.ram_total_gb} GB)` : ""}`
+                  : health?.mode === "waking-cloud"
+                  ? "Membangunkan HF Spaces..."
                   : "Browser WASM (Vercel)"}
               </span>
             </button>
@@ -315,23 +363,74 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       )}
 
-      {/* Modal Koneksi Backend Lokal */}
+      {/* Modal Koneksi Backend Hibrida (Docker Lokal & Hugging Face Spaces Cloud) */}
       {backendModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setBackendModal(false)}>
           <div
-            className="w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-xl"
+            className="w-full max-w-lg rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-base font-bold">Koneksi Backend FastAPI Lokal dan GPU</h3>
+            <h3 className="text-base font-bold">Koneksi Backend Docker Lokal & HF Spaces Cloud</h3>
             <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-              Saat Docker lokal berjalan, hubungkan langsung ke alamat FastAPI agar eksekusi notebook, DuckDB 1,74 juta baris, dan GPU RTX 4050 berjalan tanpa jeda. Jika dimatikan, web otomatis memakai Browser WASM.
+              Pada mode Otomatis, web langsung memakai Docker lokal (GPU RTX 4050) jika Docker Desktop sedang menyala. Jika Docker dimatikan, web otomatis beralih ke Backend Cloud Hugging Face Spaces (bangun otomatis dalam 20 sampai 40 detik bila sedang tidur), lalu Browser WASM sebagai cadangan instan.
             </p>
-            <input
-              type="text"
-              value={backendInput}
-              onChange={(e) => setBackendInput(e.target.value)}
-              className="mt-3 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--accent)]"
-            />
+
+            <div className="mt-3 grid grid-cols-3 gap-1.5">
+              {(
+                [
+                  { id: "auto", label: "Otomatis" },
+                  { id: "local", label: "Docker Lokal" },
+                  { id: "cloud", label: "HF Spaces Cloud" },
+                ] as Array<{ id: BackendPreference; label: string }>
+              ).map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => setBackendPref(opt.id)}
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-semibold cursor-pointer transition ${
+                    backendPref === opt.id
+                      ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="mt-3 space-y-2.5">
+              <div>
+                <label className="mb-1 block text-[11px] font-semibold text-[var(--text-secondary)]">
+                  URL Docker Lokal (saat Docker Desktop menyala manual)
+                </label>
+                <input
+                  type="text"
+                  value={localInput}
+                  onChange={(e) => setLocalInput(e.target.value)}
+                  placeholder="http://localhost:8000"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-[11px] font-semibold text-[var(--text-secondary)]">
+                  URL Hugging Face Spaces Cloud (aktif 24 jam, bangun otomatis)
+                </label>
+                <input
+                  type="text"
+                  value={cloudInput}
+                  onChange={(e) => setCloudInput(e.target.value)}
+                  placeholder="https://username-belajar-data-science-backend.hf.space"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+            </div>
+
+            {health && (
+              <div className="mt-3 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
+                Status aktif: <strong className="font-mono text-[var(--text-primary)]">{health.mode}</strong> ({health.backendUrl})
+              </div>
+            )}
+
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
@@ -342,14 +441,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setCustomBackendUrl(backendInput);
-                  void probeBackendHealth().then(setHealth);
-                  setBackendModal(false);
+                disabled={testingBackend}
+                onClick={async () => {
+                  setTestingBackend(true);
+                  setBackendPreference(backendPref);
+                  setLocalBackendUrl(localInput);
+                  setCloudBackendUrl(cloudInput);
+                  const res = await probeBackendHealth(6000);
+                  setHealth(res);
+                  setTestingBackend(false);
+                  if (res.ok || res.mode === "waking-cloud") {
+                    setBackendModal(false);
+                  }
                 }}
-                className="rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                className="rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer disabled:opacity-60"
               >
-                Simpan dan Uji Koneksi
+                {testingBackend ? "Menguji Koneksi..." : "Simpan dan Uji Koneksi"}
               </button>
             </div>
           </div>

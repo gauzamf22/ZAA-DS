@@ -104,9 +104,13 @@ export function KaggleNotebookWorkbench({
       setEngineMode(h.ok ? "fastapi-local" : "browser-wasm");
       setStatusBanner(
         h.ok
-          ? h.gpu?.available
+          ? h.mode === "fastapi-cloud"
+            ? `Kernel Python 3.13 HF Spaces Cloud${h.ram_total_gb ? ` (${h.ram_total_gb} GB RAM)` : ""} Siap`
+            : h.gpu?.available
             ? `Kernel Python 3.13 Prewarmed + ${h.gpu.name} Siap`
-            : "Kernel Python 3.13 FastAPI Lokal Siap"
+            : "Kernel Python 3.13 Docker Lokal Siap"
+          : h.mode === "waking-cloud"
+          ? "Membangunkan HF Spaces Cloud (20 sampai 40 detik) sementara pakai Pyodide WASM"
           : "Mode Vercel: Browser Pyodide WASM Siap"
       );
 
