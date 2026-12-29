@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-51-mock-interview",
+  "meetingNumber": 51,
+  "title": "Minggu 51 Mock Interview",
+  "tema": "Mock interview",
+  "questions": [
+    {
+      "id": "m51-q1",
+      "question": "Pada Minggu 51 (Mock interview), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "25 latihan NumPy",
+        "Model card regresi",
+        "Catatan interview",
+        "Environment report dan learning log 5 pertanyaan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-51-mock-interview/README.md`, deliverable wajib Minggu 51 adalah: Catatan interview.",
+      "reference": "kurikulum/minggu-51-mock-interview/README.md"
+    },
+    {
+      "id": "m51-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 51 (Mock interview)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Pertanyaan DS umum",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 51 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-51-mock-interview/README.md"
+    },
+    {
+      "id": "m51-q3",
+      "question": "Bagaimana penafsiran yang benar dan jujur terhadap nilai `p value` pada uji hipotesis A/B testing?",
+      "options": [
+        "Peluang melihat data se ekstrem ini atau lebih ekstrem apabila hipotesis nol benar",
+        "Peluang pasti bahwa fitur baru lebih baik daripada fitur lama",
+        "Persentase kenaikan pendapatan yang dijamin akan terjadi di produksi",
+        "Jumlah minimal pengguna yang harus ikut dalam eksperimen"
+      ],
+      "correctIndex": 0,
+      "explanation": "`p value` adalah peluang bersyarat data di bawah hipotesis nol, bukan peluang hipotesis nol benar atau salah.",
+      "reference": "kurikulum/minggu-51-mock-interview/README.md"
+    },
+    {
+      "id": "m51-q4",
+      "question": "Apa perbedaan fungsi antara klausa `WHERE` dan `HAVING` di dalam query SQL?",
+      "options": [
+        "`WHERE` menyaring baris mentah sebelum `GROUP BY`, sedangkan `HAVING` menyaring kelompok hasil agregasi setelah `GROUP BY`",
+        "`WHERE` hanya dipakai pada `LEFT JOIN`, sedangkan `HAVING` hanya pada `INNER JOIN`",
+        "`HAVING` dijalankan lebih awal daripada `FROM`",
+        "`WHERE` dan `HAVING` memiliki urutan eksekusi yang persis sama"
+      ],
+      "correctIndex": 0,
+      "explanation": "SQL mengevaluasi `FROM` lalu `WHERE` sebelum `GROUP BY`, baru kemudian `HAVING` untuk menyaring hasil fungsi agregat seperti `AVG` atau `SUM`.",
+      "reference": "kurikulum/minggu-51-mock-interview/README.md"
+    },
+    {
+      "id": "m51-q5",
+      "question": "Dalam struktur jawaban STAR saat wawancara Data Science, huruf R mewakili elemen apa?",
+      "options": [
+        "Result: angka dampak bisnis atau metrik terukur serta pelajaran dari tindakan yang diambil",
+        "Random: pemilihan acak pertanyaan oleh pewawancara",
+        "Regression: kewajiban selalu memakai regresi linear",
+        "Repository: jumlah bintang pada akun GitHub"
+      ],
+      "correctIndex": 0,
+      "explanation": "STAR (Situation, Task, Action, Result) menekankan hasil kuantitatif yang konkret agar cerita proyek meyakinkan.",
+      "reference": "kurikulum/minggu-51-mock-interview/README.md"
+    }
+  ]
+}

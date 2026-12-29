@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-07-final-ara",
+  "meetingNumber": 7,
+  "title": "Minggu 07 Final Ara",
+  "tema": "Final ARA",
+  "questions": [
+    {
+      "id": "m07-q1",
+      "question": "Pada Minggu 07 (Final ARA), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Tabel metrik klasifikasi",
+        "Backtest table",
+        "Slide 10 sampai 12 dan latihan Q&A",
+        "10 grafik dengan insight"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-07-final-ara/README.md`, deliverable wajib Minggu 07 adalah: Slide 10 sampai 12 dan latihan Q&A.",
+      "reference": "kurikulum/minggu-07-final-ara/README.md"
+    },
+    {
+      "id": "m07-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 07 (Final ARA)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Struktur slide 12 halaman",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 07 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-07-final-ara/README.md"
+    },
+    {
+      "id": "m07-q3",
+      "question": "Sesuai panduan Strategi ARA ITS 8.0 di `docs/04-strategi-ara-its-8.md`, mengapa peserta tidak boleh overfit mengejar Public Leaderboard?",
+      "options": [
+        "Karena Public Leaderboard hanya melihat 30 persen data uji (bobot 15 persen), sedangkan Privat 45 persen dan Notebook 40 persen",
+        "Karena skor Public Leaderboard selalu bernilai nol",
+        "Karena peserta hanya boleh submit satu kali sepanjang lomba",
+        "Karena nilai akhir 100 persen ditentukan dari kecepatan eksekusi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Komposisi ARA menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
+      "reference": "kurikulum/minggu-07-final-ara/README.md"
+    },
+    {
+      "id": "m07-q4",
+      "question": "Bagaimana cara aman menerapkan Target Encoding pada kolom kategori berkardinalitas tinggi tanpa menyebabkan leakage?",
+      "options": [
+        "Menghitung rata rata target hanya dari fold latih secara out of fold disertai smoothing seperti `target_encode_with_cv`",
+        "Menghitung rata rata target pada seluruh dataset sebelum split train dan test",
+        "Mengganti nilai kategori dengan label target asli baris tersebut",
+        "Menghapus kolom target sebelum menghitung rata rata"
+      ],
+      "correctIndex": 0,
+      "explanation": "Target encoding di luar fold langsung membocorkan label validasi; out of fold dengan smoothing menjaga evaluasi CV tetap jujur.",
+      "reference": "kurikulum/minggu-07-final-ara/README.md"
+    },
+    {
+      "id": "m07-q5",
+      "question": "Apa ciri utama algoritma Gradient Boosted Decision Trees seperti LightGBM, XGBoost, dan CatBoost?",
+      "options": [
+        "Membangun pohon secara berurutan di mana tiap pohon baru memperbaiki sisa kesalahan (gradien) ensemble sebelumnya",
+        "Melatih semua pohon secara terpisah tanpa saling memengaruhi lalu mengambil modus",
+        "Wajib menormalisasi semua fitur ke rentang 0 sampai 1 sebelum split pohon",
+        "Hanya dapat digunakan untuk data gambar RGB"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boosting menurunkan bias secara iteratif lewat pembaruan pohon demi pohon dengan learning rate terkendali.",
+      "reference": "kurikulum/minggu-07-final-ara/README.md"
+    }
+  ]
+}

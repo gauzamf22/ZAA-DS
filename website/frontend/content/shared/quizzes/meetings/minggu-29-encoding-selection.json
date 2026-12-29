@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-29-encoding-selection",
+  "meetingNumber": 29,
+  "title": "Minggu 29 Encoding Selection",
+  "tema": "Encoding dan selection",
+  "questions": [
+    {
+      "id": "m29-q1",
+      "question": "Pada Minggu 29 (Encoding dan selection), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Laporan encoding",
+        "Backtest table",
+        "Laporan EDA capstone",
+        "Environment report dan learning log 5 pertanyaan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-29-encoding-selection/README.md`, deliverable wajib Minggu 29 adalah: Laporan encoding.",
+      "reference": "kurikulum/minggu-29-encoding-selection/README.md"
+    },
+    {
+      "id": "m29-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 29 (Encoding dan selection)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "One hot, ordinal, frequency"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 29 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-29-encoding-selection/README.md"
+    },
+    {
+      "id": "m29-q3",
+      "question": "Bagaimana cara aman menerapkan Target Encoding pada kolom kategori berkardinalitas tinggi tanpa menyebabkan leakage?",
+      "options": [
+        "Menghitung rata rata target hanya dari fold latih secara out of fold disertai smoothing seperti `target_encode_with_cv`",
+        "Menghitung rata rata target pada seluruh dataset sebelum split train dan test",
+        "Mengganti nilai kategori dengan label target asli baris tersebut",
+        "Menghapus kolom target sebelum menghitung rata rata"
+      ],
+      "correctIndex": 0,
+      "explanation": "Target encoding di luar fold langsung membocorkan label validasi; out of fold dengan smoothing menjaga evaluasi CV tetap jujur.",
+      "reference": "kurikulum/minggu-29-encoding-selection/README.md"
+    },
+    {
+      "id": "m29-q4",
+      "question": "Apa ciri utama algoritma Gradient Boosted Decision Trees seperti LightGBM, XGBoost, dan CatBoost?",
+      "options": [
+        "Membangun pohon secara berurutan di mana tiap pohon baru memperbaiki sisa kesalahan (gradien) ensemble sebelumnya",
+        "Melatih semua pohon secara terpisah tanpa saling memengaruhi lalu mengambil modus",
+        "Wajib menormalisasi semua fitur ke rentang 0 sampai 1 sebelum split pohon",
+        "Hanya dapat digunakan untuk data gambar RGB"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boosting menurunkan bias secara iteratif lewat pembaruan pohon demi pohon dengan learning rate terkendali.",
+      "reference": "kurikulum/minggu-29-encoding-selection/README.md"
+    },
+    {
+      "id": "m29-q5",
+      "question": "Apa prinsip kerja Permutation Importance untuk mengukur pentingnya sebuah fitur?",
+      "options": [
+        "Mengacak nilai satu kolom fitur pada data validasi lalu mengukur seberapa besar penurunan skor model",
+        "Menghitung jumlah karakter pada nama kolom fitur",
+        "Mengurutkan fitur berdasarkan korelasi dengan ID baris",
+        "Membuang seluruh data latih lalu menghitung rata rata target"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jika pengacakan sebuah kolom membuat skor validasi jatuh drastis, berarti model sangat bergantung pada informasi fitur tersebut.",
+      "reference": "kurikulum/minggu-29-encoding-selection/README.md"
+    }
+  ]
+}

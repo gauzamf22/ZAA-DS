@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-56-nlp-pipeline-mendalam",
+  "meetingNumber": 56,
+  "title": "Minggu 56 Nlp Pipeline Mendalam",
+  "tema": "NLP 11 tahap dari teks mentah sampai deployment: normalisasi, tokenisasi, BPE, fitur, model klasik, embedding, language model, evaluasi.",
+  "questions": [
+    {
+      "id": "m56-q1",
+      "question": "Pada Minggu 56 (NLP 11 tahap dari teks mentah sampai deployment: normalisasi, tokenisasi, BPE, fitur, model klasik, embedding, language model, evaluasi.), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "FE log",
+        "* Laporan NLP lengkap: tabel CV, threshold, error analysis, perplexity, model card. * Notebook 20 Run All tanpa error.",
+        "Tiga submission final",
+        "Ringkasan statistik"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-56-nlp-pipeline-mendalam/README.md`, deliverable wajib Minggu 56 adalah: * Laporan NLP lengkap: tabel CV, threshold, error analysis, perplexity, model card. * Notebook 20 Run All tanpa error..",
+      "reference": "kurikulum/minggu-56-nlp-pipeline-mendalam/README.md"
+    },
+    {
+      "id": "m56-q2",
+      "question": "Apa pendekatan penjelasan empat lapis yang wajib diterapkan saat mempelajari Minggu 56 (NLP 11 tahap dari teks mentah sampai deployment: normalisasi, tokenisasi, BPE, fitur, model klasik, embedding, language model, evaluasi.)?",
+      "options": [
+        "Definisi, analogi, fungsi dan kegunaan, lalu contoh kode beserta kesalahan umum",
+        "Hanya menyalin kode tanpa menjalankan dan tanpa membaca output",
+        "Menghafal nama library saja tanpa eksperimen data",
+        "Langsung deploy ke produksi sebelum membuat baseline"
+      ],
+      "correctIndex": 0,
+      "explanation": "Setiap topik kurikulum wajib dipahami dalam empat lapis agar konsep kuat dan tahan uji saat menghadapi dataset baru.",
+      "reference": "kurikulum/minggu-56-nlp-pipeline-mendalam/README.md"
+    },
+    {
+      "id": "m56-q3",
+      "question": "Mengapa `ColumnTransformer` dan `Pipeline` di Scikit Learn menjadi standar wajib pada validasi silang (Cross Validation)?",
+      "options": [
+        "Agar seluruh transformasi (imputasi, scaling, one hot encoding) di fit hanya pada fold latih di setiap iterasi CV",
+        "Agar model otomatis memilih hyperparameter terbaik tanpa perlu eksperimen",
+        "Agar dataset tidak perlu dibagi menjadi train dan test",
+        "Agar semua fitur kategorikal dihapus sebelum modeling"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pipeline memastikan tidak ada statistik dari fold validasi yang bocor ke tahap preprocessing saat `cross_val_score` berjalan.",
+      "reference": "kurikulum/minggu-56-nlp-pipeline-mendalam/README.md"
+    },
+    {
+      "id": "m56-q4",
+      "question": "Apa arti bobot IDF (Inverse Document Frequency) yang tinggi pada representasi teks TF IDF?",
+      "options": [
+        "Kata tersebut jarang muncul di keseluruhan dokumen sehingga lebih informatif membedakan topik atau kelas",
+        "Kata tersebut adalah stopword umum seperti 'dan' atau 'yang'",
+        "Kata tersebut muncul di semua dokumen tanpa kecuali",
+        "Kata tersebut selalu berupa angka tahun"
+      ],
+      "correctIndex": 0,
+      "explanation": "TF IDF menaikkan bobot kata khas yang sering muncul di dokumen tertentu tetapi jarang tersebar di seluruh korpus.",
+      "reference": "kurikulum/minggu-56-nlp-pipeline-mendalam/README.md"
+    },
+    {
+      "id": "m56-q5",
+      "question": "Apa fungsi utama mekanisme Self Attention di dalam arsitektur Transformer?",
+      "options": [
+        "Menghitung bobot relasi kontekstual antara setiap token dengan seluruh token lain secara paralel lewat Query, Key, dan Value",
+        "Membaca kalimat kata demi kata secara sekuensial tanpa paralelisme",
+        "Menghapus seluruh tanda baca sebelum tokenisasi",
+        "Mengganti matriks bobot menjadi aturan if else statis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scaled Dot Product Attention memungkinkan ketergantungan jarak jauh ditangkap langsung secara paralel.",
+      "reference": "kurikulum/minggu-56-nlp-pipeline-mendalam/README.md"
+    }
+  ]
+}

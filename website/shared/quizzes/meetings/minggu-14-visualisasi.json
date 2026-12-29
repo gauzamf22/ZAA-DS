@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-14-visualisasi",
+  "meetingNumber": 14,
+  "title": "Minggu 14 Visualisasi",
+  "tema": "Visualisasi",
+  "questions": [
+    {
+      "id": "m14-q1",
+      "question": "Pada Minggu 14 (Visualisasi), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Model regresi",
+        "Importance dan PDP",
+        "Evaluasi RAG",
+        "10 grafik dengan insight"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sesuai `kurikulum/minggu-14-visualisasi/README.md`, deliverable wajib Minggu 14 adalah: 10 grafik dengan insight.",
+      "reference": "kurikulum/minggu-14-visualisasi/README.md"
+    },
+    {
+      "id": "m14-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 14 (Visualisasi)?",
+      "options": [
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Memilih chart sesuai pertanyaan",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python"
+      ],
+      "correctIndex": 2,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 14 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-14-visualisasi/README.md"
+    },
+    {
+      "id": "m14-q3",
+      "question": "Menurut aturan belajar di kurikulum ini, apa syarat wajib agar sebuah grafik EDA dianggap selesai?",
+      "options": [
+        "Setiap grafik harus memiliki minimal satu insight jelas dan satu keputusan atau tindakan lanjutan",
+        "Setiap grafik wajib memakai efek tiga dimensi dan warna pelangi",
+        "Grafik hanya boleh dibuat menggunakan pie chart",
+        "Grafik tidak perlu diberi judul selama angkanya muncul"
+      ],
+      "correctIndex": 0,
+      "explanation": "Visualisasi bukan hiasan; setiap chart harus menjawab pertanyaan bisnis dan menghasilkan satu insight serta satu keputusan konkret.",
+      "reference": "kurikulum/minggu-14-visualisasi/README.md"
+    },
+    {
+      "id": "m14-q4",
+      "question": "Jenis grafik manakah yang paling tepat untuk melihat distribusi numerik sekaligus mendeteksi outlier antar kategori?",
+      "options": [
+        "Boxplot atau violin plot per kategori",
+        "Pie chart untuk 25 kategori",
+        "Line chart pada data tanpa urutan waktu",
+        "Scatter plot satu variabel saja"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boxplot menampilkan median, kuartil Q1/Q3, dan titik ekstrem (outlier) secara ringkas saat membandingkan distribusi lintas kategori.",
+      "reference": "kurikulum/minggu-14-visualisasi/README.md"
+    },
+    {
+      "id": "m14-q5",
+      "question": "Bagaimana penafsiran yang benar dan jujur terhadap nilai `p value` pada uji hipotesis A/B testing?",
+      "options": [
+        "Peluang melihat data se ekstrem ini atau lebih ekstrem apabila hipotesis nol benar",
+        "Peluang pasti bahwa fitur baru lebih baik daripada fitur lama",
+        "Persentase kenaikan pendapatan yang dijamin akan terjadi di produksi",
+        "Jumlah minimal pengguna yang harus ikut dalam eksperimen"
+      ],
+      "correctIndex": 0,
+      "explanation": "`p value` adalah peluang bersyarat data di bawah hipotesis nol, bukan peluang hipotesis nol benar atau salah.",
+      "reference": "kurikulum/minggu-14-visualisasi/README.md"
+    }
+  ]
+}

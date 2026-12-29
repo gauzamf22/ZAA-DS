@@ -38,3 +38,20 @@ reports/figures/*.svg
 *.log
 .DS_Store
 Thumbs.db
+
+# Big Data Parquet lokal (dibuat ulang dengan scripts/fetch_bigdata_kaggle.py)
+data/bigdata/*
+!data/bigdata/README.md
+
+# Website monorepo build dan data lokal
+website/workspace-data/*
+!website/workspace-data/.gitkeep
+website/frontend/node_modules/
+website/frontend/.next/
+website/frontend/out/
+website/frontend/content/source/
+website/frontend/public/ds-runtime/
+website/frontend/.vercel/
+website/backend/.venv/
+website/backend/.pytest_cache/
+

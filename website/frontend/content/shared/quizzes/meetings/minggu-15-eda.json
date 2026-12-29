@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-15-eda",
+  "meetingNumber": 15,
+  "title": "Minggu 15 Eda",
+  "tema": "EDA end to end",
+  "questions": [
+    {
+      "id": "m15-q1",
+      "question": "Pada Minggu 15 (EDA end to end), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Submission blend",
+        "Repo src rapi",
+        "Laporan EDA 10 insight",
+        "Laporan residual"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-15-eda/README.md`, deliverable wajib Minggu 15 adalah: Laporan EDA 10 insight.",
+      "reference": "kurikulum/minggu-15-eda/README.md"
+    },
+    {
+      "id": "m15-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 15 (EDA end to end)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Kerangka EDA: struktur, kualitas, pola, hubungan",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 15 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-15-eda/README.md"
+    },
+    {
+      "id": "m15-q3",
+      "question": "Menurut aturan belajar di kurikulum ini, apa syarat wajib agar sebuah grafik EDA dianggap selesai?",
+      "options": [
+        "Setiap grafik harus memiliki minimal satu insight jelas dan satu keputusan atau tindakan lanjutan",
+        "Setiap grafik wajib memakai efek tiga dimensi dan warna pelangi",
+        "Grafik hanya boleh dibuat menggunakan pie chart",
+        "Grafik tidak perlu diberi judul selama angkanya muncul"
+      ],
+      "correctIndex": 0,
+      "explanation": "Visualisasi bukan hiasan; setiap chart harus menjawab pertanyaan bisnis dan menghasilkan satu insight serta satu keputusan konkret.",
+      "reference": "kurikulum/minggu-15-eda/README.md"
+    },
+    {
+      "id": "m15-q4",
+      "question": "Jenis grafik manakah yang paling tepat untuk melihat distribusi numerik sekaligus mendeteksi outlier antar kategori?",
+      "options": [
+        "Boxplot atau violin plot per kategori",
+        "Pie chart untuk 25 kategori",
+        "Line chart pada data tanpa urutan waktu",
+        "Scatter plot satu variabel saja"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boxplot menampilkan median, kuartil Q1/Q3, dan titik ekstrem (outlier) secara ringkas saat membandingkan distribusi lintas kategori.",
+      "reference": "kurikulum/minggu-15-eda/README.md"
+    },
+    {
+      "id": "m15-q5",
+      "question": "Apa peran utama gradien (turunan parsial) dalam algoritma Gradient Descent saat melatih model ML?",
+      "options": [
+        "Menunjukkan arah kenaikan loss paling curam sehingga bobot digeser ke arah sebaliknya untuk menurunkan error",
+        "Menentukan jumlah kolom kategorikal di dalam dataset",
+        "Menghapus baris duplikat secara otomatis dari matriks fitur",
+        "Mengubah metrik klasifikasi menjadi akurasi 100 persen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pembaruan bobot bergerak berlawanan arah gradien dikali learning rate untuk menuju nilai minimum fungsi loss.",
+      "reference": "kurikulum/minggu-15-eda/README.md"
+    }
+  ]
+}

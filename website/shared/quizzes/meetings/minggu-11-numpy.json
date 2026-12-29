@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-11-numpy",
+  "meetingNumber": 11,
+  "title": "Minggu 11 Numpy",
+  "tema": "NumPy lanjut",
+  "questions": [
+    {
+      "id": "m11-q1",
+      "question": "Pada Minggu 11 (NumPy lanjut), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "FE log",
+        "Perbandingan MLP",
+        "25 latihan NumPy",
+        "Catatan matematika dan latihan"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-11-numpy/README.md`, deliverable wajib Minggu 11 adalah: 25 latihan NumPy.",
+      "reference": "kurikulum/minggu-11-numpy/README.md"
+    },
+    {
+      "id": "m11-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 11 (NumPy lanjut)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Dtype dan memori",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 11 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-11-numpy/README.md"
+    },
+    {
+      "id": "m11-q3",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "kurikulum/minggu-11-numpy/README.md"
+    },
+    {
+      "id": "m11-q4",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "kurikulum/minggu-11-numpy/README.md"
+    },
+    {
+      "id": "m11-q5",
+      "question": "Mengapa split train, validation, dan test pada Computer Vision wajib dilakukan pada level gambar utuh atau pasien (bukan patch acak)?",
+      "options": [
+        "Agar potongan dari gambar yang sama tidak bocor ke data uji sehingga evaluasi tetap jujur",
+        "Agar ukuran piksel gambar otomatis naik dua kali lipat",
+        "Agar augmentasi dapat diterapkan pada data test juga",
+        "Agar metrik Dice tidak perlu dihitung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Split pada level entitas/gambar mencegah kebocoran fitur spasial antar split, dan augmentasi hanya diterapkan pada data latih.",
+      "reference": "kurikulum/minggu-11-numpy/README.md"
+    }
+  ]
+}

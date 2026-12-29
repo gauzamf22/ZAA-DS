@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-16-statistika",
+  "meetingNumber": 16,
+  "title": "Minggu 16 Statistika",
+  "tema": "Statistika deskriptif dan probabilitas",
+  "questions": [
+    {
+      "id": "m16-q1",
+      "question": "Pada Minggu 16 (Statistika deskriptif dan probabilitas), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Demo deploy opsional",
+        "Ringkasan statistik",
+        "Model card regresi",
+        "Segmentasi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-16-statistika/README.md`, deliverable wajib Minggu 16 adalah: Ringkasan statistik.",
+      "reference": "kurikulum/minggu-16-statistika/README.md"
+    },
+    {
+      "id": "m16-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 16 (Statistika deskriptif dan probabilitas)?",
+      "options": [
+        "Mean, median, modus, kuartil",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 16 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-16-statistika/README.md"
+    },
+    {
+      "id": "m16-q3",
+      "question": "Bagaimana penafsiran yang benar dan jujur terhadap nilai `p value` pada uji hipotesis A/B testing?",
+      "options": [
+        "Peluang melihat data se ekstrem ini atau lebih ekstrem apabila hipotesis nol benar",
+        "Peluang pasti bahwa fitur baru lebih baik daripada fitur lama",
+        "Persentase kenaikan pendapatan yang dijamin akan terjadi di produksi",
+        "Jumlah minimal pengguna yang harus ikut dalam eksperimen"
+      ],
+      "correctIndex": 0,
+      "explanation": "`p value` adalah peluang bersyarat data di bawah hipotesis nol, bukan peluang hipotesis nol benar atau salah.",
+      "reference": "kurikulum/minggu-16-statistika/README.md"
+    },
+    {
+      "id": "m16-q4",
+      "question": "Pada dataset `ara_practice`, mengapa kolom `cancellation_reason` wajib dibuang sebelum melatih model prediksi churn?",
+      "options": [
+        "Karena kolom tersebut hanya terisi setelah pelanggan benar benar churn sehingga merupakan target leakage berat",
+        "Karena kolom tersebut bertipe string yang tidak bisa di encode",
+        "Karena jumlah barisnya lebih sedikit dibanding kolom `tenure_months`",
+        "Karena kolom tersebut menyebabkan model gagal dijalankan oleh Scikit Learn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Informasi alasan pembatalan tidak pernah ada sebelum kejadian churn; memakainya memberi skor CV palsu yang runtuh di produksi.",
+      "reference": "kurikulum/minggu-16-statistika/README.md"
+    },
+    {
+      "id": "m16-q5",
+      "question": "Mengapa `ColumnTransformer` dan `Pipeline` di Scikit Learn menjadi standar wajib pada validasi silang (Cross Validation)?",
+      "options": [
+        "Agar seluruh transformasi (imputasi, scaling, one hot encoding) di fit hanya pada fold latih di setiap iterasi CV",
+        "Agar model otomatis memilih hyperparameter terbaik tanpa perlu eksperimen",
+        "Agar dataset tidak perlu dibagi menjadi train dan test",
+        "Agar semua fitur kategorikal dihapus sebelum modeling"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pipeline memastikan tidak ada statistik dari fold validasi yang bocor ke tahap preprocessing saat `cross_val_score` berjalan.",
+      "reference": "kurikulum/minggu-16-statistika/README.md"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "notebookPath": "notebooks/05_visualisasi_dan_eda.ipynb",
+  "quizKey": "05_visualisasi_dan_eda",
+  "title": "05. Visualisasi dan EDA: Grafik yang Menghasilkan Keputusan",
+  "questions": [
+    {
+      "id": "nb-05-q1",
+      "question": "Pada kamus istilah notebook `05_visualisasi_dan_eda.ipynb`, apa arti singkat dari istilah `EDA`?",
+      "options": [
+        "Proses menghapus seluruh file dataset dari folder lokal sebelum analisis",
+        "Konfigurasi tema warna editor tanpa pengaruh ke hasil komputasi",
+        "Perintah mematikan kernel Python setiap kali sel selesai dieksekusi",
+        "eksplorasi data untuk menemukan pola, anomali, dan hipotesis"
+      ],
+      "correctIndex": 3,
+      "explanation": "Dalam tabel Kamus Istilah notebook `05_visualisasi_dan_eda.ipynb`, `EDA` berarti: eksplorasi data untuk menemukan pola, anomali, dan hipotesis.",
+      "reference": "notebooks/05_visualisasi_dan_eda.ipynb"
+    },
+    {
+      "id": "nb-05-q2",
+      "question": "Masih dari notebook `05_visualisasi_dan_eda.ipynb`, bagaimana definisi tepat untuk istilah `univariate`?",
+      "options": [
+        "Prosedur mengacak label target uji secara sembarangan",
+        "analisis satu variabel",
+        "Algoritma kompresi gambar khusus untuk file video mentah",
+        "Kunci autentikasi akun cloud yang wajib ditulis di dalam kode"
+      ],
+      "correctIndex": 1,
+      "explanation": "Di notebook `05_visualisasi_dan_eda.ipynb`, `univariate` didefinisikan sebagai: analisis satu variabel.",
+      "reference": "notebooks/05_visualisasi_dan_eda.ipynb"
+    },
+    {
+      "id": "nb-05-q3",
+      "question": "Struktur data Python manakah yang bersifat tidak dapat diubah (immutable) dan cocok untuk pasangan nilai tetap seperti koordinat?",
+      "options": [
+        "`list`",
+        "`tuple`",
+        "`dict`",
+        "`set`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`tuple` bersifat immutable sehingga isinya tidak berubah secara tidak sengaja, berbeda dengan `list`, `dict`, dan `set`.",
+      "reference": "notebooks/05_visualisasi_dan_eda.ipynb"
+    },
+    {
+      "id": "nb-05-q4",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "notebooks/05_visualisasi_dan_eda.ipynb"
+    },
+    {
+      "id": "nb-05-q5",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "notebooks/05_visualisasi_dan_eda.ipynb"
+    }
+  ]
+}

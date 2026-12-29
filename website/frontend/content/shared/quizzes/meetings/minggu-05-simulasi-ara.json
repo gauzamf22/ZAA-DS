@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-05-simulasi-ara",
+  "meetingNumber": 5,
+  "title": "Minggu 05 Simulasi Ara",
+  "tema": "Simulasi ARA",
+  "questions": [
+    {
+      "id": "m05-q1",
+      "question": "Pada Minggu 05 (Simulasi ARA), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Submission simulasi",
+        "15 pertanyaan bisnis",
+        "Laporan residual",
+        "Visualisasi PCA"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-05-simulasi-ara/README.md`, deliverable wajib Minggu 05 adalah: Submission simulasi.",
+      "reference": "kurikulum/minggu-05-simulasi-ara/README.md"
+    },
+    {
+      "id": "m05-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 05 (Simulasi ARA)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Regresi, residual, MAE, RMSE, R2"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 05 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-05-simulasi-ara/README.md"
+    },
+    {
+      "id": "m05-q3",
+      "question": "Dibanding MAE, mengapa RMSE memberi hukuman lebih berat terhadap kesalahan prediksi yang besar?",
+      "options": [
+        "Karena RMSE mengkuadratkan setiap galat sebelum dirata rata dan diakarkan",
+        "Karena RMSE selalu membuang 10 persen error terbesar",
+        "Karena RMSE hanya menghitung error pada nilai target negatif",
+        "Karena RMSE tidak memakai nilai prediksi model"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pengkuadratan residual membuat error ekstrem mendominasi nilai RMSE, sedangkan MAE memperlakukan semua besar galat secara linear.",
+      "reference": "kurikulum/minggu-05-simulasi-ara/README.md"
+    },
+    {
+      "id": "m05-q4",
+      "question": "Jika plot residual terhadap nilai prediksi regresi membentuk pola melengkung jelas, apa indikasi utamanya?",
+      "options": [
+        "Ada hubungan non linear atau fitur penting yang belum tertangkap oleh model linear",
+        "Model sudah mencapai kesempurnaan dan tidak perlu diubah",
+        "Jumlah data latih terlalu banyak",
+        "Metrik R2 pasti bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residual model yang baik tersebar acak di sekitar nol; pola melengkung menandakan perlunya fitur polinomial, transformasi log, atau model non linear.",
+      "reference": "kurikulum/minggu-05-simulasi-ara/README.md"
+    },
+    {
+      "id": "m05-q5",
+      "question": "Mengapa metrik Accuracy saja berbahaya pada kasus churn atau fraud yang kelas positifnya sangat jarang (imbalanced)?",
+      "options": [
+        "Model bodoh yang menebak seluruh baris sebagai kelas mayoritas tetap meraih akurasi tinggi padahal gagal mendeteksi kelas positif",
+        "Accuracy tidak dapat dihitung apabila jumlah baris lebih dari 1.000",
+        "Accuracy hanya berlaku untuk algoritma regresi",
+        "Accuracy selalu lebih kecil dari PR AUC"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pada data imbalance, fokuslah pada PR AUC, Recall, Precision, F1, dan biaya bisnis FN versus FP.",
+      "reference": "kurikulum/minggu-05-simulasi-ara/README.md"
+    }
+  ]
+}

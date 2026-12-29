@@ -1,0 +1,373 @@
+"""Prewarmed IPython Kernel Pool, WebSocket Streaming, dan Live Variable Inspector."""
+from __future__ import annotations
+
+import asyncio
+import json
+import os
+import queue
+import re
+import threading
+import time
+from dataclasses import dataclass, field
+from typing import Any, AsyncIterator
+
+from jupyter_client import KernelManager
+
+from app.config import KERNEL_EXEC_TIMEOUT, PREWARM_KERNEL, SOURCE_ROOT
+
+ANSI_ESCAPE = re.compile(r"\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])")
+
+BOOTSTRAP_WARMUP = f"""
+import os, sys
+os.environ["MPLBACKEND"] = "module://matplotlib_inline.backend_inline"
+if {str(SOURCE_ROOT)!r} not in sys.path:
+    sys.path.insert(0, {str(SOURCE_ROOT)!r})
+try:
+    import matplotlib
+    matplotlib.use("module://matplotlib_inline.backend_inline", force=True)
+except Exception:
+    pass
+"""
+
+INSPECT_VARS_CODE = """
+import json as _json
+_out = []
+for _k, _v in list(globals().items()):
+    if _k.startswith("_") or _k in ("In", "Out", "get_ipython", "exit", "quit", "open"):
+        continue
+    _t = type(_v).__name__
+    if _t in ("module", "function", "type", "builtin_function_or_method"):
+        continue
+    _shape = ""
+    _preview = ""
+    try:
+        if hasattr(_v, "shape"):
+            _shape = str(tuple(_v.shape))
+        elif isinstance(_v, (list, dict, tuple, set, str)):
+            _shape = f"len={len(_v)}"
+        _preview = repr(_v).replace("\\n", " ")[:90]
+    except Exception:
+        _preview = "<objek>"
+    _out.append({"name": _k, "type": _t, "shape": _shape, "preview": _preview})
+print("__VAR_INSPECT__" + _json.dumps(_out[:60]))
+"""
+
+
+@dataclass
+class KernelSession:
+    session_id: str
+    km: KernelManager
+    kc: Any
+    lock: threading.Lock = field(default_factory=threading.Lock)
+    execution_count: int = 0
+    status: str = "idle"
+    last_used: float = field(default_factory=time.time)
+
+
+class StatefulKernelPool:
+    def __init__(self) -> None:
+        self._sessions: dict[str, KernelSession] = {}
+        self._warm_queue: queue.Queue[tuple[KernelManager, Any]] = queue.Queue(maxsize=2)
+        self._pool_lock = threading.Lock()
+        self._shutdown = False
+
+    def _spawn_raw_kernel(self) -> tuple[KernelManager, Any]:
+        env = os.environ.copy()
+        env["MPLBACKEND"] = "module://matplotlib_inline.backend_inline"
+        env["PYTHONIOENCODING"] = "utf-8"
+        km = KernelManager(kernel_name="python3")
+        km.start_kernel(cwd=str(SOURCE_ROOT), env=env)
+        kc = km.client()
+        kc.start_channels()
+        kc.wait_for_ready(timeout=30)
+        self._run_silent(kc, BOOTSTRAP_WARMUP)
+        return km, kc
+
+    def _run_silent(self, kc: Any, code: str) -> str:
+        msg_id = kc.execute(code, silent=False, store_history=False)
+        stdout_buf = []
+        deadline = time.time() + 20
+        while time.time() < deadline:
+            try:
+                msg = kc.get_iopub_msg(timeout=0.5)
+            except queue.Empty:
+                continue
+            if msg.get("parent_header", {}).get("msg_id") != msg_id:
+                continue
+            mtype = msg.get("msg_type")
+            content = msg.get("content", {})
+            if mtype == "stream" and content.get("name") == "stdout":
+                stdout_buf.append(content.get("text", ""))
+            elif mtype == "status" and content.get("execution_state") == "idle":
+                break
+        return "".join(stdout_buf)
+
+    def _refill_warm_async(self) -> None:
+        if not PREWARM_KERNEL or self._shutdown:
+            return
+
+        def _worker() -> None:
+            if self._warm_queue.full() or self._shutdown:
+                return
+            try:
+                pair = self._spawn_raw_kernel()
+                try:
+                    self._warm_queue.put_nowait(pair)
+                except queue.Full:
+                    km, kc = pair
+                    kc.stop_channels()
+                    km.shutdown_kernel(now=True)
+            except Exception:
+                pass
+
+        threading.Thread(target=_worker, daemon=True).start()
+
+    def start_prewarm(self) -> None:
+        self._refill_warm_async()
+
+    def get_or_create(self, session_id: str) -> KernelSession:
+        with self._pool_lock:
+            existing = self._sessions.get(session_id)
+            if existing and existing.km.is_alive():
+                existing.last_used = time.time()
+                return existing
+
+        try:
+            km, kc = self._warm_queue.get_nowait()
+        except queue.Empty:
+            km, kc = self._spawn_raw_kernel()
+
+        self._refill_warm_async()
+        sess = KernelSession(session_id=session_id, km=km, kc=kc)
+        with self._pool_lock:
+            self._sessions[session_id] = sess
+        return sess
+
+    def _format_iopub_msg(self, msg: dict[str, Any]) -> dict[str, Any] | None:
+        mtype = msg.get("msg_type")
+        content = msg.get("content", {})
+        if mtype == "stream":
+            return {
+                "output_type": "stream",
+                "name": content.get("name", "stdout"),
+                "text": ANSI_ESCAPE.sub("", content.get("text", "")),
+            }
+        if mtype in ("display_data", "execute_result"):
+            data = content.get("data", {})
+            cleaned: dict[str, Any] = {}
+            for k in ("image/png", "image/svg+xml", "text/html", "text/plain"):
+                if k in data:
+                    val = data[k]
+                    if isinstance(val, bytes):
+                        import base64
+                        val = base64.b64encode(val).decode("ascii")
+                    cleaned[k] = val
+            return {
+                "output_type": mtype,
+                "data": cleaned,
+                "execution_count": content.get("execution_count"),
+            }
+        if mtype == "error":
+            tb = [ANSI_ESCAPE.sub("", line) for line in content.get("traceback", [])]
+            return {
+                "output_type": "error",
+                "ename": content.get("ename", "Error"),
+                "evalue": ANSI_ESCAPE.sub("", content.get("evalue", "")),
+                "traceback": tb,
+            }
+        return None
+
+    def execute_sync(self, session_id: str, code: str, timeout: int = KERNEL_EXEC_TIMEOUT) -> dict[str, Any]:
+        sess = self.get_or_create(session_id)
+        with sess.lock:
+            sess.status = "busy"
+            sess.last_used = time.time()
+            started = time.perf_counter()
+            outputs: list[dict[str, Any]] = []
+            had_error = False
+            try:
+                msg_id = sess.kc.execute(code)
+                sess.execution_count += 1
+                deadline = time.time() + timeout
+                while time.time() < deadline:
+                    try:
+                        msg = sess.kc.get_iopub_msg(timeout=0.25)
+                    except queue.Empty:
+                        continue
+                    if msg.get("parent_header", {}).get("msg_id") != msg_id:
+                        continue
+                    mtype = msg.get("msg_type")
+                    if mtype == "status" and msg.get("content", {}).get("execution_state") == "idle":
+                        break
+                    formatted = self._format_iopub_msg(msg)
+                    if formatted:
+                        if formatted["output_type"] == "error":
+                            had_error = True
+                        outputs.append(formatted)
+                else:
+                    sess.km.interrupt_kernel()
+                    had_error = True
+                    outputs.append(
+                        {
+                            "output_type": "error",
+                            "ename": "TimeoutError",
+                            "evalue": f"Eksekusi melebihi batas {timeout} detik dan dihentikan otomatis.",
+                            "traceback": [],
+                        }
+                    )
+            finally:
+                sess.status = "idle"
+                sess.last_used = time.time()
+
+            elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
+            return {
+                "session_id": session_id,
+                "execution_count": sess.execution_count,
+                "elapsed_ms": elapsed_ms,
+                "status": "error" if had_error else "ok",
+                "outputs": outputs,
+            }
+
+    async def execute_stream(self, session_id: str, code: str, timeout: int = KERNEL_EXEC_TIMEOUT) -> AsyncIterator[dict[str, Any]]:
+        """Alirkan output per event secara real time untuk WebSocket tanpa jeda."""
+        sess = await asyncio.to_thread(self.get_or_create, session_id)
+        event_q: asyncio.Queue[dict[str, Any] | None] = asyncio.Queue()
+        loop = asyncio.get_running_loop()
+
+        def _runner() -> None:
+            with sess.lock:
+                sess.status = "busy"
+                started = time.perf_counter()
+                had_error = False
+                try:
+                    msg_id = sess.kc.execute(code)
+                    sess.execution_count += 1
+                    loop.call_soon_threadsafe(
+                        event_q.put_nowait,
+                        {"type": "start", "execution_count": sess.execution_count},
+                    )
+                    deadline = time.time() + timeout
+                    while time.time() < deadline:
+                        try:
+                            msg = sess.kc.get_iopub_msg(timeout=0.1)
+                        except queue.Empty:
+                            continue
+                        if msg.get("parent_header", {}).get("msg_id") != msg_id:
+                            continue
+                        mtype = msg.get("msg_type")
+                        if mtype == "status" and msg.get("content", {}).get("execution_state") == "idle":
+                            break
+                        formatted = self._format_iopub_msg(msg)
+                        if formatted:
+                            if formatted["output_type"] == "error":
+                                had_error = True
+                            loop.call_soon_threadsafe(
+                                event_q.put_nowait,
+                                {"type": "output", "output": formatted},
+                            )
+                    else:
+                        sess.km.interrupt_kernel()
+                        had_error = True
+                        loop.call_soon_threadsafe(
+                            event_q.put_nowait,
+                            {
+                                "type": "output",
+                                "output": {
+                                    "output_type": "error",
+                                    "ename": "TimeoutError",
+                                    "evalue": f"Melebihi batas {timeout} detik.",
+                                    "traceback": [],
+                                },
+                            },
+                        )
+                finally:
+                    sess.status = "idle"
+                    sess.last_used = time.time()
+                    elapsed_ms = round((time.perf_counter() - started) * 1000, 1)
+                    loop.call_soon_threadsafe(
+                        event_q.put_nowait,
+                        {
+                            "type": "done",
+                            "status": "error" if had_error else "ok",
+                            "execution_count": sess.execution_count,
+                            "elapsed_ms": elapsed_ms,
+                        },
+                    )
+                    loop.call_soon_threadsafe(event_q.put_nowait, None)
+
+        threading.Thread(target=_runner, daemon=True).start()
+        while True:
+            item = await event_q.get()
+            if item is None:
+                break
+            yield item
+
+    def get_variables(self, session_id: str) -> list[dict[str, str]]:
+        sess = self._sessions.get(session_id)
+        if not sess or not sess.km.is_alive():
+            return []
+        with sess.lock:
+            raw = self._run_silent(sess.kc, INSPECT_VARS_CODE)
+        for line in raw.splitlines():
+            if line.startswith("__VAR_INSPECT__"):
+                try:
+                    return json.loads(line[len("__VAR_INSPECT__") :])
+                except json.JSONDecodeError:
+                    return []
+        return []
+
+    def restart(self, session_id: str) -> dict[str, Any]:
+        with self._pool_lock:
+            old = self._sessions.pop(session_id, None)
+        if old:
+            try:
+                old.kc.stop_channels()
+                old.km.shutdown_kernel(now=True)
+            except Exception:
+                pass
+        self.get_or_create(session_id)
+        return {"session_id": session_id, "status": "restarted"}
+
+    def interrupt(self, session_id: str) -> dict[str, Any]:
+        sess = self._sessions.get(session_id)
+        if sess and sess.km.is_alive():
+            sess.km.interrupt_kernel()
+            return {"session_id": session_id, "status": "interrupted"}
+        return {"session_id": session_id, "status": "not_running"}
+
+    def status_summary(self) -> dict[str, Any]:
+        return {
+            "active_sessions": len(self._sessions),
+            "warm_kernels_ready": self._warm_queue.qsize(),
+            "sessions": [
+                {
+                    "session_id": s.session_id,
+                    "status": s.status,
+                    "execution_count": s.execution_count,
+                    "alive": s.km.is_alive(),
+                }
+                for s in self._sessions.values()
+            ],
+        }
+
+    def shutdown_all(self) -> None:
+        self._shutdown = True
+        with self._pool_lock:
+            sessions = list(self._sessions.values())
+            self._sessions.clear()
+        for s in sessions:
+            try:
+                s.kc.stop_channels()
+                s.km.shutdown_kernel(now=True)
+            except Exception:
+                pass
+        while not self._warm_queue.empty():
+            try:
+                km, kc = self._warm_queue.get_nowait()
+                kc.stop_channels()
+                km.shutdown_kernel(now=True)
+            except Exception:
+                pass
+
+
+kernel_pool = StatefulKernelPool()

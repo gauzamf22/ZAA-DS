@@ -1,0 +1,72 @@
+{
+  "notebookPath": "notebooks/00_mulai_di_sini.ipynb",
+  "quizKey": "00_mulai_di_sini",
+  "title": "00. Mulai di Sini: Orientasi Repo dan Alur Belajar",
+  "questions": [
+    {
+      "id": "nb-00-q1",
+      "question": "Pada kamus istilah notebook `00_mulai_di_sini.ipynb`, apa arti singkat dari istilah `environment`?",
+      "options": [
+        "kondisi Python dan library yang terpasang",
+        "Proses menghapus seluruh file dataset dari folder lokal sebelum analisis",
+        "Konfigurasi tema warna editor tanpa pengaruh ke hasil komputasi",
+        "Perintah mematikan kernel Python setiap kali sel selesai dieksekusi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dalam tabel Kamus Istilah notebook `00_mulai_di_sini.ipynb`, `environment` berarti: kondisi Python dan library yang terpasang.",
+      "reference": "notebooks/00_mulai_di_sini.ipynb"
+    },
+    {
+      "id": "nb-00-q2",
+      "question": "Masih dari notebook `00_mulai_di_sini.ipynb`, bagaimana definisi tepat untuk istilah `dataset`?",
+      "options": [
+        "Kunci autentikasi akun cloud yang wajib ditulis di dalam kode",
+        "Prosedur mengacak label target uji secara sembarangan",
+        "tabel data yang disimpan di folder data/",
+        "Algoritma kompresi gambar khusus untuk file video mentah"
+      ],
+      "correctIndex": 2,
+      "explanation": "Di notebook `00_mulai_di_sini.ipynb`, `dataset` didefinisikan sebagai: tabel data yang disimpan di folder data/.",
+      "reference": "notebooks/00_mulai_di_sini.ipynb"
+    },
+    {
+      "id": "nb-00-q3",
+      "question": "Mengapa setiap notebook di repositori ini menetapkan angka seed tetap 42 dan memakai fungsi `find_root()`?",
+      "options": [
+        "Agar eksperimen dapat direproduksi dengan hasil sama dan path file tidak bergantung pada huruf drive lokal",
+        "Agar ukuran file dataset menyusut otomatis menjadi separuh",
+        "Agar model melewati tahap validasi dan langsung menghasilkan prediksi final",
+        "Agar notebook hanya bisa dijalankan pada sistem operasi Windows"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seed tetap menjamin angka acak konsisten saat dijalankan ulang, sedangkan `find_root()` mencari root proyek secara portabel tanpa hardcode path.",
+      "reference": "notebooks/00_mulai_di_sini.ipynb"
+    },
+    {
+      "id": "nb-00-q4",
+      "question": "Struktur data Python manakah yang bersifat tidak dapat diubah (immutable) dan cocok untuk pasangan nilai tetap seperti koordinat?",
+      "options": [
+        "`list`",
+        "`tuple`",
+        "`dict`",
+        "`set`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`tuple` bersifat immutable sehingga isinya tidak berubah secara tidak sengaja, berbeda dengan `list`, `dict`, dan `set`.",
+      "reference": "notebooks/00_mulai_di_sini.ipynb"
+    },
+    {
+      "id": "nb-00-q5",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "notebooks/00_mulai_di_sini.ipynb"
+    }
+  ]
+}

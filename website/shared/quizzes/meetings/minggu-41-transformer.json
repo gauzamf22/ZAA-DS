@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-41-transformer",
+  "meetingNumber": 41,
+  "title": "Minggu 41 Transformer",
+  "tema": "Transformer dan attention",
+  "questions": [
+    {
+      "id": "m41-q1",
+      "question": "Pada Minggu 41 (Transformer dan attention), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Attention demo",
+        "README, demo, video",
+        "Environment report dan learning log 5 pertanyaan",
+        "CSV bersih dan cleaning log"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-41-transformer/README.md`, deliverable wajib Minggu 41 adalah: Attention demo.",
+      "reference": "kurikulum/minggu-41-transformer/README.md"
+    },
+    {
+      "id": "m41-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 41 (Transformer dan attention)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Tokenizer BPE byte level, encode/decode, fertilitas token"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 41 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-41-transformer/README.md"
+    },
+    {
+      "id": "m41-q3",
+      "question": "Jika plot residual terhadap nilai prediksi regresi membentuk pola melengkung jelas, apa indikasi utamanya?",
+      "options": [
+        "Ada hubungan non linear atau fitur penting yang belum tertangkap oleh model linear",
+        "Model sudah mencapai kesempurnaan dan tidak perlu diubah",
+        "Jumlah data latih terlalu banyak",
+        "Metrik R2 pasti bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residual model yang baik tersebar acak di sekitar nol; pola melengkung menandakan perlunya fitur polinomial, transformasi log, atau model non linear.",
+      "reference": "kurikulum/minggu-41-transformer/README.md"
+    },
+    {
+      "id": "m41-q4",
+      "question": "Apa arti bobot IDF (Inverse Document Frequency) yang tinggi pada representasi teks TF IDF?",
+      "options": [
+        "Kata tersebut jarang muncul di keseluruhan dokumen sehingga lebih informatif membedakan topik atau kelas",
+        "Kata tersebut adalah stopword umum seperti 'dan' atau 'yang'",
+        "Kata tersebut muncul di semua dokumen tanpa kecuali",
+        "Kata tersebut selalu berupa angka tahun"
+      ],
+      "correctIndex": 0,
+      "explanation": "TF IDF menaikkan bobot kata khas yang sering muncul di dokumen tertentu tetapi jarang tersebar di seluruh korpus.",
+      "reference": "kurikulum/minggu-41-transformer/README.md"
+    },
+    {
+      "id": "m41-q5",
+      "question": "Apa fungsi utama mekanisme Self Attention di dalam arsitektur Transformer?",
+      "options": [
+        "Menghitung bobot relasi kontekstual antara setiap token dengan seluruh token lain secara paralel lewat Query, Key, dan Value",
+        "Membaca kalimat kata demi kata secara sekuensial tanpa paralelisme",
+        "Menghapus seluruh tanda baca sebelum tokenisasi",
+        "Mengganti matriks bobot menjadi aturan if else statis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scaled Dot Product Attention memungkinkan ketergantungan jarak jauh ditangkap langsung secara paralel.",
+      "reference": "kurikulum/minggu-41-transformer/README.md"
+    }
+  ]
+}

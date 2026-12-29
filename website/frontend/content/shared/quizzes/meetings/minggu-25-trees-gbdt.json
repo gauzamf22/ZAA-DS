@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-25-trees-gbdt",
+  "meetingNumber": 25,
+  "title": "Minggu 25 Trees Gbdt",
+  "tema": "Tree dan GBDT",
+  "questions": [
+    {
+      "id": "m25-q1",
+      "question": "Pada Minggu 25 (Tree dan GBDT), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Perbandingan model",
+        "Submission blend",
+        "Retrieval demo",
+        "* Laporan ablation enhancement dengan tabel validasi dan test pemenang. * Notebook 19 dan optional 06 Run All tanpa error. * Panel before/after dan grafik sweep parameter."
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-25-trees-gbdt/README.md`, deliverable wajib Minggu 25 adalah: Perbandingan model.",
+      "reference": "kurikulum/minggu-25-trees-gbdt/README.md"
+    },
+    {
+      "id": "m25-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 25 (Tree dan GBDT)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Decision Tree dan pruning"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 25 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-25-trees-gbdt/README.md"
+    },
+    {
+      "id": "m25-q3",
+      "question": "Mengapa metrik Accuracy saja berbahaya pada kasus churn atau fraud yang kelas positifnya sangat jarang (imbalanced)?",
+      "options": [
+        "Model bodoh yang menebak seluruh baris sebagai kelas mayoritas tetap meraih akurasi tinggi padahal gagal mendeteksi kelas positif",
+        "Accuracy tidak dapat dihitung apabila jumlah baris lebih dari 1.000",
+        "Accuracy hanya berlaku untuk algoritma regresi",
+        "Accuracy selalu lebih kecil dari PR AUC"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pada data imbalance, fokuslah pada PR AUC, Recall, Precision, F1, dan biaya bisnis FN versus FP.",
+      "reference": "kurikulum/minggu-25-trees-gbdt/README.md"
+    },
+    {
+      "id": "m25-q4",
+      "question": "Apa ciri utama algoritma Gradient Boosted Decision Trees seperti LightGBM, XGBoost, dan CatBoost?",
+      "options": [
+        "Membangun pohon secara berurutan di mana tiap pohon baru memperbaiki sisa kesalahan (gradien) ensemble sebelumnya",
+        "Melatih semua pohon secara terpisah tanpa saling memengaruhi lalu mengambil modus",
+        "Wajib menormalisasi semua fitur ke rentang 0 sampai 1 sebelum split pohon",
+        "Hanya dapat digunakan untuk data gambar RGB"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boosting menurunkan bias secara iteratif lewat pembaruan pohon demi pohon dengan learning rate terkendali.",
+      "reference": "kurikulum/minggu-25-trees-gbdt/README.md"
+    },
+    {
+      "id": "m25-q5",
+      "question": "Mengapa menggabungkan (blend) prediksi OOF dari Logistic Regression, Random Forest, dan LightGBM sering lebih stabil daripada satu model saja?",
+      "options": [
+        "Karena perbedaan karakter bias dan variance antar keluarga model saling menyeimbangkan kesalahan prediksi",
+        "Karena blending selalu mempercepat waktu training menjadi 10 kali lebih singkat",
+        "Karena blending menghapus kebutuhan cross validation",
+        "Karena semua bobot blend harus bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Keragaman error antar keluarga model menurunkan varians prediksi gabungan pada data baru.",
+      "reference": "kurikulum/minggu-25-trees-gbdt/README.md"
+    }
+  ]
+}

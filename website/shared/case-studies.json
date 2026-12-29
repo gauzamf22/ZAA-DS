@@ -1,0 +1,208 @@
+{
+  "competitions": [
+    {
+      "id": "ara-its-8-churn",
+      "title": "Simulasi Kompetisi ARA ITS 8.0: Prediksi Churn Pelanggan",
+      "badge": "Kompetisi Utama",
+      "metric": "ROC AUC dan PR AUC",
+      "train_path": "data/ara_practice/train.csv",
+      "test_path": "data/ara_practice/test.csv",
+      "sample_path": "data/ara_practice/sample_submission.csv",
+      "target": "churn",
+      "id_col": "customer_id",
+      "rules": [
+        "Wajib membuang kolom jebakan data leakage yaitu cancellation_reason.",
+        "Gunakan StratifiedKFold 5 fold dengan seed 42 untuk seluruh eksperimen.",
+        "Format submission wajib 800 baris dengan kolom customer_id dan churn bernilai probabilitas antara 0 sampai 1.",
+        "Catat hipotesis dan perubahan skor CV pada setiap iterasi sebelum mengunggah submission."
+      ],
+      "starter_code": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.metrics import roc_auc_score\nfrom sklearn.pipeline import Pipeline\nfrom lightgbm import LGBMClassifier\nfrom src import data as repo_data\nfrom src.features import build_preprocessor\nfrom src.ara import validate_submission, save_submission\nfrom src.paths import REPORTS\n\ntrain = repo_data.load_ara_train().drop_duplicates()\ntest = repo_data.load_ara_test()\n\n# Wajib hapus kolom jebakan leakage dan ID\ndrop_cols = ['customer_id', 'cancellation_reason', 'signup_date', 'churn']\nX = train.drop(columns=[c for c in drop_cols if c in train.columns])\ny = train['churn']\nX_test = test.drop(columns=[c for c in ['customer_id', 'signup_date'] if c in test.columns])\n\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\noof = np.zeros(len(X))\npreds = np.zeros(len(X_test))\n\nfor tr_idx, va_idx in cv.split(X, y):\n    pipe = Pipeline([\n        ('pre', build_preprocessor(X.iloc[tr_idx], scale_numeric=False)),\n        ('model', LGBMClassifier(n_estimators=200, learning_rate=0.05, random_state=42, verbosity=-1))\n    ])\n    pipe.fit(X.iloc[tr_idx], y.iloc[tr_idx])\n    oof[va_idx] = pipe.predict_proba(X.iloc[va_idx])[:, 1]\n    preds += pipe.predict_proba(X_test)[:, 1] / 5\n\nprint('OOF ROC AUC:', round(roc_auc_score(y, oof), 4))\nsub = pd.DataFrame({'customer_id': test['customer_id'], 'churn': preds})\nprint(validate_submission(sub, test))\nsave_submission(sub, REPORTS / 'submission_ara.csv')\nprint('Tersimpan di reports/submission_ara.csv, sekarang klik Evaluasi di Leaderboard!')"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case-01-titanic-eda",
+      "number": 1,
+      "level": "Pemula",
+      "phase": "Pandas dan EDA",
+      "dataset": "data/raw/titanic.csv",
+      "title": "Audit Faktor Keselamatan Penumpang Titanic",
+      "business_context": "Tim sejarah maritim meminta laporan kuantitatif mengenai kelompok penumpang mana yang memiliki peluang selamat tertinggi berdasarkan jenis kelamin dan kelas kabin.",
+      "objective": "Hitung tabel pivot tingkat keselamatan (Survived) menurut Sex dan Pclass, lalu tentukan kombinasi tertinggi dalam variabel top_group.",
+      "starter_code": "from src import data as repo_data\ndf = repo_data.load_titanic()\n\n# Buat pivot table rata rata Survived berdasarkan Sex dan Pclass\npivot = df.pivot_table(index='Sex', columns='Pclass', values='Survived', aggfunc='mean')\nprint(pivot.round(3))\n\n# Simpan tingkat keselamatan wanita kelas 1 ke variabel female_p1\nfemale_p1 = float(pivot.loc['female', 1])\nprint('Wanita kelas 1:', round(female_p1, 4))\nassert female_p1 > 0.95, 'Nilai female_p1 harus di atas 0.95'\nprint('LULUS VERIFIKASI KASUS 01')",
+      "rubric": [
+        "Memakai pivot_table atau groupby dua dimensi dengan benar.",
+        "Menuliskan satu insight utama dan satu alasan mengapa kelas kabin berpengaruh.",
+        "Verifikasi assert lulus tanpa error."
+      ]
+    },
+    {
+      "id": "case-02-penguins-cleaning",
+      "number": 2,
+      "level": "Pemula",
+      "phase": "Data Cleaning",
+      "dataset": "data/raw/penguins.csv",
+      "title": "Pembersihan Data Penguins dan Deteksi Outlier IQR",
+      "business_context": "Peneliti biologi menemukan nilai kosong dan potensi nilai ekstrem pada pengukuran berat badan penguin sebelum pemodelan klaster.",
+      "objective": "Hitung jumlah missing value per kolom, hapus duplikat, imputasi kolom numerik dengan median, dan pastikan total missing menjadi 0.",
+      "starter_code": "from src import data as repo_data\ndf = repo_data.load_penguins().copy()\nprint('Missing awal:', int(df.isna().sum().sum()))\n\ndf = df.drop_duplicates()\nfor col in df.select_dtypes(include='number').columns:\n    df[col] = df[col].fillna(df[col].median())\nfor col in df.select_dtypes(exclude='number').columns:\n    df[col] = df[col].fillna(df[col].mode()[0])\n\ntotal_missing = int(df.isna().sum().sum())\nprint('Missing akhir:', total_missing)\nassert total_missing == 0, 'Masih ada nilai kosong'\nprint('LULUS VERIFIKASI KASUS 02')",
+      "rubric": [
+        "Memisahkan strategi imputasi numerik (median) dan kategorikal (modus).",
+        "Memahami mengapa imputasi untuk ML nanti wajib di dalam Pipeline CV.",
+        "Total missing akhir tepat 0."
+      ]
+    },
+    {
+      "id": "case-03-ab-testing",
+      "number": 3,
+      "level": "Menengah",
+      "phase": "Statistika dan A/B Testing",
+      "dataset": "make_ab_test_data (src/data.py)",
+      "title": "Memo Keputusan Ship atau No Ship Eksperimen Landing Page",
+      "business_context": "Tim produk menguji desain tombol baru pada 20.000 pengunjung dan meminta rekomendasi apakah perubahan layak diluncurkan ke semua pengguna.",
+      "objective": "Hitung conversion rate control vs treatment, uji chi square atau z test dua proporsi, dan putuskan ship apabila p value < 0.05 dan lift positif.",
+      "starter_code": "from scipy import stats\nimport pandas as pd\nfrom src.data import make_ab_test_data\n\ndf = make_ab_test_data(n=20000, seed=42)\nsummary = df.groupby('group')['converted'].agg(['count', 'sum', 'mean'])\nprint(summary)\n\nct = pd.crosstab(df['group'], df['converted'])\nchi2, p_value, _, _ = stats.chi2_contingency(ct)\nlift = summary.loc['treatment', 'mean'] - summary.loc['control', 'mean']\ndecision = 'SHIP' if (p_value < 0.05 and lift > 0) else 'NO_SHIP'\nprint(f'Lift: {lift:.4f} | p_value: {p_value:.6f} | Keputusan: {decision}')\nassert decision == 'SHIP'\nprint('LULUS VERIFIKASI KASUS 03')",
+      "rubric": [
+        "Melaporkan kedua metrik yaitu lift praktis dan p value statistik.",
+        "Tidak salah menafsirkan p value sebagai peluang hipotesis benar.",
+        "Memberikan keputusan jelas SHIP atau NO_SHIP."
+      ]
+    },
+    {
+      "id": "case-04-sql-business",
+      "number": 4,
+      "level": "Menengah",
+      "phase": "SQL Analitik",
+      "dataset": "data/processed/belajar.db",
+      "title": "Laporan Eksekutif Revenue dan Retensi E Commerce",
+      "business_context": "Manajemen meminta laporan bulanan pertumbuhan pendapatan (MoM) serta tiga produk penyumbang revenue terbesar dari database belajar.db.",
+      "objective": "Jalankan query CTE terhadap belajar.db untuk merangkum revenue bulanan (kecuali status cancelled) dan temukan bulan dengan revenue tertinggi.",
+      "starter_code": "import sqlite3, pandas as pd\nfrom src.paths import DATA_PROCESSED\n\nconn = sqlite3.connect(DATA_PROCESSED / 'belajar.db')\nsql = '''\nSELECT strftime('%Y-%m', o.order_date) AS bulan,\n       ROUND(SUM(oi.quantity * oi.unit_price), 2) AS revenue\nFROM orders o\nJOIN order_items oi ON o.order_id = oi.order_id\nWHERE o.status != 'cancelled'\nGROUP BY 1\nORDER BY revenue DESC\n'''\nres = pd.read_sql_query(sql, conn)\nconn.close()\nprint(res.head())\nassert len(res) > 0 and res.iloc[0]['revenue'] > 0\nprint('LULUS VERIFIKASI KASUS 04')",
+      "rubric": [
+        "Mengeluarkan transaksi cancelled agar revenue tidak bias.",
+        "Menutup koneksi SQLite setelah query selesai.",
+        "Menarik insight bisnis dari bulan puncak penjualan."
+      ]
+    },
+    {
+      "id": "case-05-leakage-hunt",
+      "number": 5,
+      "level": "Menengah",
+      "phase": "ML Fondasi dan Anti Leakage",
+      "dataset": "data/ara_practice/train.csv",
+      "title": "Memburu dan Membuktikan Data Leakage",
+      "business_context": "Seorang analis junior mendapat skor ROC AUC 0,99 pada data latih churn, tetapi performa langsung anjlok di produksi. Anda ditugaskan membuktikan penyebab kebocoran.",
+      "objective": "Bandingkan skor CV dengan kolom cancellation_reason (bocor) versus tanpa kolom tersebut (jujur) memakai Pipeline anti leakage.",
+      "starter_code": "from sklearn.model_selection import StratifiedKFold, cross_val_score\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import Pipeline\nfrom src import data as repo_data\nfrom src.features import build_preprocessor\n\ndf = repo_data.load_ara_train().drop_duplicates()\ny = df['churn']\nX_clean = df.drop(columns=['customer_id', 'signup_date', 'cancellation_reason', 'churn'])\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\npipe = Pipeline([('pre', build_preprocessor(X_clean)), ('clf', LogisticRegression(max_iter=1000))])\nauc_clean = cross_val_score(pipe, X_clean, y, cv=cv, scoring='roc_auc').mean()\nprint('ROC AUC Jujur (tanpa leakage):', round(auc_clean, 4))\nassert 0.65 < auc_clean < 0.92\nprint('LULUS VERIFIKASI KASUS 05')",
+      "rubric": [
+        "Menjelaskan mengapa cancellation_reason tidak pernah tersedia sebelum pelanggan benar benar churn.",
+        "Memakai ColumnTransformer di dalam Pipeline agar imputasi dan scaling terjadi di dalam setiap fold CV."
+      ]
+    },
+    {
+      "id": "case-06-housing-regression",
+      "number": 6,
+      "level": "Menengah",
+      "phase": "Regresi dan Log Transform",
+      "dataset": "data/kaggle/california_housing.csv",
+      "title": "Prediksi Harga Rumah California dan Evaluasi RMSE",
+      "business_context": "Perusahaan properti ingin memprediksi median_house_value secara akurat sekaligus memahami apakah transformasi log target menurunkan error.",
+      "objective": "Latih model Ridge dan LightGBM Regressor pada California Housing, bandingkan MAE, RMSE, dan R2 pada validation split.",
+      "starter_code": "import pandas as pd, numpy as np\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import Ridge\nfrom lightgbm import LGBMRegressor\nfrom src.paths import PROJECT_ROOT\nfrom src.features import build_preprocessor\nfrom src.evaluation import regression_metrics\n\ndf = pd.read_csv(PROJECT_ROOT / 'data' / 'kaggle' / 'california_housing.csv')\nX = df.drop(columns=['median_house_value'])\ny = df['median_house_value']\nX_tr, X_va, y_tr, y_va = train_test_split(X, y, test_size=0.2, random_state=42)\n\nfor name, model in [('Ridge', Ridge()), ('LightGBM', LGBMRegressor(n_estimators=200, random_state=42, verbosity=-1))]:\n    pipe = Pipeline([('pre', build_preprocessor(X_tr)), ('m', model)])\n    pipe.fit(X_tr, y_tr)\n    m = regression_metrics(y_va, pipe.predict(X_va))\n    print(name, m)\n    if name == 'LightGBM':\n        assert m['R2'] > 0.78\nprint('LULUS VERIFIKASI KASUS 06')",
+      "rubric": [
+        "Membandingkan baseline linear terhadap GBDT.",
+        "Mencapai R2 di atas 0,78 pada split validasi yang jujur."
+      ]
+    },
+    {
+      "id": "case-07-churn-cost-threshold",
+      "number": 7,
+      "level": "Menengah",
+      "phase": "Klasifikasi dan Biaya Bisnis",
+      "dataset": "data/raw/telco_churn.csv",
+      "title": "Optimasi Threshold Retensi Berdasarkan Biaya Bisnis",
+      "business_context": "Kehilangan satu pelanggan churn (False Negative) merugikan 500 dolar, sedangkan mengirim voucher retensi (False Positive) hanya 30 dolar. Threshold default 0,5 terlalu mahal.",
+      "objective": "Cari threshold optimal yang meminimalkan total biaya bisnis memakai best_threshold_by_cost dan buktikan penghematannya dibanding threshold 0,5.",
+      "starter_code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\nfrom src import data as repo_data\nfrom src.features import build_preprocessor\nfrom src.evaluation import best_threshold_by_cost\n\ndf = repo_data.load_telco().copy()\ndf['TotalCharges'] = pd.to_numeric(df['TotalCharges'], errors='coerce')\ny = (df['Churn'] == 'Yes').astype(int)\nX = df.drop(columns=['customerID', 'Churn'])\nX_tr, X_va, y_tr, y_va = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)\n\npipe = Pipeline([('pre', build_preprocessor(X_tr)), ('m', LogisticRegression(max_iter=1000))])\npipe.fit(X_tr, y_tr)\nproba = pipe.predict_proba(X_va)[:, 1]\nbest, tbl = best_threshold_by_cost(y_va, proba, cost_fn=500, cost_fp=30)\ncost_05 = tbl.loc[tbl['threshold'] == 0.50, 'cost'].iloc[0]\nprint('Biaya threshold 0.50:', cost_05, '| Optimal:', best)\nassert best['cost'] < cost_05\nprint('LULUS VERIFIKASI KASUS 07')",
+      "rubric": [
+        "Membuktikan threshold optimal lebih rendah dari 0,5 saat biaya FN jauh lebih besar dari FP.",
+        "Menghitung selisih penghematan biaya secara konkret."
+      ]
+    },
+    {
+      "id": "case-08-gbdt-ensemble-blend",
+      "number": 8,
+      "level": "Lanjut",
+      "phase": "XGBoost, LightGBM, CatBoost, dan Blend",
+      "dataset": "data/kaggle/heart_failure.csv",
+      "title": "Blending OOF Tiga Model GBDT pada Heart Failure",
+      "business_context": "Anda ingin menguji apakah menggabungkan prediksi Out of Fold dari XGBoost, LightGBM, dan Logistic Regression menghasilkan ROC AUC yang lebih stabil.",
+      "objective": "Hitung OOF ROC AUC masing masing model lalu gabungkan dengan blend_proba tanpa leakage.",
+      "starter_code": "import pandas as pd\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import roc_auc_score\nfrom lightgbm import LGBMClassifier\nfrom xgboost import XGBClassifier\nfrom src.paths import PROJECT_ROOT\nfrom src.features import build_preprocessor\nfrom src.evaluation import oof_predict, blend_proba\n\ndf = pd.read_csv(PROJECT_ROOT / 'data' / 'kaggle' / 'heart_failure.csv')\nX = df.drop(columns=['HeartDisease'])\ny = df['HeartDisease']\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\n\npre = build_preprocessor(X)\noof_lr = oof_predict(Pipeline([('p', pre), ('m', LogisticRegression(max_iter=1000))]), X, y, cv)\noof_lgb = oof_predict(Pipeline([('p', pre), ('m', LGBMClassifier(n_estimators=150, random_state=42, verbosity=-1))]), X, y, cv)\noof_xgb = oof_predict(Pipeline([('p', pre), ('m', XGBClassifier(n_estimators=150, learning_rate=0.05, max_depth=4, random_state=42, eval_metric='logloss'))]), X, y, cv)\nblend = blend_proba(oof_lr, oof_lgb, oof_xgb, weights=[0.3, 0.35, 0.35])\n\nprint('LR:', round(roc_auc_score(y, oof_lr), 4), '| LGB:', round(roc_auc_score(y, oof_lgb), 4), '| XGB:', round(roc_auc_score(y, oof_xgb), 4), '| BLEND:', round(roc_auc_score(y, blend), 4))\nassert roc_auc_score(y, blend) > 0.88\nprint('LULUS VERIFIKASI KASUS 08')",
+      "rubric": [
+        "Memakai OOF prediction untuk blending agar tidak terjadi leakage.",
+        "Membandingkan setiap model tunggal melawan hasil blend."
+      ]
+    },
+    {
+      "id": "case-09-clustering-mall",
+      "number": 9,
+      "level": "Menengah",
+      "phase": "Unsupervised Clustering",
+      "dataset": "data/kaggle/mall_customers.csv",
+      "title": "Segmentasi Pelanggan Mall dengan K Means dan Silhouette",
+      "business_context": "Tim pemasaran ingin membagi pengunjung mall menjadi segmen belanja yang jelas agar kampanye promo lebih tepat sasaran.",
+      "objective": "Standarisasi fitur pendapatan dan skor belanja, cari nilai K terbaik antara 3 sampai 7 berdasarkan Silhouette Score, lalu tampilkan profil tiap segmen.",
+      "starter_code": "import pandas as pd\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\nfrom src.paths import PROJECT_ROOT\n\ndf = pd.read_csv(PROJECT_ROOT / 'data' / 'kaggle' / 'mall_customers.csv')\nnum_cols = [c for c in df.columns if 'Income' in c or 'Spending' in c]\nX = StandardScaler().fit_transform(df[num_cols])\nbest_k, best_s = 0, -1\nfor k in range(3, 8):\n    labels = KMeans(n_clusters=k, random_state=42, n_init=10).fit_predict(X)\n    s = silhouette_score(X, labels)\n    print(f'K={k} silhouette={s:.4f}')\n    if s > best_s:\n        best_k, best_s = k, s\nprint('K terbaik:', best_k, 'skor:', round(best_s, 4))\nassert best_s > 0.50\nprint('LULUS VERIFIKASI KASUS 09')",
+      "rubric": [
+        "Melakukan StandardScaler sebelum K Means karena jarak Euclidean sensitif skala.",
+        "Menamai setiap cluster berdasarkan profil bisnisnya."
+      ]
+    },
+    {
+      "id": "case-10-timeseries-backtest",
+      "number": 10,
+      "level": "Lanjut",
+      "phase": "Time Series Forecasting",
+      "dataset": "make_time_series_data (src/data.py)",
+      "title": "Backtest Forecasting Penjualan 730 Hari Tanpa Shuffle",
+      "business_context": "Tim rantai pasok butuh proyeksi penjualan harian 90 hari ke depan dan tidak boleh membocorkan informasi masa depan saat melatih model.",
+      "objective": "Buat fitur lag 1, lag 7, dan rolling mean 7 hari, lakukan split kronologis (bukan random), lalu kalahkan baseline Naive memakai LightGBM.",
+      "starter_code": "from sklearn.metrics import mean_absolute_error\nfrom lightgbm import LGBMRegressor\nfrom src.data import make_time_series_data\nfrom src.features import add_lag_features\n\ndf = add_lag_features(make_time_series_data(days=730, seed=42), 'sales', lags=(1, 7, 14), window=7).dropna()\ntrain, test = df.iloc[:-90], df.iloc[-90:]\nfeat = ['day_of_week', 'month', 'is_weekend', 'sales_lag_1', 'sales_lag_7', 'sales_lag_14', 'sales_roll_mean_7']\n\nmae_naive = mean_absolute_error(test['sales'], test['sales_lag_1'])\nmodel = LGBMRegressor(n_estimators=200, learning_rate=0.05, random_state=42, verbosity=-1)\nmodel.fit(train[feat], train['sales'])\nmae_lgb = mean_absolute_error(test['sales'], model.predict(test[feat]))\nprint(f'MAE Naive: {mae_naive:.2f} | MAE LightGBM: {mae_lgb:.2f}')\nassert mae_lgb < mae_naive\nprint('LULUS VERIFIKASI KASUS 10')",
+      "rubric": [
+        "Memakai split kronologis dan menggeser rolling dengan shift(1) agar tidak bocor.",
+        "Membuktikan model ML mengalahkan baseline naive."
+      ]
+    },
+    {
+      "id": "case-11-nlp-airline-sentiment",
+      "number": 11,
+      "level": "Lanjut",
+      "phase": "NLP Sentimen 3 Kelas",
+      "dataset": "data/kaggle/twitter_airline_sentiment.csv",
+      "title": "Klasifikasi Sentimen Tweet Maskapai dan Macro F1",
+      "business_context": "Tim layanan pelanggan maskapai perlu memisahkan keluhan negatif dari komentar netral dan positif secara otomatis.",
+      "objective": "Bangun Pipeline TF IDF n gram (1,2) dan LogisticRegression class_weight balanced untuk memprediksi 3 kelas sentimen dan capai Macro F1 di atas 0,68.",
+      "starter_code": "import pandas as pd\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import f1_score, classification_report\nfrom src.paths import PROJECT_ROOT\n\ndf = pd.read_csv(PROJECT_ROOT / 'data' / 'kaggle' / 'twitter_airline_sentiment.csv')[['text', 'airline_sentiment']].dropna()\nX_tr, X_va, y_tr, y_va = train_test_split(df['text'], df['airline_sentiment'], test_size=0.2, stratify=df['airline_sentiment'], random_state=42)\npipe = Pipeline([\n    ('tfidf', TfidfVectorizer(ngram_range=(1, 2), max_features=15000, sublinear_tf=True)),\n    ('clf', LogisticRegression(max_iter=1000, class_weight='balanced'))\n])\npipe.fit(X_tr, y_tr)\npred = pipe.predict(X_va)\nmacro_f1 = f1_score(y_va, pred, average='macro')\nprint('Macro F1:', round(macro_f1, 4))\nprint(classification_report(y_va, pred))\nassert macro_f1 > 0.68\nprint('LULUS VERIFIKASI KASUS 11')",
+      "rubric": [
+        "Memakai Macro F1 karena distribusi kelas sentimen tidak seimbang.",
+        "Menggunakan ngram_range (1,2) untuk menangkap frasa negasi seperti not good."
+      ]
+    },
+    {
+      "id": "case-12-bigdata-duckdb-gpu",
+      "number": 12,
+      "level": "Advanced",
+      "phase": "Big Data DuckDB, Polars, dan GPU",
+      "dataset": "data/bigdata/nyc_taxi_trips.parquet",
+      "title": "Benchmark Big Data 1,45 Juta Baris dan Cek Akselerasi GPU",
+      "business_context": "Tim data engineering perlu memproses lebih dari satu juta baris perjalanan taksi dalam hitungan milidetik sekaligus memastikan kesiapan akselerasi GPU.",
+      "objective": "Jalankan agregasi DuckDB atas 1,45 juta baris Parquet, ukur waktunya di bawah 1 detik, lalu periksa status perangkat CUDA / XGBoost.",
+      "starter_code": "import time, duckdb\nfrom src.paths import PROJECT_ROOT\n\npq = PROJECT_ROOT / 'data' / 'bigdata' / 'nyc_taxi_trips.parquet'\nt0 = time.perf_counter()\nres = duckdb.sql(f\"SELECT vendor_id, COUNT(*) AS n, ROUND(MEDIAN(trip_duration), 1) AS med_sec FROM read_parquet('{pq.as_posix()}') GROUP BY vendor_id ORDER BY vendor_id\").df()\nelapsed = time.perf_counter() - t0\nprint(res)\nprint(f'Waktu DuckDB 1,45 juta baris: {elapsed*1000:.1f} ms')\nassert len(res) >= 2 and res['n'].sum() > 1_000_000\nprint('LULUS VERIFIKASI KASUS 12')",
+      "rubric": [
+        "Menunjukkan kekuatan pembacaan kolumnar Parquet di DuckDB dibandingkan CSV biasa.",
+        "Memahami predicate pushdown dan tipe float32 untuk hemat RAM dan VRAM."
+      ]
+    }
+  ]
+}

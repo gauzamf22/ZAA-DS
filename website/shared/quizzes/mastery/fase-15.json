@@ -1,0 +1,70 @@
+{
+  "phaseId": "fase-15",
+  "questions": [
+    {
+      "id": "fase-15-q1",
+      "question": "Apa terobosan utama arsitektur ResNet (`y = F(x) + x`) pada Computer Vision dalam?",
+      "options": [
+        "Skip connection menyediakan jalur langsung bagi aliran gradien sehingga jaringan sangat dalam tidak mengalami vanishing gradient",
+        "Menghapus seluruh operasi konvolusi",
+        "Mengurangi resolusi gambar menjadi 1x1 sejak awal",
+        "Mengganti citra RGB menjadi teks BPE"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residual connection memungkinkan pelatihan puluhan hingga ratusan lapisan dengan konvergensi jauh lebih stabil.",
+      "reference": "ai-ml-mastery/fase-15"
+    },
+    {
+      "id": "fase-15-q2",
+      "question": "Bagaimana Vision Transformer (ViT) memproses sebuah gambar masukan?",
+      "options": [
+        "Memecah gambar menjadi grid patch tetap, memproyeksikannya menjadi token embedding, lalu memprosesnya dengan Transformer Encoder",
+        "Membaca satu piksel per detik dengan RNN",
+        "Mengubah gambar menjadi file CSV mentah",
+        "Hanya menghitung histogram warna rata rata"
+      ],
+      "correctIndex": 0,
+      "explanation": "Patch embedding memungkinkan mekanisme Self Attention global diterapkan langsung pada citra.",
+      "reference": "ai-ml-mastery/fase-15"
+    },
+    {
+      "id": "fase-15-q3",
+      "question": "Apa peran Non Maximum Suppression (NMS) pada tahap akhir deteksi objek seperti YOLO?",
+      "options": [
+        "Membuang kotak deteksi duplikat yang saling tumpang tindih tinggi (IoU besar) di objek yang sama dan mempertahankan skor tertinggi",
+        "Menambah kontras gambar dengan CLAHE",
+        "Menghitung loss cross entropy klasifikasi teks",
+        "Mengompres bobot model ke ONNX"
+      ],
+      "correctIndex": 0,
+      "explanation": "NMS membersihkan banyak bounding box kandidat yang menunjuk satu objek yang sama.",
+      "reference": "ai-ml-mastery/fase-15"
+    },
+    {
+      "id": "fase-15-q4",
+      "question": "Metrik manakah yang paling lazim untuk mengevaluasi tumpang tindih mask piksel pada segmentasi semantik seperti U Net?",
+      "options": [
+        "Dice Score dan IoU (Jaccard Index)",
+        "MAE dan R2",
+        "Perplexity",
+        "BLEU Score"
+      ],
+      "correctIndex": 0,
+      "explanation": "Dice dan IoU mengukur irisan dibandingkan gabungan area piksel sehingga tahan terhadap dominasi background.",
+      "reference": "ai-ml-mastery/fase-15"
+    },
+    {
+      "id": "fase-15-q5",
+      "question": "Pada Diffusion Models, apa yang dipelajari oleh jaringan U Net atau DiT selama pelatihan?",
+      "options": [
+        "Memprediksi noise (atau velocity) yang ditambahkan pada langkah t untuk membalik proses degradasi menjadi citra bersih",
+        "Menghafal nama file gambar",
+        "Mengelompokkan piksel dengan K Means",
+        "Menjalankan query SQL pada gambar"
+      ],
+      "correctIndex": 0,
+      "explanation": "Proses reverse denoising iteratif mengubah noise Gaussian murni menjadi citra baru yang tajam.",
+      "reference": "ai-ml-mastery/fase-15"
+    }
+  ]
+}

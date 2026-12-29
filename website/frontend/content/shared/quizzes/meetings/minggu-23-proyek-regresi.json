@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-23-proyek-regresi",
+  "meetingNumber": 23,
+  "title": "Minggu 23 Proyek Regresi",
+  "tema": "Proyek regresi",
+  "questions": [
+    {
+      "id": "m23-q1",
+      "question": "Pada Minggu 23 (Proyek regresi), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Perbandingan MLP",
+        "Review dan update portfolio",
+        "Model card regresi",
+        "Model tuned"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-23-proyek-regresi/README.md`, deliverable wajib Minggu 23 adalah: Model card regresi.",
+      "reference": "kurikulum/minggu-23-proyek-regresi/README.md"
+    },
+    {
+      "id": "m23-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 23 (Proyek regresi)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Struktur model card",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 23 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-23-proyek-regresi/README.md"
+    },
+    {
+      "id": "m23-q3",
+      "question": "Dibanding MAE, mengapa RMSE memberi hukuman lebih berat terhadap kesalahan prediksi yang besar?",
+      "options": [
+        "Karena RMSE mengkuadratkan setiap galat sebelum dirata rata dan diakarkan",
+        "Karena RMSE selalu membuang 10 persen error terbesar",
+        "Karena RMSE hanya menghitung error pada nilai target negatif",
+        "Karena RMSE tidak memakai nilai prediksi model"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pengkuadratan residual membuat error ekstrem mendominasi nilai RMSE, sedangkan MAE memperlakukan semua besar galat secara linear.",
+      "reference": "kurikulum/minggu-23-proyek-regresi/README.md"
+    },
+    {
+      "id": "m23-q4",
+      "question": "Mengapa setiap notebook di repositori ini menetapkan angka seed tetap 42 dan memakai fungsi `find_root()`?",
+      "options": [
+        "Agar eksperimen dapat direproduksi dengan hasil sama dan path file tidak bergantung pada huruf drive lokal",
+        "Agar ukuran file dataset menyusut otomatis menjadi separuh",
+        "Agar model melewati tahap validasi dan langsung menghasilkan prediksi final",
+        "Agar notebook hanya bisa dijalankan pada sistem operasi Windows"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seed tetap menjamin angka acak konsisten saat dijalankan ulang, sedangkan `find_root()` mencari root proyek secara portabel tanpa hardcode path.",
+      "reference": "kurikulum/minggu-23-proyek-regresi/README.md"
+    },
+    {
+      "id": "m23-q5",
+      "question": "Struktur data Python manakah yang bersifat tidak dapat diubah (immutable) dan cocok untuk pasangan nilai tetap seperti koordinat?",
+      "options": [
+        "`list`",
+        "`tuple`",
+        "`dict`",
+        "`set`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`tuple` bersifat immutable sehingga isinya tidak berubah secara tidak sengaja, berbeda dengan `list`, `dict`, dan `set`.",
+      "reference": "kurikulum/minggu-23-proyek-regresi/README.md"
+    }
+  ]
+}

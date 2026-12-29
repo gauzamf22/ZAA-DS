@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-09-sql-dasar",
+  "meetingNumber": 9,
+  "title": "Minggu 09 Sql Dasar",
+  "tema": "SQL dasar",
+  "questions": [
+    {
+      "id": "m09-q1",
+      "question": "Pada Minggu 09 (SQL dasar), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "25 query SQL",
+        "Ringkasan statistik",
+        "Threshold table",
+        "Laporan NLP"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-09-sql-dasar/README.md`, deliverable wajib Minggu 09 adalah: 25 query SQL.",
+      "reference": "kurikulum/minggu-09-sql-dasar/README.md"
+    },
+    {
+      "id": "m09-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 09 (SQL dasar)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "SELECT, WHERE, ORDER BY, LIMIT"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 09 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-09-sql-dasar/README.md"
+    },
+    {
+      "id": "m09-q3",
+      "question": "Apa perbedaan fungsi antara klausa `WHERE` dan `HAVING` di dalam query SQL?",
+      "options": [
+        "`WHERE` menyaring baris mentah sebelum `GROUP BY`, sedangkan `HAVING` menyaring kelompok hasil agregasi setelah `GROUP BY`",
+        "`WHERE` hanya dipakai pada `LEFT JOIN`, sedangkan `HAVING` hanya pada `INNER JOIN`",
+        "`HAVING` dijalankan lebih awal daripada `FROM`",
+        "`WHERE` dan `HAVING` memiliki urutan eksekusi yang persis sama"
+      ],
+      "correctIndex": 0,
+      "explanation": "SQL mengevaluasi `FROM` lalu `WHERE` sebelum `GROUP BY`, baru kemudian `HAVING` untuk menyaring hasil fungsi agregat seperti `AVG` atau `SUM`.",
+      "reference": "kurikulum/minggu-09-sql-dasar/README.md"
+    },
+    {
+      "id": "m09-q4",
+      "question": "Apa keunggulan utama SQL Window Function seperti `ROW_NUMBER() OVER (PARTITION BY ...)` dibanding `GROUP BY` biasa?",
+      "options": [
+        "Menghitung peringkat atau agregasi per partisi tanpa melebur atau menghilangkan detail setiap baris asli",
+        "Menghapus seluruh baris yang mengandung nilai NULL otomatis",
+        "Menggantikan kebutuhan klausa `SELECT`",
+        "Hanya bisa dijalankan pada tabel yang memiliki kurang dari 100 baris"
+      ],
+      "correctIndex": 0,
+      "explanation": "Window function mempertahankan granularitas baris asli sambil menambahkan hasil perhitungan lintas partisi seperti running total, ranking, atau lag.",
+      "reference": "kurikulum/minggu-09-sql-dasar/README.md"
+    },
+    {
+      "id": "m09-q5",
+      "question": "Apa tujuan utama komponen utama pertama (PC1) pada Principal Component Analysis (PCA)?",
+      "options": [
+        "Menangkap arah proyeksi linear dengan varians data terbesar",
+        "Menghapus seluruh fitur numerik dan menyisakan teks saja",
+        "Menambah jumlah kolom menjadi dua kali lipat",
+        "Mengelompokkan data berdasarkan label target klasifikasi"
+      ],
+      "correctIndex": 0,
+      "explanation": "PCA mencari sumbu ortogonal baru yang mempertahankan varians maksimum agar dimensi dapat direduksi dengan kehilangan informasi minimal.",
+      "reference": "kurikulum/minggu-09-sql-dasar/README.md"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-35-time-series",
+  "meetingNumber": 35,
+  "title": "Minggu 35 Time Series",
+  "tema": "Time series dasar",
+  "questions": [
+    {
+      "id": "m35-q1",
+      "question": "Pada Minggu 35 (Time series dasar), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Review dan update portfolio",
+        "Slide 10 sampai 12 dan latihan Q&A",
+        "Forecast baseline",
+        "Retrieval demo"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-35-time-series/README.md`, deliverable wajib Minggu 35 adalah: Forecast baseline.",
+      "reference": "kurikulum/minggu-35-time-series/README.md"
+    },
+    {
+      "id": "m35-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 35 (Time series dasar)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Trend, seasonality, noise",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 35 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-35-time-series/README.md"
+    },
+    {
+      "id": "m35-q3",
+      "question": "Mengapa `TimeSeriesSplit` atau Walk Forward Validation wajib dipakai pada forecasting deret waktu sebagai ganti KFold acak?",
+      "options": [
+        "Karena KFold acak mengacak data masa depan masuk ke data latih sehingga merusak urutan kausal waktu",
+        "Karena `TimeSeriesSplit` tidak memerlukan kolom target",
+        "Karena KFold acak hanya bekerja pada data teks",
+        "Karena model deret waktu tidak memiliki error MAE"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pada deret waktu, model hanya boleh dilatih memakai masa lalu untuk memprediksi masa depan.",
+      "reference": "kurikulum/minggu-35-time-series/README.md"
+    },
+    {
+      "id": "m35-q4",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "kurikulum/minggu-35-time-series/README.md"
+    },
+    {
+      "id": "m35-q5",
+      "question": "Di mana proses imputasi nilai kosong dan penghitungan median wajib dilakukan saat membangun model Machine Learning?",
+      "options": [
+        "Di dalam `Pipeline` pada data latih (masing masing fold CV) agar tidak terjadi data leakage dari data uji",
+        "Pada gabungan data latih dan data uji sekaligus sebelum split",
+        "Hanya pada data uji saja setelah model selesai dilatih",
+        "Nilai kosong cukup diganti angka 99999 pada semua tipe kolom"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menghitung statistik imputasi dari gabungan train dan test membocorkan distribusi data uji; `SimpleImputer` di dalam `Pipeline` menjaga batas split tetap bersih.",
+      "reference": "kurikulum/minggu-35-time-series/README.md"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-17-inferensi-ab",
+  "meetingNumber": 17,
+  "title": "Minggu 17 Inferensi Ab",
+  "tema": "Inferensi dan A/B",
+  "questions": [
+    {
+      "id": "m17-q1",
+      "question": "Pada Minggu 17 (Inferensi dan A/B), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Memo keputusan A/B",
+        "Tabel metrik klasifikasi",
+        "Visualisasi PCA",
+        "Laporan EDA capstone"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-17-inferensi-ab/README.md`, deliverable wajib Minggu 17 adalah: Memo keputusan A/B.",
+      "reference": "kurikulum/minggu-17-inferensi-ab/README.md"
+    },
+    {
+      "id": "m17-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 17 (Inferensi dan A/B)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Hipotesis nol dan alternatif"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 17 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-17-inferensi-ab/README.md"
+    },
+    {
+      "id": "m17-q3",
+      "question": "Bagaimana penafsiran yang benar dan jujur terhadap nilai `p value` pada uji hipotesis A/B testing?",
+      "options": [
+        "Peluang melihat data se ekstrem ini atau lebih ekstrem apabila hipotesis nol benar",
+        "Peluang pasti bahwa fitur baru lebih baik daripada fitur lama",
+        "Persentase kenaikan pendapatan yang dijamin akan terjadi di produksi",
+        "Jumlah minimal pengguna yang harus ikut dalam eksperimen"
+      ],
+      "correctIndex": 0,
+      "explanation": "`p value` adalah peluang bersyarat data di bawah hipotesis nol, bukan peluang hipotesis nol benar atau salah.",
+      "reference": "kurikulum/minggu-17-inferensi-ab/README.md"
+    },
+    {
+      "id": "m17-q4",
+      "question": "Kesalahan Type I (False Positive) pada eksperimen A/B testing berarti apa?",
+      "options": [
+        "Menolak hipotesis nol (meluncurkan fitur baru) padahal sebenarnya tidak ada efek nyata",
+        "Gagal meluncurkan fitur yang sebenarnya memiliki dampak positif",
+        "Mengumpulkan sampel dua kali lebih banyak dari kebutuhan power",
+        "Memakai uji Welch t test saat varians dua kelompok berbeda"
+      ],
+      "correctIndex": 0,
+      "explanation": "Type I error adalah alarm palsu (dikontrol oleh tingkat signifikansi alpha), sedangkan Type II error adalah melewatkan efek nyata (terkait power 1 minus beta).",
+      "reference": "kurikulum/minggu-17-inferensi-ab/README.md"
+    },
+    {
+      "id": "m17-q5",
+      "question": "Jika plot residual terhadap nilai prediksi regresi membentuk pola melengkung jelas, apa indikasi utamanya?",
+      "options": [
+        "Ada hubungan non linear atau fitur penting yang belum tertangkap oleh model linear",
+        "Model sudah mencapai kesempurnaan dan tidak perlu diubah",
+        "Jumlah data latih terlalu banyak",
+        "Metrik R2 pasti bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residual model yang baik tersebar acak di sekitar nol; pola melengkung menandakan perlunya fitur polinomial, transformasi log, atau model non linear.",
+      "reference": "kurikulum/minggu-17-inferensi-ab/README.md"
+    }
+  ]
+}

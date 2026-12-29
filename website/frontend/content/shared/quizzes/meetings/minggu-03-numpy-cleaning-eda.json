@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-03-numpy-cleaning-eda",
+  "meetingNumber": 3,
+  "title": "Minggu 03 Numpy Cleaning Eda",
+  "tema": "NumPy, cleaning, visualisasi",
+  "questions": [
+    {
+      "id": "m03-q1",
+      "question": "Pada Minggu 03 (NumPy, cleaning, visualisasi), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Tabel CV",
+        "Submission blend",
+        "10 insight EDA",
+        "Laporan bisnis SQL"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-03-numpy-cleaning-eda/README.md`, deliverable wajib Minggu 03 adalah: 10 insight EDA.",
+      "reference": "kurikulum/minggu-03-numpy-cleaning-eda/README.md"
+    },
+    {
+      "id": "m03-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 03 (NumPy, cleaning, visualisasi)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "ndarray, dtype, shape, broadcasting",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 03 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-03-numpy-cleaning-eda/README.md"
+    },
+    {
+      "id": "m03-q3",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "kurikulum/minggu-03-numpy-cleaning-eda/README.md"
+    },
+    {
+      "id": "m03-q4",
+      "question": "Di mana proses imputasi nilai kosong dan penghitungan median wajib dilakukan saat membangun model Machine Learning?",
+      "options": [
+        "Di dalam `Pipeline` pada data latih (masing masing fold CV) agar tidak terjadi data leakage dari data uji",
+        "Pada gabungan data latih dan data uji sekaligus sebelum split",
+        "Hanya pada data uji saja setelah model selesai dilatih",
+        "Nilai kosong cukup diganti angka 99999 pada semua tipe kolom"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menghitung statistik imputasi dari gabungan train dan test membocorkan distribusi data uji; `SimpleImputer` di dalam `Pipeline` menjaga batas split tetap bersih.",
+      "reference": "kurikulum/minggu-03-numpy-cleaning-eda/README.md"
+    },
+    {
+      "id": "m03-q5",
+      "question": "Menurut aturan belajar di kurikulum ini, apa syarat wajib agar sebuah grafik EDA dianggap selesai?",
+      "options": [
+        "Setiap grafik harus memiliki minimal satu insight jelas dan satu keputusan atau tindakan lanjutan",
+        "Setiap grafik wajib memakai efek tiga dimensi dan warna pelangi",
+        "Grafik hanya boleh dibuat menggunakan pie chart",
+        "Grafik tidak perlu diberi judul selama angkanya muncul"
+      ],
+      "correctIndex": 0,
+      "explanation": "Visualisasi bukan hiasan; setiap chart harus menjawab pertanyaan bisnis dan menghasilkan satu insight serta satu keputusan konkret.",
+      "reference": "kurikulum/minggu-03-numpy-cleaning-eda/README.md"
+    }
+  ]
+}

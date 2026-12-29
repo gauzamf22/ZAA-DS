@@ -1,0 +1,70 @@
+{
+  "phaseId": "fase-14",
+  "questions": [
+    {
+      "id": "fase-14-q1",
+      "question": "Mengapa Automatic Mixed Precision (FP16/BF16) sangat berguna saat melatih neural network di GPU RTX 4050 berkapasitas 6 GB VRAM?",
+      "options": [
+        "Mempercepat perkalian matriks di Tensor Core sekaligus memangkas pemakaian memori aktivasi",
+        "Menghapus kebutuhan fungsi loss",
+        "Menghilangkan seluruh parameter model",
+        "Mengubah PyTorch menjadi SQLite"
+      ],
+      "correctIndex": 0,
+      "explanation": "AMP memanfaatkan Tensor Core 16 bit sambil menjaga master weight tetap stabil di 32 bit.",
+      "reference": "ai-ml-mastery/fase-14"
+    },
+    {
+      "id": "fase-14-q2",
+      "question": "Apa kegunaan teknik Gradient Accumulation pada GPU dengan VRAM terbatas?",
+      "options": [
+        "Mensimulasikan ukuran batch besar dengan mengakumulasi gradien beberapa micro batch sebelum memanggil optimizer.step()",
+        "Menghapus gradien setiap 10 epoch",
+        "Menggandakan jumlah lapisan konvolusi otomatis",
+        "Mematikan backpropagation pada lapisan awal"
+      ],
+      "correctIndex": 0,
+      "explanation": "Gradient accumulation menjaga kestabilan pembaruan batch besar tanpa terkena Out of Memory.",
+      "reference": "ai-ml-mastery/fase-14"
+    },
+    {
+      "id": "fase-14-q3",
+      "question": "Langkah debugging paling cepat untuk memastikan arsitektur dan training loop PyTorch tidak mengandung bug adalah apa?",
+      "options": [
+        "Menguji apakah model mampu overfit sempurna pada satu batch kecil terlebih dahulu",
+        "Langsung melatih selama 100 epoch di seluruh dataset",
+        "Menurunkan learning rate menjadi 0",
+        "Menghapus fungsi aktivasi non linear"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jika model gagal menurunkan loss mendekati nol pada satu batch kecil, hampir pasti ada bug di loss, label, atau optimizer.",
+      "reference": "ai-ml-mastery/fase-14"
+    },
+    {
+      "id": "fase-14-q4",
+      "question": "Apa tujuan utama memanggil `optimizer.zero_grad()` sebelum `loss.backward()` pada setiap langkah pelatihan PyTorch?",
+      "options": [
+        "Mengosongkan akumulasi gradien dari iterasi sebelumnya agar tidak menumpuk keliru",
+        "Menghapus seluruh bobot model menjadi nol",
+        "Memindahkan tensor dari GPU ke CPU",
+        "Menyimpan checkpoint ke disk"
+      ],
+      "correctIndex": 0,
+      "explanation": "PyTorch secara bawaan menjumlahkan gradien baru ke `.grad` lama sehingga wajib di nol kan tiap langkah.",
+      "reference": "ai-ml-mastery/fase-14"
+    },
+    {
+      "id": "fase-14-q5",
+      "question": "Kombinasi optimizer dan scheduler mana yang menjadi standar modern pada pelatihan Deep Learning?",
+      "options": [
+        "AdamW (decoupled weight decay) dipadukan dengan Linear Warmup dan Cosine Annealing",
+        "SGD tanpa learning rate",
+        "K Means dengan Silhouette",
+        "OLS tanpa regularisasi"
+      ],
+      "correctIndex": 0,
+      "explanation": "AdamW memisahkan weight decay dari adaptasi momen, sementara warmup dan cosine menjaga stabilitas awal dan konvergensi halus.",
+      "reference": "ai-ml-mastery/fase-14"
+    }
+  ]
+}

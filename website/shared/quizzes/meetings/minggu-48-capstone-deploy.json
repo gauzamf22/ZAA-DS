@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-48-capstone-deploy",
+  "meetingNumber": 48,
+  "title": "Minggu 48 Capstone Deploy",
+  "tema": "Capstone deploy dan portfolio",
+  "questions": [
+    {
+      "id": "m48-q1",
+      "question": "Pada Minggu 48 (Capstone deploy dan portfolio), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Tabel CV",
+        "README, demo, video",
+        "* Model card CV lengkap dengan metrik test, latensi, dan rencana monitoring. * Tabel perbandingan IoU/NMS/Dice dari eksperimen. * Notebook 19 Run All tanpa error.",
+        "20 latihan Python"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-48-capstone-deploy/README.md`, deliverable wajib Minggu 48 adalah: README, demo, video.",
+      "reference": "kurikulum/minggu-48-capstone-deploy/README.md"
+    },
+    {
+      "id": "m48-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 48 (Capstone deploy dan portfolio)?",
+      "options": [
+        "README yang jelas",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 48 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-48-capstone-deploy/README.md"
+    },
+    {
+      "id": "m48-q3",
+      "question": "Apa peran utama gradien (turunan parsial) dalam algoritma Gradient Descent saat melatih model ML?",
+      "options": [
+        "Menunjukkan arah kenaikan loss paling curam sehingga bobot digeser ke arah sebaliknya untuk menurunkan error",
+        "Menentukan jumlah kolom kategorikal di dalam dataset",
+        "Menghapus baris duplikat secara otomatis dari matriks fitur",
+        "Mengubah metrik klasifikasi menjadi akurasi 100 persen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pembaruan bobot bergerak berlawanan arah gradien dikali learning rate untuk menuju nilai minimum fungsi loss.",
+      "reference": "kurikulum/minggu-48-capstone-deploy/README.md"
+    },
+    {
+      "id": "m48-q4",
+      "question": "Apa perbedaan fungsi antara klausa `WHERE` dan `HAVING` di dalam query SQL?",
+      "options": [
+        "`WHERE` menyaring baris mentah sebelum `GROUP BY`, sedangkan `HAVING` menyaring kelompok hasil agregasi setelah `GROUP BY`",
+        "`WHERE` hanya dipakai pada `LEFT JOIN`, sedangkan `HAVING` hanya pada `INNER JOIN`",
+        "`HAVING` dijalankan lebih awal daripada `FROM`",
+        "`WHERE` dan `HAVING` memiliki urutan eksekusi yang persis sama"
+      ],
+      "correctIndex": 0,
+      "explanation": "SQL mengevaluasi `FROM` lalu `WHERE` sebelum `GROUP BY`, baru kemudian `HAVING` untuk menyaring hasil fungsi agregat seperti `AVG` atau `SUM`.",
+      "reference": "kurikulum/minggu-48-capstone-deploy/README.md"
+    },
+    {
+      "id": "m48-q5",
+      "question": "Apa keunggulan utama SQL Window Function seperti `ROW_NUMBER() OVER (PARTITION BY ...)` dibanding `GROUP BY` biasa?",
+      "options": [
+        "Menghitung peringkat atau agregasi per partisi tanpa melebur atau menghilangkan detail setiap baris asli",
+        "Menghapus seluruh baris yang mengandung nilai NULL otomatis",
+        "Menggantikan kebutuhan klausa `SELECT`",
+        "Hanya bisa dijalankan pada tabel yang memiliki kurang dari 100 baris"
+      ],
+      "correctIndex": 0,
+      "explanation": "Window function mempertahankan granularitas baris asli sambil menambahkan hasil perhitungan lintas partisi seperti running total, ranking, atau lag.",
+      "reference": "kurikulum/minggu-48-capstone-deploy/README.md"
+    }
+  ]
+}

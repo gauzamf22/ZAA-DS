@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-19-ml-fondasi",
+  "meetingNumber": 19,
+  "title": "Minggu 19 Ml Fondasi",
+  "tema": "ML fondasi dan leakage",
+  "questions": [
+    {
+      "id": "m19-q1",
+      "question": "Pada Minggu 19 (ML fondasi dan leakage), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Backtest table",
+        "README, demo, video",
+        "Baseline pipeline",
+        "Threshold table"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-19-ml-fondasi/README.md`, deliverable wajib Minggu 19 adalah: Baseline pipeline.",
+      "reference": "kurikulum/minggu-19-ml-fondasi/README.md"
+    },
+    {
+      "id": "m19-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 19 (ML fondasi dan leakage)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Problem framing dan metrik",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 19 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-19-ml-fondasi/README.md"
+    },
+    {
+      "id": "m19-q3",
+      "question": "Pada dataset `ara_practice`, mengapa kolom `cancellation_reason` wajib dibuang sebelum melatih model prediksi churn?",
+      "options": [
+        "Karena kolom tersebut hanya terisi setelah pelanggan benar benar churn sehingga merupakan target leakage berat",
+        "Karena kolom tersebut bertipe string yang tidak bisa di encode",
+        "Karena jumlah barisnya lebih sedikit dibanding kolom `tenure_months`",
+        "Karena kolom tersebut menyebabkan model gagal dijalankan oleh Scikit Learn"
+      ],
+      "correctIndex": 0,
+      "explanation": "Informasi alasan pembatalan tidak pernah ada sebelum kejadian churn; memakainya memberi skor CV palsu yang runtuh di produksi.",
+      "reference": "kurikulum/minggu-19-ml-fondasi/README.md"
+    },
+    {
+      "id": "m19-q4",
+      "question": "Mengapa `ColumnTransformer` dan `Pipeline` di Scikit Learn menjadi standar wajib pada validasi silang (Cross Validation)?",
+      "options": [
+        "Agar seluruh transformasi (imputasi, scaling, one hot encoding) di fit hanya pada fold latih di setiap iterasi CV",
+        "Agar model otomatis memilih hyperparameter terbaik tanpa perlu eksperimen",
+        "Agar dataset tidak perlu dibagi menjadi train dan test",
+        "Agar semua fitur kategorikal dihapus sebelum modeling"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pipeline memastikan tidak ada statistik dari fold validasi yang bocor ke tahap preprocessing saat `cross_val_score` berjalan.",
+      "reference": "kurikulum/minggu-19-ml-fondasi/README.md"
+    },
+    {
+      "id": "m19-q5",
+      "question": "Sesuai panduan Strategi ARA ITS 8.0 di `docs/04-strategi-ara-its-8.md`, mengapa peserta tidak boleh overfit mengejar Public Leaderboard?",
+      "options": [
+        "Karena Public Leaderboard hanya melihat 30 persen data uji (bobot 15 persen), sedangkan Privat 45 persen dan Notebook 40 persen",
+        "Karena skor Public Leaderboard selalu bernilai nol",
+        "Karena peserta hanya boleh submit satu kali sepanjang lomba",
+        "Karena nilai akhir 100 persen ditentukan dari kecepatan eksekusi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Komposisi ARA menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
+      "reference": "kurikulum/minggu-19-ml-fondasi/README.md"
+    }
+  ]
+}

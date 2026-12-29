@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-24-klasifikasi",
+  "meetingNumber": 24,
+  "title": "Minggu 24 Klasifikasi",
+  "tema": "Klasifikasi dan metrik",
+  "questions": [
+    {
+      "id": "m24-q1",
+      "question": "Pada Minggu 24 (Klasifikasi dan metrik), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Rencana ARA 9.0",
+        "Tabel metrik klasifikasi",
+        "Importance dan PDP",
+        "Attention demo"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-24-klasifikasi/README.md`, deliverable wajib Minggu 24 adalah: Tabel metrik klasifikasi.",
+      "reference": "kurikulum/minggu-24-klasifikasi/README.md"
+    },
+    {
+      "id": "m24-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 24 (Klasifikasi dan metrik)?",
+      "options": [
+        "Logistic Regression dan Random Forest",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 24 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-24-klasifikasi/README.md"
+    },
+    {
+      "id": "m24-q3",
+      "question": "Mengapa metrik Accuracy saja berbahaya pada kasus churn atau fraud yang kelas positifnya sangat jarang (imbalanced)?",
+      "options": [
+        "Model bodoh yang menebak seluruh baris sebagai kelas mayoritas tetap meraih akurasi tinggi padahal gagal mendeteksi kelas positif",
+        "Accuracy tidak dapat dihitung apabila jumlah baris lebih dari 1.000",
+        "Accuracy hanya berlaku untuk algoritma regresi",
+        "Accuracy selalu lebih kecil dari PR AUC"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pada data imbalance, fokuslah pada PR AUC, Recall, Precision, F1, dan biaya bisnis FN versus FP.",
+      "reference": "kurikulum/minggu-24-klasifikasi/README.md"
+    },
+    {
+      "id": "m24-q4",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "kurikulum/minggu-24-klasifikasi/README.md"
+    },
+    {
+      "id": "m24-q5",
+      "question": "Di mana proses imputasi nilai kosong dan penghitungan median wajib dilakukan saat membangun model Machine Learning?",
+      "options": [
+        "Di dalam `Pipeline` pada data latih (masing masing fold CV) agar tidak terjadi data leakage dari data uji",
+        "Pada gabungan data latih dan data uji sekaligus sebelum split",
+        "Hanya pada data uji saja setelah model selesai dilatih",
+        "Nilai kosong cukup diganti angka 99999 pada semua tipe kolom"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menghitung statistik imputasi dari gabungan train dan test membocorkan distribusi data uji; `SimpleImputer` di dalam `Pipeline` menjaga batas split tetap bersih.",
+      "reference": "kurikulum/minggu-24-klasifikasi/README.md"
+    }
+  ]
+}

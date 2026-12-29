@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-32-ensemble-blend",
+  "meetingNumber": 32,
+  "title": "Minggu 32 Ensemble Blend",
+  "tema": "Ensemble dan blend",
+  "questions": [
+    {
+      "id": "m32-q1",
+      "question": "Pada Minggu 32 (Ensemble dan blend), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Baseline CV dan memo statistik",
+        "Submission blend",
+        "MLP baseline",
+        "Rencana spesialisasi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-32-ensemble-blend/README.md`, deliverable wajib Minggu 32 adalah: Submission blend.",
+      "reference": "kurikulum/minggu-32-ensemble-blend/README.md"
+    },
+    {
+      "id": "m32-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 32 (Ensemble dan blend)?",
+      "options": [
+        "Blend rata rata dan bobot",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 32 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-32-ensemble-blend/README.md"
+    },
+    {
+      "id": "m32-q3",
+      "question": "Ketika biaya False Negative (kehilangan pelanggan churn) jauh lebih mahal daripada biaya False Positive (mengirim voucher promo), ke arah mana threshold keputusan biasanya digeser?",
+      "options": [
+        "Diturunkan di bawah 0,5 agar lebih sensitif menangkap calon churn (Recall meningkat)",
+        "Dinaikkan mendekati 0,99 agar hampir tidak ada pelanggan yang diberi promo",
+        "Dikunci tetap pada 0,5 apapun struktur biayanya",
+        "Dihapus dan diganti prediksi acak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menurunkan threshold meningkatkan Recall sehingga kasus mahal False Negative ditekan dan total biaya bisnis menurun.",
+      "reference": "kurikulum/minggu-32-ensemble-blend/README.md"
+    },
+    {
+      "id": "m32-q4",
+      "question": "Bagaimana cara aman menerapkan Target Encoding pada kolom kategori berkardinalitas tinggi tanpa menyebabkan leakage?",
+      "options": [
+        "Menghitung rata rata target hanya dari fold latih secara out of fold disertai smoothing seperti `target_encode_with_cv`",
+        "Menghitung rata rata target pada seluruh dataset sebelum split train dan test",
+        "Mengganti nilai kategori dengan label target asli baris tersebut",
+        "Menghapus kolom target sebelum menghitung rata rata"
+      ],
+      "correctIndex": 0,
+      "explanation": "Target encoding di luar fold langsung membocorkan label validasi; out of fold dengan smoothing menjaga evaluasi CV tetap jujur.",
+      "reference": "kurikulum/minggu-32-ensemble-blend/README.md"
+    },
+    {
+      "id": "m32-q5",
+      "question": "Apa ciri utama algoritma Gradient Boosted Decision Trees seperti LightGBM, XGBoost, dan CatBoost?",
+      "options": [
+        "Membangun pohon secara berurutan di mana tiap pohon baru memperbaiki sisa kesalahan (gradien) ensemble sebelumnya",
+        "Melatih semua pohon secara terpisah tanpa saling memengaruhi lalu mengambil modus",
+        "Wajib menormalisasi semua fitur ke rentang 0 sampai 1 sebelum split pohon",
+        "Hanya dapat digunakan untuk data gambar RGB"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boosting menurunkan bias secara iteratif lewat pembaruan pohon demi pohon dengan learning rate terkendali.",
+      "reference": "kurikulum/minggu-32-ensemble-blend/README.md"
+    }
+  ]
+}

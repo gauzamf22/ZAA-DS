@@ -1,0 +1,70 @@
+{
+  "phaseId": "fase-16",
+  "questions": [
+    {
+      "id": "fase-16-q1",
+      "question": "Mengapa Grouped Query Attention (GQA) banyak menggantikan Multi Head Attention standar di LLM modern seperti Llama 3 dan Qwen?",
+      "options": [
+        "Beberapa head Query berbagi satu head Key dan Value sehingga ukuran KV Cache menyusut drastis tanpa mengorbankan kualitas",
+        "GQA menghapus matriks Query sepenuhnya",
+        "GQA hanya berjalan pada CPU",
+        "GQA memaksa panjang konteks maksimal 32 token"
+      ],
+      "correctIndex": 0,
+      "explanation": "Berbagi Key dan Value memangkas bottleneck bandwidth memori KV Cache saat inferensi panjang.",
+      "reference": "ai-ml-mastery/fase-16"
+    },
+    {
+      "id": "fase-16-q2",
+      "question": "Apa keunggulan Rotary Positional Embedding (RoPE) dibanding positional encoding sinusoidal penjumlahan klasik?",
+      "options": [
+        "Menyandikan posisi relatif melalui rotasi vektor Query dan Key sehingga generalisasi panjang konteks lebih baik",
+        "Menghapus kebutuhan tokenisasi",
+        "Menghitung rata rata seluruh token menjadi satu angka",
+        "Hanya berlaku untuk model encoder saja"
+      ],
+      "correctIndex": 0,
+      "explanation": "Hasil dot product Q dan K setelah rotasi RoPE bergantung langsung pada selisih posisi relatif kedua token.",
+      "reference": "ai-ml-mastery/fase-16"
+    },
+    {
+      "id": "fase-16-q3",
+      "question": "Mengapa KV Cache wajib dipakai saat decoding autoregresif token demi token pada LLM?",
+      "options": [
+        "Menyimpan hasil proyeksi Key dan Value token sebelumnya sehingga tidak dihitung ulang berulang kali dari kompleksitas kuadratik",
+        "Menyimpan seluruh dataset latih di RAM",
+        "Memperbesar ukuran bobot model 10 kali",
+        "Menghapus perhatian kausal (causal mask)"
+      ],
+      "correctIndex": 0,
+      "explanation": "KV Cache mengubah biaya generasi per token baru dari O(N^2) menjadi O(N) dengan menukar memori GPU.",
+      "reference": "ai-ml-mastery/fase-16"
+    },
+    {
+      "id": "fase-16-q4",
+      "question": "Menurut Chinchilla Scaling Laws, kesalahan umum pada pelatihan LLM generasi lama adalah apa?",
+      "options": [
+        "Memperbesar jumlah parameter model secara berlebihan sementara jumlah token latih terlalu sedikit (undertrained)",
+        "Memakai terlalu banyak token bersih pada model kecil",
+        "Menggunakan RMSNorm di sebelum attention",
+        "Menggunakan BPE tokenizer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chinchilla menunjukkan jumlah parameter dan jumlah token latih sebaiknya diskalakan seimbang untuk anggaran komputasi tertentu.",
+      "reference": "ai-ml-mastery/fase-16"
+    },
+    {
+      "id": "fase-16-q5",
+      "question": "Bagaimana FlashAttention mempercepat perhitungan Attention tanpa aproksimasi hasil?",
+      "options": [
+        "Melakukan tiling blok Q, K, V di dalam SRAM on chip GPU yang super cepat sehingga tidak menulis matriks perhatian N x N penuh ke HBM",
+        "Membuang separuh token secara acak",
+        "Mengganti softmax dengan nilai maksimum saja",
+        "Menjalankan seluruh perhitungan di disk SSD"
+      ],
+      "correctIndex": 0,
+      "explanation": "FlashAttention bersifat IO aware dan menghasilkan keluaran eksak dengan konsumsi memori linear terhadap panjang sekuens.",
+      "reference": "ai-ml-mastery/fase-16"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-12-pandas",
+  "meetingNumber": 12,
+  "title": "Minggu 12 Pandas",
+  "tema": "Pandas lanjut",
+  "questions": [
+    {
+      "id": "m12-q1",
+      "question": "Pada Minggu 12 (Pandas lanjut), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Attention demo",
+        "15 pertanyaan bisnis",
+        "Baseline pipeline",
+        "Laporan encoding"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-12-pandas/README.md`, deliverable wajib Minggu 12 adalah: 15 pertanyaan bisnis.",
+      "reference": "kurikulum/minggu-12-pandas/README.md"
+    },
+    {
+      "id": "m12-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 12 (Pandas lanjut)?",
+      "options": [
+        "Merge validate dan kunci ganda",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 12 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-12-pandas/README.md"
+    },
+    {
+      "id": "m12-q3",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "kurikulum/minggu-12-pandas/README.md"
+    },
+    {
+      "id": "m12-q4",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "kurikulum/minggu-12-pandas/README.md"
+    },
+    {
+      "id": "m12-q5",
+      "question": "Mengapa setiap notebook di repositori ini menetapkan angka seed tetap 42 dan memakai fungsi `find_root()`?",
+      "options": [
+        "Agar eksperimen dapat direproduksi dengan hasil sama dan path file tidak bergantung pada huruf drive lokal",
+        "Agar ukuran file dataset menyusut otomatis menjadi separuh",
+        "Agar model melewati tahap validasi dan langsung menghasilkan prediksi final",
+        "Agar notebook hanya bisa dijalankan pada sistem operasi Windows"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seed tetap menjamin angka acak konsisten saat dijalankan ulang, sedangkan `find_root()` mencari root proyek secara portabel tanpa hardcode path.",
+      "reference": "kurikulum/minggu-12-pandas/README.md"
+    }
+  ]
+}

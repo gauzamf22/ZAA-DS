@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-57-llm-rag-evaluasi-mendalam",
+  "meetingNumber": 57,
+  "title": "Minggu 57 Llm Rag Evaluasi Mendalam",
+  "tema": "LLM 13 tahap: tokenizer BPE byte level, attention, transformer block, language model, LoRA/DPO, RAG hybrid, reranker, MMR, guardrail, agent, evaluasi, serving.",
+  "questions": [
+    {
+      "id": "m57-q1",
+      "question": "Pada Minggu 57 (LLM 13 tahap: tokenizer BPE byte level, attention, transformer block, language model, LoRA/DPO, RAG hybrid, reranker, MMR, guardrail, agent, evaluasi, serving.), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "* Laporan RAG: tabel retrieval, faithfulness, sitasi, guardrail, agent trace, model card. * File `reports/rag_evaluation.csv` dan `reports/rag_retrieval_summary.csv`. * Notebook 21 Run All tanpa error.",
+        "Slide 10 sampai 12 dan latihan Q&A",
+        "Memo keputusan A/B",
+        "Laporan encoding"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-57-llm-rag-evaluasi-mendalam/README.md`, deliverable wajib Minggu 57 adalah: * Laporan RAG: tabel retrieval, faithfulness, sitasi, guardrail, agent trace, model card. * File `reports/rag_evaluation.csv` dan `reports/rag_retrieval_summary.csv`. * Notebook 21 Run All tanpa error..",
+      "reference": "kurikulum/minggu-57-llm-rag-evaluasi-mendalam/README.md"
+    },
+    {
+      "id": "m57-q2",
+      "question": "Apa pendekatan penjelasan empat lapis yang wajib diterapkan saat mempelajari Minggu 57 (LLM 13 tahap: tokenizer BPE byte level, attention, transformer block, language model, LoRA/DPO, RAG hybrid, reranker, MMR, guardrail, agent, evaluasi, serving.)?",
+      "options": [
+        "Definisi, analogi, fungsi dan kegunaan, lalu contoh kode beserta kesalahan umum",
+        "Hanya menyalin kode tanpa menjalankan dan tanpa membaca output",
+        "Menghafal nama library saja tanpa eksperimen data",
+        "Langsung deploy ke produksi sebelum membuat baseline"
+      ],
+      "correctIndex": 0,
+      "explanation": "Setiap topik kurikulum wajib dipahami dalam empat lapis agar konsep kuat dan tahan uji saat menghadapi dataset baru.",
+      "reference": "kurikulum/minggu-57-llm-rag-evaluasi-mendalam/README.md"
+    },
+    {
+      "id": "m57-q3",
+      "question": "Apa fungsi utama mekanisme Self Attention di dalam arsitektur Transformer?",
+      "options": [
+        "Menghitung bobot relasi kontekstual antara setiap token dengan seluruh token lain secara paralel lewat Query, Key, dan Value",
+        "Membaca kalimat kata demi kata secara sekuensial tanpa paralelisme",
+        "Menghapus seluruh tanda baca sebelum tokenisasi",
+        "Mengganti matriks bobot menjadi aturan if else statis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scaled Dot Product Attention memungkinkan ketergantungan jarak jauh ditangkap langsung secara paralel.",
+      "reference": "kurikulum/minggu-57-llm-rag-evaluasi-mendalam/README.md"
+    },
+    {
+      "id": "m57-q4",
+      "question": "Faktor apa yang paling menentukan kualitas jawaban pada sistem Retrieval Augmented Generation (RAG)?",
+      "options": [
+        "Kualitas chunking dan akurasi tahap retrieval agar konteks yang dipasok ke LLM benar benar relevan dan faktual",
+        "Memakai temperature setinggi mungkin agar jawaban sangat acak",
+        "Menghapus seluruh rujukan sumber dari prompt",
+        "Mengirim seluruh database mentah tanpa penyaringan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jika retriever gagal mengambil dokumen yang tepat, model bahasa terbaik pun berisiko memberi jawaban salah atau halusinasi.",
+      "reference": "kurikulum/minggu-57-llm-rag-evaluasi-mendalam/README.md"
+    },
+    {
+      "id": "m57-q5",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "kurikulum/minggu-57-llm-rag-evaluasi-mendalam/README.md"
+    }
+  ]
+}

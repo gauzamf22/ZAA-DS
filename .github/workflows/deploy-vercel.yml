@@ -1,0 +1,37 @@
+name: Deploy Frontend ke Vercel
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/frontend/**"
+      - "website/shared/**"
+      - "kurikulum/**"
+      - "notebooks/**"
+      - "docs/**"
+      - "sql/**"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Vercel CLI
+        run: pnpm add -g vercel@latest
+      - name: Pull env, Build, dan Deploy Produksi
+        working-directory: website/frontend
+        run: |
+          vercel pull --yes --environment=production
+          vercel build --prod
+          vercel deploy --prebuilt --prod

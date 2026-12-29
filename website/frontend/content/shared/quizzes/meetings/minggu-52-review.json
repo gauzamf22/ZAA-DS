@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-52-review",
+  "meetingNumber": 52,
+  "title": "Minggu 52 Review",
+  "tema": "Review 1 tahun",
+  "questions": [
+    {
+      "id": "m52-q1",
+      "question": "Pada Minggu 52 (Review 1 tahun), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Tabel metrik klasifikasi",
+        "Review dan update portfolio",
+        "15 jawaban Pandas",
+        "15 pertanyaan bisnis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-52-review/README.md`, deliverable wajib Minggu 52 adalah: Review dan update portfolio.",
+      "reference": "kurikulum/minggu-52-review/README.md"
+    },
+    {
+      "id": "m52-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 52 (Review 1 tahun)?",
+      "options": [
+        "Audit notebook dan test",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 52 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-52-review/README.md"
+    },
+    {
+      "id": "m52-q3",
+      "question": "Mengapa menggabungkan (blend) prediksi OOF dari Logistic Regression, Random Forest, dan LightGBM sering lebih stabil daripada satu model saja?",
+      "options": [
+        "Karena perbedaan karakter bias dan variance antar keluarga model saling menyeimbangkan kesalahan prediksi",
+        "Karena blending selalu mempercepat waktu training menjadi 10 kali lebih singkat",
+        "Karena blending menghapus kebutuhan cross validation",
+        "Karena semua bobot blend harus bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Keragaman error antar keluarga model menurunkan varians prediksi gabungan pada data baru.",
+      "reference": "kurikulum/minggu-52-review/README.md"
+    },
+    {
+      "id": "m52-q4",
+      "question": "Sesuai panduan Strategi ARA ITS 8.0 di `docs/04-strategi-ara-its-8.md`, mengapa peserta tidak boleh overfit mengejar Public Leaderboard?",
+      "options": [
+        "Karena Public Leaderboard hanya melihat 30 persen data uji (bobot 15 persen), sedangkan Privat 45 persen dan Notebook 40 persen",
+        "Karena skor Public Leaderboard selalu bernilai nol",
+        "Karena peserta hanya boleh submit satu kali sepanjang lomba",
+        "Karena nilai akhir 100 persen ditentukan dari kecepatan eksekusi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Komposisi ARA menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
+      "reference": "kurikulum/minggu-52-review/README.md"
+    },
+    {
+      "id": "m52-q5",
+      "question": "Mengapa standarisasi fitur (`StandardScaler`) penting sebelum menjalankan K Means Clustering?",
+      "options": [
+        "Karena K Means memakai jarak Euclidean sehingga fitur berskala ribuan akan mendominasi fitur berskala satuan",
+        "Karena K Means hanya menerima angka bilangan bulat positif",
+        "Karena K Means otomatis memilih jumlah cluster K dari skala fitur",
+        "Karena standarisasi mengubah unsupervised learning menjadi supervised"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tanpa penyamaan skala, fitur dengan rentang besar menentukan hampir seluruh perhitungan jarak centroid.",
+      "reference": "kurikulum/minggu-52-review/README.md"
+    }
+  ]
+}

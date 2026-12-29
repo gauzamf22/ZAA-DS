@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-40-mlp-project",
+  "meetingNumber": 40,
+  "title": "Minggu 40 Mlp Project",
+  "tema": "Proyek MLP",
+  "questions": [
+    {
+      "id": "m40-q1",
+      "question": "Pada Minggu 40 (Proyek MLP), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "15 pertanyaan bisnis",
+        "Perbandingan MLP",
+        "Model capstone",
+        "* Laporan RAG: tabel retrieval, faithfulness, sitasi, guardrail, agent trace, model card. * File `reports/rag_evaluation.csv` dan `reports/rag_retrieval_summary.csv`. * Notebook 21 Run All tanpa error."
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-40-mlp-project/README.md`, deliverable wajib Minggu 40 adalah: Perbandingan MLP.",
+      "reference": "kurikulum/minggu-40-mlp-project/README.md"
+    },
+    {
+      "id": "m40-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 40 (Proyek MLP)?",
+      "options": [
+        "Arsitektur jaringan",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 40 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-40-mlp-project/README.md"
+    },
+    {
+      "id": "m40-q3",
+      "question": "Apa arti bobot IDF (Inverse Document Frequency) yang tinggi pada representasi teks TF IDF?",
+      "options": [
+        "Kata tersebut jarang muncul di keseluruhan dokumen sehingga lebih informatif membedakan topik atau kelas",
+        "Kata tersebut adalah stopword umum seperti 'dan' atau 'yang'",
+        "Kata tersebut muncul di semua dokumen tanpa kecuali",
+        "Kata tersebut selalu berupa angka tahun"
+      ],
+      "correctIndex": 0,
+      "explanation": "TF IDF menaikkan bobot kata khas yang sering muncul di dokumen tertentu tetapi jarang tersebar di seluruh korpus.",
+      "reference": "kurikulum/minggu-40-mlp-project/README.md"
+    },
+    {
+      "id": "m40-q4",
+      "question": "Apa fungsi utama mekanisme Self Attention di dalam arsitektur Transformer?",
+      "options": [
+        "Menghitung bobot relasi kontekstual antara setiap token dengan seluruh token lain secara paralel lewat Query, Key, dan Value",
+        "Membaca kalimat kata demi kata secara sekuensial tanpa paralelisme",
+        "Menghapus seluruh tanda baca sebelum tokenisasi",
+        "Mengganti matriks bobot menjadi aturan if else statis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scaled Dot Product Attention memungkinkan ketergantungan jarak jauh ditangkap langsung secara paralel.",
+      "reference": "kurikulum/minggu-40-mlp-project/README.md"
+    },
+    {
+      "id": "m40-q5",
+      "question": "Bagaimana cara aman menerapkan Target Encoding pada kolom kategori berkardinalitas tinggi tanpa menyebabkan leakage?",
+      "options": [
+        "Menghitung rata rata target hanya dari fold latih secara out of fold disertai smoothing seperti `target_encode_with_cv`",
+        "Menghitung rata rata target pada seluruh dataset sebelum split train dan test",
+        "Mengganti nilai kategori dengan label target asli baris tersebut",
+        "Menghapus kolom target sebelum menghitung rata rata"
+      ],
+      "correctIndex": 0,
+      "explanation": "Target encoding di luar fold langsung membocorkan label validasi; out of fold dengan smoothing menjaga evaluasi CV tetap jujur.",
+      "reference": "kurikulum/minggu-40-mlp-project/README.md"
+    }
+  ]
+}

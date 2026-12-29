@@ -1,0 +1,360 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  BookOpen,
+  Bot,
+  Brain,
+  Code2,
+  Cpu,
+  Database,
+  FileText,
+  Flame,
+  FolderGit2,
+  GraduationCap,
+  HardDrive,
+  Home,
+  Layers,
+  Menu,
+  Moon,
+  Search,
+  Server,
+  Sun,
+  Trophy,
+  X,
+} from "lucide-react";
+import { BackendHealth, getBackendUrl, probeBackendHealth, setCustomBackendUrl } from "@/lib/backend-client";
+
+const NAV_GROUPS = [
+  {
+    label: "Utama",
+    items: [
+      { href: "/", label: "Beranda & Peta", icon: Home },
+      { href: "/kurikulum", label: "Kurikulum 57 Minggu", icon: GraduationCap },
+      { href: "/notebook", label: "Notebook Lab (35)", icon: Code2 },
+      { href: "/datasets", label: "Dataset Hub (19)", icon: HardDrive },
+      { href: "/sql", label: "SQL Studio & Big Data", icon: Database },
+      { href: "/kasus", label: "Kompetisi & Kasus", icon: Trophy },
+    ],
+  },
+  {
+    label: "Lanjut dan Produksi",
+    items: [
+      { href: "/algoritma", label: "Algoritma & Arsitektur", icon: Brain },
+      { href: "/bigdata", label: "Big Data & GPU Lab", icon: Flame },
+      { href: "/mlops", label: "MLOps & HF Spaces", icon: Server },
+      { href: "/ai-ml-mastery", label: "AI & ML Full Maxing", icon: Layers },
+    ],
+  },
+  {
+    label: "Referensi dan AI",
+    items: [
+      { href: "/docs", label: "Dokumen & Diagram", icon: FileText },
+      { href: "/cheatsheet", label: "Cheatsheet Warna", icon: BookOpen },
+      { href: "/glosarium", label: "Glosarium Analogi", icon: BookOpen },
+      { href: "/referensi", label: "55 Repo GitHub", icon: FolderGit2 },
+      { href: "/ai-tutor", label: "AI Tutor OVHcloud", icon: Bot },
+    ],
+  },
+];
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [dark, setDark] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [health, setHealth] = useState<BackendHealth | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQ, setSearchQ] = useState("");
+  const [searchResults, setSearchResults] = useState<Array<{ title: string; url: string; excerpt: string; source_type: string }>>([]);
+  const [backendModal, setBackendModal] = useState(false);
+  const [backendInput, setBackendInput] = useState("http://localhost:8000");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("ds_theme");
+    const isDark = saved === "dark";
+    setDark(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+    setBackendInput(getBackendUrl());
+
+    const check = () => void probeBackendHealth().then(setHealth);
+    check();
+    const iv = setInterval(check, 20000);
+
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+      if (e.key === "Escape") {
+        setSearchOpen(false);
+        setBackendModal(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      clearInterval(iv);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!searchQ.trim()) {
+      setSearchResults([]);
+      return;
+    }
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/search?q=${encodeURIComponent(searchQ)}&limit=8`);
+        if (res.ok) {
+          const data = await res.json();
+          setSearchResults(data.results || []);
+        }
+      } catch {
+        // abaikan
+      }
+    }, 180);
+    return () => clearTimeout(timer);
+  }, [searchQ]);
+
+  const toggleTheme = () => {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    window.localStorage.setItem("ds_theme", next ? "dark" : "light");
+  };
+
+  return (
+    <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
+      {/* Sidebar Desktop */}
+      <aside className="hidden w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex lg:flex-col">
+        <div className="flex h-14 items-center gap-2.5 border-b border-[var(--border-subtle)] px-4">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] font-mono text-sm font-bold text-white">
+            DS
+          </div>
+          <div className="leading-tight">
+            <p className="text-sm font-bold">Belajar DS & AI</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">Workbench Pribadi</p>
+          </div>
+        </div>
+        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+          {NAV_GROUPS.map((g) => (
+            <div key={g.label}>
+              <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                {g.label}
+              </p>
+              <div className="space-y-0.5">
+                {g.items.map((item) => {
+                  const Icon = item.icon;
+                  const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition ${
+                        active
+                          ? "bg-[var(--accent)]/12 text-[var(--accent)] font-semibold"
+                          : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </nav>
+      </aside>
+
+      {/* Mobile Drawer */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div className="fixed inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
+          <aside className="relative z-10 flex w-72 flex-col bg-[var(--bg-surface)]">
+            <div className="flex h-14 items-center justify-between border-b border-[var(--border-subtle)] px-4">
+              <span className="font-bold">Belajar DS & AI</span>
+              <button type="button" onClick={() => setSidebarOpen(false)} className="p-1">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="flex-1 space-y-4 overflow-y-auto p-3">
+              {NAV_GROUPS.map((g) => (
+                <div key={g.label}>
+                  <p className="mb-1 px-2 text-[11px] font-semibold uppercase text-[var(--text-secondary)]">{g.label}</p>
+                  {g.items.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setSidebarOpen(false)}
+                        className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+                      >
+                        <Icon className="h-4 w-4" />
+                        <span>{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ))}
+            </nav>
+          </aside>
+        </div>
+      )}
+
+      {/* Main Column */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-4 backdrop-blur">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(true)}
+              className="rounded-lg border border-[var(--border-subtle)] p-1.5 lg:hidden"
+            >
+              <Menu className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:border-[var(--accent)] cursor-pointer"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Cari materi, notebook, SQL, atau algoritma...</span>
+              <kbd className="rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-1.5 py-0.5 font-mono text-[10px]">
+                Ctrl K
+              </kbd>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {/* Status Accelerator / Backend Lokal Ala Kaggle */}
+            <button
+              type="button"
+              onClick={() => setBackendModal(true)}
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs hover:border-[var(--accent)] cursor-pointer"
+              title="Pengaturan koneksi Backend FastAPI lokal dan akselerator GPU"
+            >
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  health?.ok ? "bg-emerald-500" : "bg-amber-500"
+                }`}
+              />
+              <Cpu className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span className="font-mono font-medium">
+                {health?.ok
+                  ? health.gpu?.available
+                    ? `${health.gpu.name.replace("NVIDIA GeForce ", "")} (${health.gpu.vram_used_mb}/${health.gpu.vram_total_mb} MB)`
+                    : "FastAPI Lokal Aktif"
+                  : "Browser WASM (Vercel)"}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title="Ganti tema terang atau gelap"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1.5 hover:border-[var(--accent)] cursor-pointer"
+            >
+              {dark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[var(--text-secondary)]" />}
+            </button>
+          </div>
+        </header>
+
+        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">{children}</main>
+      </div>
+
+      {/* Modal Pencarian Global */}
+      {searchOpen && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/50 p-4 pt-20" onClick={() => setSearchOpen(false)}>
+          <div
+            className="w-full max-w-xl overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center gap-2 border-b border-[var(--border-subtle)] px-3.5 py-2.5">
+              <Search className="h-4 w-4 text-[var(--text-secondary)]" />
+              <input
+                autoFocus
+                type="text"
+                value={searchQ}
+                onChange={(e) => setSearchQ(e.target.value)}
+                placeholder="Ketik kata kunci (contoh: leakage, window function, xgboost, lora, psi)..."
+                className="flex-1 bg-transparent text-sm outline-none"
+              />
+              <button type="button" onClick={() => setSearchOpen(false)} className="text-xs text-[var(--text-secondary)]">
+                ESC
+              </button>
+            </div>
+            <div className="max-h-96 overflow-y-auto p-2">
+              {searchResults.length === 0 ? (
+                <p className="p-4 text-center text-xs text-[var(--text-secondary)]">
+                  {searchQ.trim() ? "Tidak ditemukan hasil cocok." : "Mulai mengetik untuk mencari di seluruh 57 pertemuan, 35 notebook, 30 dokumen, dan SQL."}
+                </p>
+              ) : (
+                searchResults.map((r, i) => (
+                  <Link
+                    key={i}
+                    href={r.url}
+                    onClick={() => setSearchOpen(false)}
+                    className="block rounded-lg p-2.5 hover:bg-[var(--bg-subtle)]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-[var(--accent)]">{r.title}</span>
+                      <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                        {r.source_type}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 line-clamp-2 text-xs text-[var(--text-secondary)]">{r.excerpt}</p>
+                  </Link>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Koneksi Backend Lokal */}
+      {backendModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setBackendModal(false)}>
+          <div
+            className="w-full max-w-md rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-base font-bold">Koneksi Backend FastAPI Lokal dan GPU</h3>
+            <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
+              Saat Docker lokal berjalan, hubungkan langsung ke alamat FastAPI agar eksekusi notebook, DuckDB 1,74 juta baris, dan GPU RTX 4050 berjalan tanpa jeda. Jika dimatikan, web otomatis memakai Browser WASM.
+            </p>
+            <input
+              type="text"
+              value={backendInput}
+              onChange={(e) => setBackendInput(e.target.value)}
+              className="mt-3 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--accent)]"
+            />
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setBackendModal(false)}
+                className="rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-medium cursor-pointer"
+              >
+                Tutup
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setCustomBackendUrl(backendInput);
+                  void probeBackendHealth().then(setHealth);
+                  setBackendModal(false);
+                }}
+                className="rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+              >
+                Simpan dan Uji Koneksi
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

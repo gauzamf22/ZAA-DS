@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-33-clustering",
+  "meetingNumber": 33,
+  "title": "Minggu 33 Clustering",
+  "tema": "Clustering",
+  "questions": [
+    {
+      "id": "m33-q1",
+      "question": "Pada Minggu 33 (Clustering), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Segmentasi",
+        "Perbandingan MLP",
+        "Model spesialisasi",
+        "Submission simulasi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-33-clustering/README.md`, deliverable wajib Minggu 33 adalah: Segmentasi.",
+      "reference": "kurikulum/minggu-33-clustering/README.md"
+    },
+    {
+      "id": "m33-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 33 (Clustering)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "K Means dan inersia"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 33 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-33-clustering/README.md"
+    },
+    {
+      "id": "m33-q3",
+      "question": "Mengapa standarisasi fitur (`StandardScaler`) penting sebelum menjalankan K Means Clustering?",
+      "options": [
+        "Karena K Means memakai jarak Euclidean sehingga fitur berskala ribuan akan mendominasi fitur berskala satuan",
+        "Karena K Means hanya menerima angka bilangan bulat positif",
+        "Karena K Means otomatis memilih jumlah cluster K dari skala fitur",
+        "Karena standarisasi mengubah unsupervised learning menjadi supervised"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tanpa penyamaan skala, fitur dengan rentang besar menentukan hampir seluruh perhitungan jarak centroid.",
+      "reference": "kurikulum/minggu-33-clustering/README.md"
+    },
+    {
+      "id": "m33-q4",
+      "question": "Apa tujuan utama komponen utama pertama (PC1) pada Principal Component Analysis (PCA)?",
+      "options": [
+        "Menangkap arah proyeksi linear dengan varians data terbesar",
+        "Menghapus seluruh fitur numerik dan menyisakan teks saja",
+        "Menambah jumlah kolom menjadi dua kali lipat",
+        "Mengelompokkan data berdasarkan label target klasifikasi"
+      ],
+      "correctIndex": 0,
+      "explanation": "PCA mencari sumbu ortogonal baru yang mempertahankan varians maksimum agar dimensi dapat direduksi dengan kehilangan informasi minimal.",
+      "reference": "kurikulum/minggu-33-clustering/README.md"
+    },
+    {
+      "id": "m33-q5",
+      "question": "Mengapa split train, validation, dan test pada Computer Vision wajib dilakukan pada level gambar utuh atau pasien (bukan patch acak)?",
+      "options": [
+        "Agar potongan dari gambar yang sama tidak bocor ke data uji sehingga evaluasi tetap jujur",
+        "Agar ukuran piksel gambar otomatis naik dua kali lipat",
+        "Agar augmentasi dapat diterapkan pada data test juga",
+        "Agar metrik Dice tidak perlu dihitung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Split pada level entitas/gambar mencegah kebocoran fitur spasial antar split, dan augmentasi hanya diterapkan pada data latih.",
+      "reference": "kurikulum/minggu-33-clustering/README.md"
+    }
+  ]
+}

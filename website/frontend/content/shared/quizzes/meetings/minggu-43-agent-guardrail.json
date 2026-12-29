@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-43-agent-guardrail",
+  "meetingNumber": 43,
+  "title": "Minggu 43 Agent Guardrail",
+  "tema": "Agent dan guardrail",
+  "questions": [
+    {
+      "id": "m43-q1",
+      "question": "Pada Minggu 43 (Agent dan guardrail), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "10 insight EDA",
+        "Laporan EDA 10 insight",
+        "Evaluasi RAG",
+        "Model spesialisasi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-43-agent-guardrail/README.md`, deliverable wajib Minggu 43 adalah: Evaluasi RAG.",
+      "reference": "kurikulum/minggu-43-agent-guardrail/README.md"
+    },
+    {
+      "id": "m43-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 43 (Agent dan guardrail)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Agent loop dengan registry alat, validasi argumen, max_steps, audit log",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 43 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-43-agent-guardrail/README.md"
+    },
+    {
+      "id": "m43-q3",
+      "question": "Faktor apa yang paling menentukan kualitas jawaban pada sistem Retrieval Augmented Generation (RAG)?",
+      "options": [
+        "Kualitas chunking dan akurasi tahap retrieval agar konteks yang dipasok ke LLM benar benar relevan dan faktual",
+        "Memakai temperature setinggi mungkin agar jawaban sangat acak",
+        "Menghapus seluruh rujukan sumber dari prompt",
+        "Mengirim seluruh database mentah tanpa penyaringan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jika retriever gagal mengambil dokumen yang tepat, model bahasa terbaik pun berisiko memberi jawaban salah atau halusinasi.",
+      "reference": "kurikulum/minggu-43-agent-guardrail/README.md"
+    },
+    {
+      "id": "m43-q4",
+      "question": "Mengapa jaringan neural MLP membutuhkan fungsi aktivasi non linear seperti ReLU di antar lapisan tersembunyi?",
+      "options": [
+        "Tanpa aktivasi non linear, tumpukan banyak lapisan linear tetap setara dengan satu transformasi linear tunggal",
+        "Agar seluruh bobot model berubah menjadi nol setelah satu epoch",
+        "Agar MLP tidak memerlukan algoritma backpropagation",
+        "Agar gambar input otomatis berubah menjadi tabel SQL"
+      ],
+      "correctIndex": 0,
+      "explanation": "Non linearitas memungkinkan neural network mempelajari batas keputusan dan representasi kompleks.",
+      "reference": "kurikulum/minggu-43-agent-guardrail/README.md"
+    },
+    {
+      "id": "m43-q5",
+      "question": "Apa fungsi utama mekanisme Self Attention di dalam arsitektur Transformer?",
+      "options": [
+        "Menghitung bobot relasi kontekstual antara setiap token dengan seluruh token lain secara paralel lewat Query, Key, dan Value",
+        "Membaca kalimat kata demi kata secara sekuensial tanpa paralelisme",
+        "Menghapus seluruh tanda baca sebelum tokenisasi",
+        "Mengganti matriks bobot menjadi aturan if else statis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scaled Dot Product Attention memungkinkan ketergantungan jarak jauh ditangkap langsung secara paralel.",
+      "reference": "kurikulum/minggu-43-agent-guardrail/README.md"
+    }
+  ]
+}

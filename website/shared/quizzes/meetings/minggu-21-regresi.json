@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-21-regresi",
+  "meetingNumber": 21,
+  "title": "Minggu 21 Regresi",
+  "tema": "Regresi dan metrik",
+  "questions": [
+    {
+      "id": "m21-q1",
+      "question": "Pada Minggu 21 (Regresi dan metrik), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Model regresi",
+        "FE log",
+        "Laporan NLP",
+        "Model spesialisasi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-21-regresi/README.md`, deliverable wajib Minggu 21 adalah: Model regresi.",
+      "reference": "kurikulum/minggu-21-regresi/README.md"
+    },
+    {
+      "id": "m21-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 21 (Regresi dan metrik)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Regresi linear dan OLS"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 21 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-21-regresi/README.md"
+    },
+    {
+      "id": "m21-q3",
+      "question": "Dibanding MAE, mengapa RMSE memberi hukuman lebih berat terhadap kesalahan prediksi yang besar?",
+      "options": [
+        "Karena RMSE mengkuadratkan setiap galat sebelum dirata rata dan diakarkan",
+        "Karena RMSE selalu membuang 10 persen error terbesar",
+        "Karena RMSE hanya menghitung error pada nilai target negatif",
+        "Karena RMSE tidak memakai nilai prediksi model"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pengkuadratan residual membuat error ekstrem mendominasi nilai RMSE, sedangkan MAE memperlakukan semua besar galat secara linear.",
+      "reference": "kurikulum/minggu-21-regresi/README.md"
+    },
+    {
+      "id": "m21-q4",
+      "question": "Mengapa split train, validation, dan test pada Computer Vision wajib dilakukan pada level gambar utuh atau pasien (bukan patch acak)?",
+      "options": [
+        "Agar potongan dari gambar yang sama tidak bocor ke data uji sehingga evaluasi tetap jujur",
+        "Agar ukuran piksel gambar otomatis naik dua kali lipat",
+        "Agar augmentasi dapat diterapkan pada data test juga",
+        "Agar metrik Dice tidak perlu dihitung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Split pada level entitas/gambar mencegah kebocoran fitur spasial antar split, dan augmentasi hanya diterapkan pada data latih.",
+      "reference": "kurikulum/minggu-21-regresi/README.md"
+    },
+    {
+      "id": "m21-q5",
+      "question": "Mengapa jaringan neural MLP membutuhkan fungsi aktivasi non linear seperti ReLU di antar lapisan tersembunyi?",
+      "options": [
+        "Tanpa aktivasi non linear, tumpukan banyak lapisan linear tetap setara dengan satu transformasi linear tunggal",
+        "Agar seluruh bobot model berubah menjadi nol setelah satu epoch",
+        "Agar MLP tidak memerlukan algoritma backpropagation",
+        "Agar gambar input otomatis berubah menjadi tabel SQL"
+      ],
+      "correctIndex": 0,
+      "explanation": "Non linearitas memungkinkan neural network mempelajari batas keputusan dan representasi kompleks.",
+      "reference": "kurikulum/minggu-21-regresi/README.md"
+    }
+  ]
+}

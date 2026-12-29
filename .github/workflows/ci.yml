@@ -1,0 +1,64 @@
+name: CI Monorepo Belajar Data Science
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  content-validation:
+    name: Validasi Konten, 460 Kuis, dan Anti Tanda Hubung Prosa
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node website/frontend/scripts/validate-content.mjs
+
+  backend-test:
+    name: Pengujian Backend FastAPI (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Pasang dependency backend
+        run: pip install --no-cache-dir -r website/backend/requirements.txt
+      - name: Jalankan pytest backend
+        working-directory: website/backend
+        run: pytest -v
+
+  frontend-build:
+    name: Typecheck dan Build Next.js (pnpm)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.29.3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: website/frontend/pnpm-lock.yaml
+      - name: Install, Typecheck, dan Build Produksi
+        working-directory: website/frontend
+        run: |
+          pnpm install --frozen-lockfile || pnpm install
+          pnpm run sync-source
+          pnpm run typecheck
+          pnpm run build
+
+  docker-build:
+    name: Verifikasi Build Image Docker (CPU CI)
+    runs-on: ubuntu-latest
+    needs: [content-validation, backend-test, frontend-build]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image backend (mode ramping CI)
+        run: docker build --build-arg ENABLE_TORCH_CUDA=false -t ds-backend:ci website/backend
+      - name: Build image frontend (pnpm standalone)
+        run: docker build -f website/frontend/Dockerfile -t ds-frontend:ci .

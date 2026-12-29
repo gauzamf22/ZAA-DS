@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #fafaf8;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f4f4f0;
+  --border-subtle: #e4e4e0;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
+  --amber: #b45309;
+}
+
+.dark {
+  --bg-canvas: #0f1115;
+  --bg-surface: #161a22;
+  --bg-subtle: #1d222d;
+  --border-subtle: #2a303d;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --accent: #2dd4bf;
+  --accent-soft: #134e4a;
+  --amber: #f59e0b;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Shiki dual theme support */
+.shiki-wrap pre {
+  margin: 0;
+  padding: 1rem 1.125rem;
+  overflow-x: auto;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  border-radius: 0.5rem;
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+/* Pandas DataFrame HTML Output styling */
+.df-output table {
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-family: var(--font-mono), monospace;
+  width: max-content;
+  min-width: 100%;
+}
+
+.df-output th {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.45rem 0.7rem;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.df-output td {
+  padding: 0.35rem 0.7rem;
+  border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.df-output tr:hover td {
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+/* Markdown prose clean editorial formatting */
+.ds-prose h1 { font-size: 1.75rem; font-weight: 700; margin: 0 0 1rem; letter-spacing: -0.02em; }
+.ds-prose h2 { font-size: 1.3rem; font-weight: 700; margin: 1.75rem 0 0.75rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--border-subtle); }
+.ds-prose h3 { font-size: 1.08rem; font-weight: 600; margin: 1.35rem 0 0.5rem; }
+.ds-prose p { line-height: 1.72; margin: 0.65rem 0; color: var(--text-primary); }
+.ds-prose ul { list-style: disc; padding-left: 1.4rem; margin: 0.6rem 0; }
+.ds-prose ol { list-style: decimal; padding-left: 1.4rem; margin: 0.6rem 0; }
+.ds-prose li { margin: 0.3rem 0; line-height: 1.65; }
+.ds-prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.875rem; display: block; overflow-x: auto; }
+.ds-prose th, .ds-prose td { border: 1px solid var(--border-subtle); padding: 0.5rem 0.75rem; text-align: left; }
+.ds-prose th { background-color: var(--bg-subtle); font-weight: 600; }
+.ds-prose blockquote { border-left: 3px solid var(--accent); padding: 0.4rem 1rem; margin: 0.9rem 0; background: var(--bg-subtle); border-radius: 0 0.375rem 0.375rem 0; }
+.ds-prose :not(pre) > code { background: var(--bg-subtle); border: 1px solid var(--border-subtle); padding: 0.1rem 0.35rem; border-radius: 0.25rem; font-size: 0.84em; color: var(--accent); }
+.ds-prose img { max-width: 100%; height: auto; border-radius: 0.5rem; border: 1px solid var(--border-subtle); margin: 0.75rem 0; background: #fff; }
+.ds-prose a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }

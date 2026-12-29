@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-50-proyek-spesialisasi",
+  "meetingNumber": 50,
+  "title": "Minggu 50 Proyek Spesialisasi",
+  "tema": "Proyek spesialisasi",
+  "questions": [
+    {
+      "id": "m50-q1",
+      "question": "Pada Minggu 50 (Proyek spesialisasi), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "* Laporan RAG: tabel retrieval, faithfulness, sitasi, guardrail, agent trace, model card. * File `reports/rag_evaluation.csv` dan `reports/rag_retrieval_summary.csv`. * Notebook 21 Run All tanpa error.",
+        "Laporan bisnis SQL",
+        "Laporan residual",
+        "Model spesialisasi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sesuai `kurikulum/minggu-50-proyek-spesialisasi/README.md`, deliverable wajib Minggu 50 adalah: Model spesialisasi.",
+      "reference": "kurikulum/minggu-50-proyek-spesialisasi/README.md"
+    },
+    {
+      "id": "m50-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 50 (Proyek spesialisasi)?",
+      "options": [
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Scope proyek",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python"
+      ],
+      "correctIndex": 2,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 50 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-50-proyek-spesialisasi/README.md"
+    },
+    {
+      "id": "m50-q3",
+      "question": "Jika plot residual terhadap nilai prediksi regresi membentuk pola melengkung jelas, apa indikasi utamanya?",
+      "options": [
+        "Ada hubungan non linear atau fitur penting yang belum tertangkap oleh model linear",
+        "Model sudah mencapai kesempurnaan dan tidak perlu diubah",
+        "Jumlah data latih terlalu banyak",
+        "Metrik R2 pasti bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residual model yang baik tersebar acak di sekitar nol; pola melengkung menandakan perlunya fitur polinomial, transformasi log, atau model non linear.",
+      "reference": "kurikulum/minggu-50-proyek-spesialisasi/README.md"
+    },
+    {
+      "id": "m50-q4",
+      "question": "Mengapa metrik Accuracy saja berbahaya pada kasus churn atau fraud yang kelas positifnya sangat jarang (imbalanced)?",
+      "options": [
+        "Model bodoh yang menebak seluruh baris sebagai kelas mayoritas tetap meraih akurasi tinggi padahal gagal mendeteksi kelas positif",
+        "Accuracy tidak dapat dihitung apabila jumlah baris lebih dari 1.000",
+        "Accuracy hanya berlaku untuk algoritma regresi",
+        "Accuracy selalu lebih kecil dari PR AUC"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pada data imbalance, fokuslah pada PR AUC, Recall, Precision, F1, dan biaya bisnis FN versus FP.",
+      "reference": "kurikulum/minggu-50-proyek-spesialisasi/README.md"
+    },
+    {
+      "id": "m50-q5",
+      "question": "Ketika biaya False Negative (kehilangan pelanggan churn) jauh lebih mahal daripada biaya False Positive (mengirim voucher promo), ke arah mana threshold keputusan biasanya digeser?",
+      "options": [
+        "Diturunkan di bawah 0,5 agar lebih sensitif menangkap calon churn (Recall meningkat)",
+        "Dinaikkan mendekati 0,99 agar hampir tidak ada pelanggan yang diberi promo",
+        "Dikunci tetap pada 0,5 apapun struktur biayanya",
+        "Dihapus dan diganti prediksi acak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menurunkan threshold meningkatkan Recall sehingga kasus mahal False Negative ditekan dan total biaya bisnis menurun.",
+      "reference": "kurikulum/minggu-50-proyek-spesialisasi/README.md"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "phaseId": "fase-19",
+  "questions": [
+    {
+      "id": "fase-19-q1",
+      "question": "Apa siklus inti pola arsitektur agen ReAct (Reason and Act)?",
+      "options": [
+        "Model bernalar tentang langkah berikutnya, memanggil alat eksternal (tool), mengamati keluaran alat, lalu mengulang sampai tugas selesai",
+        "Model langsung menjawab sekali jalan tanpa pernah memakai alat",
+        "Model melatih ulang bobotnya di setiap pertanyaan",
+        "Model hanya menerjemahkan bahasa"
+      ],
+      "correctIndex": 0,
+      "explanation": "Loop observasi nyata membuat agen mampu memverifikasi data dan memperbaiki kesalahan secara mandiri.",
+      "reference": "ai-ml-mastery/fase-19"
+    },
+    {
+      "id": "fase-19-q2",
+      "question": "Apa perbedaan khas pendekatan Code Agents (seperti pada `huggingface/smolagents`) dibanding pemanggilan tool berbasis JSON standar?",
+      "options": [
+        "Agen menulis blok kode Python ringkas untuk memanggil dan menggabungkan beberapa fungsi sekaligus dalam satu langkah",
+        "Code Agents tidak dapat menggunakan variabel",
+        "Code Agents hanya boleh menulis HTML",
+        "Code Agents tidak memerlukan sandbox keamanan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ekspresi kode lebih ringkas untuk komposisi logika, perulangan, dan manipulasi data dibanding banyak panggilan JSON terpisah.",
+      "reference": "ai-ml-mastery/fase-19"
+    },
+    {
+      "id": "fase-19-q3",
+      "question": "Apa fungsi utama Model Context Protocol (MCP) dalam ekosistem agen AI modern?",
+      "options": [
+        "Menyediakan protokol standar terbuka untuk menghubungkan model AI ke berbagai sumber data, alat, dan layanan eksternal secara konsisten",
+        "Menggantikan bahasa pemrograman Python",
+        "Melatih model difusi gambar",
+        "Mengompres file CSV menjadi gambar PNG"
+      ],
+      "correctIndex": 0,
+      "explanation": "MCP bertindak seperti port USB C universal antara aplikasi AI dan tool atau database.",
+      "reference": "ai-ml-mastery/fase-19"
+    },
+    {
+      "id": "fase-19-q4",
+      "question": "Guardrail keamanan paling krusial ketika agen AI diizinkan mengeksekusi kode atau query database adalah apa?",
+      "options": [
+        "Sandboxing terisolasi, akses read only atau izin minimal, batas maksimum iterasi/timeout, dan validasi input",
+        "Memberikan akses root penuh tanpa batas waktu",
+        "Menyimpan seluruh password produksi di prompt sistem",
+        "Mematikan pencatatan log aktivitas agen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Prinsip least privilege dan batas iterasi mencegah kerusakan tidak disengaja maupun prompt injection.",
+      "reference": "ai-ml-mastery/fase-19"
+    },
+    {
+      "id": "fase-19-q5",
+      "question": "Mengapa workflow graf stateful (seperti LangGraph) berguna untuk sistem multi agent di produksi?",
+      "options": [
+        "Memungkinkan alur bercabang, retry terkontrol, checkpoint state, dan jeda persetujuan manusia (human in the loop) secara deterministik",
+        "Menghapus kebutuhan evaluasi akhir",
+        "Memaksa seluruh agen selalu berbicara serentak tanpa aturan",
+        "Menghilangkan seluruh tipe data state"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kontrol transisi state yang eksplisit membuat agen kompleks jauh lebih mudah di debug dan diuji.",
+      "reference": "ai-ml-mastery/fase-19"
+    }
+  ]
+}

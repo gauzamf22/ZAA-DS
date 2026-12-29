@@ -1,0 +1,72 @@
+{
+  "notebookPath": "notebooks/optional/01_ml_dari_nol.ipynb",
+  "quizKey": "optional__01_ml_dari_nol",
+  "title": "Optional 01. Machine Learning dari Nol dengan NumPy",
+  "questions": [
+    {
+      "id": "nb-22-q1",
+      "question": "Pada kamus istilah notebook `optional/01_ml_dari_nol.ipynb`, apa arti singkat dari istilah `gradient descent`?",
+      "options": [
+        "Konfigurasi tema warna editor tanpa pengaruh ke hasil komputasi",
+        "Perintah mematikan kernel Python setiap kali sel selesai dieksekusi",
+        "memperbarui parameter ke arah negatif gradien",
+        "Proses menghapus seluruh file dataset dari folder lokal sebelum analisis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dalam tabel Kamus Istilah notebook `optional/01_ml_dari_nol.ipynb`, `gradient descent` berarti: memperbarui parameter ke arah negatif gradien.",
+      "reference": "notebooks/optional/01_ml_dari_nol.ipynb"
+    },
+    {
+      "id": "nb-22-q2",
+      "question": "Masih dari notebook `optional/01_ml_dari_nol.ipynb`, bagaimana definisi tepat untuk istilah `learning rate`?",
+      "options": [
+        "ukuran langkah update",
+        "Algoritma kompresi gambar khusus untuk file video mentah",
+        "Kunci autentikasi akun cloud yang wajib ditulis di dalam kode",
+        "Prosedur mengacak label target uji secara sembarangan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Di notebook `optional/01_ml_dari_nol.ipynb`, `learning rate` didefinisikan sebagai: ukuran langkah update.",
+      "reference": "notebooks/optional/01_ml_dari_nol.ipynb"
+    },
+    {
+      "id": "nb-22-q3",
+      "question": "Struktur data Python manakah yang bersifat tidak dapat diubah (immutable) dan cocok untuk pasangan nilai tetap seperti koordinat?",
+      "options": [
+        "`list`",
+        "`tuple`",
+        "`dict`",
+        "`set`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`tuple` bersifat immutable sehingga isinya tidak berubah secara tidak sengaja, berbeda dengan `list`, `dict`, dan `set`.",
+      "reference": "notebooks/optional/01_ml_dari_nol.ipynb"
+    },
+    {
+      "id": "nb-22-q4",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "notebooks/optional/01_ml_dari_nol.ipynb"
+    },
+    {
+      "id": "nb-22-q5",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "notebooks/optional/01_ml_dari_nol.ipynb"
+    }
+  ]
+}

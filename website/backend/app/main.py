@@ -1,0 +1,157 @@
+"""Entrypoint utama FastAPI Backend Platform Belajar Data Science (GPU Ready + Zero Delay)."""
+from __future__ import annotations
+
+import platform
+import subprocess
+from contextlib import asynccontextmanager
+from typing import Any
+
+import psutil
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.config import OVH_FREE_MODELS, SOURCE_ROOT
+from app.routers import ai, competitions, datasets, kernel, notebooks, progress, sql
+from app.services.kernel_manager import kernel_pool
+from app.services.knowledge_rag import knowledge_index
+from app.services.progress_store import init_db
+
+
+def _gpu_info() -> dict[str, Any]:
+    info: dict[str, Any] = {
+        "available": False,
+        "name": "CPU",
+        "vram_used_mb": 0,
+        "vram_total_mb": 0,
+        "utilization_pct": 0,
+        "torch_cuda": False,
+    }
+    try:
+        import torch
+
+        info["torch_version"] = torch.__version__
+        if torch.cuda.is_available():
+            info["torch_cuda"] = True
+            info["available"] = True
+            info["name"] = torch.cuda.get_device_name(0)
+            props = torch.cuda.get_device_properties(0)
+            info["vram_total_mb"] = round(props.total_memory / 1048576)
+            info["vram_used_mb"] = round(torch.cuda.memory_allocated(0) / 1048576)
+    except Exception:
+        pass
+
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=name,memory.used,memory.total,utilization.gpu", "--format=csv,noheader,nounits"],
+            text=True,
+            timeout=3,
+        ).strip()
+        if out:
+            parts = [p.strip() for p in out.splitlines()[0].split(",")]
+            if len(parts) >= 4:
+                info["available"] = True
+                info["name"] = parts[0]
+                info["vram_used_mb"] = int(float(parts[1]))
+                info["vram_total_mb"] = int(float(parts[2]))
+                info["utilization_pct"] = int(float(parts[3]))
+    except Exception:
+        pass
+    return info
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    knowledge_index.build()
+    kernel_pool.start_prewarm()
+    yield
+    kernel_pool.shutdown_all()
+
+
+app = FastAPI(
+    title="Belajar Data Science & AI Backend API",
+    version="1.0.0",
+    description="Backend FastAPI dengan Prewarmed IPython Kernel, WebSocket Streaming, SQLite & DuckDB Big Data, 19 Dataset Hub, GPU RTX 4050, dan OVHcloud AI RAG.",
+    lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(kernel.router)
+app.include_router(sql.router)
+app.include_router(datasets.router)
+app.include_router(notebooks.router)
+app.include_router(competitions.router)
+app.include_router(progress.router)
+app.include_router(ai.router)
+
+
+@app.get("/api/health")
+def health() -> dict[str, Any]:
+    if not knowledge_index._built:
+        knowledge_index.build()
+    gpu = _gpu_info()
+    return {
+        "ok": True,
+        "mode": "fastapi-local",
+        "python": platform.python_version(),
+        "source_root": str(SOURCE_ROOT),
+        "gpu": gpu,
+        "kernel": kernel_pool.status_summary(),
+        "knowledge_chunks": len(knowledge_index.chunks),
+    }
+
+
+@app.get("/api/system/diagnostics")
+def system_diagnostics() -> dict[str, Any]:
+    libs: dict[str, str | None] = {}
+    for mod in (
+        "numpy",
+        "pandas",
+        "matplotlib",
+        "seaborn",
+        "scipy",
+        "sklearn",
+        "lightgbm",
+        "xgboost",
+        "catboost",
+        "optuna",
+        "shap",
+        "statsmodels",
+        "onnxruntime",
+        "duckdb",
+        "polars",
+        "pyarrow",
+        "torch",
+    ):
+        try:
+            m = __import__(mod)
+            libs[mod] = getattr(m, "__version__", "installed")
+        except Exception:
+            libs[mod] = None
+
+    vm = psutil.virtual_memory()
+    return {
+        "ok": True,
+        "python": platform.python_version(),
+        "cpu_count": psutil.cpu_count(logical=True),
+        "ram_used_gb": round(vm.used / (1024**3), 2),
+        "ram_total_gb": round(vm.total / (1024**3), 2),
+        "ram_pct": vm.percent,
+        "gpu": _gpu_info(),
+        "kernel": kernel_pool.status_summary(),
+        "knowledge_chunks": len(knowledge_index.chunks),
+        "ovh_models": OVH_FREE_MODELS,
+        "libraries": libs,
+        "bigdata_parquet_ready": (SOURCE_ROOT / "data" / "bigdata" / "nyc_taxi_trips.parquet").exists(),
+    }

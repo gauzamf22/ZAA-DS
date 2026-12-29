@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-44-mlops",
+  "meetingNumber": 44,
+  "title": "Minggu 44 Mlops",
+  "tema": "MLOps dan clean code",
+  "questions": [
+    {
+      "id": "m44-q1",
+      "question": "Pada Minggu 44 (MLOps dan clean code), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Ringkasan statistik",
+        "Repo src rapi",
+        "Catatan interview",
+        "Baseline CV dan memo statistik"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-44-mlops/README.md`, deliverable wajib Minggu 44 adalah: Repo src rapi.",
+      "reference": "kurikulum/minggu-44-mlops/README.md"
+    },
+    {
+      "id": "m44-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 44 (MLOps dan clean code)?",
+      "options": [
+        "Struktur project dan modularisasi",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 44 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-44-mlops/README.md"
+    },
+    {
+      "id": "m44-q3",
+      "question": "Mengapa menggabungkan (blend) prediksi OOF dari Logistic Regression, Random Forest, dan LightGBM sering lebih stabil daripada satu model saja?",
+      "options": [
+        "Karena perbedaan karakter bias dan variance antar keluarga model saling menyeimbangkan kesalahan prediksi",
+        "Karena blending selalu mempercepat waktu training menjadi 10 kali lebih singkat",
+        "Karena blending menghapus kebutuhan cross validation",
+        "Karena semua bobot blend harus bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Keragaman error antar keluarga model menurunkan varians prediksi gabungan pada data baru.",
+      "reference": "kurikulum/minggu-44-mlops/README.md"
+    },
+    {
+      "id": "m44-q4",
+      "question": "Apa peran Population Stability Index (PSI) setelah model Machine Learning dideploy ke produksi?",
+      "options": [
+        "Mendeteksi pergeseran distribusi fitur atau skor prediksi (drift) antara data latih dan data produksi terbaru",
+        "Menghitung jumlah container Docker yang aktif",
+        "Mempercepat konversi CSV ke JSON",
+        "Menggantikan seluruh unit test `pytest`"
+      ],
+      "correctIndex": 0,
+      "explanation": "PSI di atas 0,25 menandakan drift distribusi signifikan yang menjadi sinyal kuat untuk evaluasi ulang atau retraining model.",
+      "reference": "kurikulum/minggu-44-mlops/README.md"
+    },
+    {
+      "id": "m44-q5",
+      "question": "Mengapa split train, validation, dan test pada Computer Vision wajib dilakukan pada level gambar utuh atau pasien (bukan patch acak)?",
+      "options": [
+        "Agar potongan dari gambar yang sama tidak bocor ke data uji sehingga evaluasi tetap jujur",
+        "Agar ukuran piksel gambar otomatis naik dua kali lipat",
+        "Agar augmentasi dapat diterapkan pada data test juga",
+        "Agar metrik Dice tidak perlu dihitung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Split pada level entitas/gambar mencegah kebocoran fitur spasial antar split, dan augmentasi hanya diterapkan pada data latih.",
+      "reference": "kurikulum/minggu-44-mlops/README.md"
+    }
+  ]
+}

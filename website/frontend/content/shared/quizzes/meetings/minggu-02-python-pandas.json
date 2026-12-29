@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-02-python-pandas",
+  "meetingNumber": 2,
+  "title": "Minggu 02 Python Pandas",
+  "tema": "Python dasar dan Pandas awal",
+  "questions": [
+    {
+      "id": "m02-q1",
+      "question": "Pada Minggu 02 (Python dasar dan Pandas awal), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "25 query SQL",
+        "Baseline pipeline",
+        "Importance dan PDP",
+        "15 jawaban Pandas"
+      ],
+      "correctIndex": 3,
+      "explanation": "Sesuai `kurikulum/minggu-02-python-pandas/README.md`, deliverable wajib Minggu 02 adalah: 15 jawaban Pandas.",
+      "reference": "kurikulum/minggu-02-python-pandas/README.md"
+    },
+    {
+      "id": "m02-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 02 (Python dasar dan Pandas awal)?",
+      "options": [
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Variabel, tipe data, casting, operator",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python"
+      ],
+      "correctIndex": 2,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 02 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-02-python-pandas/README.md"
+    },
+    {
+      "id": "m02-q3",
+      "question": "Struktur data Python manakah yang bersifat tidak dapat diubah (immutable) dan cocok untuk pasangan nilai tetap seperti koordinat?",
+      "options": [
+        "`list`",
+        "`tuple`",
+        "`dict`",
+        "`set`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`tuple` bersifat immutable sehingga isinya tidak berubah secara tidak sengaja, berbeda dengan `list`, `dict`, dan `set`.",
+      "reference": "kurikulum/minggu-02-python-pandas/README.md"
+    },
+    {
+      "id": "m02-q4",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "kurikulum/minggu-02-python-pandas/README.md"
+    },
+    {
+      "id": "m02-q5",
+      "question": "Di mana proses imputasi nilai kosong dan penghitungan median wajib dilakukan saat membangun model Machine Learning?",
+      "options": [
+        "Di dalam `Pipeline` pada data latih (masing masing fold CV) agar tidak terjadi data leakage dari data uji",
+        "Pada gabungan data latih dan data uji sekaligus sebelum split",
+        "Hanya pada data uji saja setelah model selesai dilatih",
+        "Nilai kosong cukup diganti angka 99999 pada semua tipe kolom"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menghitung statistik imputasi dari gabungan train dan test membocorkan distribusi data uji; `SimpleImputer` di dalam `Pipeline` menjaga batas split tetap bersih.",
+      "reference": "kurikulum/minggu-02-python-pandas/README.md"
+    }
+  ]
+}

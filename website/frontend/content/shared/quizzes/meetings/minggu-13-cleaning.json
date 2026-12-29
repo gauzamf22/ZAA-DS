@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-13-cleaning",
+  "meetingNumber": 13,
+  "title": "Minggu 13 Cleaning",
+  "tema": "Cleaning lanjut",
+  "questions": [
+    {
+      "id": "m13-q1",
+      "question": "Pada Minggu 13 (Cleaning lanjut), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "CSV bersih dan cleaning log",
+        "Tabel CV",
+        "Model tuned",
+        "Retrieval demo"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-13-cleaning/README.md`, deliverable wajib Minggu 13 adalah: CSV bersih dan cleaning log.",
+      "reference": "kurikulum/minggu-13-cleaning/README.md"
+    },
+    {
+      "id": "m13-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 13 (Cleaning lanjut)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Mekanisme missing MCAR MAR MNAR"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 13 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-13-cleaning/README.md"
+    },
+    {
+      "id": "m13-q3",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "kurikulum/minggu-13-cleaning/README.md"
+    },
+    {
+      "id": "m13-q4",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "kurikulum/minggu-13-cleaning/README.md"
+    },
+    {
+      "id": "m13-q5",
+      "question": "Di mana proses imputasi nilai kosong dan penghitungan median wajib dilakukan saat membangun model Machine Learning?",
+      "options": [
+        "Di dalam `Pipeline` pada data latih (masing masing fold CV) agar tidak terjadi data leakage dari data uji",
+        "Pada gabungan data latih dan data uji sekaligus sebelum split",
+        "Hanya pada data uji saja setelah model selesai dilatih",
+        "Nilai kosong cukup diganti angka 99999 pada semua tipe kolom"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menghitung statistik imputasi dari gabungan train dan test membocorkan distribusi data uji; `SimpleImputer` di dalam `Pipeline` menjaga batas split tetap bersih.",
+      "reference": "kurikulum/minggu-13-cleaning/README.md"
+    }
+  ]
+}

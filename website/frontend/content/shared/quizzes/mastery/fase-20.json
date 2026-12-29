@@ -1,0 +1,70 @@
+{
+  "phaseId": "fase-20",
+  "questions": [
+    {
+      "id": "fase-20-q1",
+      "question": "Masalah apa yang dipecahkan oleh PagedAttention di dalam engine serving `vLLM`?",
+      "options": [
+        "Fragmentasi memori KV Cache di VRAM GPU dengan membagi cache menjadi blok halaman non kontigu ala memori virtual sistem operasi",
+        "Keterlambatan pembacaan file CSV dari flashdisk",
+        "Kurangnya jumlah layer pada MLP",
+        "Kesalahan ejaan pada dokumentasi API"
+      ],
+      "correctIndex": 0,
+      "explanation": "PagedAttention menekan pemborosan VRAM KV Cache drastis sehingga throughput serving naik berlipat ganda.",
+      "reference": "ai-ml-mastery/fase-20"
+    },
+    {
+      "id": "fase-20-q2",
+      "question": "Bagaimana Continuous Batching meningkatkan efisiensi server LLM dibanding static batching?",
+      "options": [
+        "Permintaan baru langsung masuk menggantikan permintaan yang sudah selesai menghasilkan token EOS tanpa menunggu seluruh batch selesai",
+        "Menunggu 1 jam penuh sebelum memproses seluruh antrean",
+        "Memproses hanya satu pengguna per GPU",
+        "Memotong jawaban semua pengguna pada 5 token"
+      ],
+      "correctIndex": 0,
+      "explanation": "Continuous batching menjaga utilisasi komputasi GPU tetap tinggi di bawah panjang jawaban yang beragam.",
+      "reference": "ai-ml-mastery/fase-20"
+    },
+    {
+      "id": "fase-20-q3",
+      "question": "Apa tujuan utama quantization pasca latih seperti AWQ, GPTQ, atau GGUF 4 bit?",
+      "options": [
+        "Memperkecil kebutuhan VRAM dan mempercepat bandwidth memori inferensi dengan penurunan kualitas akurasi yang sangat kecil",
+        "Menambah jumlah parameter model dua kali lipat",
+        "Mengubah model klasifikasi menjadi database relasional",
+        "Menghilangkan kebutuhan GPU selamanya"
+      ],
+      "correctIndex": 0,
+      "explanation": "Inferensi token LLM umumnya terhambat bandwidth memori sehingga bobot 4 bit mempercepat generasi secara nyata.",
+      "reference": "ai-ml-mastery/fase-20"
+    },
+    {
+      "id": "fase-20-q4",
+      "question": "Dalam desain sistem ML produksi, apa fungsi pola Shadow Deployment sebelum peluncuran penuh?",
+      "options": [
+        "Mengirim salinan trafik produksi nyata ke model baru di latar belakang untuk membandingkan latensi dan kualitas prediksi tanpa berdampak ke pengguna",
+        "Mematikan model lama langsung tanpa pengujian",
+        "Menyembunyikan seluruh metrik error dari tim engineering",
+        "Menjalankan model hanya saat malam hari"
+      ],
+      "correctIndex": 0,
+      "explanation": "Shadow mode mengungkap bug skema, lonjakan latensi, dan pergeseran skor secara aman sebelum live.",
+      "reference": "ai-ml-mastery/fase-20"
+    },
+    {
+      "id": "fase-20-q5",
+      "question": "Pada Reinforcement Learning (seperti PPO di CleanRL), apa peran fungsi Reward dan Policy?",
+      "options": [
+        "Policy memilih aksi berdasarkan state lingkungan, sedangkan Reward memberi sinyal umpan balik numerik untuk memaksimalkan total imbalan kumulatif jangka panjang",
+        "Reward adalah jumlah baris CSV dan Policy adalah warna grafik",
+        "Policy hanya berlaku pada unsupervised clustering",
+        "Reward selalu bernilai konstan nol"
+      ],
+      "correctIndex": 0,
+      "explanation": "Agen RL belajar memetakan state ke aksi yang memaksimalkan expected discounted return.",
+      "reference": "ai-ml-mastery/fase-20"
+    }
+  ]
+}

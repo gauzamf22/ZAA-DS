@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-01-orientasi",
+  "meetingNumber": 1,
+  "title": "Minggu 01 Orientasi",
+  "tema": "Orientasi dan setup",
+  "questions": [
+    {
+      "id": "m01-q1",
+      "question": "Pada Minggu 01 (Orientasi dan setup), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Environment report dan learning log 5 pertanyaan",
+        "20 latihan Python",
+        "Catatan matematika dan latihan",
+        "Model tuned"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-01-orientasi/README.md`, deliverable wajib Minggu 01 adalah: Environment report dan learning log 5 pertanyaan.",
+      "reference": "kurikulum/minggu-01-orientasi/README.md"
+    },
+    {
+      "id": "m01-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 01 (Orientasi dan setup)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Cara kerja virtual environment dan kenapa dipakai"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 01 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-01-orientasi/README.md"
+    },
+    {
+      "id": "m01-q3",
+      "question": "Mengapa setiap notebook di repositori ini menetapkan angka seed tetap 42 dan memakai fungsi `find_root()`?",
+      "options": [
+        "Agar eksperimen dapat direproduksi dengan hasil sama dan path file tidak bergantung pada huruf drive lokal",
+        "Agar ukuran file dataset menyusut otomatis menjadi separuh",
+        "Agar model melewati tahap validasi dan langsung menghasilkan prediksi final",
+        "Agar notebook hanya bisa dijalankan pada sistem operasi Windows"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seed tetap menjamin angka acak konsisten saat dijalankan ulang, sedangkan `find_root()` mencari root proyek secara portabel tanpa hardcode path.",
+      "reference": "kurikulum/minggu-01-orientasi/README.md"
+    },
+    {
+      "id": "m01-q4",
+      "question": "Apa keunggulan utama SQL Window Function seperti `ROW_NUMBER() OVER (PARTITION BY ...)` dibanding `GROUP BY` biasa?",
+      "options": [
+        "Menghitung peringkat atau agregasi per partisi tanpa melebur atau menghilangkan detail setiap baris asli",
+        "Menghapus seluruh baris yang mengandung nilai NULL otomatis",
+        "Menggantikan kebutuhan klausa `SELECT`",
+        "Hanya bisa dijalankan pada tabel yang memiliki kurang dari 100 baris"
+      ],
+      "correctIndex": 0,
+      "explanation": "Window function mempertahankan granularitas baris asli sambil menambahkan hasil perhitungan lintas partisi seperti running total, ranking, atau lag.",
+      "reference": "kurikulum/minggu-01-orientasi/README.md"
+    },
+    {
+      "id": "m01-q5",
+      "question": "Sesuai panduan Strategi ARA ITS 8.0 di `docs/04-strategi-ara-its-8.md`, mengapa peserta tidak boleh overfit mengejar Public Leaderboard?",
+      "options": [
+        "Karena Public Leaderboard hanya melihat 30 persen data uji (bobot 15 persen), sedangkan Privat 45 persen dan Notebook 40 persen",
+        "Karena skor Public Leaderboard selalu bernilai nol",
+        "Karena peserta hanya boleh submit satu kali sepanjang lomba",
+        "Karena nilai akhir 100 persen ditentukan dari kecepatan eksekusi"
+      ],
+      "correctIndex": 0,
+      "explanation": "Komposisi ARA menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
+      "reference": "kurikulum/minggu-01-orientasi/README.md"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-39-deep-learning",
+  "meetingNumber": 39,
+  "title": "Minggu 39 Deep Learning",
+  "tema": "Deep learning dasar",
+  "questions": [
+    {
+      "id": "m39-q1",
+      "question": "Pada Minggu 39 (Deep learning dasar), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "* Laporan NLP lengkap: tabel CV, threshold, error analysis, perplexity, model card. * Notebook 20 Run All tanpa error.",
+        "25 latihan NumPy",
+        "MLP baseline",
+        "Laporan EDA capstone"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-39-deep-learning/README.md`, deliverable wajib Minggu 39 adalah: MLP baseline.",
+      "reference": "kurikulum/minggu-39-deep-learning/README.md"
+    },
+    {
+      "id": "m39-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 39 (Deep learning dasar)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Perceptron dan MLP",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 39 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-39-deep-learning/README.md"
+    },
+    {
+      "id": "m39-q3",
+      "question": "Mengapa jaringan neural MLP membutuhkan fungsi aktivasi non linear seperti ReLU di antar lapisan tersembunyi?",
+      "options": [
+        "Tanpa aktivasi non linear, tumpukan banyak lapisan linear tetap setara dengan satu transformasi linear tunggal",
+        "Agar seluruh bobot model berubah menjadi nol setelah satu epoch",
+        "Agar MLP tidak memerlukan algoritma backpropagation",
+        "Agar gambar input otomatis berubah menjadi tabel SQL"
+      ],
+      "correctIndex": 0,
+      "explanation": "Non linearitas memungkinkan neural network mempelajari batas keputusan dan representasi kompleks.",
+      "reference": "kurikulum/minggu-39-deep-learning/README.md"
+    },
+    {
+      "id": "m39-q4",
+      "question": "Jika plot residual terhadap nilai prediksi regresi membentuk pola melengkung jelas, apa indikasi utamanya?",
+      "options": [
+        "Ada hubungan non linear atau fitur penting yang belum tertangkap oleh model linear",
+        "Model sudah mencapai kesempurnaan dan tidak perlu diubah",
+        "Jumlah data latih terlalu banyak",
+        "Metrik R2 pasti bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residual model yang baik tersebar acak di sekitar nol; pola melengkung menandakan perlunya fitur polinomial, transformasi log, atau model non linear.",
+      "reference": "kurikulum/minggu-39-deep-learning/README.md"
+    },
+    {
+      "id": "m39-q5",
+      "question": "Mengapa metrik Accuracy saja berbahaya pada kasus churn atau fraud yang kelas positifnya sangat jarang (imbalanced)?",
+      "options": [
+        "Model bodoh yang menebak seluruh baris sebagai kelas mayoritas tetap meraih akurasi tinggi padahal gagal mendeteksi kelas positif",
+        "Accuracy tidak dapat dihitung apabila jumlah baris lebih dari 1.000",
+        "Accuracy hanya berlaku untuk algoritma regresi",
+        "Accuracy selalu lebih kecil dari PR AUC"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pada data imbalance, fokuslah pada PR AUC, Recall, Precision, F1, dan biaya bisnis FN versus FP.",
+      "reference": "kurikulum/minggu-39-deep-learning/README.md"
+    }
+  ]
+}

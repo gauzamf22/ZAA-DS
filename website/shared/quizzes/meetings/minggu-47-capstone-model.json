@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-47-capstone-model",
+  "meetingNumber": 47,
+  "title": "Minggu 47 Capstone Model",
+  "tema": "Capstone modeling",
+  "questions": [
+    {
+      "id": "m47-q1",
+      "question": "Pada Minggu 47 (Capstone modeling), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Slide 10 sampai 12 dan latihan Q&A",
+        "Baseline pipeline",
+        "Model capstone",
+        "* Laporan ablation enhancement dengan tabel validasi dan test pemenang. * Notebook 19 dan optional 06 Run All tanpa error. * Panel before/after dan grafik sweep parameter."
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-47-capstone-model/README.md`, deliverable wajib Minggu 47 adalah: Model capstone.",
+      "reference": "kurikulum/minggu-47-capstone-model/README.md"
+    },
+    {
+      "id": "m47-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 47 (Capstone modeling)?",
+      "options": [
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Baseline dan CV",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 47 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-47-capstone-model/README.md"
+    },
+    {
+      "id": "m47-q3",
+      "question": "Ketika biaya False Negative (kehilangan pelanggan churn) jauh lebih mahal daripada biaya False Positive (mengirim voucher promo), ke arah mana threshold keputusan biasanya digeser?",
+      "options": [
+        "Diturunkan di bawah 0,5 agar lebih sensitif menangkap calon churn (Recall meningkat)",
+        "Dinaikkan mendekati 0,99 agar hampir tidak ada pelanggan yang diberi promo",
+        "Dikunci tetap pada 0,5 apapun struktur biayanya",
+        "Dihapus dan diganti prediksi acak"
+      ],
+      "correctIndex": 0,
+      "explanation": "Menurunkan threshold meningkatkan Recall sehingga kasus mahal False Negative ditekan dan total biaya bisnis menurun.",
+      "reference": "kurikulum/minggu-47-capstone-model/README.md"
+    },
+    {
+      "id": "m47-q4",
+      "question": "Bagaimana cara aman menerapkan Target Encoding pada kolom kategori berkardinalitas tinggi tanpa menyebabkan leakage?",
+      "options": [
+        "Menghitung rata rata target hanya dari fold latih secara out of fold disertai smoothing seperti `target_encode_with_cv`",
+        "Menghitung rata rata target pada seluruh dataset sebelum split train dan test",
+        "Mengganti nilai kategori dengan label target asli baris tersebut",
+        "Menghapus kolom target sebelum menghitung rata rata"
+      ],
+      "correctIndex": 0,
+      "explanation": "Target encoding di luar fold langsung membocorkan label validasi; out of fold dengan smoothing menjaga evaluasi CV tetap jujur.",
+      "reference": "kurikulum/minggu-47-capstone-model/README.md"
+    },
+    {
+      "id": "m47-q5",
+      "question": "Mengapa split train, validation, dan test pada Computer Vision wajib dilakukan pada level gambar utuh atau pasien (bukan patch acak)?",
+      "options": [
+        "Agar potongan dari gambar yang sama tidak bocor ke data uji sehingga evaluasi tetap jujur",
+        "Agar ukuran piksel gambar otomatis naik dua kali lipat",
+        "Agar augmentasi dapat diterapkan pada data test juga",
+        "Agar metrik Dice tidak perlu dihitung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Split pada level entitas/gambar mencegah kebocoran fitur spasial antar split, dan augmentasi hanya diterapkan pada data latih.",
+      "reference": "kurikulum/minggu-47-capstone-model/README.md"
+    }
+  ]
+}

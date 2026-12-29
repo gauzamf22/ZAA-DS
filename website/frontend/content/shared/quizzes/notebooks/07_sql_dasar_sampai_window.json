@@ -1,0 +1,72 @@
+{
+  "notebookPath": "notebooks/07_sql_dasar_sampai_window.ipynb",
+  "quizKey": "07_sql_dasar_sampai_window",
+  "title": "07. SQL dari SELECT sampai Window Function",
+  "questions": [
+    {
+      "id": "nb-07-q1",
+      "question": "Pada kamus istilah notebook `07_sql_dasar_sampai_window.ipynb`, apa arti singkat dari istilah `SELECT`?",
+      "options": [
+        "Perintah mematikan kernel Python setiap kali sel selesai dieksekusi",
+        "memilih kolom yang ditampilkan",
+        "Proses menghapus seluruh file dataset dari folder lokal sebelum analisis",
+        "Konfigurasi tema warna editor tanpa pengaruh ke hasil komputasi"
+      ],
+      "correctIndex": 1,
+      "explanation": "Dalam tabel Kamus Istilah notebook `07_sql_dasar_sampai_window.ipynb`, `SELECT` berarti: memilih kolom yang ditampilkan.",
+      "reference": "notebooks/07_sql_dasar_sampai_window.ipynb"
+    },
+    {
+      "id": "nb-07-q2",
+      "question": "Masih dari notebook `07_sql_dasar_sampai_window.ipynb`, bagaimana definisi tepat untuk istilah `WHERE`?",
+      "options": [
+        "Algoritma kompresi gambar khusus untuk file video mentah",
+        "Kunci autentikasi akun cloud yang wajib ditulis di dalam kode",
+        "Prosedur mengacak label target uji secara sembarangan",
+        "menyaring baris sebelum agregasi"
+      ],
+      "correctIndex": 3,
+      "explanation": "Di notebook `07_sql_dasar_sampai_window.ipynb`, `WHERE` didefinisikan sebagai: menyaring baris sebelum agregasi.",
+      "reference": "notebooks/07_sql_dasar_sampai_window.ipynb"
+    },
+    {
+      "id": "nb-07-q3",
+      "question": "Struktur data Python manakah yang bersifat tidak dapat diubah (immutable) dan cocok untuk pasangan nilai tetap seperti koordinat?",
+      "options": [
+        "`list`",
+        "`tuple`",
+        "`dict`",
+        "`set`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`tuple` bersifat immutable sehingga isinya tidak berubah secara tidak sengaja, berbeda dengan `list`, `dict`, dan `set`.",
+      "reference": "notebooks/07_sql_dasar_sampai_window.ipynb"
+    },
+    {
+      "id": "nb-07-q4",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "notebooks/07_sql_dasar_sampai_window.ipynb"
+    },
+    {
+      "id": "nb-07-q5",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "notebooks/07_sql_dasar_sampai_window.ipynb"
+    }
+  ]
+}

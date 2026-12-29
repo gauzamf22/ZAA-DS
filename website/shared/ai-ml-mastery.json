@@ -1,0 +1,133 @@
+{
+  "title": "Jalur Lanjutan AI dan Machine Learning Full Maxing (Intermediate sampai Advanced)",
+  "subtitle": "Kelanjutan terstruktur setelah menuntaskan kurikulum Data Science 1 tahun: dari PyTorch Engineering, Computer Vision dan Multimodal, Pretraining Transformer, Alignment GRPO/DPO, Production RAG, Autonomous Agents, sampai ML Systems dan Reinforcement Learning.",
+  "roadmap_mermaid": "flowchart LR\n    DS[Tamat Kurikulum DS 1 Tahun] --> F14[Fase 14: PyTorch Engineering]\n    F14 --> F15[Fase 15: CV Lanjutan & Multimodal]\n    F15 --> F16[Fase 16: Transformer & Pretraining LLM]\n    F16 --> F17[Fase 17: Post Training, LoRA, DPO, GRPO]\n    F17 --> F18[Fase 18: Production RAG & Evaluasi]\n    F18 --> F19[Fase 19: Autonomous Agents & MCP]\n    F19 --> F20[Fase 20: ML Systems, vLLM, LLMOps, RL]",
+  "phases": [
+    {
+      "id": "fase-14",
+      "number": 14,
+      "level": "Intermediate",
+      "duration": "3 sampai 4 minggu",
+      "title": "Deep Learning dan PyTorch Engineering",
+      "summary": "Menguasai fondasi mekanik neural network sampai praktik engineering pelatihan model modern pada GPU RTX 4050.",
+      "topics": [
+        "Autograd dan computational graph dari nol (backpropagation rantai turunan).",
+        "Modular PyTorch: Dataset, DataLoader, pin_memory, num_workers, dan custom nn.Module.",
+        "Stabilitas pelatihan: Weight Decay (AdamW), Cosine Annealing Warmup, Gradient Clipping, LayerNorm vs BatchNorm.",
+        "Efisiensi GPU 6 GB VRAM: Automatic Mixed Precision (BF16/FP16) dan Gradient Accumulation.",
+        "Debugging training loop: uji overfit satu batch kecil, cek skala gradien, dan kurva loss train vs validasi."
+      ],
+      "deliverable": "Satu repository PyTorch bersih untuk klasifikasi tabular atau citra dengan AMP, Cosine Warmup, dan pelaporan metrik.",
+      "repos": ["karpathy/nn-zero-to-hero", "mrdbourke/pytorch-deep-learning", "fastai/fastbook", "d2l-ai/d2l-en"],
+      "notebook": "notebooks/15_deep_learning_dasar_mlp.ipynb"
+    },
+    {
+      "id": "fase-15",
+      "number": 15,
+      "level": "Intermediate sampai Advanced",
+      "duration": "4 minggu",
+      "title": "Computer Vision Lanjutan dan Multimodal (VLM)",
+      "summary": "Melampaui CNN dasar menuju Vision Transformer, deteksi objek real time, segmentasi, Diffusion, dan Vision Language Models.",
+      "topics": [
+        "Arsitektur modern: ResNet skip connection, ConvNeXt, dan Vision Transformer (patch embedding + attention).",
+        "Object Detection (YOLO, anchor free, IoU, GIoU, NMS, mAP@0.5:0.95) dan Segmentasi (U Net, Dice Loss, SAM).",
+        "Image Enhancement dan Augmentasi terukur (ablation study CLAHE, Albumentations, Mixup, CutMix).",
+        "Diffusion Models: proses forward noise, reverse denoising U Net/DiT, dan Classifier Free Guidance.",
+        "Multimodal dan VLM: CLIP contrastive alignment, Qwen2 VL / LLaVA, serta evaluasi VLM memakai lmms-eval."
+      ],
+      "deliverable": "Pipeline deteksi atau klasifikasi citra lengkap dengan ablation augmentasi dan ekspor ONNX.",
+      "repos": ["ultralytics/ultralytics", "huggingface/diffusers", "EvolvingLMMs-Lab/lmms-eval", "Liuziyu77/Visual-RFT"],
+      "notebook": "notebooks/19_computer_vision_pipeline_lengkap.ipynb"
+    },
+    {
+      "id": "fase-16",
+      "number": 16,
+      "level": "Advanced",
+      "duration": "4 sampai 5 minggu",
+      "title": "Arsitektur Transformer Modern dan Pretraining LLM dari Nol",
+      "summary": "Membedah setiap komponen matematika dan sistem di balik GPT, Llama, dan Qwen modern mengacu pada Stanford CS336 dan nanoGPT.",
+      "topics": [
+        "Tokenisasi Byte Level BPE, ukuran kosakata, dan kompresi token lintas bahasa termasuk Bahasa Indonesia.",
+        "Komponen Transformer modern: Pre RMSNorm, SwiGLU FFN, Rotary Positional Embedding (RoPE), dan Grouped Query Attention (GQA).",
+        "Efisiensi memori dan kecepatan: KV Cache saat decoding, FlashAttention tiling SRAM, dan batas bandwidth memori GPU.",
+        "Scaling Laws (Chinchilla compute optimal): menimbang rasio jumlah parameter versus jumlah token latih.",
+        "Pelatihan terdistribusi: Data Parallel (DDP), Fully Sharded Data Parallel (FSDP), ZeRO, dan checkpointing aktivasi."
+      ],
+      "deliverable": "Implementasi mini Transformer modern (RoPE + RMSNorm + GQA + KV Cache) yang teruji jalan di notebook advanced.",
+      "repos": ["rasbt/LLMs-from-scratch", "karpathy/nanoGPT", "QihongRuan/stanford-cs336-notes", "mlabonne/llm-course"],
+      "notebook": "advanced/a05_transformer_rope_gqa_lora_quantization_lab.ipynb"
+    },
+    {
+      "id": "fase-17",
+      "number": 17,
+      "level": "Advanced",
+      "duration": "4 minggu",
+      "title": "Post Training, Fine Tuning Efisien, dan Alignment (LoRA, DPO, GRPO)",
+      "summary": "Mengubah base model menjadi asisten yang patuh instruksi dan model penalaran (reasoning) bahkan dengan keterbatasan VRAM laptop.",
+      "topics": [
+        "Kurasi data instruksi (SFT): format chat template, masking loss hanya pada token jawaban, dan deteksi kontaminasi benchmark.",
+        "PEFT: LoRA (rank r, alpha, target modules) dan QLoRA (NF4 double quantization) yang berjalan efisien di Unsloth.",
+        "Alignment preferensi offline: DPO (Direct Preference Optimization), KTO, dan ORPO tanpa reward model terpisah.",
+        "Reinforcement Learning untuk Reasoning: RLHF PPO, serta GRPO (Group Relative Policy Optimization) dan RLVR (verifiable rewards).",
+        "Evaluasi post training: menghindari catastrophic forgetting dan mengukur kepatuhan format."
+      ],
+      "deliverable": "Eksperimen fine tuning adapter LoRA kecil beserta evaluasi perbandingan sebelum dan sesudah SFT/DPO.",
+      "repos": ["huggingface/peft", "huggingface/trl", "unslothai/unsloth", "sail-sg/oat", "PKU-Alignment/align-anything", "ContextualAI/HALOs", "OpenPipe/ART"],
+      "notebook": "advanced/a05_transformer_rope_gqa_lora_quantization_lab.ipynb"
+    },
+    {
+      "id": "fase-18",
+      "number": 18,
+      "level": "Intermediate sampai Advanced",
+      "duration": "3 sampai 4 minggu",
+      "title": "Production RAG, Hybrid Search, Reranking, dan Evaluasi",
+      "summary": "Membangun sistem Retrieval Augmented Generation berakurasi tinggi yang terukur dengan metrik objektif, bukan sekadar demo singkat.",
+      "topics": [
+        "Strategi chunking: semantic chunking, recursive splitter, parent child document retrieval, dan metadata filtering.",
+        "Hybrid Search: menggabungkan skor leksikal BM25 dan dense vector embedding memakai Reciprocal Rank Fusion (RRF).",
+        "Reranking dua tahap: bi encoder cepat untuk top 50 kandidat lalu cross encoder presisi tinggi untuk top 5.",
+        "Query transformation: HyDE (Hypothetical Document Embeddings), multi query expansion, dan query routing.",
+        "Evaluasi objektif ala RAGAS: Context Recall, Context Precision, Faithfulness (anti halusinasi), dan Answer Relevance."
+      ],
+      "deliverable": "Pipeline Hybrid RAG (BM25 + Dense + RRF + Evaluasi Recall@K dan MRR) pada korpus lokal.",
+      "repos": ["DataTalksClub/llm-zoomcamp", "FullStackRetrieval-com/Retrieval-Tutorials", "explodinggradients/ragas", "Shubhamsaboo/awesome-llm-apps", "datamixir/Hands-On-Large-Language-Models"],
+      "notebook": "advanced/a06_hybrid_rag_reranking_agent_loop_lab.ipynb"
+    },
+    {
+      "id": "fase-19",
+      "number": 19,
+      "level": "Advanced",
+      "duration": "3 sampai 4 minggu",
+      "title": "Autonomous AI Agents, Tool Calling, dan Model Context Protocol (MCP)",
+      "summary": "Merancang sistem agen AI yang andal, terkendali, dapat memanggil alat nyata, dan dievaluasi secara sistematis.",
+      "topics": [
+        "Pola arsitektur agen: ReAct (Reason + Act), Code Agents (smolagents), Plan and Solve, dan Reflection loop.",
+        "Function Calling terstruktur dengan validasi skema JSON/Pydantic dan penanganan retry saat tool gagal.",
+        "State dan Memory: short term scratchpad, long term episodic/semantic memory, serta workflow graf stateful (LangGraph).",
+        "Model Context Protocol (MCP): standar terbuka menghubungkan LLM ke database, file, dan API eksternal secara aman.",
+        "Keamanan dan Guardrails: pencegahan prompt injection, batas iterasi, sandboxing eksekusi kode, dan human in the loop."
+      ],
+      "deliverable": "Agen analitik data mini dengan tool SQL/Python, guardrail batas iterasi, dan jejak trace evaluasi.",
+      "repos": ["huggingface/smolagents", "microsoft/ai-agents-for-beginners", "NirDiamant/GenAI_Agents", "langchain-ai/langgraph", "modelcontextprotocol/servers"],
+      "notebook": "advanced/a06_hybrid_rag_reranking_agent_loop_lab.ipynb"
+    },
+    {
+      "id": "fase-20",
+      "number": 20,
+      "level": "Advanced",
+      "duration": "4 sampai 5 minggu",
+      "title": "ML Systems, Inference Optimization, LLMOps, dan Reinforcement Learning",
+      "summary": "Menyatukan keahlian rekayasa sistem berkecepatan tinggi untuk melayani model skala besar dan memahami dasar RL modern.",
+      "topics": [
+        "Quantization pasca latih: INT8, FP8, AWQ, GPTQ, dan GGUF beserta tradeoff ukuran VRAM versus perplexity.",
+        "High throughput serving: PagedAttention, Continuous Batching, Speculative Decoding pada vLLM dan TensorRT LLM.",
+        "LLMOps produksi: tracing prompt/latency/token, semantic caching, fallback multi model, dan A/B evaluasi prompt.",
+        "Desain sistem ML skala industri (Chip Huyen): feature store, streaming vs batch inference, shadow deployment, dan canary release.",
+        "Reinforcement Learning dan Robotics: MDP, Q Learning, DQN, PPO (CleanRL), hingga Vision Language Action (LeRobot)."
+      ],
+      "deliverable": "Cetak biru arsitektur sistem ML/LLM produksi lengkap beserta benchmark quantization dan monitoring PSI.",
+      "repos": ["vllm-project/vllm", "huggingface/optimum", "microsoft/onnxruntime", "GokuMohandas/Made-With-ML", "DataTalksClub/mlops-zoomcamp", "iusztinpaul/llm-twin-course", "chiphuyen/dmls-book", "huggingface/lerobot", "vwxyzjn/cleanrl"],
+      "notebook": "advanced/a04_mlops_fastapi_onnx_hf_spaces_drift.ipynb"
+    }
+  ]
+}

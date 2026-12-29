@@ -1,0 +1,122 @@
+{
+  "title": "Pusat MLOps, Serving Produksi, dan Deploy ML (Termasuk Hugging Face Spaces)",
+  "subtitle": "Panduan praktis dari nol sampai produksi: packaging model, FastAPI, Docker, Hugging Face Spaces, CI/CD, dan monitoring drift.",
+  "architecture_mermaid": "flowchart LR\n    A[Eksperimen dan CV] --> B[Simpan Pipeline joblib atau ONNX]\n    B --> C[Uji Otomatis pytest dan Kualitas Model]\n    C --> D[Bungkus API FastAPI dan Pydantic]\n    D --> E[Container Docker Multi Stage]\n    E --> F[Deploy Hugging Face Spaces atau Cloud]\n    F --> G[Monitoring Latency, Error, dan PSI Drift]\n    G -->|Drift Terdeteksi| A",
+  "modules": [
+    {
+      "id": "mlops-01-packaging",
+      "number": 1,
+      "title": "Reproducibility, Experiment Tracking, dan Packaging Pipeline",
+      "level": "Pemula sampai Menengah",
+      "definition": "Packaging model adalah membungkus seluruh langkah preprocessing (imputasi, encoding, scaling) bersama bobot model ke dalam satu artefak tunggal agar prediksi produksi identik dengan saat validasi.",
+      "analogy": "Seperti mengirim kotak bumbu siap masak beserta resep takaran yang sama, bukan hanya mengirim satu bahan mentah lalu berharap koki di cabang lain menebak takarannya.",
+      "mistakes": [
+        "Hanya menyimpan bobot model tanpa menyimpan ColumnTransformer atau urutan kolom fitur.",
+        "Tidak mencatat versi library (scikit-learn, xgboost, lightgbm) saat artefak dibuat.",
+        "Menyimpan data latih sensitif atau API key di dalam repositori Git."
+      ],
+      "code_language": "python",
+      "code": "import json, joblib\nfrom pathlib import Path\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LogisticRegression\nfrom src import data as repo_data\nfrom src.features import build_preprocessor\nfrom src.paths import MODELS\n\ndf = repo_data.load_ara_train().drop_duplicates()\nX = df.drop(columns=['customer_id', 'signup_date', 'cancellation_reason', 'churn'])\ny = df['churn']\n\npipe = Pipeline([\n    ('pre', build_preprocessor(X)),\n    ('model', LogisticRegression(max_iter=1000)),\n])\npipe.fit(X, y)\n\nout_model = MODELS / 'churn_pipeline_v1.joblib'\njoblib.dump(pipe, out_model)\nmeta = {'model_version': 'v1', 'features': list(X.columns), 'n_train': len(X)}\n(MODELS / 'churn_pipeline_v1.meta.json').write_text(json.dumps(meta, indent=2))\nprint('Model tersimpan:', out_model.name, '| jumlah fitur:', len(X.columns))"
+    },
+    {
+      "id": "mlops-02-onnx",
+      "number": 2,
+      "title": "Ekspor Lintas Platform dengan ONNX dan ONNX Runtime",
+      "level": "Menengah sampai Lanjut",
+      "definition": "ONNX (Open Neural Network Exchange) adalah format standar terbuka untuk menyimpan graf komputasi model sehingga dapat dijalankan sangat cepat oleh ONNX Runtime di Python, C++, JavaScript, atau perangkat edge tanpa bergantung pada framework pelatihan.",
+      "analogy": "Seperti mengubah dokumen desain ke format PDF standar sehingga dapat dibuka cepat di perangkat apa pun dengan hasil yang persis sama.",
+      "mistakes": [
+        "Tidak memverifikasi selisih prediksi antara model Scikit Learn asli dan hasil ONNX Runtime (harus kurang dari 1e-5).",
+        "Lupa menyamakan tipe input float32 saat memanggil InferenceSession."
+      ],
+      "code_language": "python",
+      "code": "import time, numpy as np\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.ensemble import RandomForestClassifier\nfrom skl2onnx import convert_sklearn\nfrom skl2onnx.common.data_types import FloatTensorType\nimport onnxruntime as ort\n\nX, y = load_breast_cancer(return_X_y=True)\nX = X.astype(np.float32)\nclf = RandomForestClassifier(n_estimators=100, random_state=42).fit(X, y)\n\nonx = convert_sklearn(clf, initial_types=[('float_input', FloatTensorType([None, X.shape[1]]))])\nsess = ort.InferenceSession(onx.SerializeToString(), providers=['CPUExecutionProvider'])\n\nt0 = time.perf_counter()\np_sk = clf.predict_proba(X)[:, 1]\nt_sk = (time.perf_counter() - t0) * 1000\n\nt0 = time.perf_counter()\np_ort = np.array([row[1] for row in sess.run(None, {'float_input': X})[1]])\nt_ort = (time.perf_counter() - t0) * 1000\n\nprint(f'Sklearn: {t_sk:.2f} ms | ONNX Runtime: {t_ort:.2f} ms | Max diff: {np.max(np.abs(p_sk - p_ort)):.6f}')"
+    },
+    {
+      "id": "mlops-03-fastapi",
+      "number": 3,
+      "title": "Membungkus Model ML Menjadi REST API dengan FastAPI dan Pydantic",
+      "level": "Menengah",
+      "definition": "FastAPI menyediakan server HTTP asinkron yang sangat cepat dengan validasi skema input otomatis (Pydantic) dan dokumentasi OpenAPI Swagger interaktif di /docs.",
+      "analogy": "Model ML adalah koki di dapur, sedangkan FastAPI adalah pelayan terlatih yang mengecek pesanan sebelum masuk dapur dan mengantar jawaban dalam format rapi.",
+      "mistakes": [
+        "Memuat ulang file model dari disk pada setiap request (seharusnya sekali saat startup lifespan).",
+        "Tidak menyediakan endpoint /health untuk pengecekan Docker dan load balancer.",
+        "Membiarkan nilai NaN atau tipe data salah lolos tanpa validasi batas nilai Pydantic."
+      ],
+      "code_language": "python",
+      "code": "from contextlib import asynccontextmanager\nimport joblib\nimport pandas as pd\nfrom fastapi import FastAPI\nfrom pydantic import BaseModel, Field\n\nstate = {}\n\n@asynccontextmanager\nasync def lifespan(app: FastAPI):\n    state['model'] = joblib.load('models/churn_pipeline_v1.joblib')\n    yield\n    state.clear()\n\napp = FastAPI(title='Churn Scoring API', version='1.0.0', lifespan=lifespan)\n\nclass CustomerInput(BaseModel):\n    tenure_months: int = Field(ge=0, le=120)\n    monthly_charges: float = Field(gt=0)\n    total_charges: float = Field(ge=0)\n    contract_type: str\n    payment_method: str\n    internet_service: str\n    num_support_tickets: int = Field(ge=0)\n    late_payments: int = Field(ge=0)\n    is_senior: int = Field(ge=0, le=1)\n    has_partner: int = Field(ge=0, le=1)\n    city_tier: float = Field(ge=1, le=3)\n\n@app.get('/health')\ndef health():\n    return {'status': 'ok', 'model_loaded': 'model' in state}\n\n@app.post('/predict')\ndef predict(payload: CustomerInput):\n    df = pd.DataFrame([payload.model_dump()])\n    proba = float(state['model'].predict_proba(df)[0, 1])\n    return {'churn_probability': round(proba, 4), 'risk_tier': 'tinggi' if proba >= 0.35 else 'normal'}"
+    },
+    {
+      "id": "mlops-04-docker",
+      "number": 4,
+      "title": "Containerisasi Model ML dengan Docker Multi Stage",
+      "level": "Menengah",
+      "definition": "Docker membungkus kode, versi Python, dan seluruh library ML menjadi satu image portabel yang berjalan sama persis di laptop, server lokal, maupun cloud.",
+      "analogy": "Seperti kontainer pelabuhan berstandar internasional yang bisa diangkut truk, kereta, maupun kapal tanpa membongkar isinya.",
+      "mistakes": [
+        "Menyalin seluruh folder data mentah atau .venv ke dalam image (wajib pakai .dockerignore).",
+        "Menjalankan container sebagai root tanpa healthcheck."
+      ],
+      "code_language": "dockerfile",
+      "code": "FROM python:3.13-slim\nWORKDIR /app\nENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1\n\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\n\nCOPY app.py ./\nCOPY models/ ./models/\n\nEXPOSE 8000\nHEALTHCHECK --interval=30s --timeout=5s CMD python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\" || exit 1\nCMD [\"uvicorn\", \"app:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]"
+    },
+    {
+      "id": "mlops-05-hf-spaces-gradio",
+      "number": 5,
+      "title": "Deploy Gratis ke Hugging Face Spaces (Gradio SDK)",
+      "level": "Pemula sampai Menengah",
+      "definition": "Hugging Face Spaces menyediakan hosting gratis berbasis Git untuk aplikasi demo ML interaktif (Gradio atau Streamlit) serta container Docker penuh (FastAPI) yang langsung mendapatkan URL publik HTTPS.",
+      "analogy": "Seperti etalase pameran gratis di pusat keramaian AI dunia tempat perekrut dan pengguna bisa mencoba model Anda langsung dari browser.",
+      "mistakes": [
+        "Lupa menaruh blok metadata YAML di baris paling atas README.md Space.",
+        "Mengunggah file model raksasa lewat Git biasa tanpa Git LFS atau Hugging Face Hub API.",
+        "Menyimpan token HF langsung di kode (wajib di Settings lalu Variables and Secrets pada Space)."
+      ],
+      "code_language": "python",
+      "code": "# 1. Isi README.md di root repo Hugging Face Space:\n# ---\n# title: Prediksi Churn Pelanggan ARA\n# emoji: 📊\n# colorFrom: green\n# colorTo: teal\n# sdk: gradio\n# sdk_version: 5.20.0\n# app_file: app.py\n# pinned: false\n# ---\n\n# 2. Isi app.py untuk Gradio:\nimport gradio as gr\nimport joblib, pandas as pd\n\nmodel = joblib.load('churn_pipeline_v1.joblib')\n\ndef score_customer(tenure, monthly, contract, tickets, late):\n    row = pd.DataFrame([{\n        'tenure_months': tenure,\n        'monthly_charges': monthly,\n        'total_charges': tenure * monthly,\n        'contract_type': contract,\n        'payment_method': 'Electronic check',\n        'internet_service': 'Fiber optic',\n        'num_support_tickets': tickets,\n        'late_payments': late,\n        'is_senior': 0,\n        'has_partner': 1,\n        'city_tier': 2.0,\n    }])\n    p = float(model.predict_proba(row)[0, 1])\n    return f'Probabilitas Churn: {p:.2%} (Keputusan: {\"Kirim Promo Retensi\" if p >= 0.35 else \"Pantau Normal\"})'\n\ndemo = gr.Interface(\n    fn=score_customer,\n    inputs=[\n        gr.Slider(1, 72, value=12, label='Tenure (Bulan)'),\n        gr.Number(value=75.0, label='Tagihan Bulanan'),\n        gr.Dropdown(['Month-to-month', 'One year', 'Two year'], value='Month-to-month', label='Kontrak'),\n        gr.Slider(0, 10, value=2, step=1, label='Tiket Komplain'),\n        gr.Slider(0, 6, value=1, step=1, label='Telat Bayar'),\n    ],\n    outputs=gr.Textbox(label='Hasil Prediksi'),\n    title='Demo Model Churn Pelanggan',\n)\ndemo.launch()"
+    },
+    {
+      "id": "mlops-06-hf-docker-hub",
+      "number": 6,
+      "title": "Deploy FastAPI di Hugging Face Docker Space dan Upload Model ke HF Hub",
+      "level": "Lanjut",
+      "definition": "Selain Gradio, Hugging Face Spaces mendukung Docker SDK penuh pada port 7860 secara gratis, sehingga API FastAPI Anda bisa aktif publik 24 jam, sementara file bobot model disimpan terpisah dan berversi di Hugging Face Model Hub.",
+      "analogy": "Model Hub berfungsi sebagai gudang suku cadang berversi, sedangkan Docker Space berfungsi sebagai bengkel API yang mengambil versi model terbaru saat dinyalakan.",
+      "mistakes": [
+        "Menjalankan uvicorn di port 8000 padahal Hugging Face Docker Space mewajibkan port 7860 (atau sesuaikan app_port di README.md).",
+        "Menulis ke direktori root yang read only di Docker Space (gunakan /tmp atau user non root)."
+      ],
+      "code_language": "python",
+      "code": "# Unggah model terlatih ke Hugging Face Model Hub secara terprogram:\nfrom huggingface_hub import HfApi\n\n# Pastikan HF_TOKEN sudah diset di environment, bukan ditulis keras di kode\napi = HfApi()\n# api.create_repo(repo_id='username/ara-churn-lightgbm', repo_type='model', exist_ok=True)\n# api.upload_file(\n#     path_or_fileobj='models/churn_pipeline_v1.joblib',\n#     path_in_repo='churn_pipeline_v1.joblib',\n#     repo_id='username/ara-churn-lightgbm',\n#     repo_type='model',\n# )\n\n# Unduh otomatis di dalam FastAPI Docker Space (app_port: 7860):\n# from huggingface_hub import hf_hub_download\n# model_path = hf_hub_download(repo_id='username/ara-churn-lightgbm', filename='churn_pipeline_v1.joblib')\nprint('Template Hugging Face Hub dan Docker Space siap dipakai pada port 7860.')"
+    },
+    {
+      "id": "mlops-07-cicd-ml",
+      "number": 7,
+      "title": "CI/CD GitHub Actions untuk Proyek ML dan Website",
+      "level": "Menengah sampai Lanjut",
+      "definition": "CI/CD menjalankan pengujian kode, validasi skema data, pengecekan batas minimum metrik model (quality gate), dan build otomatis setiap kali kode di push ke GitHub.",
+      "analogy": "Seperti pemeriksaan pra terbang otomatis di kokpit sebelum pesawat diizinkan lepas landas.",
+      "mistakes": [
+        "Hanya mengecek syntax Python tanpa mengecek regresi skor validasi model.",
+        "Menginstal paket GPU berukuran gigabyte di runner CPU CI tanpa pemisahan konfigurasi."
+      ],
+      "code_language": "yaml",
+      "code": "name: ML Quality Gate CI\non: [push, pull_request]\njobs:\n  test-and-validate:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-python@v5\n        with:\n          python-version: '3.13'\n      - run: pip install -r requirements.txt pytest\n      - run: pytest tests/ -v\n      - run: python scripts/check_env.py"
+    },
+    {
+      "id": "mlops-08-drift-monitoring",
+      "number": 8,
+      "title": "Monitoring Drift Produksi dengan PSI dan KS Test",
+      "level": "Lanjut",
+      "definition": "Population Stability Index (PSI) dan uji Kolmogorov Smirnov mengukur apakah distribusi fitur atau skor prediksi di produksi mulai bergeser jauh dari data latih sehingga model perlu dilatih ulang.",
+      "analogy": "Seperti sensor kualitas udara yang berbunyi ketika kondisi lapangan berubah drastis dibanding kondisi saat mesin dikalibrasi.",
+      "mistakes": [
+        "Memakai aturan PSI < 0,10 aman, 0,10 sampai 0,25 waspada, di atas 0,25 drift signifikan tanpa memeriksa segmen fitur penyebabnya.",
+        "Melupakan monitoring latency dan rasio nilai null input API."
+      ],
+      "code_language": "python",
+      "code": "import numpy as np\nfrom scipy.stats import ks_2samp\n\ndef calc_psi(expected, actual, bins=10):\n    edges = np.quantile(expected, np.linspace(0, 1, bins + 1))\n    edges[0], edges[-1] = -np.inf, np.inf\n    e = np.histogram(expected, edges)[0] / len(expected) + 1e-6\n    a = np.histogram(actual, edges)[0] / len(actual) + 1e-6\n    return float(np.sum((a - e) * np.log(a / e)))\n\nrng = np.random.default_rng(42)\ntrain_feat = rng.normal(70, 20, size=5000)\nprod_stable = rng.normal(71, 20, size=2000)\nprod_drifted = rng.normal(92, 26, size=2000)\n\nfor label, sample in [('Stabil', prod_stable), ('Drift', prod_drifted)]:\n    psi_val = calc_psi(train_feat, sample)\n    ks_stat, ks_p = ks_2samp(train_feat, sample)\n    status = 'AMAN' if psi_val < 0.1 else ('WASPADA' if psi_val < 0.25 else 'RETRAIN')\n    print(f'{label:6s} | PSI={psi_val:.4f} | KS={ks_stat:.4f} (p={ks_p:.2e}) | Status={status}')"
+    }
+  ]
+}

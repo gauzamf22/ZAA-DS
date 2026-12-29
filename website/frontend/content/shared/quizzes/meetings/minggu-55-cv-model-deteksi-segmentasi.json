@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-55-cv-model-deteksi-segmentasi",
+  "meetingNumber": 55,
+  "title": "Minggu 55 CV Model, Deteksi, Segmentasi, Evaluasi, Deployment",
+  "tema": "Dari enhancement ke model: CNN, transfer learning, deteksi objek, segmentasi, evaluasi, deployment, dan monitoring.",
+  "questions": [
+    {
+      "id": "m55-q1",
+      "question": "Pada Minggu 55 (Dari enhancement ke model: CNN, transfer learning, deteksi objek, segmentasi, evaluasi, deployment, dan monitoring.), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Laporan EDA 10 insight",
+        "Churn model card",
+        "* Model card CV lengkap dengan metrik test, latensi, dan rencana monitoring. * Tabel perbandingan IoU/NMS/Dice dari eksperimen. * Notebook 19 Run All tanpa error.",
+        "Submission simulasi"
+      ],
+      "correctIndex": 2,
+      "explanation": "Sesuai `kurikulum/minggu-55-cv-model-deteksi-segmentasi/README.md`, deliverable wajib Minggu 55 adalah: * Model card CV lengkap dengan metrik test, latensi, dan rencana monitoring. * Tabel perbandingan IoU/NMS/Dice dari eksperimen. * Notebook 19 Run All tanpa error..",
+      "reference": "kurikulum/minggu-55-cv-model-deteksi-segmentasi/README.md"
+    },
+    {
+      "id": "m55-q2",
+      "question": "Apa pendekatan penjelasan empat lapis yang wajib diterapkan saat mempelajari Minggu 55 (Dari enhancement ke model: CNN, transfer learning, deteksi objek, segmentasi, evaluasi, deployment, dan monitoring.)?",
+      "options": [
+        "Definisi, analogi, fungsi dan kegunaan, lalu contoh kode beserta kesalahan umum",
+        "Hanya menyalin kode tanpa menjalankan dan tanpa membaca output",
+        "Menghafal nama library saja tanpa eksperimen data",
+        "Langsung deploy ke produksi sebelum membuat baseline"
+      ],
+      "correctIndex": 0,
+      "explanation": "Setiap topik kurikulum wajib dipahami dalam empat lapis agar konsep kuat dan tahan uji saat menghadapi dataset baru.",
+      "reference": "kurikulum/minggu-55-cv-model-deteksi-segmentasi/README.md"
+    },
+    {
+      "id": "m55-q3",
+      "question": "Mengapa `ColumnTransformer` dan `Pipeline` di Scikit Learn menjadi standar wajib pada validasi silang (Cross Validation)?",
+      "options": [
+        "Agar seluruh transformasi (imputasi, scaling, one hot encoding) di fit hanya pada fold latih di setiap iterasi CV",
+        "Agar model otomatis memilih hyperparameter terbaik tanpa perlu eksperimen",
+        "Agar dataset tidak perlu dibagi menjadi train dan test",
+        "Agar semua fitur kategorikal dihapus sebelum modeling"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pipeline memastikan tidak ada statistik dari fold validasi yang bocor ke tahap preprocessing saat `cross_val_score` berjalan.",
+      "reference": "kurikulum/minggu-55-cv-model-deteksi-segmentasi/README.md"
+    },
+    {
+      "id": "m55-q4",
+      "question": "Mengapa split train, validation, dan test pada Computer Vision wajib dilakukan pada level gambar utuh atau pasien (bukan patch acak)?",
+      "options": [
+        "Agar potongan dari gambar yang sama tidak bocor ke data uji sehingga evaluasi tetap jujur",
+        "Agar ukuran piksel gambar otomatis naik dua kali lipat",
+        "Agar augmentasi dapat diterapkan pada data test juga",
+        "Agar metrik Dice tidak perlu dihitung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Split pada level entitas/gambar mencegah kebocoran fitur spasial antar split, dan augmentasi hanya diterapkan pada data latih.",
+      "reference": "kurikulum/minggu-55-cv-model-deteksi-segmentasi/README.md"
+    },
+    {
+      "id": "m55-q5",
+      "question": "Apa peran Population Stability Index (PSI) setelah model Machine Learning dideploy ke produksi?",
+      "options": [
+        "Mendeteksi pergeseran distribusi fitur atau skor prediksi (drift) antara data latih dan data produksi terbaru",
+        "Menghitung jumlah container Docker yang aktif",
+        "Mempercepat konversi CSV ke JSON",
+        "Menggantikan seluruh unit test `pytest`"
+      ],
+      "correctIndex": 0,
+      "explanation": "PSI di atas 0,25 menandakan drift distribusi signifikan yang menjadi sinyal kuat untuk evaluasi ulang atau retraining model.",
+      "reference": "kurikulum/minggu-55-cv-model-deteksi-segmentasi/README.md"
+    }
+  ]
+}

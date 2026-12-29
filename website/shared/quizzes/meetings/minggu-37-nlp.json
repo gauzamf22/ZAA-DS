@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-37-nlp",
+  "meetingNumber": 37,
+  "title": "Minggu 37 Nlp",
+  "tema": "NLP dasar",
+  "questions": [
+    {
+      "id": "m37-q1",
+      "question": "Pada Minggu 37 (NLP dasar), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Spam baseline",
+        "Repo src rapi",
+        "* Laporan ablation enhancement dengan tabel validasi dan test pemenang. * Notebook 19 dan optional 06 Run All tanpa error. * Panel before/after dan grafik sweep parameter.",
+        "25 query SQL"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-37-nlp/README.md`, deliverable wajib Minggu 37 adalah: Spam baseline.",
+      "reference": "kurikulum/minggu-37-nlp/README.md"
+    },
+    {
+      "id": "m37-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 37 (NLP dasar)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "Tahap 0: tugas dan metrik (PR AUC, recall, biaya kesalahan)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 37 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-37-nlp/README.md"
+    },
+    {
+      "id": "m37-q3",
+      "question": "Mengapa `ColumnTransformer` dan `Pipeline` di Scikit Learn menjadi standar wajib pada validasi silang (Cross Validation)?",
+      "options": [
+        "Agar seluruh transformasi (imputasi, scaling, one hot encoding) di fit hanya pada fold latih di setiap iterasi CV",
+        "Agar model otomatis memilih hyperparameter terbaik tanpa perlu eksperimen",
+        "Agar dataset tidak perlu dibagi menjadi train dan test",
+        "Agar semua fitur kategorikal dihapus sebelum modeling"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pipeline memastikan tidak ada statistik dari fold validasi yang bocor ke tahap preprocessing saat `cross_val_score` berjalan.",
+      "reference": "kurikulum/minggu-37-nlp/README.md"
+    },
+    {
+      "id": "m37-q4",
+      "question": "Apa arti bobot IDF (Inverse Document Frequency) yang tinggi pada representasi teks TF IDF?",
+      "options": [
+        "Kata tersebut jarang muncul di keseluruhan dokumen sehingga lebih informatif membedakan topik atau kelas",
+        "Kata tersebut adalah stopword umum seperti 'dan' atau 'yang'",
+        "Kata tersebut muncul di semua dokumen tanpa kecuali",
+        "Kata tersebut selalu berupa angka tahun"
+      ],
+      "correctIndex": 0,
+      "explanation": "TF IDF menaikkan bobot kata khas yang sering muncul di dokumen tertentu tetapi jarang tersebar di seluruh korpus.",
+      "reference": "kurikulum/minggu-37-nlp/README.md"
+    },
+    {
+      "id": "m37-q5",
+      "question": "Apa fungsi utama mekanisme Self Attention di dalam arsitektur Transformer?",
+      "options": [
+        "Menghitung bobot relasi kontekstual antara setiap token dengan seluruh token lain secara paralel lewat Query, Key, dan Value",
+        "Membaca kalimat kata demi kata secara sekuensial tanpa paralelisme",
+        "Menghapus seluruh tanda baca sebelum tokenisasi",
+        "Mengganti matriks bobot menjadi aturan if else statis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Scaled Dot Product Attention memungkinkan ketergantungan jarak jauh ditangkap langsung secara paralel.",
+      "reference": "kurikulum/minggu-37-nlp/README.md"
+    }
+  ]
+}

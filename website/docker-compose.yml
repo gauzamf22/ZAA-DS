@@ -1,0 +1,49 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+      args:
+        ENABLE_TORCH_CUDA: "${ENABLE_TORCH_CUDA:-false}"
+    container_name: ds_lab_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - SOURCE_ROOT=/workspace/belajar-data-science
+      - WEBSITE_ROOT=/workspace/belajar-data-science/website
+      - SHARED_DIR=/workspace/belajar-data-science/website/shared
+      - APP_DATA_DIR=/workspace/app-data
+      - OVH_AI_BASE_URL=${OVH_AI_BASE_URL:-https://oai.endpoints.kepler.ai.cloud.ovh.net/v1}
+      - OVH_AI_API_KEY=${OVH_AI_API_KEY:-}
+      - PREWARM_KERNEL=true
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+    volumes:
+      - ..:/workspace/belajar-data-science:rw
+      - ./workspace-data:/workspace/app-data:rw
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: website/frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_BACKEND_URL: "${NEXT_PUBLIC_BACKEND_URL:-http://localhost:8000}"
+    container_name: ds_lab_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_BACKEND_URL=${NEXT_PUBLIC_BACKEND_URL:-http://localhost:8000}
+      - OVH_AI_BASE_URL=${OVH_AI_BASE_URL:-https://oai.endpoints.kepler.ai.cloud.ovh.net/v1}
+      - OVH_AI_API_KEY=${OVH_AI_API_KEY:-}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

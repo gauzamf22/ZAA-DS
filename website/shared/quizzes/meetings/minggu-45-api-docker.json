@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-45-api-docker",
+  "meetingNumber": 45,
+  "title": "Minggu 45 Api Docker",
+  "tema": "API, Docker, monitoring",
+  "questions": [
+    {
+      "id": "m45-q1",
+      "question": "Pada Minggu 45 (API, Docker, monitoring), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Demo deploy opsional",
+        "Review dan update portfolio",
+        "Submission simulasi",
+        "Memo keputusan A/B"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sesuai `kurikulum/minggu-45-api-docker/README.md`, deliverable wajib Minggu 45 adalah: Demo deploy opsional.",
+      "reference": "kurikulum/minggu-45-api-docker/README.md"
+    },
+    {
+      "id": "m45-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 45 (API, Docker, monitoring)?",
+      "options": [
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
+        "FastAPI dan Pydantic"
+      ],
+      "correctIndex": 3,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 45 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-45-api-docker/README.md"
+    },
+    {
+      "id": "m45-q3",
+      "question": "Apa peran Population Stability Index (PSI) setelah model Machine Learning dideploy ke produksi?",
+      "options": [
+        "Mendeteksi pergeseran distribusi fitur atau skor prediksi (drift) antara data latih dan data produksi terbaru",
+        "Menghitung jumlah container Docker yang aktif",
+        "Mempercepat konversi CSV ke JSON",
+        "Menggantikan seluruh unit test `pytest`"
+      ],
+      "correctIndex": 0,
+      "explanation": "PSI di atas 0,25 menandakan drift distribusi signifikan yang menjadi sinyal kuat untuk evaluasi ulang atau retraining model.",
+      "reference": "kurikulum/minggu-45-api-docker/README.md"
+    },
+    {
+      "id": "m45-q4",
+      "question": "Mengapa setiap notebook di repositori ini menetapkan angka seed tetap 42 dan memakai fungsi `find_root()`?",
+      "options": [
+        "Agar eksperimen dapat direproduksi dengan hasil sama dan path file tidak bergantung pada huruf drive lokal",
+        "Agar ukuran file dataset menyusut otomatis menjadi separuh",
+        "Agar model melewati tahap validasi dan langsung menghasilkan prediksi final",
+        "Agar notebook hanya bisa dijalankan pada sistem operasi Windows"
+      ],
+      "correctIndex": 0,
+      "explanation": "Seed tetap menjamin angka acak konsisten saat dijalankan ulang, sedangkan `find_root()` mencari root proyek secara portabel tanpa hardcode path.",
+      "reference": "kurikulum/minggu-45-api-docker/README.md"
+    },
+    {
+      "id": "m45-q5",
+      "question": "Struktur data Python manakah yang bersifat tidak dapat diubah (immutable) dan cocok untuk pasangan nilai tetap seperti koordinat?",
+      "options": [
+        "`list`",
+        "`tuple`",
+        "`dict`",
+        "`set`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`tuple` bersifat immutable sehingga isinya tidak berubah secara tidak sengaja, berbeda dengan `list`, `dict`, dan `set`.",
+      "reference": "kurikulum/minggu-45-api-docker/README.md"
+    }
+  ]
+}

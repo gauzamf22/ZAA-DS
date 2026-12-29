@@ -1,0 +1,70 @@
+{
+  "phaseId": "fase-18",
+  "questions": [
+    {
+      "id": "fase-18-q1",
+      "question": "Mengapa Hybrid Search (BM25 digabung Dense Vector lewat RRF) umumnya lebih unggul dibanding pencarian vektor semantik saja?",
+      "options": [
+        "BM25 presisi menangkap kata kunci eksak, kode fungsi, dan nomor ID, sedangkan dense embedding menangkap makna sinonim",
+        "Hybrid Search selalu mengabaikan makna kalimat",
+        "BM25 membutuhkan GPU 80 GB VRAM",
+        "RRF hanya bekerja pada satu dokumen saja"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kombinasi leksikal dan semantik menutup kelemahan masing masing metode pencarian.",
+      "reference": "ai-ml-mastery/fase-18"
+    },
+    {
+      "id": "fase-18-q2",
+      "question": "Bagaimana prinsip Reciprocal Rank Fusion (RRF) menggabungkan daftar peringkat dari BM25 dan Dense Retrieval?",
+      "options": [
+        "Menjumlahkan skor `1 / (k + rank)` dari tiap retriever tanpa perlu menyamakan skala skor mentah kedua sistem",
+        "Mengalikan seluruh vektor dengan nol",
+        "Mengambil hasil dari sistem kedua saja",
+        "Mengurutkan dokumen berdasarkan panjang abjad judul"
+      ],
+      "correctIndex": 0,
+      "explanation": "RRF sederhana, tahan perbedaan distribusi skor, dan sangat efektif di produksi.",
+      "reference": "ai-ml-mastery/fase-18"
+    },
+    {
+      "id": "fase-18-q3",
+      "question": "Apa perbedaan arsitektur retrieval dua tahap antara Bi Encoder dan Cross Encoder Reranker?",
+      "options": [
+        "Bi Encoder menyandikan query dan dokumen terpisah agar super cepat untuk kandidat awal, sedangkan Cross Encoder membaca pasangan query dan dokumen bersama untuk peringkat akhir paling akurat",
+        "Cross Encoder lebih cepat untuk 10 juta dokumen sekaligus",
+        "Bi Encoder tidak menghasilkan vektor",
+        "Keduanya memiliki kecepatan dan akurasi identik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pola retrieve lalu rerank memberi kompromi terbaik antara latensi milidetik dan presisi top K.",
+      "reference": "ai-ml-mastery/fase-18"
+    },
+    {
+      "id": "fase-18-q4",
+      "question": "Pada evaluasi RAG ala RAGAS, apa yang diukur oleh metrik Faithfulness?",
+      "options": [
+        "Sejauh mana klaim dalam jawaban yang dihasilkan benar benar didukung oleh konteks hasil retrieval tanpa halusinasi",
+        "Kecepatan internet saat memanggil API",
+        "Jumlah karakter rata rata per paragraf",
+        "Persentase kata berbahasa Inggris"
+      ],
+      "correctIndex": 0,
+      "explanation": "Faithfulness memastikan jawaban tetap membumi pada dokumen sumber yang diambil.",
+      "reference": "ai-ml-mastery/fase-18"
+    },
+    {
+      "id": "fase-18-q5",
+      "question": "Apa tujuan strategi Parent Child Chunking pada sistem RAG?",
+      "options": [
+        "Melakukan pencarian memakai potongan kecil agar pencocokan presisi, lalu mengirimkan blok induk yang lebih utuh ke LLM agar konteks tidak terpotong",
+        "Menghapus seluruh judul bab dari dokumen",
+        "Memecah satu kata menjadi potongan huruf",
+        "Menyimpan dokumen tanpa metadata sumber"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pendekatan ini mengatasi dilema chunk terlalu kecil (miskin konteks) versus terlalu besar (pencarian kabur).",
+      "reference": "ai-ml-mastery/fase-18"
+    }
+  ]
+}

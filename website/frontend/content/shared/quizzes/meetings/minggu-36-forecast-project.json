@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-36-forecast-project",
+  "meetingNumber": 36,
+  "title": "Minggu 36 Forecast Project",
+  "tema": "Proyek forecasting",
+  "questions": [
+    {
+      "id": "m36-q1",
+      "question": "Pada Minggu 36 (Proyek forecasting), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "20 latihan Python",
+        "Backtest table",
+        "Evaluasi RAG",
+        "Rencana ARA 9.0"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-36-forecast-project/README.md`, deliverable wajib Minggu 36 adalah: Backtest table.",
+      "reference": "kurikulum/minggu-36-forecast-project/README.md"
+    },
+    {
+      "id": "m36-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 36 (Proyek forecasting)?",
+      "options": [
+        "Walk forward validation",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 36 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-36-forecast-project/README.md"
+    },
+    {
+      "id": "m36-q3",
+      "question": "Jika plot residual terhadap nilai prediksi regresi membentuk pola melengkung jelas, apa indikasi utamanya?",
+      "options": [
+        "Ada hubungan non linear atau fitur penting yang belum tertangkap oleh model linear",
+        "Model sudah mencapai kesempurnaan dan tidak perlu diubah",
+        "Jumlah data latih terlalu banyak",
+        "Metrik R2 pasti bernilai negatif"
+      ],
+      "correctIndex": 0,
+      "explanation": "Residual model yang baik tersebar acak di sekitar nol; pola melengkung menandakan perlunya fitur polinomial, transformasi log, atau model non linear.",
+      "reference": "kurikulum/minggu-36-forecast-project/README.md"
+    },
+    {
+      "id": "m36-q4",
+      "question": "Jenis grafik manakah yang paling tepat untuk melihat distribusi numerik sekaligus mendeteksi outlier antar kategori?",
+      "options": [
+        "Boxplot atau violin plot per kategori",
+        "Pie chart untuk 25 kategori",
+        "Line chart pada data tanpa urutan waktu",
+        "Scatter plot satu variabel saja"
+      ],
+      "correctIndex": 0,
+      "explanation": "Boxplot menampilkan median, kuartil Q1/Q3, dan titik ekstrem (outlier) secara ringkas saat membandingkan distribusi lintas kategori.",
+      "reference": "kurikulum/minggu-36-forecast-project/README.md"
+    },
+    {
+      "id": "m36-q5",
+      "question": "Bagaimana penafsiran yang benar dan jujur terhadap nilai `p value` pada uji hipotesis A/B testing?",
+      "options": [
+        "Peluang melihat data se ekstrem ini atau lebih ekstrem apabila hipotesis nol benar",
+        "Peluang pasti bahwa fitur baru lebih baik daripada fitur lama",
+        "Persentase kenaikan pendapatan yang dijamin akan terjadi di produksi",
+        "Jumlah minimal pengguna yang harus ikut dalam eksperimen"
+      ],
+      "correctIndex": 0,
+      "explanation": "`p value` adalah peluang bersyarat data di bawah hipotesis nol, bukan peluang hipotesis nol benar atau salah.",
+      "reference": "kurikulum/minggu-36-forecast-project/README.md"
+    }
+  ]
+}

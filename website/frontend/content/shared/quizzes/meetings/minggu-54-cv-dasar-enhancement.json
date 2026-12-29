@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-54-cv-dasar-enhancement",
+  "meetingNumber": 54,
+  "title": "Minggu 54 Computer Vision Dasar Dan Image Enhancement",
+  "tema": "Computer vision dasar, loader aman, dan **image enhancement** yang diukur dengan ablation.",
+  "questions": [
+    {
+      "id": "m54-q1",
+      "question": "Pada Minggu 54 (Computer vision dasar, loader aman, dan **image enhancement** yang diukur dengan ablation.), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "Baseline CV dan memo statistik",
+        "10 grafik dengan insight",
+        "Threshold table",
+        "* Laporan ablation enhancement dengan tabel validasi dan test pemenang. * Notebook 19 dan optional 06 Run All tanpa error. * Panel before/after dan grafik sweep parameter."
+      ],
+      "correctIndex": 3,
+      "explanation": "Sesuai `kurikulum/minggu-54-cv-dasar-enhancement/README.md`, deliverable wajib Minggu 54 adalah: * Laporan ablation enhancement dengan tabel validasi dan test pemenang. * Notebook 19 dan optional 06 Run All tanpa error. * Panel before/after dan grafik sweep parameter..",
+      "reference": "kurikulum/minggu-54-cv-dasar-enhancement/README.md"
+    },
+    {
+      "id": "m54-q2",
+      "question": "Apa pendekatan penjelasan empat lapis yang wajib diterapkan saat mempelajari Minggu 54 (Computer vision dasar, loader aman, dan **image enhancement** yang diukur dengan ablation.)?",
+      "options": [
+        "Definisi, analogi, fungsi dan kegunaan, lalu contoh kode beserta kesalahan umum",
+        "Hanya menyalin kode tanpa menjalankan dan tanpa membaca output",
+        "Menghafal nama library saja tanpa eksperimen data",
+        "Langsung deploy ke produksi sebelum membuat baseline"
+      ],
+      "correctIndex": 0,
+      "explanation": "Setiap topik kurikulum wajib dipahami dalam empat lapis agar konsep kuat dan tahan uji saat menghadapi dataset baru.",
+      "reference": "kurikulum/minggu-54-cv-dasar-enhancement/README.md"
+    },
+    {
+      "id": "m54-q3",
+      "question": "Mengapa `ColumnTransformer` dan `Pipeline` di Scikit Learn menjadi standar wajib pada validasi silang (Cross Validation)?",
+      "options": [
+        "Agar seluruh transformasi (imputasi, scaling, one hot encoding) di fit hanya pada fold latih di setiap iterasi CV",
+        "Agar model otomatis memilih hyperparameter terbaik tanpa perlu eksperimen",
+        "Agar dataset tidak perlu dibagi menjadi train dan test",
+        "Agar semua fitur kategorikal dihapus sebelum modeling"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pipeline memastikan tidak ada statistik dari fold validasi yang bocor ke tahap preprocessing saat `cross_val_score` berjalan.",
+      "reference": "kurikulum/minggu-54-cv-dasar-enhancement/README.md"
+    },
+    {
+      "id": "m54-q4",
+      "question": "Mengapa split train, validation, dan test pada Computer Vision wajib dilakukan pada level gambar utuh atau pasien (bukan patch acak)?",
+      "options": [
+        "Agar potongan dari gambar yang sama tidak bocor ke data uji sehingga evaluasi tetap jujur",
+        "Agar ukuran piksel gambar otomatis naik dua kali lipat",
+        "Agar augmentasi dapat diterapkan pada data test juga",
+        "Agar metrik Dice tidak perlu dihitung"
+      ],
+      "correctIndex": 0,
+      "explanation": "Split pada level entitas/gambar mencegah kebocoran fitur spasial antar split, dan augmentasi hanya diterapkan pada data latih.",
+      "reference": "kurikulum/minggu-54-cv-dasar-enhancement/README.md"
+    },
+    {
+      "id": "m54-q5",
+      "question": "Mengapa jaringan neural MLP membutuhkan fungsi aktivasi non linear seperti ReLU di antar lapisan tersembunyi?",
+      "options": [
+        "Tanpa aktivasi non linear, tumpukan banyak lapisan linear tetap setara dengan satu transformasi linear tunggal",
+        "Agar seluruh bobot model berubah menjadi nol setelah satu epoch",
+        "Agar MLP tidak memerlukan algoritma backpropagation",
+        "Agar gambar input otomatis berubah menjadi tabel SQL"
+      ],
+      "correctIndex": 0,
+      "explanation": "Non linearitas memungkinkan neural network mempelajari batas keputusan dan representasi kompleks.",
+      "reference": "kurikulum/minggu-54-cv-dasar-enhancement/README.md"
+    }
+  ]
+}

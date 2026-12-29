@@ -1,0 +1,72 @@
+{
+  "title": "Pusat Big Data, DuckDB OLAP, Polars, Parquet, dan Akselerasi GPU RTX 4050",
+  "subtitle": "Mengolah jutaan baris data dengan kecepatan milidetik di laptop menggunakan format kolumnar Parquet, SQL OLAP DuckDB, Polars LazyFrame, serta pelatihan dan tuning cepat pada GPU NVIDIA.",
+  "architecture_mermaid": "flowchart LR\n    A[CSV Mentah Besar] --> B[Konversi Apache Parquet ZSTD + Float32]\n    B --> C[DuckDB SQL OLAP: Predicate Pushdown & Pruning]\n    B --> D[Polars LazyFrame: Query Optimizer & Streaming]\n    C --> E[Arrow Zero Copy ke NumPy atau Torch]\n    D --> E\n    E --> F[XGBoost CUDA / CatBoost GPU / PyTorch AMP RTX 4050]\n    F --> G[Optuna Fast Tuning & Model Registry]",
+  "modules": [
+    {
+      "id": "big-01-parquet",
+      "number": 1,
+      "title": "Penyimpanan Kolumnar Apache Parquet dan Arrow Zero Copy",
+      "definition": "Berbeda dengan CSV yang menyimpan data baris demi baris sebagai teks, Apache Parquet menyimpan data per kolom secara biner dengan kompresi ZSTD serta metadata min dan max per row group.",
+      "analogy": "CSV seperti membaca seluruh buku dari halaman pertama hanya untuk mencari angka penjualan. Parquet seperti memiliki daftar isi per kolom sehingga pembaca hanya membuka halaman kolom yang diminta.",
+      "key_takeaways": [
+        "Ukuran file Parquet biasanya 5 kali sampai 10 kali lebih kecil dibanding CSV.",
+        "Membaca 3 kolom dari 50 kolom hanya menyentuh 3 kolom tersebut (projection pushdown).",
+        "Menyimpan float32 sebagai ganti float64 memangkas penggunaan RAM dan VRAM GPU hingga separuh."
+      ],
+      "code": "import time, pandas as pd, duckdb\nfrom src.paths import PROJECT_ROOT\n\npq = PROJECT_ROOT / 'data' / 'bigdata' / 'nyc_taxi_trips.parquet'\nt0 = time.perf_counter()\ndf_duck = duckdb.sql(f\"SELECT vendor_id, COUNT(*) AS trips, ROUND(MEDIAN(trip_duration), 1) AS med_sec FROM read_parquet('{pq.as_posix()}') GROUP BY vendor_id\").df()\nprint(df_duck)\nprint(f'DuckDB membaca 1,45 juta baris Parquet dalam {(time.perf_counter()-t0)*1000:.1f} ms')"
+    },
+    {
+      "id": "big-02-polars-vs-pandas",
+      "number": 2,
+      "title": "Benchmark Langsung Pandas vs Polars LazyFrame pada 1,45 Juta Baris",
+      "definition": "Polars adalah pustaka DataFrame berbasis Rust yang mendukung eksekusi paralel multi core dan LazyFrame (mengoptimalkan seluruh rencana query sebelum mengeksekusinya).",
+      "analogy": "Pandas mengerjakan langkah satu per satu seperti koki tunggal yang bolak balik ke kulkas. Polars menyusun daftar belanja optimal dulu lalu menugaskan seluruh koki secara bersamaan.",
+      "key_takeaways": [
+        "Gunakan pl.scan_parquet() (lazy) daripada pl.read_parquet() (eager) agar filter didorong langsung ke pembacaan disk.",
+        "Polars tidak membebani memori dengan indeks baris tersembunyi.",
+        "Konversi ke NumPy atau PyTorch tetap sangat cepat lewat Apache Arrow."
+      ],
+      "code": "import time, pandas as pd, polars as pl\nfrom src.paths import PROJECT_ROOT\n\npq = PROJECT_ROOT / 'data' / 'bigdata' / 'nyc_taxi_trips.parquet'\n\nt0 = time.perf_counter()\npd_df = pd.read_parquet(pq, columns=['vendor_id', 'pickup_hour', 'trip_duration'])\npd_res = pd_df[pd_df['trip_duration'].between(60, 7200)].groupby(['vendor_id', 'pickup_hour'])['trip_duration'].mean()\nt_pd = (time.perf_counter() - t0) * 1000\n\nt0 = time.perf_counter()\npl_res = (\n    pl.scan_parquet(pq)\n    .filter(pl.col('trip_duration').is_between(60, 7200))\n    .group_by(['vendor_id', 'pickup_hour'])\n    .agg(pl.col('trip_duration').mean().alias('avg_sec'))\n    .sort(['vendor_id', 'pickup_hour'])\n    .collect()\n)\nt_pl = (time.perf_counter() - t0) * 1000\nprint(f'Pandas: {t_pd:.1f} ms | Polars Lazy: {t_pl:.1f} ms | Percepatan: {t_pd/max(t_pl, 0.1):.1f}x')"
+    },
+    {
+      "id": "big-03-duckdb-tuning",
+      "number": 3,
+      "title": "SQL OLAP Tingkat Lanjut dan Query Plan Inspector (EXPLAIN ANALYZE)",
+      "definition": "Query tuning memastikan query analitik jutaan baris berjalan efisien dengan memeriksa rencana eksekusi (EXPLAIN ANALYZE), menghindari SELECT *, melakukan filter sedini mungkin, dan memanfaatkan QUALIFY serta ROLLUP.",
+      "analogy": "EXPLAIN ANALYZE seperti melihat rekaman waktu tiap pos estafet untuk menemukan pelari mana yang paling lambat.",
+      "key_takeaways": [
+        "Filter waktu atau partisi sebelum JOIN selalu mengurangi jumlah baris yang harus di hash.",
+        "QUALIFY di DuckDB menyaring hasil window function lebih ringkas tanpa subquery berlapis.",
+        "ROLLUP dan GROUPING SETS menghitung subtotal dan grand total dalam satu kali pemindaian data."
+      ],
+      "code": "import duckdb\nfrom src.paths import PROJECT_ROOT\n\npq = PROJECT_ROOT / 'data' / 'bigdata' / 'nyc_taxi_trips.parquet'\nplan = duckdb.sql(f\"\"\"\nEXPLAIN ANALYZE\nSELECT pickup_month, pickup_hour, COUNT(*) AS n_trips\nFROM read_parquet('{pq.as_posix()}')\nWHERE trip_duration BETWEEN 60 AND 7200\nGROUP BY pickup_month, pickup_hour\nQUALIFY ROW_NUMBER() OVER (PARTITION BY pickup_month ORDER BY COUNT(*) DESC) <= 2\n\"\"\").fetchall()\nfor row in plan:\n    print(row[1][:1200])"
+    },
+    {
+      "id": "big-04-gpu-xgboost-catboost",
+      "number": 4,
+      "title": "Pelatihan dan Tuning Cepat pada GPU NVIDIA RTX 4050 (XGBoost dan CatBoost)",
+      "definition": "Algoritma gradient boosting berbasis histogram (tree_method='hist' dengan device='cuda' pada XGBoost dan task_type='GPU' pada CatBoost) memparalelkan pembuatan bin dan split pohon di ribuan core GPU.",
+      "analogy": "CPU seperti beberapa insinyur senior yang cerdas namun terbatas jumlahnya, sedangkan GPU seperti ribuan pekerja yang menghitung histogram jutaan baris secara serentak.",
+      "key_takeaways": [
+        "Pada dataset ratusan ribu sampai jutaan baris, XGBoost CUDA jauh lebih cepat daripada CPU standar.",
+        "Gunakan float32 dan max_bin=256 agar muat lega di VRAM 6 GB RTX 4050.",
+        "Kombinasikan dengan Optuna MedianPruner agar percobaan hyperparameter yang buruk langsung dihentikan lebih awal."
+      ],
+      "code": "import time, numpy as np, duckdb, xgboost as xgb\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.metrics import average_precision_score, roc_auc_score\nfrom src.paths import PROJECT_ROOT\n\npq = PROJECT_ROOT / 'data' / 'bigdata' / 'creditcard_fraud.parquet'\ndf = duckdb.sql(f\"SELECT * FROM read_parquet('{pq.as_posix()}')\").df()\nX = df.drop(columns=['Class']).astype(np.float32)\ny = df['Class'].astype(np.int32)\nX_tr, X_va, y_tr, y_va = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)\n\ntry:\n    import torch\n    device = 'cuda' if torch.cuda.is_available() else 'cpu'\nexcept Exception:\n    device = 'cpu'\n\nt0 = time.perf_counter()\nmodel = xgb.XGBClassifier(n_estimators=250, max_depth=6, learning_rate=0.05, tree_method='hist', device=device, eval_metric='aucpr', random_state=42)\nmodel.fit(X_tr, y_tr)\nelapsed = time.perf_counter() - t0\nproba = model.predict_proba(X_va)[:, 1]\nprint(f'Device: {device} | Waktu latih 227k baris: {elapsed:.2f} detik | ROC AUC: {roc_auc_score(y_va, proba):.4f} | PR AUC: {average_precision_score(y_va, proba):.4f}')"
+    },
+    {
+      "id": "big-05-pytorch-gpu-amp",
+      "number": 5,
+      "title": "Deep Learning Cepat dan Hemat VRAM 6 GB dengan PyTorch AMP (FP16/BF16)",
+      "definition": "Automatic Mixed Precision (AMP) menjalankan operasi matriks berat pada presisi 16 bit di Tensor Core RTX 4050 sambil menjaga pembaruan bobot kritis tetap akurat di 32 bit.",
+      "analogy": "Seperti menghitung cepat dengan kalkulator khusus untuk angka besar, lalu memverifikasi saldo akhir dengan ketelitian penuh.",
+      "key_takeaways": [
+        "RTX 4050 (arsitektur Ada Lovelace) mendukung native bfloat16 dan float16 Tensor Cores.",
+        "Gunakan gradient accumulation saat batch besar tidak muat di VRAM 6 GB.",
+        "Panggil torch.cuda.empty_cache() antar eksperimen besar agar VRAM tetap bersih."
+      ],
+      "code": "import time, torch\n\nprint('PyTorch:', torch.__version__, '| CUDA aktif:', torch.cuda.is_available())\nif torch.cuda.is_available():\n    print('GPU:', torch.cuda.get_device_name(0))\n    device = torch.device('cuda')\n    a = torch.randn(2048, 2048, device=device, dtype=torch.float16)\n    b = torch.randn(2048, 2048, device=device, dtype=torch.float16)\n    torch.cuda.synchronize()\n    t0 = time.perf_counter()\n    for _ in range(20):\n        c = a @ b\n    torch.cuda.synchronize()\n    print(f'20x MatMul 2048x2048 FP16 di RTX 4050: {(time.perf_counter()-t0)*1000:.2f} ms')\nelse:\n    print('Berjalan di CPU; nyalakan Docker dengan passthrough GPU untuk CUDA.')"
+    }
+  ]
+}

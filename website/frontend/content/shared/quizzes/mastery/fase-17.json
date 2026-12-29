@@ -1,0 +1,70 @@
+{
+  "phaseId": "fase-17",
+  "questions": [
+    {
+      "id": "fase-17-q1",
+      "question": "Bagaimana cara kerja LoRA (Low Rank Adaptation) dalam menghemat VRAM saat fine tuning LLM?",
+      "options": [
+        "Membekukan bobot dasar W dan hanya melatih dua matriks kecil berperingkat rendah A dan B sehingga perubahan delta W = B A",
+        "Melatih ulang 100 persen bobot model dalam presisi float64",
+        "Menghapus separuh lapisan Transformer",
+        "Mengganti seluruh kosakata tokenizer"
+      ],
+      "correctIndex": 0,
+      "explanation": "Jumlah parameter terlatih turun di bawah 1 sampai 2 persen sehingga fine tuning bisa dilakukan pada GPU konsumen.",
+      "reference": "ai-ml-mastery/fase-17"
+    },
+    {
+      "id": "fase-17-q2",
+      "question": "Pada QLoRA, inovasi apa yang ditambahkan di atas LoRA agar model puluhan miliar parameter muat di satu GPU?",
+      "options": [
+        "Mengkuantisasi bobot dasar beku ke 4 bit NormalFloat (NF4) dengan double quantization sementara adapter LoRA tetap dilatih di BF16",
+        "Memindahkan seluruh model ke file CSV",
+        "Menghapus fungsi softmax",
+        "Menjalankan fine tuning hanya pada 1 contoh data"
+      ],
+      "correctIndex": 0,
+      "explanation": "NF4 mengoptimalkan representasi 4 bit untuk bobot berdistribusi normal dan menghemat VRAM secara dramatis.",
+      "reference": "ai-ml-mastery/fase-17"
+    },
+    {
+      "id": "fase-17-q3",
+      "question": "Apa keunggulan utama DPO (Direct Preference Optimization) dibandingkan RLHF PPO klasik?",
+      "options": [
+        "Mengoptimalkan preferensi pasangan jawaban terpilih versus ditolak secara langsung lewat loss klasifikasi tanpa melatih reward model terpisah",
+        "Tidak memerlukan data preferensi sama sekali",
+        "Hanya dapat dipakai pada model regresi linear",
+        "Menghapus tahap SFT sepenuhnya"
+      ],
+      "correctIndex": 0,
+      "explanation": "DPO jauh lebih stabil dan hemat memori dibanding memelihara empat model sekaligus pada PPO klasik.",
+      "reference": "ai-ml-mastery/fase-17"
+    },
+    {
+      "id": "fase-17-q4",
+      "question": "Bagaimana GRPO (Group Relative Policy Optimization) melatih kemampuan penalaran (reasoning) seperti gaya DeepSeek R1?",
+      "options": [
+        "Mengambil sampel satu grup jawaban per prompt, memberi reward terverifikasi (RLVR), lalu membandingkan keunggulan relatif di dalam grup tanpa jaringan critic terpisah",
+        "Menghafal jawaban pilihan ganda tanpa rantai pikir",
+        "Menghapus fungsi reward",
+        "Mengganti LLM dengan Decision Tree"
+      ],
+      "correctIndex": 0,
+      "explanation": "Baseline rata rata grup menghilangkan kebutuhan model value/critic raksasa dan sangat cocok untuk tugas berverifikasi objektif seperti kode dan matematika.",
+      "reference": "ai-ml-mastery/fase-17"
+    },
+    {
+      "id": "fase-17-q5",
+      "question": "Saat melakukan Supervised Fine Tuning (SFT) pada format chat, bagian token manakah yang biasanya diberi label abaikan (`-100`) pada fungsi loss?",
+      "options": [
+        "Token prompt sistem dan pertanyaan pengguna agar model fokus belajar memprediksi token jawaban asisten",
+        "Seluruh token jawaban asisten",
+        "Hanya tanda titik di akhir kalimat",
+        "Tidak ada bagian yang dibedakan"
+      ],
+      "correctIndex": 0,
+      "explanation": "Masking loss pada prompt mencegah model membuang kapasitas untuk menghafal format pertanyaan pengguna.",
+      "reference": "ai-ml-mastery/fase-17"
+    }
+  ]
+}

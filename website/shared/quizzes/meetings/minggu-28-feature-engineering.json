@@ -1,0 +1,73 @@
+{
+  "slug": "minggu-28-feature-engineering",
+  "meetingNumber": 28,
+  "title": "Minggu 28 Feature Engineering",
+  "tema": "Feature engineering",
+  "questions": [
+    {
+      "id": "m28-q1",
+      "question": "Pada Minggu 28 (Feature engineering), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "options": [
+        "* Laporan RAG: tabel retrieval, faithfulness, sitasi, guardrail, agent trace, model card. * File `reports/rag_evaluation.csv` dan `reports/rag_retrieval_summary.csv`. * Notebook 21 Run All tanpa error.",
+        "FE log",
+        "Forecast baseline",
+        "Demo deploy opsional"
+      ],
+      "correctIndex": 1,
+      "explanation": "Sesuai `kurikulum/minggu-28-feature-engineering/README.md`, deliverable wajib Minggu 28 adalah: FE log.",
+      "reference": "kurikulum/minggu-28-feature-engineering/README.md"
+    },
+    {
+      "id": "m28-q2",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 28 (Feature engineering)?",
+      "options": [
+        "Feature ratio dan interaction",
+        "Menginstal sistem operasi baru sebelum menjalankan script Python",
+        "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
+        "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik"
+      ],
+      "correctIndex": 0,
+      "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 28 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
+      "reference": "kurikulum/minggu-28-feature-engineering/README.md"
+    },
+    {
+      "id": "m28-q3",
+      "question": "Mengapa operasi vectorized pada `numpy.ndarray` jauh lebih cepat dibanding perulangan `for` biasa di Python?",
+      "options": [
+        "Karena NumPy mengeksekusi operasi serentak di lapisan C pada memori kontigu tanpa overhead loop Python",
+        "Karena NumPy selalu mengabaikan nilai desimal dan membulatkan angka menjadi integer",
+        "Karena NumPy menghapus elemen duplikat sebelum menghitung",
+        "Karena NumPy hanya memproses 100 baris pertama dari array"
+      ],
+      "correctIndex": 0,
+      "explanation": "Array NumPy menyimpan tipe data seragam dalam blok memori berurutan dan memproses vektor di level C sehingga memangkas overhead interpreter Python.",
+      "reference": "kurikulum/minggu-28-feature-engineering/README.md"
+    },
+    {
+      "id": "m28-q4",
+      "question": "Apa perbedaan mendasar antara pemilihan data memakai `.loc` dan `.iloc` pada Pandas DataFrame?",
+      "options": [
+        "`.loc` memilih berdasarkan label nama indeks dan kolom, sedangkan `.iloc` memilih berdasarkan posisi integer",
+        "`.loc` hanya untuk kolom numerik, sedangkan `.iloc` hanya untuk kolom teks",
+        "`.loc` mengubah DataFrame asli secara permanen, sedangkan `.iloc` selalu menghapus nilai kosong",
+        "Tidak ada perbedaan fungsional antara `.loc` dan `.iloc`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`.loc` menggunakan label (inklusif di ujung slice), sementara `.iloc` menggunakan indeks posisi berbasis nol seperti list Python.",
+      "reference": "kurikulum/minggu-28-feature-engineering/README.md"
+    },
+    {
+      "id": "m28-q5",
+      "question": "Bagaimana cara aman menerapkan Target Encoding pada kolom kategori berkardinalitas tinggi tanpa menyebabkan leakage?",
+      "options": [
+        "Menghitung rata rata target hanya dari fold latih secara out of fold disertai smoothing seperti `target_encode_with_cv`",
+        "Menghitung rata rata target pada seluruh dataset sebelum split train dan test",
+        "Mengganti nilai kategori dengan label target asli baris tersebut",
+        "Menghapus kolom target sebelum menghitung rata rata"
+      ],
+      "correctIndex": 0,
+      "explanation": "Target encoding di luar fold langsung membocorkan label validasi; out of fold dengan smoothing menjaga evaluasi CV tetap jujur.",
+      "reference": "kurikulum/minggu-28-feature-engineering/README.md"
+    }
+  ]
+}
