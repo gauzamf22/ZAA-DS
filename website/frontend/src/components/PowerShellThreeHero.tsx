@@ -33,7 +33,7 @@ export function PowerShellThreeHero() {
   const [lines, setLines] = useState<TermLine[]>(INITIAL_LINES);
   const [cmdInput, setCmdInput] = useState("");
   const [webglOk, setWebglOk] = useState(true);
-  const logEndRef = useRef<HTMLDivElement>(null);
+  const logContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     modeRef.current = sceneMode;
@@ -41,7 +41,10 @@ export function PowerShellThreeHero() {
   }, [sceneMode]);
 
   useEffect(() => {
-    logEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    const el = logContainerRef.current;
+    if (el) {
+      el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    }
   }, [lines.length]);
 
   useEffect(() => {
@@ -325,7 +328,7 @@ export function PowerShellThreeHero() {
 
       {/* Interactive PowerShell Console */}
       <div className="p-3.5 font-mono text-[11px]">
-        <div className="h-28 space-y-1 overflow-y-auto pr-1">
+        <div ref={logContainerRef} className="h-28 space-y-1 overflow-y-auto pr-1">
           {lines.map((ln, idx) => (
             <p
               key={idx}
@@ -340,7 +343,6 @@ export function PowerShellThreeHero() {
               {ln.text}
             </p>
           ))}
-          <div ref={logEndRef} />
         </div>
 
         {/* Quick Command Pills */}

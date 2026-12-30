@@ -1007,7 +1007,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          {USAGE_STEPS.map((s) => {
+          {USAGE_STEPS.map((s, idx) => {
             const Icon = s.icon;
             const selected = s.id === activeStepId;
             return (
@@ -1015,7 +1015,8 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
                 key={s.id}
                 type="button"
                 onClick={() => setActiveStepId(s.id)}
-                className={`group flex flex-col justify-between rounded-xl border p-4 text-left transition-all duration-300 cursor-pointer ${
+                style={{ transitionDelay: `${idx * 65}ms` }}
+                className={`zaa-reveal-item group flex flex-col justify-between rounded-xl border p-4 text-left transition-all duration-300 cursor-pointer ${
                   selected
                     ? "-translate-y-1 border-[var(--accent)] bg-[var(--accent)]/10 shadow-md"
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:-translate-y-0.5 hover:border-[var(--accent)]/60 hover:shadow-sm"
@@ -1154,14 +1155,15 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         </div>
 
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {ROADMAP_PHASES.map((rp) => {
+          {ROADMAP_PHASES.map((rp, idx) => {
             const selected = rp.id === activePhaseId;
             return (
               <button
                 key={rp.id}
                 type="button"
                 onClick={() => setActivePhaseId(rp.id)}
-                className={`relative flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 cursor-pointer ${
+                style={{ transitionDelay: `${idx * 75}ms` }}
+                className={`zaa-reveal-item relative flex flex-col justify-between rounded-2xl border p-5 text-left transition-all duration-300 cursor-pointer ${
                   selected
                     ? "-translate-y-1 border-[var(--accent)] bg-[var(--accent)]/10 shadow-md"
                     : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:-translate-y-0.5 hover:border-[var(--accent)]/60"
