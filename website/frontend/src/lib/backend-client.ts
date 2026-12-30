@@ -291,9 +291,14 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
   };
 
   let cloudItem: EndpointTraceItem;
+  const cloudLabel = /onrender\.com/i.test(cloudUrl)
+    ? "Cloud Backend (Render.com)"
+    : /hf\.space/i.test(cloudUrl)
+    ? "Cloud Backend (HF Spaces)"
+    : "Cloud Backend (Render.com)";
   if (!cloudUrl) {
     cloudItem = {
-      label: "Cloud Backend (HF / Render)",
+      label: cloudLabel,
       url: "Belum diset",
       status: "unconfigured",
       latencyMs: 0,
@@ -301,7 +306,7 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
     };
   } else if (cloudRes?.status === "ready") {
     cloudItem = {
-      label: "Cloud Backend (HF / Render)",
+      label: cloudLabel,
       url: cloudUrl,
       status: "online",
       latencyMs: cloudRes.latencyMs,
@@ -309,7 +314,7 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
     };
   } else if (cloudRes?.status === "waking") {
     cloudItem = {
-      label: "Cloud Backend (HF / Render)",
+      label: cloudLabel,
       url: cloudUrl,
       status: "waking",
       latencyMs: cloudRes.latencyMs,
@@ -317,7 +322,7 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
     };
   } else {
     cloudItem = {
-      label: "Cloud Backend (HF / Render)",
+      label: cloudLabel,
       url: cloudUrl,
       status: "offline",
       latencyMs: cloudRes?.latencyMs ?? 0,
