@@ -4,7 +4,7 @@
 
 <br />
 
-# ZAA'DS
+# ZAA'DS (ZAA DS)
 
 ### **From Beginner to Advanced**
 *Platform Open Source Belajar Data Science, SQL, Big Data, Tabular ML, PCD, Computer Vision, Deep Learning, LLM/RAG, & MLOps Setara Kaggle*
