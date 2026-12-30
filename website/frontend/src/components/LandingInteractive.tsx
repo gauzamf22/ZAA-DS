@@ -559,8 +559,8 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         />
       </div>
 
-      {/* 1. Hero Section: Clean Motion + Animated Counters + Three.js PowerShell Workbench */}
-      <section className="zaa-rise relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-7">
+      {/* 1. Hero Section: Instant 0ms LCP Paint + Animated Counters + Three.js PowerShell Workbench */}
+      <section className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-7">
         <div
           aria-hidden="true"
           className="zaa-drift-slow pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--accent)]/12 blur-3xl"
@@ -631,18 +631,17 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
             )}
           </div>
 
-          {/* Count Up Stat Cards */}
+          {/* Count Up Stat Cards (Instant Paint, Zero LCP Delay) */}
           <div className="grid grid-cols-2 gap-2.5 pt-2 sm:grid-cols-4">
             {[
               { v: stats.meetings, s: "", l: "Minggu" },
               { v: stats.notebooks, s: "", l: "Notebook" },
               { v: stats.quizzes, s: "+", l: "Kuis Instan" },
               { v: stats.datasets, s: "", l: "Dataset" },
-            ].map((m, i) => (
+            ].map((m) => (
               <div
                 key={m.l}
-                style={{ animationDelay: `${i * 80}ms` }}
-                className="zaa-rise group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/70"
+                className="group rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]/70"
               >
                 <p className="font-mono text-lg font-bold text-[var(--accent)]">
                   <AnimatedCounter target={m.v} suffix={m.s} />
@@ -764,7 +763,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
       </section>
 
       {/* 4. Mini Interactive Playground right on Landing (Kuis Instan / Rumus ke Python / SQL Preview) */}
-      <section id="coba-interaktif" className="zaa-reveal scroll-mt-20 space-y-4">
+      <section id="coba-interaktif" className="zaa-reveal zaa-section-lazy scroll-mt-20 space-y-4">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
@@ -993,7 +992,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
       </section>
 
       {/* 5. Interactive Cara Penggunaan Cards */}
-      <section id="cara-pakai" className="zaa-reveal scroll-mt-20 space-y-4">
+      <section id="cara-pakai" className="zaa-reveal zaa-section-lazy scroll-mt-20 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
@@ -1076,7 +1075,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
       </section>
 
       {/* 6. Filterable Module Explorer */}
-      <section id="modul" className="zaa-reveal scroll-mt-20 space-y-5">
+      <section id="modul" className="zaa-reveal zaa-section-lazy scroll-mt-20 space-y-5">
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
@@ -1140,7 +1139,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
       </section>
 
       {/* 7. Kurikulum Singkat Interaktif (4 Fase di Landing, Kurikulum Lengkap 57 Minggu Tetap di Workspace) */}
-      <section id="kurikulum-singkat" className="zaa-reveal scroll-mt-20 space-y-5">
+      <section id="kurikulum-singkat" className="zaa-reveal zaa-section-lazy scroll-mt-20 space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
@@ -1220,7 +1219,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
       </section>
 
       {/* 8. FAQ Interaktif dengan Animasi Smooth Height */}
-      <section id="faq" className="zaa-reveal scroll-mt-20 space-y-4">
+      <section id="faq" className="zaa-reveal zaa-section-lazy scroll-mt-20 space-y-4">
         <div>
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
             Frequently Asked Questions

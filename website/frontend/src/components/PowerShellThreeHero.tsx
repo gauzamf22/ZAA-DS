@@ -217,6 +217,7 @@ export function PowerShellThreeHero() {
   const [cmdInput, setCmdInput] = useState("");
   const [cmdHistory, setCmdHistory] = useState<string[]>([]);
   const [historyIdx, setHistoryIdx] = useState<number>(-1);
+  const [webglReady, setWebglReady] = useState(false);
   const [webglOk, setWebglOk] = useState(true);
 
   useEffect(() => {
@@ -235,12 +236,22 @@ export function PowerShellThreeHero() {
     const host = canvasHostRef.current;
     if (!host) return;
 
+    // Hormati prefers-reduced-motion agar hemat CPU/baterai dan tetap ringan
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setWebglOk(false);
+      return;
+    }
+
+    let cancelled = false;
     let rafId = 0;
     let cleanup = () => {};
 
-    (async () => {
+    const startThree = async () => {
+      if (cancelled) return;
       try {
         const THREE = await import("three");
+        if (cancelled || !host) return;
+
         const width = Math.max(260, host.clientWidth);
         const height = Math.max(210, host.clientHeight);
 
@@ -249,7 +260,7 @@ export function PowerShellThreeHero() {
         camera.position.set(0, 0.4, 5.2);
 
         const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setSize(width, height);
         host.innerHTML = "";
         host.appendChild(renderer.domElement);
@@ -267,7 +278,7 @@ export function PowerShellThreeHero() {
         const coreMesh = new THREE.Mesh(coreGeo, coreMat);
         rootGroup.add(coreMesh);
 
-        const count = 320;
+        const count = 220;
         const positions = new Float32Array(count * 3);
         const targets = new Float32Array(count * 3);
 
@@ -282,29 +293,29 @@ export function PowerShellThreeHero() {
               targets[idx + 1] = r * Math.sin(phi) * Math.sin(theta);
               targets[idx + 2] = r * Math.cos(phi);
             } else if (mode === "wave") {
-              const cols = 20;
+              const cols = 16;
               const row = Math.floor(i / cols);
               const col = i % cols;
-              const x = (col - cols / 2) * 0.24;
-              const z = (row - count / cols / 2) * 0.24;
+              const x = (col - cols / 2) * 0.28;
+              const z = (row - count / cols / 2) * 0.28;
               const y = Math.sin(x * 1.4) * Math.cos(z * 1.4) * 0.85;
               targets[idx] = x;
               targets[idx + 1] = y;
               targets[idx + 2] = z;
             } else if (mode === "grid") {
-              const side = 7;
+              const side = 6;
               const gx = i % side;
               const gy = Math.floor(i / side) % side;
               const gz = Math.floor(i / (side * side)) % side;
-              targets[idx] = (gx - 3) * 0.45;
-              targets[idx + 1] = (gy - 3) * 0.45;
-              targets[idx + 2] = (gz - 3) * 0.45;
+              targets[idx] = (gx - 2.5) * 0.52;
+              targets[idx + 1] = (gy - 2.5) * 0.52;
+              targets[idx + 2] = (gz - 2.5) * 0.52;
             } else {
-              const cols = 20;
+              const cols = 16;
               const row = Math.floor(i / cols);
               const col = i % cols;
-              targets[idx] = (col - cols / 2) * 0.22;
-              targets[idx + 1] = (row - count / cols / 2) * 0.22;
+              targets[idx] = (col - cols / 2) * 0.26;
+              targets[idx + 1] = (row - count / cols / 2) * 0.26;
               targets[idx + 2] = ((row + col) % 3) * 0.22 - 0.2;
             }
           }
@@ -317,14 +328,14 @@ export function PowerShellThreeHero() {
         ptGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
         const ptMat = new THREE.PointsMaterial({
           color: 0x58c08a,
-          size: 0.065,
+          size: 0.07,
           transparent: true,
           opacity: 0.92,
         });
         const points = new THREE.Points(ptGeo, ptMat);
         rootGroup.add(points);
 
-        const ringGeo = new THREE.TorusGeometry(2.35, 0.012, 12, 96);
+        const ringGeo = new THREE.TorusGeometry(2.35, 0.012, 10, 72);
         const ringMat = new THREE.MeshBasicMaterial({
           color: 0x2f7d57,
           transparent: true,
@@ -341,7 +352,7 @@ export function PowerShellThreeHero() {
           pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
           pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
         };
-        host.addEventListener("pointermove", onPointerMove);
+        host.addEventListener("pointermove", onPointerMove, { passive: true });
 
         const ro = new ResizeObserver(() => {
           const w = Math.max(260, host.clientWidth);
@@ -352,10 +363,31 @@ export function PowerShellThreeHero() {
         });
         ro.observe(host);
 
+        let inViewport = true;
+        const io = new IntersectionObserver(
+          (entries) => {
+            inViewport = entries[0]?.isIntersecting ?? true;
+            if (inViewport && !rafId && !cancelled) animate();
+          },
+          { threshold: 0.05 }
+        );
+        io.observe(host);
+
+        const onVis = () => {
+          if (document.visibilityState === "visible" && inViewport && !rafId && !cancelled) {
+            animate();
+          }
+        };
+        document.addEventListener("visibilitychange", onVis);
+
         let lastMode: SceneMode = modeRef.current;
         const clock = new THREE.Clock();
 
         const animate = () => {
+          if (cancelled || !inViewport || document.visibilityState === "hidden") {
+            rafId = 0;
+            return;
+          }
           rafId = requestAnimationFrame(animate);
           const t = clock.getElapsedTime();
 
@@ -384,11 +416,15 @@ export function PowerShellThreeHero() {
 
           renderer.render(scene, camera);
         };
+        setWebglReady(true);
         animate();
 
         cleanup = () => {
           cancelAnimationFrame(rafId);
+          rafId = 0;
+          io.disconnect();
           ro.disconnect();
+          document.removeEventListener("visibilitychange", onVis);
           host.removeEventListener("pointermove", onPointerMove);
           coreGeo.dispose();
           coreMat.dispose();
@@ -401,9 +437,27 @@ export function PowerShellThreeHero() {
       } catch {
         setWebglOk(false);
       }
-    })();
+    };
 
-    return () => cleanup();
+    // Tunda impor Three.js setelah first paint agar LCP & TBT tetap super cepat
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    if (typeof w.requestIdleCallback === "function") {
+      idleId = w.requestIdleCallback(() => void startThree(), { timeout: 650 });
+    } else {
+      timerId = setTimeout(() => void startThree(), 280);
+    }
+
+    return () => {
+      cancelled = true;
+      if (idleId !== null && typeof w.cancelIdleCallback === "function") w.cancelIdleCallback(idleId);
+      if (timerId !== null) clearTimeout(timerId);
+      cleanup();
+    };
   }, []);
 
   const runCommand = (raw: string) => {
@@ -831,14 +885,32 @@ export function PowerShellThreeHero() {
         </div>
       </div>
 
-      {/* Three.js Interactive 3D Viewport */}
+      {/* Three.js Interactive 3D Viewport (Instant SVG Preview -> Deferred WebGL) */}
       <div className="relative h-56 w-full border-b border-zinc-800/80 bg-[radial-gradient(circle_at_center,_rgba(47,125,87,0.16),_rgba(12,16,22,1)_72%)] sm:h-60">
-        {webglOk ? (
-          <div ref={canvasHostRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
-        ) : (
-          <div className="flex h-full items-center justify-center font-mono text-xs text-zinc-400">
-            ZAA&apos;DS 3D Lattice Preview
+        {(!webglReady || !webglOk) && (
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <svg viewBox="0 0 200 140" className="h-36 w-52 opacity-75" aria-hidden="true">
+              <ellipse cx="100" cy="70" rx="76" ry="24" fill="none" stroke="#2f7d57" strokeWidth="1" strokeDasharray="3 3" />
+              <polygon points="100,18 148,45 148,95 100,122 52,95 52,45" fill="none" stroke="#58c08a" strokeWidth="1.2" />
+              <line x1="100" y1="18" x2="100" y2="122" stroke="#2f7d57" strokeWidth="0.9" />
+              <line x1="52" y1="45" x2="148" y2="95" stroke="#2f7d57" strokeWidth="0.9" />
+              <line x1="148" y1="45" x2="52" y2="95" stroke="#2f7d57" strokeWidth="0.9" />
+              <circle cx="100" cy="18" r="2.6" fill="#7ad3a4" />
+              <circle cx="148" cy="45" r="2.6" fill="#7ad3a4" />
+              <circle cx="148" cy="95" r="2.6" fill="#7ad3a4" />
+              <circle cx="100" cy="122" r="2.6" fill="#7ad3a4" />
+              <circle cx="52" cy="95" r="2.6" fill="#7ad3a4" />
+              <circle cx="52" cy="45" r="2.6" fill="#7ad3a4" />
+            </svg>
           </div>
+        )}
+        {webglOk && (
+          <div
+            ref={canvasHostRef}
+            className={`h-full w-full cursor-grab transition-opacity duration-500 active:cursor-grabbing ${
+              webglReady ? "opacity-100" : "opacity-0"
+            }`}
+          />
         )}
         <div className="pointer-events-none absolute bottom-2 right-3 rounded bg-black/50 px-2 py-0.5 font-mono text-[10px] text-zinc-400">
           Geser kursor untuk memutar objek 3D

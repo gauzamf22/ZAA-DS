@@ -154,15 +154,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ? "Memantau Dashboard Owner"
         : `Membuka ${pathname}`;
 
-    void sendTelemetry("page_view", pathname, pageLabel);
+    // Tunda telemetri awal agar tidak bersaing dengan LCP/font landing page
+    const initTimer = setTimeout(() => {
+      void sendTelemetry("page_view", pathname, pageLabel);
+    }, isStandalonePage ? 1500 : 400);
 
     const hb = setInterval(() => {
       if (document.visibilityState === "visible") {
         void sendTelemetry("heartbeat", pathname, pageLabel);
       }
     }, 35000);
-    return () => clearInterval(hb);
-  }, [pathname]);
+    return () => {
+      clearTimeout(initTimer);
+      clearInterval(hb);
+    };
+  }, [pathname, isStandalonePage]);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("ds_theme");
@@ -172,10 +178,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setBackendPref(getBackendPreference());
     setLocalInput(getLocalBackendUrl());
     setCloudInput(getCloudBackendUrl());
-
-    const check = () => void probeBackendHealth(4500).then(setHealth);
-    check();
-    const iv = setInterval(check, 25000);
 
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -189,10 +191,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      clearInterval(iv);
       window.removeEventListener("keydown", onKey);
     };
   }, []);
+
+  // Jalankan probe backend hanya di dalam Workspace (nol request latar & nol error localhost di Landing/Auth)
+  useEffect(() => {
+    if (isStandalonePage) return;
+    const check = () => void probeBackendHealth(4500).then(setHealth);
+    check();
+    const iv = setInterval(check, 25000);
+    return () => clearInterval(iv);
+  }, [isStandalonePage]);
 
   // Coba ulang otomatis tiap 3 detik saat Hugging Face Spaces sedang bangun (20 sampai 40 detik)
   useEffect(() => {
@@ -271,7 +281,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
             <Link href="/" className="flex items-center gap-2.5" onClick={() => setLandingMenuOpen(false)}>
-              <img src="/logo-zaads.svg" alt="ZAA'DS Logo" className="h-8 w-8 shrink-0 rounded-lg" />
+              <img src="/logo-zaads.svg" alt="ZAA'DS Logo" width={32} height={32} className="h-8 w-8 shrink-0 rounded-lg" />
               <div className="leading-tight">
                 <p className="text-sm font-extrabold tracking-tight">ZAA&apos;DS</p>
                 <p className="hidden text-[11px] text-[var(--text-secondary)] sm:block">From Beginner to Advanced</p>
@@ -393,7 +403,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-[var(--text-secondary)] sm:px-6">
             <div className="flex items-center gap-2">
-              <img src="/logo-zaads.svg" alt="ZAA'DS" className="h-5 w-5 rounded" />
+              <img src="/logo-zaads.svg" alt="ZAA'DS" width={20} height={20} loading="lazy" className="h-5 w-5 rounded" />
               <span className="font-semibold text-[var(--text-primary)]">ZAA&apos;DS</span>
               <span>· Open Source MIT · From Beginner to Advanced</span>
             </div>

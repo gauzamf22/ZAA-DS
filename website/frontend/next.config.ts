@@ -12,6 +12,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   ...(process.env.NEXT_STANDALONE === "true" ? { output: "standalone" as const } : {}),
   poweredByHeader: false,
+  compress: true,
+  experimental: {
+    optimizePackageImports: ["lucide-react"],
+  },
   images: {
     unoptimized: true,
   },
@@ -23,6 +27,12 @@ const nextConfig: NextConfig = {
       {
         source: "/(.*)",
         headers: securityHeaders,
+      },
+      {
+        source: "/:asset(logo-zaads\\.svg|icon\\.svg|icon-512\\.png|apple-touch-icon\\.png|og-banner\\.png|favicon\\.ico)",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
       },
     ];
   },
