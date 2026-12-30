@@ -1,8 +1,8 @@
-# Bulan 2: ARA dan Python lanjut
+# Bulan 2: Lomba dan Python lanjut
 
 ## Fokus
 
-Simulasi ARA, lomba 8 hari, final, Python lanjut
+Simulasi Lomba, lomba 8 hari, final, Python lanjut
 
 ## Deliverable Bulan
 
@@ -22,9 +22,9 @@ Notebook lomba Run All, presentasi 5 kali, paham leakage dan CV.
 
 | Folder | Tema | Notebook | Deliverable |
 |---|---|---|---|
-| minggu-05-simulasi-ara | Simulasi ARA | 09_regresi_end_to_end.ipynb, 10_klasifikasi_dan_metrik_bisnis.ipynb, 11_feature_engineering_gbdt_explainability.ipynb, 16_simulasi_ara_its.ipynb, 17_template_notebook_ara.ipynb | Submission simulasi |
-| minggu-06-lomba-ara | Lomba ARA 8 hari | 16_simulasi_ara_its.ipynb | Tiga submission final |
-| minggu-07-final-ara | Final ARA | 17_template_notebook_ara.ipynb | Slide 10 sampai 12 dan latihan Q&A |
+| minggu-05-simulasi-ara | Simulasi Lomba | 09_regresi_end_to_end.ipynb, 10_klasifikasi_dan_metrik_bisnis.ipynb, 11_feature_engineering_gbdt_explainability.ipynb, 16_simulasi_ara_its.ipynb, 17_template_notebook_ara.ipynb | Submission simulasi |
+| minggu-06-lomba-ara | Lomba 8 hari | 16_simulasi_ara_its.ipynb | Tiga submission final |
+| minggu-07-final-ara | Final Lomba | 17_template_notebook_ara.ipynb | Slide 10 sampai 12 dan latihan Q&A |
 
 ## Ritme Bulanan
 

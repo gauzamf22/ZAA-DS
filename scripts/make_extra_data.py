@@ -1,4 +1,4 @@
-"""Buat data simulasi ARA, FAQ RAG, dan validasi shape."""
+"""Buat data simulasi Lomba, FAQ RAG, dan validasi shape."""
 import sys
 from pathlib import Path
 
@@ -23,7 +23,7 @@ def main():
     faq = data.make_faq_data()
     faq.to_csv(ROOT / "data" / "raw" / "faq_ara.csv", index=False)
 
-    readme = """# ARA Practice Dataset
+    readme = """# Lomba Practice Dataset
 
 Dataset simulasi untuk latihan notebook 16 dan 17 sebelum Lomba DS.
 

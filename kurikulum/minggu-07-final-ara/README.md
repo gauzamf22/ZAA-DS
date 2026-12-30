@@ -1,10 +1,10 @@
 # Minggu 07 Final Ara
 
-Bulan 2: ARA dan Python lanjut
+Bulan 2: Lomba dan Python lanjut
 
 ## Tema
 
-Final ARA
+Final Lomba
 
 ## Tujuan Pembelajaran
 

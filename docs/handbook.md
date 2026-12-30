@@ -45,7 +45,7 @@ Folder ini adalah lapis teori dari repo. Semua dokumen ditulis dalam Bahasa Indo
 | `00-peta-belajar-1-tahun.md` | Peta 52 minggu, fase, checkpoint, estimasi jam, dan proyek bulanan |
 | `01-setup-lokal-windows.md` | Instalasi Python, venv, Jupyter, Git, Kaggle token, verifikasi |
 | `02-struktur-proyek-dan-notebook.md` | Struktur folder, anatomi notebook, konvensi nama, data flow, Git workflow |
-| `03-flow-data-science-crisp-dm.md` | CRISP DM, alur 8 fase, alur proyek ML, alur ARA, dan diagram |
+| `03-flow-data-science-crisp-dm.md` | CRISP DM, alur 8 fase, alur proyek ML, alur Lomba, dan diagram |
 | `04-strategi-ara-its-8.md` | Aturan, scoring, timeline 16 hari, strategi 8 hari lomba, rubrik, slide, Q&A |
 | `05-glosarium-analogi.md` | 60 lebih istilah dengan definisi, fungsi, dan analogi |
 | `06-cheatsheet.md` | Referensi cepat Python, NumPy, Pandas, SQL, Scikit Learn, metrik, plot |
@@ -94,7 +94,7 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 57 mi
 | Fase | Minggu | Fokus | Checkpoint |
 |---|---|---|---|
 | F1 Fondasi | 1 sampai 4 | Orientasi, Python, Pandas, NumPy, cleaning, EDA, statistik | Notebook 00 sampai 06 berjalan, 15 jawaban Pandas |
-| F2 ARA dan ML tabular | 5 sampai 7 | ML fondasi, pipeline, regresi, klasifikasi, GBDT, simulasi ARA | 3 submission simulasi, notebook 16 dan 17 Run All |
+| F2 Lomba dan ML tabular | 5 sampai 7 | ML fondasi, pipeline, regresi, klasifikasi, GBDT, simulasi Lomba | 3 submission simulasi, notebook 16 dan 17 Run All |
 | F3 Python dan SQL | 8 sampai 10 | Python lanjut, SQL dasar sampai window, laporan bisnis | 25 query SQL dan laporan bisnis |
 | F4 Data wrangling lanjut | 11 sampai 15 | NumPy, Pandas, cleaning, visualisasi, EDA end to end | 10 grafik dengan insight |
 | F5 Statistika dan matematika | 16 sampai 18 | Inferensi, A/B testing, probabilitas, matematika ML | Memo keputusan A/B dan catatan matematika |
@@ -104,7 +104,7 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 57 mi
 | F9 AI modern | 41 sampai 43 | Transformer, LLM, RAG, agent, guardrail | Demo retrieval dan evaluasi RAG |
 | F10 MLOps dan deploy | 44 sampai 45 | Clean code, testing, API, Docker, monitoring | Repo `src` rapi dan demo deploy |
 | F11 Capstone | 46 sampai 48 | EDA, modeling, deploy, portofolio | Capstone selesai dan video demo |
-| F12 Spesialisasi dan karir | 49 sampai 53 | Spesialisasi, mock interview, review, rencana ARA 9.0 | Rencana spesialisasi dan portofolio final |
+| F12 Spesialisasi dan karir | 49 sampai 53 | Spesialisasi, mock interview, review, rencana Lomba Berikutnya | Rencana spesialisasi dan portofolio final |
 | F13 Spesialisasi CV, NLP, LLM | 54 sampai 57 | Image enhancement dan ablation, CNN/deteksi/segmentasi, NLP 11 tahap, LLM/RAG/evaluasi | Laporan ablation enhancement, model card CV, laporan NLP, laporan RAG |
 
 ## Peta Bulanan
@@ -112,7 +112,7 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 57 mi
 | Bulan | Minggu | Tema bulan | Deliverable wajib | Estimasi jam |
 |---|---|---|---|---|
 | 1 | 1 sampai 4 | Orientasi, Python, Pandas, EDA, statistik, ML fondasi | Environment report, 15 jawaban Pandas, 10 insight EDA, memo statistik, baseline CV | 36 |
-| 2 | 5 sampai 8 | ARA, final ARA, Python lanjut | Simulasi ARA, 3 submission final, slide presentasi, 20 latihan Python | 36 |
+| 2 | 5 sampai 8 | Lomba, final Lomba, Python lanjut | Simulasi Lomba, 3 submission final, slide presentasi, 20 latihan Python | 36 |
 | 3 | 9 sampai 12 | SQL dasar sampai laporan bisnis, NumPy, Pandas | Database `belajar.db`, 25 query, laporan bisnis, catatan NumPy dan Pandas | 36 |
 | 4 | 13 sampai 16 | Cleaning, visualisasi, EDA end to end, statistika deskriptif | CSV bersih, 10 grafik dengan insight, laporan EDA, ringkasan statistik | 36 |
 | 5 | 17 sampai 20 | Inferensi, A/B testing, matematika ML, pipeline | Memo keputusan A/B, catatan matematika, tabel CV | 36 |
@@ -124,7 +124,7 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 57 mi
 | 11 | 41 sampai 44 | Transformer, LLM, RAG, agent, MLOps | Attention demo, retrieval demo, evaluasi RAG, repo `src` rapi | 36 |
 | 12 | 45 sampai 48 | API, Docker, monitoring, capstone | Demo deploy, capstone EDA dan model, README dan video | 36 |
 | 13 | 49 sampai 52 | Spesialisasi, proyek, mock interview, review | Rencana spesialisasi, model proyek, catatan interview, review portfolio | 32 |
-| 14 (buffer) | 53 | Rencana ARA berikutnya dan buffer | Rencana ARA 9.0 dan update portfolio | 8 |
+| 14 (buffer) | 53 | Rencana Lomba berikutnya dan buffer | Rencana Lomba Berikutnya dan update portfolio | 8 |
 | 15 (spesialisasi) | 54 sampai 57 | CV dasar dan image enhancement, CV model dan deployment, NLP pipeline, LLM/RAG/evaluasi | Laporan ablation, model card CV, laporan NLP, laporan RAG | 44 |
 
 ## Tabel 57 Minggu
@@ -135,9 +135,9 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 57 mi
 | 2 | Python dasar dan Pandas awal | docs 06 bagian Python, docs 02 | 01, 03 | 15 jawaban Pandas |
 | 3 | NumPy, cleaning, visualisasi | docs 03, 05 | 02, 04, 05 | 10 insight EDA |
 | 4 | Statistik dan ML fondasi | docs 05, 06 | 06, 08 | Baseline CV dan memo statistik |
-| 5 | Simulasi ARA | docs 04 | 09, 10, 11, 16, 17 | Submission simulasi |
-| 6 | Lomba ARA 8 hari | docs 04 | 16 | Tiga submission final |
-| 7 | Final ARA | docs 04 | 17 | Slide dan latihan Q&A |
+| 5 | Simulasi Lomba | docs 04 | 09, 10, 11, 16, 17 | Submission simulasi |
+| 6 | Lomba 8 hari | docs 04 | 16 | Tiga submission final |
+| 7 | Final Lomba | docs 04 | 17 | Slide dan latihan Q&A |
 | 8 | Python lanjut | docs 12/01 | 01 | 20 latihan Python |
 | 9 | SQL dasar | docs 12/03 | 07 | 25 query SQL |
 | 10 | SQL lanjut | docs 12/03 | 07 | Laporan bisnis SQL |
@@ -183,7 +183,7 @@ Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 57 mi
 | 50 | Proyek spesialisasi | docs 07 | optional 05 | Model spesialisasi |
 | 51 | Mock interview | docs 14 | tidak ada | Catatan interview |
 | 52 | Review 1 tahun | docs 00, 10 | semua | Review dan update portfolio |
-| 53 | Rencana ARA berikutnya | docs 04, 07 | 16, 17 | Rencana ARA 9.0 |
+| 53 | Rencana Lomba berikutnya | docs 04, 07 | 16, 17 | Rencana Lomba Berikutnya |
 | 54 | CV dasar dan image enhancement | docs 12/10 | 19, optional 06 | Laporan ablation enhancement |
 | 55 | CV model, deteksi, segmentasi, deployment | docs 12/10 | 19 | Model card CV |
 | 56 | NLP pipeline 11 tahap | docs 12/09 | 20 | Laporan NLP dan model card |
@@ -299,7 +299,7 @@ git init -b main
 git status
 ```
 
-Repo ini sudah memiliki `.gitignore`. Jangan pernah menambahkan token, `.env`, atau isi folder `references/` ke Git. Remote GitHub dibuat privat selama lomba ARA. Panduan push ada di `docs/08-publish-github-kaggle.md`.
+Repo ini sudah memiliki `.gitignore`. Jangan pernah menambahkan token, `.env`, atau isi folder `references/` ke Git. Remote GitHub dibuat privat selama lomba. Panduan push ada di `docs/08-publish-github-kaggle.md`.
 
 ## 6. Kaggle Token
 
@@ -319,7 +319,7 @@ python scripts/make_extra_data.py
 python scripts/setup_sql.py
 ```
 
-Perintah ini mengunduh lima dataset publik, membuat data simulasi ARA, dan membangun `data/processed/belajar.db`.
+Perintah ini mengunduh lima dataset publik, membuat data simulasi Lomba, dan membangun `data/processed/belajar.db`.
 
 ## 8. PDF dan Diagram
 
@@ -356,7 +356,7 @@ belajar-data-science/
 ├── requirements-optional.txt
 ├── data/
 │   ├── raw/                  dataset mentah hasil fetch, tidak diedit
-│   ├── ara_practice/         data simulasi lomba ARA
+│   ├── ara_practice/         data simulasi lomba
 │   └── processed/            data bersih, belajar.db
 ├── notebooks/                22 notebook wajib dan 6 notebook optional
 ├── src/                      helper yang dipakai ulang
@@ -392,7 +392,7 @@ Setiap notebook wajib memiliki bagian berikut.
 * Notebook wajib: `NN_nama_singkat.ipynb` dengan dua digit.
 * Notebook opsional: `notebooks/optional/NN_nama_singkat.ipynb`.
 * Data mentah: `data/raw/nama_dataset.csv`.
-* Data ARA: `data/ara_practice/train.csv`, `test.csv`, `sample_submission.csv`.
+* Data Lomba: `data/ara_practice/train.csv`, `test.csv`, `sample_submission.csv`.
 * Database: `data/processed/belajar.db`.
 * Output: `reports/submission_ara.csv`, `reports/run_summary.json`, `reports/figures/`.
 
@@ -426,7 +426,7 @@ flowchart LR
 2. Kerjakan satu notebook sampai selesai.
 3. Commit dengan pesan `selesai: minggu-02 pandas dasar`.
 4. Jangan commit `.venv`, token, `.ipynb_checkpoints`, atau `references/`.
-5. Push hanya ke remote privat selama ARA.
+5. Push hanya ke remote privat selama Lomba.
 
 ## Experiment Log
 
@@ -440,7 +440,7 @@ Satu eksperimen mengubah satu hal. Jangan menyentuh test set untuk memilih model
 
 
 
-# Flow Data Science, CRISP DM, dan Alur ARA
+# Flow Data Science, CRISP DM, dan Alur Lomba
 
 Dokumen ini menjelaskan kerangka kerja yang dipakai di semua notebook. Kerangka ini mencegah pekerjaan berubah menjadi "langsung buka Kaggle lalu tuning". Setiap keputusan harus punya alasan.
 
@@ -584,7 +584,7 @@ Implikasi praktis:
 | 10 | notebook 11 bagian LightGBM dan explainability | model GBDT dan importance |
 | 11 | notebook 16 bagian EDA sampai CV | simulasi setengah jalan |
 | 12 | notebook 16 bagian FE, model, blend, submission | submission simulasi |
-| 13 | notebook 17 | template rubrik ARA |
+| 13 | notebook 17 | template rubrik Lomba |
 | 14 | ulang notebook 16 dari awal tanpa melihat | uji ingatan dan perbaiki error |
 | 15 | docs 04 | strategi lomba dan checklist |
 | 16 | buat slide dan latihan presentasi 5 kali | deck dan Q&A |
@@ -629,7 +629,7 @@ Gunakan seed 42 di semua tempat. Simpan skor OOF untuk membandingkan eksperimen.
 4. Kolom ID tidak masuk fitur.
 5. Tanggal diubah menjadi fitur kalender dan selisih hari.
 
-## Rubrik Notebook ARA
+## Rubrik Notebook Lomba
 
 | Bagian | Bobot | Isi minimal |
 |---|---:|---|
@@ -1042,7 +1042,7 @@ Semua file sensitif sudah masuk `.gitignore`, termasuk `.venv/`, `.env`, `refere
 
 ## Bagian 2: Push GitHub
 
-Repo ARA harus privat selama lomba. Repo yang dipakai di proyek ini adalah `gauzamf22/belajar-data-science-lengkap-` dan sudah di-push ke branch `main`. Jika aturan ARA mewajibkan privat, ubah visibility lewat GitHub Settings. Perintah umum:
+Repo Lomba harus privat selama lomba. Repo yang dipakai di proyek ini adalah `gauzamf22/belajar-data-science-lengkap-` dan sudah di-push ke branch `main`. Jika aturan Lomba mewajibkan privat, ubah visibility lewat GitHub Settings. Perintah umum:
 
 ```bash
 git remote add origin https://github.com/gauzamf22/belajar-data-science-lengkap-.git
@@ -1113,7 +1113,7 @@ Kaggle membatasi judul maksimal 50 karakter. Judul rencana yang lebih panjang di
 
 ## Bagian 6: Private atau Public
 
-Default `is_private: true` sesuai aturan ARA. Ubah menjadi `false` hanya jika lomba selesai atau kamu sengaja ingin portofolio publik. Ini keputusan pemilik akun.
+Default `is_private: true` sesuai aturan Lomba. Ubah menjadi `false` hanya jika lomba selesai atau kamu sengaja ingin portofolio publik. Ini keputusan pemilik akun.
 
 ## Troubleshooting
 
@@ -1272,7 +1272,7 @@ Jika clone gagal, script mencatat di laporan dan melanjutkan repo berikutnya. Ul
 
 1. Fase fondasi: repo 1 sampai 6.
 2. Fase ML: repo 7 sampai 9.
-3. Fase ARA dan MLOps: repo 10 sampai 13.
+3. Fase Lomba dan MLOps: repo 10 sampai 13.
 4. Fase AI modern: repo 14 sampai 28.
 
 Setelah clone selesai, file `references/README.md` akan memuat commit hash dan ukuran tiap repo.
@@ -1294,12 +1294,12 @@ Setiap ide memuat tujuan, data, langkah kunci, metrik, dan artefak. Pilih satu p
 | 7 | Menengah | A/B test landing page | sintetis | p value, power | memo keputusan |
 | 8 | Menengah | Forecasting penjualan | sintetis 730 hari | MAE, RMSE, MAPE | backtest table |
 | 9 | Menengah | Spam classifier | sms_spam | F1, PR AUC | klasifikasi teks |
-| 10 | Menengah | Simulasi ARA | ara_practice | ROC AUC, blend | submission dan slide |
+| 10 | Menengah | Simulasi Lomba | ara_practice | ROC AUC, blend | submission dan slide |
 | 11 | Menengah | Anomaly transaksi | sintetis | precision at k | daftar anomali |
 | 12 | Menengah | Feature store sederhana | titanic, telco | konsistensi fitur | modul `src` dan test |
 | 13 | Lanjut | Rekomendasi produk | transaksi sintetis | precision at k | demo rekomendasi |
 | 14 | Lanjut | MLP digits | load_digits | akurasi | perbandingan model |
-| 15 | Lanjut | RAG FAQ ARA | faq_ara | retrieval hit rate | demo RAG lokal |
+| 15 | Lanjut | RAG FAQ Lomba | faq_ara | retrieval hit rate | demo RAG lokal |
 | 16 | Lanjut | Causal DiD | sintetis | estimasi efek | laporan causal |
 | 17 | Lanjut | Model deployment API | churn | latency, error rate | FastAPI dan Docker |
 | 18 | Lanjut | Monitoring drift | churn | PSI, alert | dashboard sederhana |
@@ -4558,7 +4558,7 @@ log(query, ranked, answer, score, latency, cost)
 # Ringkasan Kurikulum
 
 
-# Bulan 1: Fondasi dan sprint ARA
+# Bulan 1: Fondasi dan sprint Lomba
 
 ## Fokus
 
@@ -4606,11 +4606,11 @@ Bisa menjelaskan CRISP DM, membuat pipeline baseline, dan menginterpretasi metri
 
 
 
-# Bulan 2: ARA dan Python lanjut
+# Bulan 2: Lomba dan Python lanjut
 
 ## Fokus
 
-Simulasi ARA, lomba 8 hari, final, Python lanjut
+Simulasi Lomba, lomba 8 hari, final, Python lanjut
 
 ## Deliverable Bulan
 
@@ -4630,9 +4630,9 @@ Notebook lomba Run All, presentasi 5 kali, paham leakage dan CV.
 
 | Folder | Tema | Notebook | Deliverable |
 |---|---|---|---|
-| minggu-05-simulasi-ara | Simulasi ARA | 09_regresi_end_to_end.ipynb, 10_klasifikasi_dan_metrik_bisnis.ipynb, 11_feature_engineering_gbdt_explainability.ipynb, 16_simulasi_ara_its.ipynb, 17_template_notebook_ara.ipynb | Submission simulasi |
-| minggu-06-lomba-ara | Lomba ARA 8 hari | 16_simulasi_ara_its.ipynb | Tiga submission final |
-| minggu-07-final-ara | Final ARA | 17_template_notebook_ara.ipynb | Slide 10 sampai 12 dan latihan Q&A |
+| minggu-05-simulasi-ara | Simulasi Lomba | 09_regresi_end_to_end.ipynb, 10_klasifikasi_dan_metrik_bisnis.ipynb, 11_feature_engineering_gbdt_explainability.ipynb, 16_simulasi_ara_its.ipynb, 17_template_notebook_ara.ipynb | Submission simulasi |
+| minggu-06-lomba-ara | Lomba 8 hari | 16_simulasi_ara_its.ipynb | Tiga submission final |
+| minggu-07-final-ara | Final Lomba | 17_template_notebook_ara.ipynb | Slide 10 sampai 12 dan latihan Q&A |
 
 ## Ritme Bulanan
 
@@ -5182,15 +5182,15 @@ Siap melamar dan menghadapi interview.
 
 
 
-# Bulan 14: Buffer dan ARA berikutnya
+# Bulan 14: Buffer dan Lomba berikutnya
 
 ## Fokus
 
-Rencana ARA 9.0
+Rencana Lomba Berikutnya
 
 ## Deliverable Bulan
 
-Rencana ARA 9.0
+Rencana Lomba Berikutnya
 
 ## Kompetensi Setelah Bulan 14
 
@@ -5204,7 +5204,7 @@ Siklus belajar berkelanjutan.
 
 | Folder | Tema | Notebook | Deliverable |
 |---|---|---|---|
-| minggu-53-next-ara | Rencana ARA berikutnya | 16_simulasi_ara_its.ipynb, 17_template_notebook_ara.ipynb | Rencana ARA 9.0 |
+| minggu-53-next-ara | Rencana Lomba berikutnya | 16_simulasi_ara_its.ipynb, 17_template_notebook_ara.ipynb | Rencana Lomba Berikutnya |
 
 ## Ritme Bulanan
 

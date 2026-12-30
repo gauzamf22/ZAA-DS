@@ -54,7 +54,7 @@ export function CurriculumClient({
             }`}
           >
             <Flame className="h-3.5 w-3.5" />
-            <span>Mode Lomba ARA</span>
+            <span>Mode Lomba</span>
           </button>
         </div>
       </div>
@@ -107,7 +107,7 @@ export function CurriculumClient({
                 </span>
                 {m.isAraMode && (
                   <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
-                    Sprint ARA
+                    Sprint Lomba
                   </span>
                 )}
               </div>

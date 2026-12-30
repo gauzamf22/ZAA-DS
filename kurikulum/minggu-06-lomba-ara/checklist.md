@@ -1,6 +1,6 @@
 # Checklist minggu-06-lomba-ara
 
-Tema: Lomba ARA 8 hari
+Tema: Lomba 8 hari
 
 ## Baca dan Pahami
 
@@ -10,7 +10,7 @@ Tema: Lomba ARA 8 hari
 
 ## Kerjakan
 
-* [ ] Ikuti jadwal harian ARA
+* [ ] Ikuti jadwal harian Lomba
 * [ ] Submit maksimal 5 per hari
 * [ ] Pilih 3 final
 * [ ] Rapikan notebook sesuai rubrik
@@ -22,7 +22,7 @@ Tema: Lomba ARA 8 hari
 ## Deliverable
 
 * [ ] Tiga submission final selesai.
-* [ ] Commit dengan pesan `minggu-02: Lomba ARA 8 hari`.
+* [ ] Commit dengan pesan `minggu-02: Lomba 8 hari`.
 
 ## Refleksi
 

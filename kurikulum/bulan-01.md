@@ -1,4 +1,4 @@
-# Bulan 1: Fondasi dan sprint ARA
+# Bulan 1: Fondasi dan sprint Lomba
 
 ## Fokus
 

@@ -1,6 +1,6 @@
 # Checklist minggu-53-next-ara
 
-Tema: Rencana ARA berikutnya
+Tema: Rencana Lomba berikutnya
 
 ## Baca dan Pahami
 
@@ -10,7 +10,7 @@ Tema: Rencana ARA berikutnya
 
 ## Kerjakan
 
-* [ ] Tulis rencana ARA 9.0
+* [ ] Tulis rencana Lomba Berikutnya
 * [ ] Ulangi notebook 16 tanpa melihat
 * [ ] Update slide
 * [ ] Commit
@@ -20,8 +20,8 @@ Tema: Rencana ARA berikutnya
 
 ## Deliverable
 
-* [ ] Rencana ARA 9.0 selesai.
-* [ ] Commit dengan pesan `minggu-14: Rencana ARA berikutnya`.
+* [ ] Rencana Lomba Berikutnya selesai.
+* [ ] Commit dengan pesan `minggu-14: Rencana Lomba berikutnya`.
 
 ## Refleksi
 

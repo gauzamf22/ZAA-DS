@@ -148,7 +148,7 @@ const dsData = readJson(path.join(SHARED_DIR, "datasets-catalog.json"));
 if (dsData.datasets.length !== 21) errors.push(`Katalog dataset harus 21, ditemukan ${dsData.datasets.length}`);
 
 const advNbs = fs.readdirSync(path.join(SHARED_DIR, "advanced-notebooks")).filter((f) => f.endsWith(".ipynb"));
-if (advNbs.length !== 9) errors.push(`Notebook advanced harus 9, ditemukan ${advNbs.length}`);
+if (advNbs.length !== 10) errors.push(`Notebook advanced harus 10, ditemukan ${advNbs.length}`);
 
 if (errors.length > 0) {
   console.error(`VALIDASI GAGAL (${errors.length} temuan):`);

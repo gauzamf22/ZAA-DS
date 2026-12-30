@@ -551,7 +551,7 @@ Folder ini berisi 15 diagram penjelas dalam format PNG 200 dpi dan SVG. Semua di
 | 8 | `08-pca.png` | PCA | lihat arah panah varians PC1 dan PC2 | PC1 mempertahankan varians terbesar | 12 |
 | 9 | `09-neural-network.png` | Neural Network | ikuti forward, loss, backward, update | MLP perlu early stopping dan regularisasi | 15, optional 03 |
 | 10 | `10-rag-flow.png` | Alur RAG | ikuti dokumen ke vector store lalu pertanyaan ke retrieval | kualitas RAG ditentukan retrieval | 18 |
-| 11 | `11-ara-timeline.png` | Timeline ARA | baca milestone W0 sampai W4 | fokus CV dan notebook Run All, bukan public leaderboard | 16, 17 |
+| 11 | `11-ara-timeline.png` | Timeline Lomba | baca milestone W0 sampai W4 | fokus CV dan notebook Run All, bukan public leaderboard | 16, 17 |
 | 12 | `12-notebook-architecture.png` | Arsitektur Notebook | lihat hubungan markdown, code, output, latihan, ringkasan | notebook harus bisa dibaca orang lain | semua notebook |
 | 13 | `13-cv-pipeline.png` | Pipeline CV 12 Tahap | ikuti tahap 0 sampai 11; perhatikan enhancement dan augmentasi | enhancement diukur dengan ablation, augmentasi hanya train | 19, optional 06 |
 | 14 | `14-nlp-pipeline.png` | Pipeline NLP 11 Tahap | ikuti teks mentah sampai deployment | normalisasi dan tokenisasi harus konsisten | 20 |

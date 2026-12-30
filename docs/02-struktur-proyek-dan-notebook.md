@@ -11,7 +11,7 @@ belajar-data-science/
 ├── requirements-optional.txt
 ├── data/
 │   ├── raw/                  dataset mentah hasil fetch, tidak diedit
-│   ├── ara_practice/         data simulasi lomba ARA
+│   ├── ara_practice/         data simulasi lomba
 │   └── processed/            data bersih, belajar.db
 ├── notebooks/                22 notebook wajib dan 6 notebook optional
 ├── src/                      helper yang dipakai ulang
@@ -47,7 +47,7 @@ Setiap notebook wajib memiliki bagian berikut.
 * Notebook wajib: `NN_nama_singkat.ipynb` dengan dua digit.
 * Notebook opsional: `notebooks/optional/NN_nama_singkat.ipynb`.
 * Data mentah: `data/raw/nama_dataset.csv`.
-* Data ARA: `data/ara_practice/train.csv`, `test.csv`, `sample_submission.csv`.
+* Data Lomba: `data/ara_practice/train.csv`, `test.csv`, `sample_submission.csv`.
 * Database: `data/processed/belajar.db`.
 * Output: `reports/submission_ara.csv`, `reports/run_summary.json`, `reports/figures/`.
 
@@ -81,7 +81,7 @@ flowchart LR
 2. Kerjakan satu notebook sampai selesai.
 3. Commit dengan pesan `selesai: minggu-02 pandas dasar`.
 4. Jangan commit `.venv`, token, `.ipynb_checkpoints`, atau `references/`.
-5. Push hanya ke remote privat selama ARA.
+5. Push hanya ke remote privat selama Lomba.
 
 ## Experiment Log
 

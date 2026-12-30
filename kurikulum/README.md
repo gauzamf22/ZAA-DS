@@ -4,8 +4,8 @@ Kurikulum ini adalah lapis panduan belajar, bukan duplikasi notebook. Setiap fol
 
 ## Bulan 1 sampai 15
 
-* Bulan 1: Fondasi dan sprint ARA. Deliverable: Environment report, 15 jawaban Pandas, 10 insight EDA, memo statistik, baseline CV.
-* Bulan 2: ARA dan Python lanjut. Deliverable: Submission simulasi, 3 submission final, slide, 20 latihan Python.
+* Bulan 1: Fondasi dan sprint Lomba. Deliverable: Environment report, 15 jawaban Pandas, 10 insight EDA, memo statistik, baseline CV.
+* Bulan 2: Lomba dan Python lanjut. Deliverable: Submission simulasi, 3 submission final, slide, 20 latihan Python.
 * Bulan 3: SQL, NumPy, Pandas lanjutan. Deliverable: Database belajar.db, 25 query, laporan bisnis, CSV bersih.
 * Bulan 4: Visualisasi, statistika, matematika, ML inti. Deliverable: Laporan EDA, memo A/B, catatan matematika, tabel CV.
 * Bulan 5: Regresi dan klasifikasi. Deliverable: Model card regresi, laporan residual, tabel metrik.
@@ -17,7 +17,7 @@ Kurikulum ini adalah lapis panduan belajar, bukan duplikasi notebook. Setiap fol
 * Bulan 11: MLOps dan deployment. Deliverable: Repo src rapi, demo deploy opsional.
 * Bulan 12: Capstone. Deliverable: Laporan EDA, model, README, video.
 * Bulan 13: Spesialisasi dan karir. Deliverable: Rencana spesialisasi, model proyek, catatan interview, review portfolio.
-* Bulan 14: Rencana ARA 9.0. Deliverable: Rencana lomba berikutnya.
+* Bulan 14: Rencana Lomba Berikutnya. Deliverable: Rencana lomba berikutnya.
 * Bulan 15: Spesialisasi Computer Vision, NLP pipeline, dan LLM. Deliverable: Laporan ablation enhancement, model card CV, laporan NLP, laporan RAG dan evaluasi.
 
 ## Daftar Minggu
@@ -28,9 +28,9 @@ Kurikulum ini adalah lapis panduan belajar, bukan duplikasi notebook. Setiap fol
 | 2 | 1 | Python dasar dan Pandas awal | 01_python_untuk_data, 03_pandas_dasar | 15 jawaban Pandas |
 | 3 | 1 | NumPy, cleaning, visualisasi | 02_numpy, 04_data_cleaning, 05_visualisasi_dan_eda | 10 insight EDA |
 | 4 | 1 | Statistik dasar dan ML fondasi | 06_statistika_dan_ab_testing, 08_ml_fondasi_dan_pipeline | Baseline CV dan memo statistik |
-| 5 | 2 | Simulasi ARA | 09_regresi_end_to_end, 10_klasifikasi_dan_metrik_bisnis, 11_feature_engineering_gbdt_explainability, 16_simulasi_ara_its, 17_template_notebook_ara | Submission simulasi |
-| 6 | 2 | Lomba ARA 8 hari | 16_simulasi_ara_its | Tiga submission final |
-| 7 | 2 | Final ARA | 17_template_notebook_ara | Slide 10 sampai 12 dan latihan Q&A |
+| 5 | 2 | Simulasi Lomba | 09_regresi_end_to_end, 10_klasifikasi_dan_metrik_bisnis, 11_feature_engineering_gbdt_explainability, 16_simulasi_ara_its, 17_template_notebook_ara | Submission simulasi |
+| 6 | 2 | Lomba 8 hari | 16_simulasi_ara_its | Tiga submission final |
+| 7 | 2 | Final Lomba | 17_template_notebook_ara | Slide 10 sampai 12 dan latihan Q&A |
 | 8 | 3 | Python lanjut | 01_python_untuk_data | 20 latihan Python |
 | 9 | 3 | SQL dasar | 07_sql_dasar_sampai_window | 25 query SQL |
 | 10 | 3 | SQL join, CTE, window | 07_sql_dasar_sampai_window | Laporan bisnis SQL |
@@ -76,7 +76,7 @@ Kurikulum ini adalah lapis panduan belajar, bukan duplikasi notebook. Setiap fol
 | 50 | 13 | Proyek spesialisasi | optional/05_causal_difference_in_differences | Model spesialisasi |
 | 51 | 13 | Mock interview | - | Catatan interview |
 | 52 | 13 | Review 1 tahun | semua | Review dan update portfolio |
-| 53 | 14 | Rencana ARA berikutnya | 16_simulasi_ara_its, 17_template_notebook_ara | Rencana ARA 9.0 |
+| 53 | 14 | Rencana Lomba berikutnya | 16_simulasi_ara_its, 17_template_notebook_ara | Rencana Lomba Berikutnya |
 | 54 | 15 | CV dasar dan image enhancement | 19_computer_vision_pipeline_lengkap, optional/06_cv_image_enhancement_lanjut | Laporan ablation enhancement |
 | 55 | 15 | CV model, deteksi, segmentasi, deployment | 19_computer_vision_pipeline_lengkap | Model card CV |
 | 56 | 15 | NLP pipeline 11 tahap | 20_nlp_pipeline_lengkap | Laporan NLP dan model card |

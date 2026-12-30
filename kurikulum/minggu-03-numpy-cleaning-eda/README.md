@@ -1,6 +1,6 @@
 # Minggu 03 Numpy Cleaning Eda
 
-Bulan 1: Fondasi dan sprint ARA
+Bulan 1: Fondasi dan sprint Lomba
 
 ## Tema
 

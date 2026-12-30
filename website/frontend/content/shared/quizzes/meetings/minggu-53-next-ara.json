@@ -2,29 +2,29 @@
   "slug": "minggu-53-next-ara",
   "meetingNumber": 53,
   "title": "Minggu 53 Next Ara",
-  "tema": "Rencana ARA berikutnya",
+  "tema": "Rencana Lomba berikutnya",
   "questions": [
     {
       "id": "m53-q1",
-      "question": "Pada Minggu 53 (Rencana ARA berikutnya), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "question": "Pada Minggu 53 (Rencana Lomba berikutnya), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
       "options": [
-        "Rencana ARA 9.0",
+        "Rencana Lomba Berikutnya",
         "10 insight EDA",
         "CSV bersih dan cleaning log",
         "Perbandingan model"
       ],
       "correctIndex": 0,
-      "explanation": "Sesuai `kurikulum/minggu-53-next-ara/README.md`, deliverable wajib Minggu 53 adalah: Rencana ARA 9.0.",
+      "explanation": "Sesuai `kurikulum/minggu-53-next-ara/README.md`, deliverable wajib Minggu 53 adalah: Rencana Lomba Berikutnya.",
       "reference": "kurikulum/minggu-53-next-ara/README.md"
     },
     {
       "id": "m53-q2",
-      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 53 (Rencana ARA berikutnya)?",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 53 (Rencana Lomba berikutnya)?",
       "options": [
         "Menginstal sistem operasi baru sebelum menjalankan script Python",
         "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
         "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
-        "Evaluasi hasil ARA 8.0"
+        "Evaluasi hasil Lomba"
       ],
       "correctIndex": 3,
       "explanation": "Topik tersebut tercatat langsung pada daftar Rincian Pembahasan Minggu 53 dan wajib dipahami dalam empat lapis (definisi, analogi, fungsi, contoh).",
@@ -40,7 +40,7 @@
         "Karena nilai akhir 100 persen ditentukan dari kecepatan eksekusi"
       ],
       "correctIndex": 0,
-      "explanation": "Komposisi ARA menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
+      "explanation": "Komposisi Lomba menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
       "reference": "kurikulum/minggu-53-next-ara/README.md"
     },
     {

@@ -377,7 +377,7 @@ def _topic_question_bank() -> list[tuple[str, dict]]:
                     "Karena nilai akhir 100 persen ditentukan dari kecepatan eksekusi",
                 ],
                 "correctIndex": 0,
-                "explanation": "Komposisi ARA menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
+                "explanation": "Komposisi Lomba menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
             },
         ),
         (
@@ -945,7 +945,7 @@ def build_advanced_notebooks() -> int:
             "**Tujuan:** membangun sistem Hybrid Search menggunakan BM25 dan TF IDF Cosine lalu menggabungkannya dengan Reciprocal Rank Fusion (RRF), mengevaluasi Recall@3 serta MRR, dan mensimulasikan ReAct Agent dengan guardrail.",
             [
                 (
-                    "### 1. Hybrid Retrieval BM25 + Cosine + RRF pada FAQ ARA",
+                    "### 1. Hybrid Retrieval BM25 + Cosine + RRF pada FAQ Lomba",
                     "import re, math, numpy as np, pandas as pd\nfrom collections import Counter\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom src import data as repo_data\n\nfaq = repo_data.load_faq()\ndocs = (faq['question'] + ' ' + faq['answer']).tolist()\ntok = lambda s: re.findall(r'[a-z0-9]+', s.lower())\ntokenized = [tok(d) for d in docs]\navgdl = np.mean([len(t) for t in tokenized])\ndf_counts = Counter(w for d in tokenized for w in set(d))\n\ndef bm25_rank(query, k1=1.5, b=0.75):\n    q_terms = tok(query)\n    scores = []\n    for d in tokenized:\n        tf = Counter(d)\n        s = 0.0\n        for w in q_terms:\n            if w in tf:\n                idf = math.log(1 + (len(docs) - df_counts[w] + 0.5) / (df_counts[w] + 0.5))\n                s += idf * (tf[w] * (k1 + 1)) / (tf[w] + k1 * (1 - b + b * len(d) / avgdl))\n        scores.append(s)\n    return np.argsort(scores)[::-1]\n\nvec = TfidfVectorizer()\nX_vec = vec.fit_transform(docs)\n\ndef hybrid_rrf(query, k=60, top_k=3):\n    r_bm25 = bm25_rank(query)\n    cos = (X_vec @ vec.transform([query]).T).toarray().ravel()\n    r_cos = np.argsort(cos)[::-1]\n    rrf = np.zeros(len(docs))\n    for rank, idx in enumerate(r_bm25): rrf[idx] += 1 / (k + rank + 1)\n    for rank, idx in enumerate(r_cos): rrf[idx] += 1 / (k + rank + 1)\n    top = np.argsort(rrf)[::-1][:top_k]\n    return [(faq.iloc[i]['faq_id'], faq.iloc[i]['question'], round(float(rrf[i]), 4)) for i in top]\n\nfor q in ['bagaimana mencegah data leakage?', 'apa bedanya ROC AUC dan PR AUC?']:\n    print('Q:', q)\n    for hit in hybrid_rrf(q):\n        print('  ->', hit)",
                 ),
             ],
@@ -981,7 +981,7 @@ def build_datasets_catalog() -> int:
         {"id": "telco_churn", "group": "Asli Repo", "title": "IBM Telco Customer Churn", "path": "data/raw/telco_churn.csv", "format": "csv", "level": "Menengah", "domain": "Klasifikasi dan Biaya Bisnis", "target": "Churn", "sql_db": "belajar.db", "sql_table": "churn", "description": "Sebanyak 7.043 pelanggan telekomunikasi untuk latihan churn prediction, imbalance, dan optimasi threshold biaya."},
         {"id": "sms_spam", "group": "Asli Repo", "title": "SMS Spam Collection", "path": "data/raw/sms_spam.tsv", "format": "tsv", "level": "Menengah", "domain": "NLP TF IDF", "target": "label", "sql_db": None, "sql_table": None, "description": "Koleksi 5.572 pesan SMS ham dan spam untuk latihan text cleaning, TF IDF, dan error analysis token."},
         {"id": "faq_ara", "group": "Asli Repo", "title": "FAQ Kompetisi Lomba DS", "path": "data/raw/faq_ara.csv", "format": "csv", "level": "Menengah", "domain": "AI Modern dan RAG", "target": "answer", "sql_db": None, "sql_table": None, "description": "Tiga puluh pasangan tanya jawab kurasi untuk demo retrieval TF IDF, BM25, dan evaluasi RAG lokal."},
-        {"id": "ara_train", "group": "Asli Repo", "title": "Simulasi ARA Practice (Train)", "path": "data/ara_practice/train.csv", "format": "csv", "level": "Menengah sampai Lanjut", "domain": "Kompetisi Tabular dan Leakage", "target": "churn", "sql_db": None, "sql_table": None, "description": "Dataset latihan lomba ARA berisi 2.000 baris lengkap dengan missing value, duplikat, outlier, dan kolom jebakan leakage."},
+        {"id": "ara_train", "group": "Asli Repo", "title": "Simulasi Lomba Practice (Train)", "path": "data/ara_practice/train.csv", "format": "csv", "level": "Menengah sampai Lanjut", "domain": "Kompetisi Tabular dan Leakage", "target": "churn", "sql_db": None, "sql_table": None, "description": "Dataset latihan lomba berisi 2.000 baris lengkap dengan missing value, duplikat, outlier, dan kolom jebakan leakage."},
         {"id": "belajar_db", "group": "Asli Repo", "title": "Database Relasional belajar.db", "path": "data/processed/belajar.db", "format": "sqlite", "level": "Pemula sampai Lanjut", "domain": "SQL Dasar sampai Window", "target": "8 tabel relasional", "sql_db": "belajar.db", "sql_table": "orders", "description": "Database SQLite 8 tabel (titanic, tips, penguins, churn, customers, products, orders, order_items) untuk 20 query dan 20 latihan SQL."},
     ]
 

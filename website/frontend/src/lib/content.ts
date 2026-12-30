@@ -362,7 +362,7 @@ export function getDiagramsList(): Array<{ file: string; title: string }> {
     ["08-pca.png", "08. Principal Component Analysis"],
     ["09-neural-network.png", "09. Neural Network MLP"],
     ["10-rag-flow.png", "10. Alur RAG"],
-    ["11-ara-timeline.png", "11. Timeline Lomba ARA"],
+    ["11-ara-timeline.png", "11. Timeline Lomba"],
     ["12-notebook-architecture.png", "12. Arsitektur Notebook"],
     ["13-cv-pipeline.png", "13. Computer Vision 12 Tahap"],
     ["14-nlp-pipeline.png", "14. NLP Pipeline 11 Tahap"],

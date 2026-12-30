@@ -1,10 +1,10 @@
 # Minggu 53 Next Ara
 
-Bulan 14: Buffer dan ARA berikutnya
+Bulan 14: Buffer dan Lomba berikutnya
 
 ## Tema
 
-Rencana ARA berikutnya
+Rencana Lomba berikutnya
 
 ## Tujuan Pembelajaran
 
@@ -34,7 +34,7 @@ Rencana ARA berikutnya
 
 ## Rincian Pembahasan Lengkap
 
-1. Evaluasi hasil ARA 8.0
+1. Evaluasi hasil Lomba
 2. Perbaikan proses
 3. Target kompetensi baru
 4. Jadwal persiapan
@@ -44,14 +44,14 @@ Setiap topik di atas wajib dijelaskan dalam empat lapis: definisi, analogi, fung
 
 ## Latihan
 
-1. Tulis rencana ARA 9.0
+1. Tulis rencana Lomba Berikutnya
 2. Ulangi notebook 16 tanpa melihat
 3. Update slide
 4. Commit
 
 ## Deliverable
 
-Rencana ARA 9.0
+Rencana Lomba Berikutnya
 
 ## Estimasi Waktu
 

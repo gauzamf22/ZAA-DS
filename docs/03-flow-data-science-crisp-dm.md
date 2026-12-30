@@ -1,4 +1,4 @@
-# Flow Data Science, CRISP DM, dan Alur ARA
+# Flow Data Science, CRISP DM, dan Alur Lomba
 
 Dokumen ini menjelaskan kerangka kerja yang dipakai di semua notebook. Kerangka ini mencegah pekerjaan berubah menjadi "langsung buka Kaggle lalu tuning". Setiap keputusan harus punya alasan.
 

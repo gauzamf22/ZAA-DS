@@ -2,11 +2,11 @@
   "slug": "minggu-06-lomba-ara",
   "meetingNumber": 6,
   "title": "Minggu 06 Lomba Ara",
-  "tema": "Lomba ARA 8 hari",
+  "tema": "Lomba 8 hari",
   "questions": [
     {
       "id": "m06-q1",
-      "question": "Pada Minggu 06 (Lomba ARA 8 hari), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "question": "Pada Minggu 06 (Lomba 8 hari), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
       "options": [
         "CSV bersih dan cleaning log",
         "Model card regresi",
@@ -19,7 +19,7 @@
     },
     {
       "id": "m06-q2",
-      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 06 (Lomba ARA 8 hari)?",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 06 (Lomba 8 hari)?",
       "options": [
         "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",
         "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",

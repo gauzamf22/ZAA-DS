@@ -2,11 +2,11 @@
   "slug": "minggu-07-final-ara",
   "meetingNumber": 7,
   "title": "Minggu 07 Final Ara",
-  "tema": "Final ARA",
+  "tema": "Final Lomba",
   "questions": [
     {
       "id": "m07-q1",
-      "question": "Pada Minggu 07 (Final ARA), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "question": "Pada Minggu 07 (Final Lomba), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
       "options": [
         "Tabel metrik klasifikasi",
         "Backtest table",
@@ -19,7 +19,7 @@
     },
     {
       "id": "m07-q2",
-      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 07 (Final ARA)?",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 07 (Final Lomba)?",
       "options": [
         "Mengganti semua evaluasi objektif dengan tebakan manual tanpa metrik",
         "Struktur slide 12 halaman",
@@ -40,7 +40,7 @@
         "Karena nilai akhir 100 persen ditentukan dari kecepatan eksekusi"
       ],
       "correctIndex": 0,
-      "explanation": "Komposisi ARA menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
+      "explanation": "Komposisi Lomba menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
       "reference": "kurikulum/minggu-07-final-ara/README.md"
     },
     {

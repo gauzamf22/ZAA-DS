@@ -1,12 +1,12 @@
-# Bulan 14: Buffer dan ARA berikutnya
+# Bulan 14: Buffer dan Lomba berikutnya
 
 ## Fokus
 
-Rencana ARA 9.0
+Rencana Lomba Berikutnya
 
 ## Deliverable Bulan
 
-Rencana ARA 9.0
+Rencana Lomba Berikutnya
 
 ## Kompetensi Setelah Bulan 14
 
@@ -20,7 +20,7 @@ Siklus belajar berkelanjutan.
 
 | Folder | Tema | Notebook | Deliverable |
 |---|---|---|---|
-| minggu-53-next-ara | Rencana ARA berikutnya | 16_simulasi_ara_its.ipynb, 17_template_notebook_ara.ipynb | Rencana ARA 9.0 |
+| minggu-53-next-ara | Rencana Lomba berikutnya | 16_simulasi_ara_its.ipynb, 17_template_notebook_ara.ipynb | Rencana Lomba Berikutnya |
 
 ## Ritme Bulanan
 
