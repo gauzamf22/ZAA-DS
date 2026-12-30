@@ -13,6 +13,7 @@ from app.services.auth_store import (
     delete_member_user,
     get_owner_monitoring_overview,
     get_user_by_id,
+    issue_token,
     record_telemetry,
     register_user,
     verify_token,
@@ -112,11 +113,13 @@ def signin(req: SignInReq, request: Request) -> dict[str, Any]:
 def me(authorization: str | None = Header(default=None)) -> dict[str, Any]:
     user = _bearer_user(authorization)
     if not user:
-        raise HTTPException(status_code=401, detail="Sesi login tidak valid atau sudah kedaluwarsa.")
+        raise HTTPException(status_code=401, detail="Sesi login tidak valid atau sudah kedaluwarsa (7 hari tidak aktif).")
     db_user = get_user_by_id(user["id"])
     if not db_user:
         raise HTTPException(status_code=401, detail="Akun sudah tidak aktif atau dihapus.")
-    return {"ok": True, "user": db_user}
+    # Sliding session 7 hari: perpanjang token otomatis selama user aktif
+    fresh_token = issue_token(db_user)
+    return {"ok": True, "user": db_user, "token": fresh_token}
 
 
 @router.post("/change-password")

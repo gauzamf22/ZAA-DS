@@ -39,6 +39,7 @@ import {
   refreshAuthMe,
   sendTelemetry,
   signOutUser,
+  touchAuthActivity,
 } from "@/lib/auth-client";
 import {
   BackendHealth,
@@ -154,6 +155,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         ? "Memantau Dashboard Owner"
         : `Membuka ${pathname}`;
 
+    // Perbarui stempel aktivitas untuk jendela sesi 7 hari bergulir
+    touchAuthActivity();
+
     // Tunda telemetri awal agar tidak bersaing dengan LCP/font landing page
     const initTimer = setTimeout(() => {
       void sendTelemetry("page_view", pathname, pageLabel);
@@ -161,6 +165,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
     const hb = setInterval(() => {
       if (document.visibilityState === "visible") {
+        touchAuthActivity();
         void sendTelemetry("heartbeat", pathname, pageLabel);
       }
     }, 35000);

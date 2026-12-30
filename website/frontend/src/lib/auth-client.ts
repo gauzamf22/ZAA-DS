@@ -84,8 +84,10 @@ export interface OwnerOverviewData {
 
 const TOKEN_KEY = "zaads_auth_token_v1";
 const USER_KEY = "zaads_auth_user_v1";
+const LAST_ACTIVE_KEY = "zaads_last_active_v1";
 const VISITOR_KEY = "zaads_visitor_id_v1";
 const LEGACY_CLIENT_KEY = "ds_chat_client_id_v1";
+const IDLE_EXPIRE_MS = 7 * 24 * 60 * 60 * 1000; // 7 hari tidak aktif -> wajib login ulang
 
 export const AUTH_CHANGE_EVENT = "zaads-auth-change";
 
@@ -95,13 +97,37 @@ function emitAuthChange(): void {
   }
 }
 
+function isIdleExpired(): boolean {
+  if (typeof window === "undefined") return false;
+  const raw = window.localStorage.getItem(LAST_ACTIVE_KEY);
+  if (!raw) return false;
+  const ts = Number(raw);
+  if (!Number.isFinite(ts) || ts <= 0) return false;
+  return Date.now() - ts > IDLE_EXPIRE_MS;
+}
+
+export function touchAuthActivity(): void {
+  if (typeof window === "undefined") return;
+  if (window.localStorage.getItem(TOKEN_KEY)) {
+    window.localStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
+  }
+}
+
 export function getAuthToken(): string {
   if (typeof window === "undefined") return "";
+  if (isIdleExpired()) {
+    signOutUser();
+    return "";
+  }
   return window.localStorage.getItem(TOKEN_KEY) || "";
 }
 
 export function getStoredUser(): AuthUser | null {
   if (typeof window === "undefined") return null;
+  if (isIdleExpired()) {
+    signOutUser();
+    return null;
+  }
   try {
     const raw = window.localStorage.getItem(USER_KEY);
     if (!raw) return null;
@@ -116,6 +142,7 @@ export function saveAuthSession(user: AuthUser, token: string): void {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(TOKEN_KEY, token);
   window.localStorage.setItem(USER_KEY, JSON.stringify(user));
+  window.localStorage.setItem(LAST_ACTIVE_KEY, String(Date.now()));
   emitAuthChange();
 }
 
@@ -123,6 +150,7 @@ export function signOutUser(): void {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(TOKEN_KEY);
   window.localStorage.removeItem(USER_KEY);
+  window.localStorage.removeItem(LAST_ACTIVE_KEY);
   emitAuthChange();
 }
 
@@ -253,7 +281,7 @@ export async function refreshAuthMe(): Promise<AuthUser | null> {
     if (!res.ok) return getStoredUser();
     const data = await res.json();
     if (data?.user) {
-      saveAuthSession(data.user, token);
+      saveAuthSession(data.user, typeof data.token === "string" && data.token ? data.token : token);
       return data.user as AuthUser;
     }
     return getStoredUser();

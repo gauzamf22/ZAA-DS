@@ -17,7 +17,7 @@ from app.config import PROGRESS_DB_PATH
 DATABASE_URL: str = os.environ.get("DATABASE_URL", "").strip()
 AUTH_SECRET: str = os.environ.get("AUTH_SECRET", "zaads-local-dev-secret-change-in-prod-9f81c2").strip()
 OWNER_EMAIL: str = os.environ.get("OWNER_EMAIL", "gauzamf22@gmail.com").strip().lower()
-TOKEN_TTL_SEC: int = 30 * 24 * 3600
+TOKEN_TTL_SEC: int = 7 * 24 * 3600
 
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$")
 _SCHEMA_READY = False
