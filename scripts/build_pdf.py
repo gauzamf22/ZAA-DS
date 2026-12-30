@@ -28,7 +28,7 @@ def build_handbook():
         ("08-pca.png", "PCA dan arah varians terbesar."),
         ("09-neural-network.png", "Neural network berlapis."),
         ("10-rag-flow.png", "Alur RAG dari dokumen ke jawaban."),
-        ("11-ara-timeline.png", "Timeline ARA ITS 8.0."),
+        ("11-ara-timeline.png", "Timeline Lomba DS."),
         ("12-notebook-architecture.png", "Arsitektur notebook belajar."),
         ("13-cv-pipeline.png", "Pipeline computer vision 12 tahap dari enhancement sampai monitoring."),
         ("14-nlp-pipeline.png", "Pipeline NLP 11 tahap dari teks mentah sampai deployment."),

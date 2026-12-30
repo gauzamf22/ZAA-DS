@@ -1,0 +1,71 @@
+{
+  "slug": "fase-12",
+  "title": "Pengolahan Citra Digital (PCD) Step by Step dari Akuisisi Citra",
+  "questions": [
+    {
+      "id": "f12-q1",
+      "question": "Dalam tahap akuisisi citra digital, apa perbedaan antara proses Sampling dan Kuantisasi?",
+      "options": [
+        "Sampling mendiskritkan koordinat spasial (resolusi H x W piksel), sedangkan Kuantisasi mendiskritkan tingkat intensitas warna (misal 8 bit 0 sampai 255)",
+        "Sampling mengubah warna RGB menjadi CMYK, sedangkan Kuantisasi menghapus noise kamera",
+        "Sampling hanya dipakai untuk video, sedangkan Kuantisasi hanya untuk citra biner",
+        "Keduanya adalah istilah berbeda untuk operasi rotasi gambar"
+      ],
+      "correctIndex": 0,
+      "explanation": "Sampling menentukan berapa banyak piksel yang ditangkap secara spasial (lebar x tinggi), sementara kuantisasi menentukan berapa banyak level kecerahan per piksel (contoh 8 bit = 256 level).",
+      "reference": "advanced/a08_pengolahan_citra_digital_step_by_step.ipynb"
+    },
+    {
+      "id": "f12-q2",
+      "question": "Mengapa ruang warna HSV sering lebih unggul daripada RGB ketika melakukan segmentasi warna objek pada kondisi pencahayaan berubah?",
+      "options": [
+        "Karena HSV memisahkan komponen warna murni (Hue) dari intensitas cahaya/kecerahan (Value)",
+        "Karena HSV hanya membutuhkan 1 kanal angka sehingga lebih kecil dari Grayscale",
+        "Karena RGB tidak dapat menyimpan warna merah dan biru secara bersamaan",
+        "Karena HSV otomatis menghilangkan semua blur pada foto"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pada RGB, perubahan gelap terang mengubah ketiga nilai R, G, dan B sekaligus. Pada HSV, warna utama tetap berada pada rentang Hue yang stabil meski kecerahan (Value) berubah.",
+      "reference": "advanced/a08_pengolahan_citra_digital_step_by_step.ipynb"
+    },
+    {
+      "id": "f12-q3",
+      "question": "Filter spasial manakah yang paling efektif menghilangkan noise salt and pepper (bintik hitam putih ekstrem) tanpa membuat tepi objek terlalu kabur?",
+      "options": [
+        "Median Filter",
+        "Mean (Box) Filter berukuran sangat besar",
+        "High Pass Sharpening Kernel",
+        "Transformasi Negatif Citra"
+      ],
+      "correctIndex": 0,
+      "explanation": "Median filter mengganti piksel pusat dengan nilai tengah tetangganya sehingga nilai ekstrem 0 atau 255 langsung terbuang sambil tetap menjaga ketajaman tepi objek.",
+      "reference": "advanced/a08_pengolahan_citra_digital_step_by_step.ipynb"
+    },
+    {
+      "id": "f12-q4",
+      "question": "Pada deteksi tepi Sobel, bagaimana cara menghitung magnitudo gradien total G dari gradien horizontal Gx dan vertikal Gy?",
+      "options": [
+        "Akar kuadrat dari Gx kuadrat ditambah Gy kuadrat",
+        "Selisih mutlak antara piksel maksimum dan minimum seluruh citra",
+        "Rata rata seluruh nilai intensitas kanal merah",
+        "Perkalian langsung antara tinggi dan lebar gambar"
+      ],
+      "correctIndex": 0,
+      "explanation": "Magnitudo gradien Sobel dihitung dengan rumus $G = \\sqrt{G_x^2 + G_y^2}$ untuk mengukur seberapa tajam perubahan intensitas di setiap piksel.",
+      "reference": "advanced/a08_pengolahan_citra_digital_step_by_step.ipynb"
+    },
+    {
+      "id": "f12-q5",
+      "question": "Apa perbedaan fungsi utama antara operasi morfologi biner Opening dan Closing?",
+      "options": [
+        "Opening (Erosi lalu Dilasi) menghapus bintik noise kecil di latar belakang, sedangkan Closing (Dilasi lalu Erosi) menutup lubang kecil di dalam objek",
+        "Opening memperbesar gambar dua kali lipat, sedangkan Closing memutar gambar 90 derajat",
+        "Opening hanya bekerja pada citra RGB, sedangkan Closing hanya pada audio",
+        "Opening meningkatkan kontras warna, sedangkan Closing mengubah format PNG menjadi JPEG"
+      ],
+      "correctIndex": 0,
+      "explanation": "Opening membersihkan noise putih kecil di luar objek tanpa mengubah ukuran objek utama, sedangkan Closing menambal celah atau lubang hitam kecil di dalam objek putih.",
+      "reference": "advanced/a08_pengolahan_citra_digital_step_by_step.ipynb"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 [![GHCR Package](https://img.shields.io/badge/GHCR_Package-Docker_Images-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/gauzamf22/gauza-learnds/pkgs/container/gauza-learnds-backend)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-Platform belajar pribadi lengkap setara Kaggle untuk menguasai **Data Science, SQL, Big Data, Machine Learning, Pengolahan Citra Digital (PCD), Computer Vision Klasik & Modern, Deep Learning, LLM/RAG/AI Agents, dan MLOps** dari nol sampai mahir selama 1 tahun, sekaligus markas persiapan lomba **ARA ITS 8.0**.
+Platform belajar pribadi lengkap setara Kaggle untuk menguasai **Data Science, SQL, Big Data, Machine Learning, Pengolahan Citra Digital (PCD), Computer Vision Klasik & Modern, Deep Learning, LLM/RAG/AI Agents, dan MLOps** dari nol sampai mahir selama 1 tahun, sekaligus markas persiapan **Lomba DS**.
 
 Seluruh materi berbahasa Indonesia, 100% selaras dengan notebook & dataset lokal, dilengkapi **Workspace Pribadi** untuk membuat folder dan notebook baru, **IPython Kernel & SQL Engine** interaktif, **470 kuis pilihan ganda** berpenilaian instan, **Router AI Tutor Gratis 5 Lapis**, serta **Bot Pengingat & Tutor WhatsApp 24/7**.
 
@@ -63,7 +63,7 @@ flowchart LR
 | **Workspace & File Baru** | `/workspace` | Buat folder proyek baru, buat notebook `.ipynb` baru dari 5 template siap pakai (ML, EDA, PCD, DL PyTorch, Kosong), tulis & jalankan `.py`/`.sql`/`.md` |
 | **Dataset Hub** | `/datasets` | Katalog 21 dataset (lokal, Kaggle, ARA, gambar PCD, & Big Data) lengkap preview tabel dan profil kolom |
 | **SQL Studio & Big Data** | `/sql` | Editor SQL interaktif (SQLite & DuckDB OLAP), 20 query referensi `Q01` sampai `Q20`, dan 30 tantangan auto grader |
-| **Kompetisi & Kasus** | `/kasus` | Simulasi lomba ARA ITS 8.0, papan peringkat pribadi instan (< 5 ms) + upload CSV, 12 studi kasus, & latihan interview |
+| **Kompetisi & Kasus** | `/kasus` | Simulasi Lomba DS, papan peringkat pribadi instan (< 5 ms) + upload CSV, 12 studi kasus, & latihan interview |
 | **Algoritma & Arsitektur** | `/algoritma` | 13 algoritma utama + 8 rumus statistika inti dalam persamaan KaTeX, peta simbol ke Python, dan kode siap jalan |
 | **Big Data & GPU Lab** | `/bigdata` | Eksperimen Parquet ZSTD, perbandingan Polars vs Pandas, DuckDB OLAP jutaan baris, dan panduan tuning GPU RTX 4050 |
 | **MLOps & HF Spaces** | `/mlops` | Pengemasan model (`joblib`, ONNX), FastAPI, Docker, CI/CD, pemantauan drift PSI, dan panduan deploy ML |

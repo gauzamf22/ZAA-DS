@@ -1,4 +1,4 @@
-"""Router Kompetisi dan Papan Peringkat Lokal (Simulasi ARA ITS 8.0)."""
+"""Router Kompetisi dan Papan Peringkat Lokal (Simulasi Lomba DS)."""
 from __future__ import annotations
 
 import io

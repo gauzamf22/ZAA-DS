@@ -178,7 +178,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Sidebar Desktop */}
-      <aside className="hidden w-64 shrink-0 border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex lg:flex-col">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 self-start border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex lg:flex-col">
         <div className="flex h-14 items-center gap-2.5 border-b border-[var(--border-subtle)] px-4">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] font-mono text-sm font-bold text-white">
             DS

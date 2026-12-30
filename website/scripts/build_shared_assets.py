@@ -369,7 +369,7 @@ def _topic_question_bank() -> list[tuple[str, dict]]:
         (
             "ara",
             {
-                "question": "Sesuai panduan Strategi ARA ITS 8.0 di `docs/04-strategi-ara-its-8.md`, mengapa peserta tidak boleh overfit mengejar Public Leaderboard?",
+                "question": "Sesuai panduan Strategi Lomba DS di `docs/04-strategi-ara-its-8.md`, mengapa peserta tidak boleh overfit mengejar Public Leaderboard?",
                 "options": [
                     "Karena Public Leaderboard hanya melihat 30 persen data uji (bobot 15 persen), sedangkan Privat 45 persen dan Notebook 40 persen",
                     "Karena skor Public Leaderboard selalu bernilai nol",
@@ -980,7 +980,7 @@ def build_datasets_catalog() -> int:
         {"id": "penguins", "group": "Asli Repo", "title": "Palmer Penguins", "path": "data/raw/penguins.csv", "format": "csv", "level": "Pemula", "domain": "Data Cleaning dan Clustering", "target": "species", "sql_db": "belajar.db", "sql_table": "penguins", "description": "Pengukuran morfologi 344 penguin Antartika untuk latihan cleaning, outlier, dan clustering K Means."},
         {"id": "telco_churn", "group": "Asli Repo", "title": "IBM Telco Customer Churn", "path": "data/raw/telco_churn.csv", "format": "csv", "level": "Menengah", "domain": "Klasifikasi dan Biaya Bisnis", "target": "Churn", "sql_db": "belajar.db", "sql_table": "churn", "description": "Sebanyak 7.043 pelanggan telekomunikasi untuk latihan churn prediction, imbalance, dan optimasi threshold biaya."},
         {"id": "sms_spam", "group": "Asli Repo", "title": "SMS Spam Collection", "path": "data/raw/sms_spam.tsv", "format": "tsv", "level": "Menengah", "domain": "NLP TF IDF", "target": "label", "sql_db": None, "sql_table": None, "description": "Koleksi 5.572 pesan SMS ham dan spam untuk latihan text cleaning, TF IDF, dan error analysis token."},
-        {"id": "faq_ara", "group": "Asli Repo", "title": "FAQ Kompetisi ARA ITS", "path": "data/raw/faq_ara.csv", "format": "csv", "level": "Menengah", "domain": "AI Modern dan RAG", "target": "answer", "sql_db": None, "sql_table": None, "description": "Tiga puluh pasangan tanya jawab kurasi untuk demo retrieval TF IDF, BM25, dan evaluasi RAG lokal."},
+        {"id": "faq_ara", "group": "Asli Repo", "title": "FAQ Kompetisi Lomba DS", "path": "data/raw/faq_ara.csv", "format": "csv", "level": "Menengah", "domain": "AI Modern dan RAG", "target": "answer", "sql_db": None, "sql_table": None, "description": "Tiga puluh pasangan tanya jawab kurasi untuk demo retrieval TF IDF, BM25, dan evaluasi RAG lokal."},
         {"id": "ara_train", "group": "Asli Repo", "title": "Simulasi ARA Practice (Train)", "path": "data/ara_practice/train.csv", "format": "csv", "level": "Menengah sampai Lanjut", "domain": "Kompetisi Tabular dan Leakage", "target": "churn", "sql_db": None, "sql_table": None, "description": "Dataset latihan lomba ARA berisi 2.000 baris lengkap dengan missing value, duplikat, outlier, dan kolom jebakan leakage."},
         {"id": "belajar_db", "group": "Asli Repo", "title": "Database Relasional belajar.db", "path": "data/processed/belajar.db", "format": "sqlite", "level": "Pemula sampai Lanjut", "domain": "SQL Dasar sampai Window", "target": "8 tabel relasional", "sql_db": "belajar.db", "sql_table": "orders", "description": "Database SQLite 8 tabel (titanic, tips, penguins, churn, customers, products, orders, order_items) untuk 20 query dan 20 latihan SQL."},
     ]

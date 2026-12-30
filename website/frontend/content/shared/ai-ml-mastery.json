@@ -1,41 +1,85 @@
 {
-  "title": "Jalur Lanjutan AI dan Machine Learning Full Maxing (Intermediate sampai Advanced)",
-  "subtitle": "Kelanjutan terstruktur setelah menuntaskan kurikulum Data Science 1 tahun: dari PyTorch Engineering, Computer Vision dan Multimodal, Pretraining Transformer, Alignment GRPO/DPO, Production RAG, Autonomous Agents, sampai ML Systems dan Reinforcement Learning.",
-  "roadmap_mermaid": "flowchart LR\n    DS[Tamat Kurikulum DS 1 Tahun] --> F14[Fase 14: PyTorch Engineering]\n    F14 --> F15[Fase 15: CV Lanjutan & Multimodal]\n    F15 --> F16[Fase 16: Transformer & Pretraining LLM]\n    F16 --> F17[Fase 17: Post Training, LoRA, DPO, GRPO]\n    F17 --> F18[Fase 18: Production RAG & Evaluasi]\n    F18 --> F19[Fase 19: Autonomous Agents & MCP]\n    F19 --> F20[Fase 20: ML Systems, vLLM, LLMOps, RL]",
+  "title": "Jalur Lengkap Pengolahan Citra Digital (PCD), Computer Vision, Deep Learning, dan AI Modern",
+  "subtitle": "Kurikulum runtut dari nol sampai tingkat lanjut: Akuisisi Citra & PCD step by step, Computer Vision Klasik + Machine Learning, Deep Learning & PyTorch Engineering, Computer Vision Modern (CNN/YOLO/U Net/ViT/VLM), Transformer LLM, Post Training, RAG, Agents, hingga ML Systems.",
+  "roadmap_mermaid": "flowchart LR\n    DS[Tamat DS 1 Tahun] --> F12[Fase 12: PCD & Akuisisi Citra]\n    F12 --> F13[Fase 13: CV Klasik + ML]\n    F13 --> F14[Fase 14: Deep Learning & PyTorch]\n    F14 --> F15[Fase 15: CV Modern, YOLO, ViT, VLM]\n    F15 --> F16[Fase 16: Transformer & LLM]\n    F16 --> F17[Fase 17: LoRA, DPO, GRPO]\n    F17 --> F18[Fase 18: Production RAG]\n    F18 --> F19[Fase 19: Agents & MCP]\n    F19 --> F20[Fase 20: ML Systems & RL]",
   "phases": [
+    {
+      "id": "fase-12",
+      "number": 12,
+      "level": "Pemula",
+      "duration": "3 minggu",
+      "title": "Pengolahan Citra Digital (PCD) Step by Step dari Akuisisi Citra",
+      "summary": "Fondasi wajib Computer Vision dari paling dasar: bagaimana cahaya ditangkap sensor kamera menjadi matriks angka, sampling dan kuantisasi, ruang warna, perbaikan kontras, konvolusi spasial, domain frekuensi FFT, operasi morfologi, hingga segmentasi klasik.",
+      "formula_latex": "$$(I * K)(x, y) = \\sum_{u=-a}^{a} \\sum_{v=-b}^{b} I(x - u, y - v) \\, K(u, v)$$\n\n$$G = \\sqrt{G_x^2 + G_y^2}, \\qquad \\theta = \\arctan2(G_y, G_x), \\qquad s = c \\cdot r^{\\gamma}$$",
+      "topics": [
+        "Langkah 1 Akuisisi Citra dan Pembentukan Citra: sumber cahaya, refleksi objek, sensor kamera (CCD/CMOS), Sampling (resolusi spasial H x W), dan Kuantisasi (kedalaman bit 8 bit 0 sampai 255).",
+        "Langkah 2 Representasi Matriks & Ruang Warna: Biner (0/1), Grayscale (H x W), RGB (H x W x 3), HSV (memisahkan warna Hue dari kecerahan Value), dan CIELAB untuk kondisi lampu berubah.",
+        "Langkah 3 Point Processing & Enhancement Kontras: Negatif citra, Transformasi Gamma (koreksi gelap/terang), Contrast Stretching, Histogram Equalization, dan CLAHE.",
+        "Langkah 4 Filtering Spasial & Konvolusi 2D: Kernel rata rata (Box), Gaussian Blur, Median Filter (anti noise salt & pepper), Sharpening, serta Deteksi Tepi Sobel, Laplacian, dan Canny.",
+        "Langkah 5 Domain Frekuensi (FFT) & Morfologi Citra: Fast Fourier Transform (Low Pass vs High Pass) serta Erosi, Dilasi, Opening, dan Closing untuk merapikan objek biner.",
+        "Langkah 6 Transformasi Geometris & Segmentasi Klasik: Rotasi, Affine, Perspective Warp, Thresholding Otsu otomatis, Connected Components, Contours, dan Watershed."
+      ],
+      "deliverable": "Notebook praktik lengkap yang memproses citra dari akuisisi matriks mentah, enhancement CLAHE/Gamma, konvolusi Sobel, morfologi Opening/Closing, sampai segmentasi Otsu.",
+      "repos": ["opencv/opencv", "scikit-image/scikit-image", "python-pillow/Pillow"],
+      "notebook": "advanced/a08_pengolahan_citra_digital_step_by_step.ipynb"
+    },
+    {
+      "id": "fase-13",
+      "number": 13,
+      "level": "Pemula sampai Menengah",
+      "duration": "3 minggu",
+      "title": "Computer Vision Klasik, Ekstraksi Fitur Citra, dan Machine Learning",
+      "summary": "Menghubungkan Pengolahan Citra Digital dengan Machine Learning klasik sebelum masuk Deep Learning: mengubah citra menjadi vektor fitur warna, tekstur, dan gradien bentuk lalu melatih SVM, Random Forest, dan XGBoost.",
+      "formula_latex": "$$\\text{HOG Bin}(\\theta) \\leftarrow G(x, y), \\qquad \\text{IoU}(A, B) = \\frac{|A \\cap B|}{|A \\cup B|}$$",
+      "topics": [
+        "Ekstraksi Fitur Warna & Statistika: Histogram warna RGB/HSV, Color Moments (mean, std, skewness tiap kanal).",
+        "Ekstraksi Fitur Tekstur: GLCM (Gray Level Co occurrence Matrix: kontras, homogenitas, energi, entropi) dan LBP (Local Binary Patterns).",
+        "Ekstraksi Fitur Bentuk & Gradien: HOG (Histogram of Oriented Gradients) untuk deteksi objek/angka, Hu Moments, dan area/keliling kontur.",
+        "Deteksi Keypoint & Feature Matching: Harris Corner, SIFT, ORB (Oriented FAST and Rotated BRIEF), Brute Force Matching, dan Homography RANSAC.",
+        "Pipeline CV Klasik + ML: Mengubah fitur citra menjadi matriks X lalu melatih SVM RBF, Random Forest, dan LightGBM/XGBoost dengan Stratified K Fold CV.",
+        "Perbandingan Kapan Pakai CV Klasik vs Deep Learning: efisiensi CPU, kebutuhan jumlah data, interpretabilitas inspeksi industri, dan batasannya saat latar kompleks."
+      ],
+      "deliverable": "Pipeline klasifikasi citra berbasis fitur HOG + gradien + statistik intensitas yang dibandingkan lintas SVM, Random Forest, dan Logistic Regression.",
+      "repos": ["opencv/opencv", "scikit-learn/scikit-learn", "scikit-image/scikit-image"],
+      "notebook": "advanced/a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb"
+    },
     {
       "id": "fase-14",
       "number": 14,
       "level": "Intermediate",
       "duration": "3 sampai 4 minggu",
-      "title": "Deep Learning dan PyTorch Engineering",
-      "summary": "Menguasai fondasi mekanik neural network sampai praktik engineering pelatihan model modern pada GPU RTX 4050.",
+      "title": "Deep Learning Fundamental dan PyTorch Engineering",
+      "summary": "Menguasai fondasi mekanik neural network (Perceptron, MLP, Aktivasi, Loss, Backpropagation) sampai praktik engineering pelatihan model modern pada GPU RTX 4050.",
+      "formula_latex": "$$\\mathbf{z}^{[l]} = \\mathbf{W}^{[l]}\\mathbf{a}^{[l-1]} + \\mathbf{b}^{[l]}, \\quad \\mathbf{a}^{[l]} = \\text{ReLU}(\\mathbf{z}^{[l]}), \\quad \\frac{\\partial \\mathcal{L}}{\\partial \\mathbf{W}^{[l]}} = \\delta^{[l]} (\\mathbf{a}^{[l-1]})^\\top$$",
       "topics": [
-        "Autograd dan computational graph dari nol (backpropagation rantai turunan).",
+        "Perceptron ke MLP: fungsi aktivasi (Sigmoid, Tanh, ReLU, GELU), Softmax, Cross Entropy Loss, dan MSE Loss.",
+        "Autograd dan computational graph dari nol (backpropagation memakai aturan rantai turunan).",
         "Modular PyTorch: Dataset, DataLoader, pin_memory, num_workers, dan custom nn.Module.",
-        "Stabilitas pelatihan: Weight Decay (AdamW), Cosine Annealing Warmup, Gradient Clipping, LayerNorm vs BatchNorm.",
+        "Stabilitas pelatihan: Weight Decay (AdamW), Cosine Annealing Warmup, Gradient Clipping, BatchNorm vs LayerNorm, dan Dropout.",
         "Efisiensi GPU 6 GB VRAM: Automatic Mixed Precision (BF16/FP16) dan Gradient Accumulation.",
         "Debugging training loop: uji overfit satu batch kecil, cek skala gradien, dan kurva loss train vs validasi."
       ],
       "deliverable": "Satu repository PyTorch bersih untuk klasifikasi tabular atau citra dengan AMP, Cosine Warmup, dan pelaporan metrik.",
       "repos": ["karpathy/nn-zero-to-hero", "mrdbourke/pytorch-deep-learning", "fastai/fastbook", "d2l-ai/d2l-en"],
-      "notebook": "notebooks/15_deep_learning_dasar_mlp.ipynb"
+      "notebook": "advanced/a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb"
     },
     {
       "id": "fase-15",
       "number": 15,
       "level": "Intermediate sampai Advanced",
       "duration": "4 minggu",
-      "title": "Computer Vision Lanjutan dan Multimodal (VLM)",
-      "summary": "Melampaui CNN dasar menuju Vision Transformer, deteksi objek real time, segmentasi, Diffusion, dan Vision Language Models.",
+      "title": "Computer Vision Modern (CNN, ResNet, YOLO, U Net, ViT, Diffusion, VLM)",
+      "summary": "Melampaui CNN dasar menuju Transfer Learning, Object Detection real time, Segmentasi semantik, Vision Transformer, Diffusion, dan Vision Language Models.",
+      "formula_latex": "$$H_{\\text{out}} = \\left\\lfloor \\frac{H_{\\text{in}} + 2P - K}{S} \\right\\rfloor + 1, \\qquad \\mathcal{L}_{\\text{Dice}} = 1 - \\frac{2\\sum p_i y_i + \\epsilon}{\\sum p_i + \\sum y_i + \\epsilon}$$",
       "topics": [
-        "Arsitektur modern: ResNet skip connection, ConvNeXt, dan Vision Transformer (patch embedding + attention).",
-        "Object Detection (YOLO, anchor free, IoU, GIoU, NMS, mAP@0.5:0.95) dan Segmentasi (U Net, Dice Loss, SAM).",
-        "Image Enhancement dan Augmentasi terukur (ablation study CLAHE, Albumentations, Mixup, CutMix).",
-        "Diffusion Models: proses forward noise, reverse denoising U Net/DiT, dan Classifier Free Guidance.",
-        "Multimodal dan VLM: CLIP contrastive alignment, Qwen2 VL / LLaVA, serta evaluasi VLM memakai lmms-eval."
+        "Evolusi CNN: LeNet, AlexNet, VGG, ResNet (skip connection anti vanishing gradient), EfficientNet, dan ConvNeXt.",
+        "Transfer Learning & Fine Tuning: freeze backbone pretrained (ImageNet), unfreeze bertahap dengan discriminative learning rate, dan Grad CAM visualisasi perhatian CNN.",
+        "Object Detection: Two Stage (Faster R CNN) vs One Stage (YOLO anchor free), IoU, GIoU, Non Maximum Suppression (NMS), dan mAP@0.5:0.95.",
+        "Semantic & Instance Segmentation: U Net (Encoder Decoder + Skip Connection), Dice Loss, Mask R CNN, dan Segment Anything Model (SAM).",
+        "Vision Transformer & Multimodal: Patch Embedding (ViT), CLIP contrastive alignment, Qwen2 VL / LLaVA, serta Diffusion Models (U Net/DiT denoising).",
+        "Augmentasi Terukur & Deployment: ablation study CLAHE, Albumentations, Mixup, CutMix, dan ekspor ke ONNX Runtime."
       ],
-      "deliverable": "Pipeline deteksi atau klasifikasi citra lengkap dengan ablation augmentasi dan ekspor ONNX.",
+      "deliverable": "Pipeline klasifikasi atau deteksi citra lengkap dengan CNN/ResNet, visualisasi saliency, ablation augmentasi, dan ekspor ONNX.",
       "repos": ["ultralytics/ultralytics", "huggingface/diffusers", "EvolvingLMMs-Lab/lmms-eval", "Liuziyu77/Visual-RFT"],
       "notebook": "notebooks/19_computer_vision_pipeline_lengkap.ipynb"
     },
@@ -46,6 +90,7 @@
       "duration": "4 sampai 5 minggu",
       "title": "Arsitektur Transformer Modern dan Pretraining LLM dari Nol",
       "summary": "Membedah setiap komponen matematika dan sistem di balik GPT, Llama, dan Qwen modern mengacu pada Stanford CS336 dan nanoGPT.",
+      "formula_latex": "$$\\text{Attention}(Q, K, V) = \\text{softmax}\\left(\\frac{Q K^\\top}{\\sqrt{d_k}} + M\\right) V$$",
       "topics": [
         "Tokenisasi Byte Level BPE, ukuran kosakata, dan kompresi token lintas bahasa termasuk Bahasa Indonesia.",
         "Komponen Transformer modern: Pre RMSNorm, SwiGLU FFN, Rotary Positional Embedding (RoPE), dan Grouped Query Attention (GQA).",
@@ -64,6 +109,7 @@
       "duration": "4 minggu",
       "title": "Post Training, Fine Tuning Efisien, dan Alignment (LoRA, DPO, GRPO)",
       "summary": "Mengubah base model menjadi asisten yang patuh instruksi dan model penalaran (reasoning) bahkan dengan keterbatasan VRAM laptop.",
+      "formula_latex": "$$W' = W + \\frac{\\alpha}{r} B A, \\qquad \\mathcal{L}_{\\text{DPO}} = -\\mathbb{E}\\left[\\log \\sigma\\left(\\beta \\log \\frac{\\pi_\\theta(y_w|x)}{\\pi_{\\text{ref}}(y_w|x)} - \\beta \\log \\frac{\\pi_\\theta(y_l|x)}{\\pi_{\\text{ref}}(y_l|x)}\\right)\\right]$$",
       "topics": [
         "Kurasi data instruksi (SFT): format chat template, masking loss hanya pada token jawaban, dan deteksi kontaminasi benchmark.",
         "PEFT: LoRA (rank r, alpha, target modules) dan QLoRA (NF4 double quantization) yang berjalan efisien di Unsloth.",
@@ -82,6 +128,7 @@
       "duration": "3 sampai 4 minggu",
       "title": "Production RAG, Hybrid Search, Reranking, dan Evaluasi",
       "summary": "Membangun sistem Retrieval Augmented Generation berakurasi tinggi yang terukur dengan metrik objektif, bukan sekadar demo singkat.",
+      "formula_latex": "$$\\text{RRF}(d) = \\sum_{r \\in R} \\frac{1}{k + \\text{rank}_r(d)}, \\qquad \\text{MRR} = \\frac{1}{|Q|}\\sum_{i=1}^{|Q|} \\frac{1}{\\text{rank}_i}$$",
       "topics": [
         "Strategi chunking: semantic chunking, recursive splitter, parent child document retrieval, dan metadata filtering.",
         "Hybrid Search: menggabungkan skor leksikal BM25 dan dense vector embedding memakai Reciprocal Rank Fusion (RRF).",
@@ -118,6 +165,7 @@
       "duration": "4 sampai 5 minggu",
       "title": "ML Systems, Inference Optimization, LLMOps, dan Reinforcement Learning",
       "summary": "Menyatukan keahlian rekayasa sistem berkecepatan tinggi untuk melayani model skala besar dan memahami dasar RL modern.",
+      "formula_latex": "$$\\text{PSI} = \\sum_{i=1}^{B} (A_i - E_i) \\ln\\left(\\frac{A_i}{E_i}\\right), \\qquad Q(s, a) \\leftarrow Q(s, a) + \\alpha\\Big[r + \\gamma \\max_{a'} Q(s', a') - Q(s, a)\\Big]$$",
       "topics": [
         "Quantization pasca latih: INT8, FP8, AWQ, GPTQ, dan GGUF beserta tradeoff ukuran VRAM versus perplexity.",
         "High throughput serving: PagedAttention, Continuous Batching, Speculative Decoding pada vLLM dan TensorRT LLM.",

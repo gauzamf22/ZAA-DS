@@ -69,7 +69,7 @@
     {
       "id": "faq_ara",
       "group": "Asli Repo",
-      "title": "FAQ Kompetisi ARA ITS",
+      "title": "FAQ Kompetisi Lomba DS",
       "path": "data/raw/faq_ara.csv",
       "format": "csv",
       "level": "Menengah",
@@ -291,6 +291,38 @@
       "sql_table": "credit_fraud",
       "description": "Sebanyak 284.807 transaksi kartu kredit nyata (0,17 persen fraud) dalam format Parquet ZSTD untuk latihan PR AUC dan tuning XGBoost CUDA / CatBoost GPU.",
       "size_mb": 44.03
+    },
+    {
+      "id": "pcd_samples_pack",
+      "group": "Citra PCD dan CV Ringan",
+      "title": "Paket 6 Citra Praktik Pengolahan Citra Digital (PCD)",
+      "path": "data/images_pcd/pcd_samples_index.csv",
+      "format": "csv",
+      "level": "Pemula",
+      "domain": "Pengolahan Citra Digital (PCD Step by Step)",
+      "target": "topik_pcd",
+      "rows": 6,
+      "cols": 5,
+      "size_kb": 1.0,
+      "sql_db": null,
+      "sql_table": null,
+      "description": "Enam file PNG siap pakai di data/images_pcd/pcd_samples/ (geometri warna RGB, citra gelap low contrast, noise salt and pepper, tekstur FFT, biner morfologi, dan multi objek segmentasi Otsu)."
+    },
+    {
+      "id": "digits_mini_images",
+      "group": "Citra PCD dan CV Ringan",
+      "title": "Mini Image Classification Dataset (100 Citra PNG 32x32)",
+      "path": "data/images_pcd/digits_mini_labels.csv",
+      "format": "csv",
+      "level": "Pemula sampai Menengah",
+      "domain": "Klasifikasi Citra CV Klasik (HOG+SVM) & PyTorch CNN",
+      "target": "label",
+      "rows": 100,
+      "cols": 5,
+      "size_kb": 5.0,
+      "sql_db": null,
+      "sql_table": null,
+      "description": "Seratus file citra PNG 32x32 nyata (kelas angka 0 sampai 9, split train/val) beserta indeks CSV ringan untuk latihan PIL, PyTorch Dataset/DataLoader, HOG+SVM, dan MiniCNN."
     }
   ]
 }

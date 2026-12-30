@@ -58,7 +58,7 @@ Token Kaggle disimpan di luar repo, yaitu `C:\Users\ASUS\.kaggle\access_token`. 
 11. Threshold, biaya, confusion matrix, ROC, PR.
 12. Feature engineering dan GBDT.
 13. Permutation importance dan blend OOF.
-14. Strategi ARA ITS 8.0.
+14. Strategi Lomba DS.
 15. Latihan dan checklist.
 
 Semua data berasal dari dataset bawaan Scikit Learn atau dibuat di dalam notebook. Tidak ada ketergantungan pada file repo lokal.

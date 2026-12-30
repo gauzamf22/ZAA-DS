@@ -347,7 +347,7 @@ def diagram_rag():
 
 
 def diagram_ara():
-    fig, ax = canvas("Timeline ARA ITS 8.0", "19 Desember 2026 sampai 23 Januari 2027")
+    fig, ax = canvas("Timeline Lomba DS", "19 Desember 2026 sampai 23 Januari 2027")
     milestones = [
         ("19-25 Des\nSetup dan EDA", C["blue"]),
         ("26 Des-1 Jan\nML fondasi dan CV", C["teal"]),

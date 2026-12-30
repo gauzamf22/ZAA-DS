@@ -1,7 +1,7 @@
 {
   "notebookPath": "notebooks/16_simulasi_ara_its.ipynb",
   "quizKey": "16_simulasi_ara_its",
-  "title": "16. Simulasi ARA ITS: EDA, CV, FE, GBDT, Blend, dan Submission",
+  "title": "16. Simulasi Lomba DS: EDA, CV, FE, GBDT, Blend, dan Submission",
   "questions": [
     {
       "id": "nb-16-q1",

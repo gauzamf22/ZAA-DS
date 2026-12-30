@@ -1,6 +1,6 @@
-# Strategi ARA ITS 8.0
+# Strategi Lomba DS
 
-Dokumen ini adalah panduan operasional lomba ARA ITS 8.0. Aturan dan komposisi penilaian mengikuti guidebook ARA ITS 8.0 pada saat penyusunan repo. Verifikasi ulang halaman kompetisi sebelum submit karena penyelenggara dapat memperbarui aturan.
+Dokumen ini adalah panduan operasional Lomba DS. Aturan dan komposisi penilaian mengikuti guidebook Lomba DS pada saat penyusunan repo. Verifikasi ulang halaman kompetisi sebelum submit karena penyelenggara dapat memperbarui aturan.
 
 ## Aturan dan Komposisi Penilaian
 
