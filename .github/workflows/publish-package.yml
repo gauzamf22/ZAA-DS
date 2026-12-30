@@ -1,4 +1,4 @@
-name: Publish Docker Packages to GHCR
+name: Publish ZAA'DS Docker Packages to GHCR
 
 on:
   push:
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   publish-backend:
-    name: Build & Publish Backend Package (GHCR)
+    name: Build & Publish zaa-ds-backend (GHCR)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/gauza-learnds-backend
+          images: ghcr.io/${{ github.repository_owner }}/zaa-ds-backend
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -36,7 +36,8 @@ jobs:
             type=sha,prefix=sha-
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=FastAPI Python 3.13 Backend dengan IPython Kernel, SQLite & DuckDB, 21 Dataset, Workspace Pribadi, dan Router AI Gratis 5 Lapis.
+            org.opencontainers.image.title=ZAA'DS Backend (FastAPI + IPython Kernel + DuckDB + AI Router)
+            org.opencontainers.image.description=ZAA'DS From Beginner to Advanced: Backend FastAPI Python 3.13 dengan IPython Kernel, SQLite & DuckDB, 21 Dataset, Workspace Pribadi, dan Router AI Gratis 5 Lapis.
             org.opencontainers.image.licenses=MIT
 
       - name: Build dan Push Backend Image
@@ -49,7 +50,7 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
 
   publish-frontend:
-    name: Build & Publish Frontend Package (GHCR)
+    name: Build & Publish zaa-ds-frontend (GHCR)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -65,7 +66,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ghcr.io/${{ github.repository_owner }}/gauza-learnds-frontend
+          images: ghcr.io/${{ github.repository_owner }}/zaa-ds-frontend
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -73,7 +74,8 @@ jobs:
             type=sha,prefix=sha-
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
-            org.opencontainers.image.description=Frontend Next.js 15 Platform Belajar Data Science, SQL, Big Data, PCD, CV, Deep Learning, AI & MLOps (Gauza LearnDS).
+            org.opencontainers.image.title=ZAA'DS Frontend (Next.js 15 Kaggle-Style Workbench)
+            org.opencontainers.image.description=ZAA'DS From Beginner to Advanced: Frontend Next.js 15 untuk belajar Data Science, SQL, Big Data, Tabular ML, PCD, CV, Deep Learning, LLM & MLOps.
             org.opencontainers.image.licenses=MIT
 
       - name: Build dan Push Frontend Image
