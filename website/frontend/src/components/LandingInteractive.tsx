@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { AUTH_CHANGE_EVENT, AuthUser, getStoredUser } from "@/lib/auth-client";
 import { PowerShellThreeHero } from "./PowerShellThreeHero";
+import { TechBrandIcon, TechIconKey } from "./TechBrandIcon";
 
 interface LandingStats {
   meetings: number;
@@ -37,36 +38,36 @@ interface LandingStats {
   quizzes: number;
 }
 
-const MARQUEE_ROW_1 = [
-  "Python 3.13",
-  "NumPy & Pandas",
-  "SQLite Studio",
-  "DuckDB OLAP",
-  "Polars Big Data",
-  "Scikit Learn",
-  "XGBoost",
-  "LightGBM",
-  "CatBoost",
-  "Optuna Tuning",
-  "SHAP Explainability",
-  "OOF Target Encoding",
-  "Tabular Deep Learning",
+const MARQUEE_ROW_1: Array<{ label: string; icon: TechIconKey }> = [
+  { label: "Python 3.13", icon: "python" },
+  { label: "NumPy & Pandas", icon: "pandas" },
+  { label: "SQLite Studio", icon: "sqlite" },
+  { label: "DuckDB OLAP", icon: "duckdb" },
+  { label: "Polars Big Data", icon: "polars" },
+  { label: "Scikit Learn", icon: "sklearn" },
+  { label: "XGBoost", icon: "xgboost" },
+  { label: "LightGBM", icon: "lightgbm" },
+  { label: "CatBoost", icon: "catboost" },
+  { label: "Optuna Tuning", icon: "optuna" },
+  { label: "SHAP Explainability", icon: "shap" },
+  { label: "OOF Target Encoding", icon: "oof" },
+  { label: "Tabular Deep Learning", icon: "tabular-dl" },
 ];
 
-const MARQUEE_ROW_2 = [
-  "Pengolahan Citra Digital",
-  "CLAHE & Canny",
-  "HOG & SVM",
-  "PyTorch CNN",
-  "ResNet & ViT",
-  "Transformer NLP",
-  "Embeddings & RAG",
-  "Fine Tuning LoRA",
-  "AI Agents",
-  "FastAPI & ONNX",
-  "Docker GPU RTX",
-  "Hugging Face Spaces",
-  "MLOps Drift PSI",
+const MARQUEE_ROW_2: Array<{ label: string; icon: TechIconKey }> = [
+  { label: "Pengolahan Citra Digital", icon: "opencv" },
+  { label: "CLAHE & Canny", icon: "canny" },
+  { label: "HOG & SVM", icon: "hog" },
+  { label: "PyTorch CNN", icon: "pytorch" },
+  { label: "ResNet & ViT", icon: "vit" },
+  { label: "Transformer NLP", icon: "transformer" },
+  { label: "Embeddings & RAG", icon: "rag" },
+  { label: "Fine Tuning LoRA", icon: "lora" },
+  { label: "AI Agents", icon: "agents" },
+  { label: "FastAPI & ONNX", icon: "fastapi" },
+  { label: "Docker GPU RTX", icon: "docker" },
+  { label: "Hugging Face Spaces", icon: "huggingface" },
+  { label: "MLOps Drift PSI", icon: "mlops" },
 ];
 
 const PAIN_POINTS = [
@@ -657,17 +658,17 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         </div>
       </section>
 
-      {/* 2. Dual Row Smooth Infinite Skill Marquee (Pause on Hover) */}
+      {/* 2. Dual Row Smooth Infinite Skill Marquee (Logo Brand + Pause on Hover) */}
       <section aria-label="Teknologi dan materi ZAA'DS" className="zaa-reveal zaa-marquee-wrap space-y-2.5 overflow-hidden py-1">
         <div className="relative overflow-hidden">
           <div className="zaa-marquee-track gap-2.5">
             {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((tag, idx) => (
               <span
                 key={`r1-${idx}`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-semibold text-[var(--text-primary)] shadow-xs transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                {tag}
+                <TechBrandIcon icon={tag.icon} />
+                <span>{tag.label}</span>
               </span>
             ))}
           </div>
@@ -677,10 +678,10 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
             {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((tag, idx) => (
               <span
                 key={`r2-${idx}`}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)]"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/60" />
-                {tag}
+                <TechBrandIcon icon={tag.icon} />
+                <span>{tag.label}</span>
               </span>
             ))}
           </div>
