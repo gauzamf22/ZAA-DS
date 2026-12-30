@@ -635,22 +635,6 @@ export function KaggleNotebookWorkbench({
                 <Database className="h-3.5 w-3.5" />
                 <span>Data ({datasets.length})</span>
               </button>
-              <button
-                type="button"
-                onClick={() =>
-                  openFloatingAiWithPrompt({
-                    text: activeCell?.source
-                      ? `Bantu jelaskan atau tingkatkan kode pada notebook ${title} ini:\n\n\`\`\`python\n${activeCell.source}\n\`\`\``
-                      : `Bantu saya mengerjakan notebook ${title}.`,
-                    mode: "guide",
-                  })
-                }
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-2.5 py-1.5 font-semibold text-[var(--accent)] hover:bg-[var(--accent)]/20 cursor-pointer"
-                title="Buka Live Chat AI Tutor di pojok kanan bawah"
-              >
-                <Bot className="h-3.5 w-3.5" />
-                <span>Tanya AI</span>
-              </button>
             </>
           ) : (
             <button
