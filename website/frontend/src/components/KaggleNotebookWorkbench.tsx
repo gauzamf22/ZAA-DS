@@ -12,11 +12,13 @@ import {
   Play,
   PlayCircle,
   Plus,
+  Redo2,
   RefreshCw,
   RotateCcw,
   Save,
   Square,
   Trash2,
+  Undo2,
   Variable,
 } from "lucide-react";
 import type { QuizQuestion } from "@/lib/content";
@@ -63,6 +65,7 @@ interface KaggleNotebookWorkbenchProps {
   initialNotebook: RawNotebook;
   quizQuestions: QuizQuestion[];
   datasets: DatasetQuickItem[];
+  onSaveNotebook?: (nbJson: string) => void;
 }
 
 function normalizeCells(raw: RawNotebook): NbCell[] {
@@ -82,11 +85,14 @@ export function KaggleNotebookWorkbench({
   initialNotebook,
   quizQuestions,
   datasets,
+  onSaveNotebook,
 }: KaggleNotebookWorkbenchProps) {
   const [cells, setCells] = useState<NbCell[]>(() => normalizeCells(initialNotebook));
+  const [undoStack, setUndoStack] = useState<NbCell[][]>([]);
+  const [redoStack, setRedoStack] = useState<NbCell[][]>([]);
   const [activeCellId, setActiveCellId] = useState<string>("");
   const [engineMode, setEngineMode] = useState<"fastapi-local" | "browser-wasm">("browser-wasm");
-  const [statusBanner, setStatusBanner] = useState<string>("Mengecek kernel lokal...");
+  const [statusBanner, setStatusBanner] = useState<string>("Mengecek kernel...");
   const [isModified, setIsModified] = useState(false);
   const [rightTab, setRightTab] = useState<"ai" | "vars" | "data">("ai");
   const [variables, setVariables] = useState<Array<{ name: string; type: string; shape: string; preview: string }>>([]);
@@ -95,24 +101,68 @@ export function KaggleNotebookWorkbench({
   const wsRef = useRef<WebSocket | null>(null);
   const lsKey = `nb_copy_${relPath}`;
 
+  const cloneCells = (list: NbCell[]): NbCell[] => list.map((c) => ({ ...c, outputs: [...c.outputs] }));
+
+  const commitCellsChange = (updater: (prev: NbCell[]) => NbCell[]) => {
+    setCells((prev) => {
+      const next = updater(prev);
+      setUndoStack((st) => [...st.slice(-29), cloneCells(prev)]);
+      setRedoStack([]);
+      return next;
+    });
+    setIsModified(true);
+  };
+
+  const handleUndoCells = () => {
+    if (undoStack.length === 0) return;
+    const previous = undoStack[undoStack.length - 1];
+    setRedoStack((st) => [...st.slice(-29), cloneCells(cells)]);
+    setUndoStack((st) => st.slice(0, -1));
+    setCells(previous);
+    setSaveFeedback("Undo diterapkan");
+    setTimeout(() => setSaveFeedback(""), 1600);
+  };
+
+  const handleRedoCells = () => {
+    if (redoStack.length === 0) return;
+    const next = redoStack[redoStack.length - 1];
+    setUndoStack((st) => [...st.slice(-29), cloneCells(cells)]);
+    setRedoStack((st) => st.slice(0, -1));
+    setCells(next);
+    setSaveFeedback("Redo diterapkan");
+    setTimeout(() => setSaveFeedback(""), 1600);
+  };
+
   // Muat salinan tersimpan (backend atau localStorage) & cek health
   useEffect(() => {
     let active = true;
     (async () => {
       const h = await probeBackendHealth();
       if (!active) return;
+      const cloudProvider = /railway\.app/i.test(h.backendUrl || "")
+        ? "Railway Cloud"
+        : /onrender\.com/i.test(h.backendUrl || "")
+        ? "Render Cloud"
+        : /hf\.space/i.test(h.backendUrl || "")
+        ? "HF Spaces Cloud"
+        : "Server Cloud";
       setEngineMode(h.ok ? "fastapi-local" : "browser-wasm");
       setStatusBanner(
         h.ok
           ? h.mode === "fastapi-cloud"
-            ? `Kernel Python 3.13 HF Spaces Cloud${h.ram_total_gb ? ` (${h.ram_total_gb} GB RAM)` : ""} Siap`
+            ? `Kernel Python 3.13 ${cloudProvider}${h.ram_total_gb ? ` (${h.ram_total_gb} GB RAM)` : ""} Siap`
             : h.gpu?.available
             ? `Kernel Python 3.13 Prewarmed + ${h.gpu.name} Siap`
             : "Kernel Python 3.13 Docker Lokal Siap"
           : h.mode === "waking-cloud"
-          ? "Membangunkan HF Spaces Cloud (20 sampai 40 detik) sementara pakai Pyodide WASM"
-          : "Mode Vercel: Browser Pyodide WASM Siap"
+          ? `Membangunkan ${cloudProvider} sementara pakai Pyodide WASM`
+          : "Mode Browser Pyodide WASM Siap"
       );
+
+      if (onSaveNotebook) {
+        // Mode Workspace pribadi: pakai initialNotebook dari store pribadi pengguna
+        return;
+      }
 
       if (h.ok) {
         try {
@@ -143,7 +193,7 @@ export function KaggleNotebookWorkbench({
       active = false;
       wsRef.current?.close();
     };
-  }, [relPath, lsKey]);
+  }, [relPath, lsKey, onSaveNotebook]);
 
   const refreshVariables = useCallback(async () => {
     if (engineMode !== "fastapi-local") return;
@@ -327,7 +377,15 @@ export function KaggleNotebookWorkbench({
 
   const handleSave = async () => {
     const nbObj = buildIpynbPayload();
-    window.localStorage.setItem(lsKey, JSON.stringify(nbObj));
+    const nbJson = JSON.stringify(nbObj, null, 2);
+    if (onSaveNotebook) {
+      onSaveNotebook(nbJson);
+      setIsModified(false);
+      setSaveFeedback("Tersimpan");
+      setTimeout(() => setSaveFeedback(""), 2000);
+      return;
+    }
+    window.localStorage.setItem(lsKey, nbJson);
     if (engineMode === "fastapi-local") {
       try {
         await fetch(`${getBackendUrl()}/api/notebooks/${relPath}`, {
@@ -410,7 +468,7 @@ export function KaggleNotebookWorkbench({
       execution_count: null,
       editingMd: type === "markdown",
     };
-    setCells((prev) => {
+    commitCellsChange((prev) => {
       if (!afterId) return [...prev, newCell];
       const idx = prev.findIndex((c) => c.id === afterId);
       if (idx < 0) return [...prev, newCell];
@@ -419,24 +477,23 @@ export function KaggleNotebookWorkbench({
       return copy;
     });
     setActiveCellId(newCell.id);
-    setIsModified(true);
   };
 
   const moveCell = (idx: number, dir: -1 | 1) => {
     const target = idx + dir;
     if (target < 0 || target >= cells.length) return;
-    setCells((prev) => {
+    commitCellsChange((prev) => {
       const copy = [...prev];
       const [item] = copy.splice(idx, 1);
       copy.splice(target, 0, item);
       return copy;
     });
-    setIsModified(true);
   };
 
   const deleteCell = (id: string) => {
-    setCells((prev) => prev.filter((c) => c.id !== id));
-    setIsModified(true);
+    commitCellsChange((prev) => prev.filter((c) => c.id !== id));
+    setSaveFeedback("Sel dihapus (klik Undo jika batal)");
+    setTimeout(() => setSaveFeedback(""), 2400);
   };
 
   const activeCell = cells.find((c) => c.id === activeCellId) || cells.find((c) => c.cell_type === "code");
@@ -500,6 +557,24 @@ export function KaggleNotebookWorkbench({
           >
             <Plus className="h-3.5 w-3.5" />
             <span>Markdown</span>
+          </button>
+          <button
+            type="button"
+            disabled={undoStack.length === 0}
+            onClick={handleUndoCells}
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 hover:bg-[var(--bg-subtle)] disabled:opacity-40 cursor-pointer"
+            title="Undo perubahan sel notebook"
+          >
+            <Undo2 className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
+            disabled={redoStack.length === 0}
+            onClick={handleRedoCells}
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 hover:bg-[var(--bg-subtle)] disabled:opacity-40 cursor-pointer"
+            title="Redo perubahan sel notebook"
+          >
+            <Redo2 className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
