@@ -250,7 +250,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
       </section>
 
       {/* Interactive Cara Penggunaan Cards (Scroll Reveal + Animated Detail Switch) */}
-      <section className="zaa-reveal space-y-4">
+      <section id="cara-pakai" className="zaa-reveal scroll-mt-20 space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
             <p className="inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
@@ -329,7 +329,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
       </section>
 
       {/* Quick Module Cards Grid */}
-      <section className="zaa-reveal space-y-4">
+      <section id="modul" className="zaa-reveal scroll-mt-20 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-xl font-bold tracking-tight">Ruang Praktik Utama</h2>
           <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
