@@ -378,16 +378,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {landingMenuOpen && (
             <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 md:hidden">
               <div className="flex flex-col gap-1">
-                {publicLinks.map((lnk) => (
-                  <Link
-                    key={lnk.href}
-                    href={lnk.href}
-                    onClick={() => setLandingMenuOpen(false)}
-                    className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent)]"
-                  >
-                    {lnk.label}
-                  </Link>
-                ))}
+                {publicLinks
+                  .filter((lnk) => lnk.href !== "/#tentang")
+                  .map((lnk) => (
+                    <Link
+                      key={lnk.href}
+                      href={lnk.href}
+                      onClick={() => setLandingMenuOpen(false)}
+                      className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent)]"
+                    >
+                      {lnk.label}
+                    </Link>
+                  ))}
                 <a
                   href="https://github.com/gauzamf22/ZAA-DS"
                   target="_blank"

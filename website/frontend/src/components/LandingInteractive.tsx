@@ -687,8 +687,8 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         </div>
       </section>
 
-      {/* 3. Habitutor Style Interactive Problem -> Solution Switcher */}
-      <section id="tentang" className="zaa-reveal scroll-mt-20 space-y-5">
+      {/* 3. Habitutor Style Interactive Problem -> Solution Switcher (Tampil di Tablet & Desktop, Disembunyikan di Mobile) */}
+      <section id="tentang" className="zaa-reveal hidden scroll-mt-20 space-y-5 md:block">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
