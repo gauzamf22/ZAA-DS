@@ -142,10 +142,14 @@ masteryGuide.phases.forEach((p) => {
 });
 
 const ghData = readJson(path.join(SHARED_DIR, "github-ai-ml-catalog.json"));
-if (ghData.repos.length !== 55) errors.push(`Katalog GitHub harus 55 repo, ditemukan ${ghData.repos.length}`);
+if (ghData.repos.length < 92) errors.push(`Katalog Referensi (GitHub/HF/Kaggle) minimal 92 item, ditemukan ${ghData.repos.length}`);
 
 const dsData = readJson(path.join(SHARED_DIR, "datasets-catalog.json"));
-if (dsData.datasets.length !== 21) errors.push(`Katalog dataset harus 21, ditemukan ${dsData.datasets.length}`);
+if (dsData.datasets.length < 25) errors.push(`Katalog dataset minimal 25, ditemukan ${dsData.datasets.length}`);
+
+if (!Array.isArray(caseData.competitions) || caseData.competitions.length < 5) {
+  errors.push(`Kompetisi nasional minimal 5, ditemukan ${(caseData.competitions || []).length}`);
+}
 
 const advNbs = fs.readdirSync(path.join(SHARED_DIR, "advanced-notebooks")).filter((f) => f.endsWith(".ipynb"));
 if (advNbs.length !== 10) errors.push(`Notebook advanced harus 10, ditemukan ${advNbs.length}`);
