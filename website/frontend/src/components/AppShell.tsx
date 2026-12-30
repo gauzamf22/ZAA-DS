@@ -180,12 +180,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Sidebar Desktop */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 self-start border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex lg:flex-col">
         <div className="flex h-14 items-center gap-2.5 border-b border-[var(--border-subtle)] px-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] font-mono text-sm font-bold text-white">
-            DS
-          </div>
+          <img src="/logo-zaads.svg" alt="ZAA'DS Logo" className="h-8 w-8 shrink-0 rounded-lg" />
           <div className="leading-tight">
-            <p className="text-sm font-bold">Belajar DS & AI</p>
-            <p className="text-[11px] text-[var(--text-secondary)]">Workbench Pribadi</p>
+            <p className="text-sm font-extrabold tracking-tight">ZAA&apos;DS</p>
+            <p className="text-[11px] text-[var(--text-secondary)]">From Beginner to Advanced</p>
           </div>
         </div>
         <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
@@ -225,7 +223,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="fixed inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
           <aside className="relative z-10 flex w-72 flex-col bg-[var(--bg-surface)]">
             <div className="flex h-14 items-center justify-between border-b border-[var(--border-subtle)] px-4">
-              <span className="font-bold">Belajar DS & AI</span>
+              <div className="flex items-center gap-2">
+                <img src="/logo-zaads.svg" alt="ZAA'DS Logo" className="h-7 w-7 rounded-md" />
+                <span className="font-extrabold tracking-tight">ZAA&apos;DS</span>
+              </div>
               <button type="button" onClick={() => setSidebarOpen(false)} className="p-1">
                 <X className="h-5 w-5" />
               </button>
