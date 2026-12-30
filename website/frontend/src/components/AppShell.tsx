@@ -54,6 +54,7 @@ import {
   setLocalBackendUrl,
   traceAllBackends,
 } from "@/lib/backend-client";
+import { FloatingAiTutor } from "./FloatingAiTutor";
 
 const NAV_GROUPS = [
   {
@@ -731,6 +732,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <main className="mx-auto w-full min-w-0 max-w-[1440px] flex-1 overflow-x-clip px-3 py-5 sm:px-6 sm:py-6">{children}</main>
       </div>
+
+      {/* Floating AI Tutor Live Chat Bubble di Pojok Kanan Bawah (Aktif di Semua Halaman Workspace) */}
+      <FloatingAiTutor />
 
       {/* Modal Pencarian Global */}
       {searchOpen && (

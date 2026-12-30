@@ -29,6 +29,7 @@ import { CellOutputRenderer } from "./CellOutputRenderer";
 import { MarkdownViewer } from "./MarkdownViewer";
 import { QuizWidget } from "./QuizWidget";
 import { AiAssistantPanel } from "./AiAssistantPanel";
+import { openFloatingAiWithPrompt } from "./FloatingAiTutor";
 
 interface NbCell {
   id: string;
@@ -65,6 +66,7 @@ interface KaggleNotebookWorkbenchProps {
   initialNotebook: RawNotebook;
   quizQuestions: QuizQuestion[];
   datasets: DatasetQuickItem[];
+  workspaceMode?: boolean;
   onSaveNotebook?: (nbJson: string) => void;
 }
 
@@ -85,6 +87,7 @@ export function KaggleNotebookWorkbench({
   initialNotebook,
   quizQuestions,
   datasets,
+  workspaceMode = false,
   onSaveNotebook,
 }: KaggleNotebookWorkbenchProps) {
   const [cells, setCells] = useState<NbCell[]>(() => normalizeCells(initialNotebook));
@@ -95,6 +98,8 @@ export function KaggleNotebookWorkbench({
   const [statusBanner, setStatusBanner] = useState<string>("Mengecek kernel...");
   const [isModified, setIsModified] = useState(false);
   const [rightTab, setRightTab] = useState<"ai" | "vars" | "data">("ai");
+  const [wsDrawer, setWsDrawer] = useState<null | "vars" | "data">(null);
+  const [showRightPanel, setShowRightPanel] = useState<boolean>(!workspaceMode);
   const [variables, setVariables] = useState<Array<{ name: string; type: string; shape: string; preview: string }>>([]);
   const [aiTrigger, setAiTrigger] = useState<{ text: string; mode?: "guide" | "code" | "debug"; nonce: number } | null>(null);
   const [saveFeedback, setSaveFeedback] = useState("");
@@ -600,12 +605,154 @@ export function KaggleNotebookWorkbench({
           >
             <Download className="h-3.5 w-3.5" />
           </button>
+          {workspaceMode ? (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  const next = wsDrawer === "vars" ? null : "vars";
+                  setWsDrawer(next);
+                  if (next === "vars") void refreshVariables();
+                }}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-semibold cursor-pointer ${
+                  wsDrawer === "vars"
+                    ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
+                    : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
+                }`}
+              >
+                <Variable className="h-3.5 w-3.5" />
+                <span>Variabel ({variables.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setWsDrawer((prev) => (prev === "data" ? null : "data"))}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-semibold cursor-pointer ${
+                  wsDrawer === "data"
+                    ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
+                    : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
+                }`}
+              >
+                <Database className="h-3.5 w-3.5" />
+                <span>Data ({datasets.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  openFloatingAiWithPrompt({
+                    text: activeCell?.source
+                      ? `Bantu jelaskan atau tingkatkan kode pada notebook ${title} ini:\n\n\`\`\`python\n${activeCell.source}\n\`\`\``
+                      : `Bantu saya mengerjakan notebook ${title}.`,
+                    mode: "guide",
+                  })
+                }
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-2.5 py-1.5 font-semibold text-[var(--accent)] hover:bg-[var(--accent)]/20 cursor-pointer"
+                title="Buka Live Chat AI Tutor di pojok kanan bawah"
+              >
+                <Bot className="h-3.5 w-3.5" />
+                <span>Tanya AI</span>
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowRightPanel((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer"
+              title="Tampilkan atau sembunyikan panel AI & Data"
+            >
+              <Bot className="h-3.5 w-3.5 text-[var(--accent)]" />
+              <span>{showRightPanel ? "Fokus Penuh" : "Panel AI"}</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Main Split: Cells kiri + Kaggle Right Workbench (AI / Variabel / Data) */}
+      {/* Laci Variabel / Data Lebar Penuh Khusus Mode Workspace (Anti Sempit) */}
+      {workspaceMode && wsDrawer === "vars" && (
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <div className="mb-3 flex items-center justify-between">
+            <h3 className="text-sm font-bold">Variable Inspector Live ({variables.length})</h3>
+            <button
+              type="button"
+              onClick={() => void refreshVariables()}
+              className="rounded border border-[var(--border-subtle)] px-2.5 py-1 text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer"
+            >
+              Segarkan
+            </button>
+          </div>
+          {variables.length === 0 ? (
+            <p className="text-xs text-[var(--text-secondary)]">
+              Belum ada variabel di memori kernel. Jalankan minimal satu cell kode untuk melihat variabel hidup.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {variables.map((v) => (
+                <div key={v.name} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs">
+                  <div className="flex items-center justify-between font-mono">
+                    <span className="font-bold text-[var(--accent)]">{v.name}</span>
+                    <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 text-[10px]">
+                      {v.type} {v.shape}
+                    </span>
+                  </div>
+                  <p className="mt-1 truncate font-mono text-[11px] text-[var(--text-secondary)]">{v.preview}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {workspaceMode && wsDrawer === "data" && (
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <div className="mb-3 flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-bold">Data Explorer ({datasets.length} Dataset)</h3>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Klik Sisipkan Cell untuk langsung menambahkan kode pemuat dataset ke notebook aktif.
+              </p>
+            </div>
+          </div>
+          <div className="grid max-h-72 grid-cols-1 gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+            {datasets.map((ds) => {
+              const snippet =
+                ds.format === "parquet"
+                  ? `import duckdb\ndf = duckdb.sql("SELECT * FROM read_parquet('${ds.path}') LIMIT 10000").df()\ndf.head()`
+                  : ds.format === "tsv"
+                  ? `import pandas as pd\ndf = pd.read_csv(ROOT / '${ds.path}', sep='\\t', header=None, names=['label', 'text'])\ndf.head()`
+                  : `import pandas as pd\ndf = pd.read_csv(ROOT / '${ds.path}')\ndf.head()`;
+              return (
+                <div key={ds.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+                  <p className="truncate text-xs font-semibold">{ds.title}</p>
+                  <p className="mt-0.5 truncate font-mono text-[11px] text-[var(--text-secondary)]">{ds.path}</p>
+                  <div className="mt-2 flex gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addCell("code", snippet, activeCellId);
+                        setWsDrawer(null);
+                      }}
+                      className="rounded bg-[var(--accent)] px-2 py-0.5 text-[11px] font-medium text-white cursor-pointer"
+                    >
+                      Sisipkan Cell
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void navigator.clipboard.writeText(ds.path)}
+                      className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] cursor-pointer"
+                    >
+                      <Copy className="h-3 w-3" />
+                      <span>Path</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* Main Split: Penuh 100% di Workspace (AI lewat tombol chat melayang), atau 7/5 lega di Notebook Lab */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className="space-y-3 xl:col-span-8">
+        <div className={`space-y-3 ${!workspaceMode && showRightPanel ? "xl:col-span-7" : "xl:col-span-12"}`}>
           {cells.map((cell, idx) => {
             const isActive = cell.id === activeCellId;
             return (
@@ -715,12 +862,13 @@ export function KaggleNotebookWorkbench({
                     <CellOutputRenderer
                       outputs={cell.outputs}
                       onDebugError={(errTxt) => {
-                        setRightTab("ai");
-                        setAiTrigger({
-                          text: `Cell ini mengalami error. Jelaskan akar penyebabnya dan tuliskan kode perbaikan yang benar.\n\nKode:\n\`\`\`python\n${cell.source}\n\`\`\`\n\nError:\n\`\`\`text\n${errTxt}\n\`\`\``,
-                          mode: "debug",
-                          nonce: Date.now(),
-                        });
+                        const prompt = `Cell ini mengalami error. Jelaskan akar penyebabnya dan tuliskan kode perbaikan yang benar.\n\nKode:\n\`\`\`python\n${cell.source}\n\`\`\`\n\nError:\n\`\`\`text\n${errTxt}\n\`\`\``;
+                        if (workspaceMode || !showRightPanel) {
+                          openFloatingAiWithPrompt({ text: prompt, mode: "debug" });
+                        } else {
+                          setRightTab("ai");
+                          setAiTrigger({ text: prompt, mode: "debug", nonce: Date.now() });
+                        }
                       }}
                     />
                   </>
@@ -744,8 +892,9 @@ export function KaggleNotebookWorkbench({
           )}
         </div>
 
-        {/* Kaggle Style Right Panel */}
-        <aside className="xl:col-span-4">
+        {/* Kaggle Style Right Panel (Lebar Lega 5 Kolom di Notebook Lab, Disembunyikan di Workspace agar tidak sempit) */}
+        {!workspaceMode && showRightPanel && (
+        <aside className="xl:col-span-5">
           <div className="sticky top-32 space-y-3">
             <div className="grid grid-cols-3 gap-1 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1 text-xs">
               <button
@@ -839,7 +988,7 @@ export function KaggleNotebookWorkbench({
 
             {rightTab === "data" && (
               <div className="h-[640px] overflow-y-auto rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-                <h3 className="mb-2 text-sm font-bold">Data Explorer (19 Dataset)</h3>
+                <h3 className="mb-2 text-sm font-bold">Data Explorer ({datasets.length} Dataset)</h3>
                 <p className="mb-3 text-xs text-[var(--text-secondary)]">
                   Klik Sisipkan untuk langsung menambah cell pemuat dataset ke notebook aktif.
                 </p>
@@ -880,6 +1029,7 @@ export function KaggleNotebookWorkbench({
             )}
           </div>
         </aside>
+        )}
       </div>
     </div>
   );

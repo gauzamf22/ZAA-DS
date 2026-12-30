@@ -1,40 +1,41 @@
-# Belajar Data Science, Machine Learning, dan AI: Handbook 1 Tahun
-Handbook ini adalah gabungan dokumen inti repo belajar-data-science. Dibangun ulang oleh `scripts/build_pdf.py`.
+# ZAA'DS Handbook: Belajar Data Science, Machine Learning, dan AI (1 Tahun)
 
-# Galeri Diagram Penjelas
+Handbook resmi ZAA'DS (From Beginner to Advanced). Dibangun otomatis oleh `scripts/build_pdf.py`.
 
-![Flow Data Science: dari pertanyaan bisnis ke keputusan.](assets/01-flow-data-science.png){width=90%}
+## Galeri 15 Diagram Penjelas
 
-![Siklus CRISP DM dengan enam fase.](assets/02-crisp-dm.png){width=90%}
+![Flow Data Science: dari pertanyaan bisnis ke keputusan.](assets/01-flow-data-science.png)
 
-![Pembagian train, validation, dan test.](assets/03-train-validation-test.png){width=90%}
+![Siklus CRISP DM dengan enam fase.](assets/02-crisp-dm.png)
 
-![Tradeoff bias dan variance.](assets/04-bias-variance.png){width=90%}
+![Pembagian train, validation, dan test.](assets/03-train-validation-test.png)
 
-![Confusion matrix empat sel.](assets/05-confusion-matrix.png){width=90%}
+![Tradeoff bias dan variance.](assets/04-bias-variance.png)
 
-![Kurva ROC dan Precision Recall.](assets/06-roc-pr.png){width=90%}
+![Confusion matrix empat sel.](assets/05-confusion-matrix.png)
 
-![K Means dan centroid.](assets/07-kmeans.png){width=90%}
+![Kurva ROC dan Precision Recall.](assets/06-roc-pr.png)
 
-![PCA dan arah varians terbesar.](assets/08-pca.png){width=90%}
+![K Means dan centroid.](assets/07-kmeans.png)
 
-![Neural network berlapis.](assets/09-neural-network.png){width=90%}
+![PCA dan arah varians terbesar.](assets/08-pca.png)
 
-![Alur RAG dari dokumen ke jawaban.](assets/10-rag-flow.png){width=90%}
+![Neural network berlapis.](assets/09-neural-network.png)
 
-![Timeline Lomba DS.](assets/11-ara-timeline.png){width=90%}
+![Alur RAG dari dokumen ke jawaban.](assets/10-rag-flow.png)
 
-![Arsitektur notebook belajar.](assets/12-notebook-architecture.png){width=90%}
+![Timeline Lomba Data Science.](assets/11-ara-timeline.png)
 
-![Pipeline computer vision 12 tahap dari enhancement sampai monitoring.](assets/13-cv-pipeline.png){width=90%}
+![Arsitektur notebook belajar.](assets/12-notebook-architecture.png)
 
-![Pipeline NLP 11 tahap dari teks mentah sampai deployment.](assets/14-nlp-pipeline.png){width=90%}
+![Pipeline computer vision 12 tahap dari enhancement sampai monitoring.](assets/13-cv-pipeline.png)
 
-![Siklus hidup LLM 13 tahap termasuk RAG, agent, dan keamanan.](assets/15-llm-lifecycle.png){width=90%}
+![Pipeline NLP 11 tahap dari teks mentah sampai deployment.](assets/14-nlp-pipeline.png)
+
+![Siklus hidup LLM 13 tahap termasuk RAG, agent, dan keamanan.](assets/15-llm-lifecycle.png)
 
 
-# Dokumentasi Belajar Data Science, Machine Learning, dan AI
+# Bab 01: Dokumentasi Belajar Data Science, Machine Learning, dan AI
 
 Folder ini adalah lapis teori dari repo. Semua dokumen ditulis dalam Bahasa Indonesia dan dirancang untuk dibaca berurutan.
 
@@ -76,8 +77,7 @@ Folder ini adalah lapis teori dari repo. Semua dokumen ditulis dalam Bahasa Indo
 Setiap materi memakai empat lapis: definisi, analogi, fungsi dan kegunaan, lalu contoh kode dan kesalahan umum. Setiap kode harus bisa dijalankan dan setiap grafik harus punya insight serta keputusan.
 
 
-
-# Peta Belajar 1 Tahun: Data Science, Machine Learning, dan AI
+# Bab 02: Peta Belajar 1 Tahun: Data Science, Machine Learning, dan AI
 
 Peta ini mengubah target "paham Data Science sampai siap industri" menjadi 57 minggu kerja yang konkret, termasuk bulan 15 spesialisasi Computer Vision, NLP pipeline, dan LLM. Total estimasi 480 sampai 540 jam, ritme 8 sampai 10 jam per minggu, atau 1,5 sampai 2 jam per hari.
 
@@ -238,8 +238,7 @@ Di akhir 1 tahun, kamu harus bisa:
 * Menyusun portofolio, README, dan presentasi yang meyakinkan.
 
 
-
-# Setup Lokal Windows: Python, Jupyter, Git, dan Kaggle
+# Bab 03: Setup Lokal Windows: Python, Jupyter, Git, dan Kaggle
 
 Tujuan dokumen ini adalah memastikan semua alat siap dipakai sebelum membuka notebook pertama. Versi yang dipakai di repo ini: Python 3.13.5, `notebook 7.5.5`, `nbclient 0.10.4`, `numpy 2.5.3`, `pandas 3.0.5`, `matplotlib 3.11.2`, `seaborn 0.13.2`, `scipy 1.18.1`, `scikit-learn 1.9.1`, `lightgbm 4.7.0`.
 
@@ -342,8 +341,7 @@ Jika Pandoc atau LaTeX belum ada, pasang Pandoc dan MiKTeX. Script akan mencoba 
 * [ ] Notebook 00 selesai `Restart & Run All`
 
 
-
-# Struktur Proyek dan Anatomi Notebook
+# Bab 04: Struktur Proyek dan Anatomi Notebook
 
 Repo ini memisahkan lima lapis agar tidak ada duplikasi: kurikulum, teori, praktik, kode, dan hasil. Setiap lapis punya satu tanggung jawab.
 
@@ -439,8 +437,7 @@ Setiap eksperimen dicatat di `docs/10-learning-log-template.md` dengan format:
 Satu eksperimen mengubah satu hal. Jangan menyentuh test set untuk memilih model.
 
 
-
-# Flow Data Science, CRISP DM, dan Alur Lomba
+# Bab 05: Flow Data Science, CRISP DM, dan Alur Lomba
 
 Dokumen ini menjelaskan kerangka kerja yang dipakai di semua notebook. Kerangka ini mencegah pekerjaan berubah menjadi "langsung buka Kaggle lalu tuning". Setiap keputusan harus punya alasan.
 
@@ -547,8 +544,7 @@ flowchart TD
 4. Sebutkan satu risiko leakage di setiap fase.
 
 
-
-# Strategi Lomba DS
+# Bab 06: Strategi Lomba DS
 
 Dokumen ini adalah panduan operasional Lomba DS. Aturan dan komposisi penilaian mengikuti guidebook Lomba DS pada saat penyusunan repo. Verifikasi ulang halaman kompetisi sebelum submit karena penyelenggara dapat memperbarui aturan.
 
@@ -679,8 +675,7 @@ Setiap grafik wajib punya insight dan keputusan. Setiap code cell wajib punya tu
 * [ ] Submit maksimal lima kali per hari, final tiga.
 
 
-
-# Glosarium dan Analogi: 60 Lebih Istilah Data Science
+# Bab 07: Glosarium dan Analogi: 60 Lebih Istilah Data Science
 
 Setiap entri memakai pola definisi, fungsi, dan analogi. Pakai dokumen ini sebagai kamus saat membaca notebook.
 
@@ -803,8 +798,7 @@ Setiap entri memakai pola definisi, fungsi, dan analogi. Pakai dokumen ini sebag
 3. Saat wawancara, jualah definisi singkat ditambah analogi dan contoh kasus nyata.
 
 
-
-# Cheatsheet Python, NumPy, Pandas, SQL, Scikit Learn, Metrik, dan Plot
+# Bab 08: Cheatsheet Python, NumPy, Pandas, SQL, Scikit Learn, Metrik, dan Plot
 
 Cheatsheet ini adalah rujukan cepat. Semua contoh kode bisa dijalankan di notebook.
 
@@ -952,8 +946,7 @@ plt.show()
 ```
 
 
-
-# Roadmap Lanjutan AI Modern: 10 Bab Beserta Urutan dan Prasyarat
+# Bab 09: Roadmap Lanjutan AI Modern: 10 Bab Beserta Urutan dan Prasyarat
 
 Dokumen ini memandu kamu melanjutkan dari ML tabular ke AI modern untuk kesiapan industri. Setiap bab memuat tujuan, prasyarat, materi inti, praktik minimum, dan referensi utama.
 
@@ -1024,8 +1017,7 @@ Definisi: memakai model bahasa besar dikombinasikan retrieval dan alat. Analogi:
 | 6 | LLM, RAG, agent | demo RAG dengan evaluasi |
 
 
-
-# Publikasi GitHub dan Kaggle
+# Bab 10: Publikasi GitHub dan Kaggle
 
 Dokumen ini menjelaskan cara menyimpan repo ke GitHub dan mempublikasikan notebook ke Kaggle melalui API tanpa pernah menulis token ke dalam repo.
 
@@ -1126,8 +1118,7 @@ Default `is_private: true` sesuai aturan Lomba. Ubah menjadi `false` hanya jika 
 | Timeout poll | antrean panjang | tunggu dan jalankan ulang poll |
 
 
-
-# Troubleshooting: 30 Error Umum dan Solusinya
+# Bab 11: Troubleshooting: 30 Error Umum dan Solusinya
 
 | No | Error atau gejala | Penyebab umum | Solusi |
 |---:|---|---|---|
@@ -1171,8 +1162,7 @@ Default `is_private: true` sesuai aturan Lomba. Ubah menjadi `false` hanya jika 
 5. Catat solusi di `docs/10-learning-log-template.md`.
 
 
-
-# Template Learning Log dan Experiment Log
+# Bab 12: Template Learning Log dan Experiment Log
 
 Gunakan file ini sebagai catatan harian. Salin bagian ke file mingguan atau langsung isi di sini.
 
@@ -1221,8 +1211,7 @@ Gunakan file ini sebagai catatan harian. Salin bagian ke file mingguan atau lang
 5. Satu hal yang akan saya ubah di bulan ddepan? (jawab dengan tindakan konkret)
 
 
-
-# Referensi Repo Eksternal
+# Bab 13: Referensi Repo Eksternal
 
 Repo referensi di-clone oleh `scripts/clone_references.py` ke folder `references/`. Folder `references/` di-ignore dari Git; hanya file README ini yang di-track. Semua clone memakai `--depth 1 --single-branch` dan `GIT_LFS_SKIP_SMUDGE=1`.
 
@@ -1278,8 +1267,7 @@ Jika clone gagal, script mencatat di laporan dan melanjutkan repo berikutnya. Ul
 Setelah clone selesai, file `references/README.md` akan memuat commit hash dan ukuran tiap repo.
 
 
-
-# 20 Ide Proyek Berjenjang untuk Siap Industri
+# Bab 14: 20 Ide Proyek Berjenjang untuk Siap Industri
 
 Setiap ide memuat tujuan, data, langkah kunci, metrik, dan artefak. Pilih satu proyek per fase belajar.
 
@@ -1329,8 +1317,7 @@ Setiap ide memuat tujuan, data, langkah kunci, metrik, dan artefak. Pilih satu p
 | Komunikasi | 15 | README dan presentasi jelas |
 
 
-
-# Persiapan Interview Data Science, ML, SQL, dan Statistika
+# Bab 15: Persiapan Interview Data Science, ML, SQL, dan Statistika
 
 Dokumen ini berisi bank pertanyaan, kerangka jawaban, dan latihan mock interview.
 
@@ -1424,9 +1411,7 @@ Dokumen ini berisi bank pertanyaan, kerangka jawaban, dan latihan mock interview
 * [ ] Slide atau video 5 menit untuk proyek utama.
 
 
-
-# Deep Dive Materi Tambahan
-# Deep Dive 12: Materi Tambahan
+# Bab 16: Deep Dive 12: Materi Tambahan
 
 Folder ini berisi 15 dokumen pendalaman. Bacalah setelah notebook terkait selesai. Setiap dokumen memuat definisi, analogi, fungsi, kode, kapan dipakai, kesalahan umum, latihan, dan referensi.
 
@@ -1469,7 +1454,7 @@ Tiga dokumen inti untuk jalur **Computer Vision, NLP, dan LLM** kini memakai for
 11. Sebelum proyek A/B: dokumen 05 dan 12.
 
 
-# Python Lanjut untuk Data Science
+# Bab 17: Python Lanjut untuk Data Science
 
 ## Definisi
 
@@ -1586,8 +1571,7 @@ def train_model(n):
 * Effective Python (Brett Slatkin).
 
 
-
-# Pandas dan NumPy Lanjut
+# Bab 18: Pandas dan NumPy Lanjut
 
 ## Definisi
 
@@ -1709,8 +1693,7 @@ Broadcasting menghindari loop dan hemat memori. Dtype lebih kecil menghemat RAM 
 * NumPy documentation: broadcasting and dtypes.
 
 
-
-# SQL Lanjut untuk Analitik Data
+# Bab 19: SQL Lanjut untuk Analitik Data
 
 ## Definisi
 
@@ -1813,8 +1796,7 @@ FROM orders;
 * mode.com SQL tutorial.
 
 
-
-# Matematika untuk Machine Learning
+# Bab 20: Matematika untuk Machine Learning
 
 ## Definisi
 
@@ -1923,8 +1905,7 @@ print(S)
 * StatQuest.
 
 
-
-# Statistika Bayesian dan A/B Testing Bayesian
+# Bab 21: Statistika Bayesian dan A/B Testing Bayesian
 
 ## Definisi
 
@@ -1999,8 +1980,7 @@ print("Credible interval 95 persen:", np.quantile(treatment - control, [0.025, 0
 * notebook `notebooks/optional/02_bayesian_ab_testing.ipynb`.
 
 
-
-# Algoritma Machine Learning dari Nol
+# Bab 22: Algoritma Machine Learning dari Nol
 
 ## Definisi
 
@@ -2153,8 +2133,7 @@ class KMeansScratch:
 * rasbt/LLMs-from-scratch untuk intuisi training loop.
 
 
-
-# Ensemble, Tuning, dan Kalibrasi
+# Bab 23: Ensemble, Tuning, dan Kalibrasi
 
 ## Definisi
 
@@ -2264,8 +2243,7 @@ Kalibrasi dipakai setelah model dipilih. Jangan pakai test set untuk kalibrasi.
 * scikit-learn: calibration, ensemble.
 
 
-
-# Time Series Lanjut
+# Bab 24: Time Series Lanjut
 
 ## Definisi
 
@@ -2368,8 +2346,7 @@ Walk forward melatih ulang model pada jendela yang bergerak. Untuk produksi, lak
 * notebook `notebooks/13_time_series_forecasting.ipynb`.
 
 
-
-# NLP Pipeline: 11 Tahap dari Teks Mentah sampai Transformer dan Serving
+# Bab 25: NLP Pipeline: 11 Tahap dari Teks Mentah sampai Transformer dan Serving
 
 Dokumen ini menekankan urutan tahap NLP yang benar. Banyak pemula langsung memasukkan teks ke `TfidfVectorizer` atau memanggil `pipeline()` tanpa memahami apa yang terjadi di dalamnya. Di sini setiap tahap dijelaskan: tujuan, input, output, operasi, parameter penting, kesalahan umum, dan kriteria lulus. Notebook 20 menjalankan seluruh tahap dengan data SMS spam lokal dan corpus bahasa Indonesia sintetis.
 
@@ -2955,8 +2932,7 @@ dengan `r` kecil (4 sampai 64), `A` berbentuk `(r, d_in)`, `B` `(d_out, r)`. Jum
 * Notebook 14, 20, dan `notebooks/optional/03_attention_dari_nol.ipynb`.
 
 
-
-# Computer Vision: Pipeline 12 Tahap dari Image Enhancement sampai Deployment
+# Bab 26: Computer Vision: Pipeline 12 Tahap dari Image Enhancement sampai Deployment
 
 Dokumen ini adalah panduan tahap demi tahap computer vision (CV) yang dipakai di notebook 19 dan optional 06. Fokusnya bukan hanya "pakai CNN", tetapi urutan kerja yang benar: mulai dari pertanyaan bisnis, data, enhancement, augmentasi, feature engineering, model, evaluasi, sampai deploy. Setiap tahap punya tujuan, input, output, cara mengerjakan, kesalahan umum, dan kriteria lulus.
 
@@ -3465,14 +3441,14 @@ Model CV cenderung memburuk karena **distribution shift**: kamera baru, pencahay
 ## Pipeline End to End (Pseudo Code)
 
 ```python
-## 0. Framing
+# 0. Framing
 task = "classify_product_defect"
 primary_metric = "macro_f1"
 
-## 1. Split
+# 1. Split
 splits = make_grouped_split(df, group_col="batch_id", stratify_col="label", test_size=0.2)
 
-## 2-3. Preprocessing
+# 2-3. Preprocessing
 preprocess = Compose([
     exif_transpose(),
     resize((224, 224)),
@@ -3480,14 +3456,14 @@ preprocess = Compose([
     normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
 ])
 
-## 4. Augmentasi train
+# 4. Augmentasi train
 train_aug = Compose([horizontal_flip(p=0.5), rotate(15), brightness(0.15), noise(0.02)])
 
-## 5. Baseline klasik
+# 5. Baseline klasik
 features = HOG().fit_transform(images_train)
 clf = LogisticRegression().fit(features, y_train)
 
-## 6. CNN transfer learning
+# 6. CNN transfer learning
 backbone = pretrained_resnet18()
 freeze(backbone)
 head = Linear(features=512, classes=num_classes)
@@ -3495,12 +3471,12 @@ train(backbone + head, lr=1e-3)
 unfreeze_last_block(backbone)
 train(backbone + head, lr=1e-4, scheduler=cosine)
 
-## 7. Validasi, threshold, TTA
+# 7. Validasi, threshold, TTA
 threshold = calibrate_threshold(valid_probs, y_valid, cost_fn=10, cost_fp=1)
 test_probs = tta_predict(model, X_test, transforms=[identity, hflip])
 metrics = evaluate(test_probs, y_test, threshold)
 
-## 8. Deploy
+# 8. Deploy
 export_onnx(model)
 quantize_int8(model)
 monitor(input_stats, prediction_stats, latency)
@@ -3559,8 +3535,7 @@ monitor(input_stats, prediction_stats, latency)
 * Notebook 19 dan `notebooks/optional/06_cv_image_enhancement_lanjut.ipynb`.
 
 
-
-# Recommender System
+# Bab 27: Recommender System
 
 ## Definisi
 
@@ -3658,8 +3633,7 @@ print(precision_at_k(["A", "B", "C", "D"], ["B", "D"], k=3))
 * notebook `notebooks/optional/04_recommender_sederhana.ipynb`.
 
 
-
-# Causal Inference
+# Bab 28: Causal Inference
 
 ## Definisi
 
@@ -3733,8 +3707,7 @@ Asumsi utama DiD adalah tren kelompok kontrol dan treatment sejajar sebelum inte
 * Potential Outcomes approach (Rubin).
 
 
-
-# MLOps dan Deployment
+# Bab 29: MLOps dan Deployment
 
 ## Definisi
 
@@ -3776,9 +3749,9 @@ pipe = Pipeline([
     ("scaler", StandardScaler()),
     ("model", LogisticRegression(max_iter=1000)),
 ])
-## pipe.fit(X_train, y_train)
-## joblib.dump(pipe, "models/model.joblib")
-## loaded = joblib.load("models/model.joblib")
+# pipe.fit(X_train, y_train)
+# joblib.dump(pipe, "models/model.joblib")
+# loaded = joblib.load("models/model.joblib")
 ```
 
 Menyimpan Pipeline penting agar preprocessing identik saat inference.
@@ -3862,8 +3835,7 @@ def psi(expected, actual, bins=10):
 * Designing Machine Learning Systems (Huyen).
 
 
-
-# Big Data dan Cloud
+# Bab 30: Big Data dan Cloud
 
 ## Definisi
 
@@ -3900,18 +3872,18 @@ print(df.groupby(df["id"] % 5)["value"].mean())
 Untuk file besar, baca per chunk:
 
 ```python
-## for chunk in pd.read_csv("data/besar.csv", chunksize=100_000):
-##     proses(chunk)
+# for chunk in pd.read_csv("data/besar.csv", chunksize=100_000):
+#     proses(chunk)
 ```
 
 ## Spark dan SQL Modern
 
 ```python
-## Kode PySpark ilustratif, butuh package pyspark.
-## from pyspark.sql import SparkSession
-## spark = SparkSession.builder.appName("belajar").getOrCreate()
-## df = spark.read.parquet("data/transaksi.parquet")
-## df.groupBy("kategori").agg({"revenue": "sum"}).show()
+# Kode PySpark ilustratif, butuh package pyspark.
+# from pyspark.sql import SparkSession
+# spark = SparkSession.builder.appName("belajar").getOrCreate()
+# df = spark.read.parquet("data/transaksi.parquet")
+# df.groupBy("kategori").agg({"revenue": "sum"}).show()
 ```
 
 Di warehouse modern, SQL seperti BigQuery, Snowflake, dan Redshift sering lebih penting daripada Spark.
@@ -3955,8 +3927,7 @@ Di warehouse modern, SQL seperti BigQuery, Snowflake, dan Redshift sering lebih 
 * PySpark documentation.
 
 
-
-# LLM Lifecycle, RAG, dan Agent: 13 Tahap dari Token sampai Produksi
+# Bab 31: LLM Lifecycle, RAG, dan Agent: 13 Tahap dari Token sampai Produksi
 
 Dokumen ini membahas LLM (Large Language Model) sebagai sistem rekayasa, bukan magic. Ada siklus hidup yang jelas: tokenizer, arsitektur, pretraining, instruction tuning, alignment, evaluasi, RAG, agent, serving, keamanan, dan monitoring. Notebook 21 mengimplementasikan tokenizer BPE, self attention, transformer block, retrieval, reranking, guardrail, dan evaluasi RAG dari nol dengan NumPy dan scikit-learn, tanpa API.
 
@@ -4466,33 +4437,33 @@ Mitigasi: input/output filtering, least privilege, human approval untuk aksi ber
 ## Contoh Pipeline RAG Lengkap (Pseudo Code)
 
 ```python
-## 1. Ingestion
+# 1. Ingestion
 docs = load_documents("data/raw/faq_ara.csv")
 chunks = []
 for doc in docs:
     for piece in recursive_chunk(doc["text"], size=400, overlap=80):
         chunks.append({"id": doc["id"], "text": piece, "source": doc["source"]})
 
-## 2. Index hybrid
+# 2. Index hybrid
 bm25 = BM25Index(chunks)
 dense_emb = embed([c["text"] for c in chunks])
 normalize(dense_emb)
 index = VectorIndex(dense_emb)
 
-## 3. Query
+# 3. Query
 query = "Apa itu data leakage?"
 q_emb = normalize(embed([query])[0])
 cands = bm25.search(query, k=50) + index.search(q_emb, k=50)
 cands = dedupe_by_id(cands)
 
-## 4. Rerank
+# 4. Rerank
 ranked = rerank(query, cands)[:5]
 
-## 5. Prompt + generate
+# 5. Prompt + generate
 context = format_context(ranked)
 answer = llm.generate(PROMPT.format(context=context, question=query), temperature=0.0, max_tokens=300)
 
-## 6. Guardrail + evaluasi
+# 6. Guardrail + evaluasi
 check_citations(answer, ranked)
 score = evaluate_rag(answer, query, ranked, ground_truth)
 log(query, ranked, answer, score, latency, cost)
@@ -4554,11 +4525,7 @@ log(query, ranked, answer, score, latency, cost)
 * Notebook 18 dan 21.
 
 
-
-# Ringkasan Kurikulum
-
-
-# Bulan 1: Fondasi dan sprint Lomba
+# Bab 32: Bulan 1: Fondasi dan sprint Lomba
 
 ## Fokus
 
@@ -4605,8 +4572,7 @@ Bisa menjelaskan CRISP DM, membuat pipeline baseline, dan menginterpretasi metri
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 2: Lomba dan Python lanjut
+# Bab 33: Bulan 2: Lomba dan Python lanjut
 
 ## Fokus
 
@@ -4651,8 +4617,7 @@ Notebook lomba Run All, presentasi 5 kali, paham leakage dan CV.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 3: SQL, NumPy, Pandas lanjutan
+# Bab 34: Bulan 3: SQL, NumPy, Pandas lanjutan
 
 ## Fokus
 
@@ -4707,8 +4672,7 @@ Bisa menulis query window dan cleaning aman.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 4: Visualisasi, statistika, matematika, ML inti
+# Bab 35: Bulan 4: Visualisasi, statistika, matematika, ML inti
 
 ## Fokus
 
@@ -4771,8 +4735,7 @@ Bisa memilih chart, uji hipotesis, dan membuat CV jujur.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 5: Regresi dan klasifikasi
+# Bab 36: Bulan 5: Regresi dan klasifikasi
 
 ## Fokus
 
@@ -4815,8 +4778,7 @@ Bisa memilih metrik sesuai biaya.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 6: Tree, GBDT, imbalance, FE
+# Bab 37: Bulan 6: Tree, GBDT, imbalance, FE
 
 ## Fokus
 
@@ -4861,8 +4823,7 @@ Bisa menangani imbalance dan threshold.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 7: Encoding, tuning, explainability, blend
+# Bab 38: Bulan 7: Encoding, tuning, explainability, blend
 
 ## Fokus
 
@@ -4905,8 +4866,7 @@ Bisa melakukan tuning dan blend dengan OOF.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 8: Unsupervised dan time series
+# Bab 39: Bulan 8: Unsupervised dan time series
 
 ## Fokus
 
@@ -4949,8 +4909,7 @@ Bisa memilih algoritma unsupervised dan validasi waktu.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 9: NLP dan deep learning
+# Bab 40: Bulan 9: NLP dan deep learning
 
 ## Fokus
 
@@ -4993,8 +4952,7 @@ Bisa membuat pipeline teks dan MLP.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 10: Transformer dan AI modern
+# Bab 41: Bulan 10: Transformer dan AI modern
 
 ## Fokus
 
@@ -5037,8 +4995,7 @@ Bisa menjelaskan attention dan membuat RAG lokal.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 11: MLOps dan deployment
+# Bab 42: Bulan 11: MLOps dan deployment
 
 ## Fokus
 
@@ -5083,8 +5040,7 @@ Bisa menyimpan pipeline, membuat API, dan menghitung drift.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 12: Capstone
+# Bab 43: Bulan 12: Capstone
 
 ## Fokus
 
@@ -5133,8 +5089,7 @@ Capstone end to end siap portofolio.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 13: Spesialisasi dan karir
+# Bab 44: Bulan 13: Spesialisasi dan karir
 
 ## Fokus
 
@@ -5181,8 +5136,7 @@ Siap melamar dan menghadapi interview.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 14: Buffer dan Lomba berikutnya
+# Bab 45: Bulan 14: Buffer dan Lomba berikutnya
 
 ## Fokus
 
@@ -5223,8 +5177,7 @@ Siklus belajar berkelanjutan.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
 
 
-
-# Bulan 15: Spesialisasi Computer Vision, NLP Pipeline, dan LLM
+# Bab 46: Bulan 15: Spesialisasi Computer Vision, NLP Pipeline, dan LLM
 
 ## Fokus
 
@@ -5275,4 +5228,3 @@ Pendalaman maksimal tiga jalur yang paling banyak dipakai industri: computer vis
 * [ ] Minimal 4 commit mingguan tercatat.
 * [ ] Satu artefak portofolio ditambahkan ke README.
 * [ ] Refleksi bulanan diisi di `docs/10-learning-log-template.md`.
-

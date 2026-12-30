@@ -1295,6 +1295,7 @@ export function WorkspaceHub({
               }
               quizQuestions={[]}
               datasets={datasets}
+              workspaceMode
               onSaveNotebook={handleSaveNotebookFromWorkbench}
             />
           ) : (
