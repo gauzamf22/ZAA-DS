@@ -76,8 +76,9 @@ export function FloatingAiTutor() {
     return () => window.removeEventListener(OPEN_FLOATING_AI_EVENT, onOpenReq);
   }, []);
 
-  // Jangan tampilkan tombol melayang jika sedang di halaman penuh AI Tutor
-  if (pathname.startsWith("/ai-tutor")) return null;
+  // Jangan tampilkan tombol hijau melayang di /ai-tutor maupun /workspace (halaman lain tetap aktif)
+  const hideFloatingButton = pathname.startsWith("/ai-tutor") || pathname.startsWith("/workspace");
+  if (hideFloatingButton && !open) return null;
 
   const ctx = describePathContext(pathname);
 
@@ -150,7 +151,8 @@ export function FloatingAiTutor() {
         </div>
       )}
 
-      {/* Tombol Logo Chat Melayang di Pojok Kanan Bawah */}
+      {/* Tombol Logo Chat Melayang di Pojok Kanan Bawah (Disembunyikan di /workspace dan /ai-tutor) */}
+      {!hideFloatingButton && (
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -174,6 +176,7 @@ export function FloatingAiTutor() {
         <span className="hidden sm:inline">{open ? "Tutup Chat" : "Tanya AI"}</span>
         {!open && <Sparkles className="hidden h-3.5 w-3.5 text-emerald-200 sm:inline" />}
       </button>
+      )}
     </>
   );
 }
