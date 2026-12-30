@@ -78,10 +78,10 @@ Cukup buka `https://gauzads-learning.vercel.app` dari HP atau laptop mana saja. 
    ```
 3. Buka `http://localhost:3000` (atau buka URL Vercel di laptop yang sama; tombol kanan atas otomatis berubah hijau `LOKAL · RTX 4050`).
 
-### 3. Mode Backend Cloud Gratis (Render.com)
-1. Buka `https://dashboard.render.com` -> **New -> Blueprint** -> pilih repo `gauzamf22/belajar-data-science-lengkap-` (Render otomatis membaca `render.yaml` & `website/backend/Dockerfile.render`).
-2. Salin alamat `https://...onrender.com` lalu tempel ke tombol status kanan atas website (atau pasang di Environment Variable Vercel `NEXT_PUBLIC_CLOUD_BACKEND_URL`).
-3. Catatan: Paket `website/hf-space/` juga tersedia bila suatu saat memakai akun Hugging Face PRO.
+### 3. Mode Backend Cloud Gratis (Railway / Render.com)
+1. **Railway (Aktif 24 Jam Tanpa Kartu Kredit)**: Service `ds-backend` terdeploy di `https://ds-backend-production-ea4091cb.up.railway.app` dan sudah terhubung otomatis ke Vercel lewat `NEXT_PUBLIC_CLOUD_BACKEND_URL`.
+2. **Render.com (Alternatif Blueprint)**: Buka `https://dashboard.render.com` -> **New -> Blueprint** -> pilih repo `gauzamf22/gauza-learnds` (Render otomatis membaca `render.yaml` & `website/backend/Dockerfile.render`).
+3. Kamu juga bisa menempelkan URL backend cloud mana saja pada tombol status kanan atas website (**Trace Koneksi**).
 
 ### 4. Bot WhatsApp 07:00 WIB & Deploy 24 Jam di Railway
 * **Lokal**: Masuk ke `website/wa-bot`, jalankan `pnpm start`, lalu scan QR dari WhatsApp nomor bot (*Perangkat Tertaut -> Tautkan Perangkat*).

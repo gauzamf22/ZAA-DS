@@ -5,28 +5,44 @@ export const OVH_BASE_URL = (
 ).replace(/\/$/, "");
 
 export const POLLINATIONS_CHAT_URL = "https://text.pollinations.ai/openai";
+export const POLLINATIONS_SIMPLE_URL = "https://text.pollinations.ai/";
 
 /**
- * 16 model chat LLM gratis aktif pada OVHcloud AI Endpoints (terverifikasi dari /v1/models).
- * Model yang cepat dan non-reasoning diletakkan lebih dulu untuk latensi terendah.
+ * 17 model chat LLM gratis aktif pada OVHcloud AI Endpoints (terverifikasi dari /v1/models).
+ * 3 model tercepat & langsung jawab (non reasoning) diletakkan paling awal.
  */
 export const OVH_FREE_MODELS = [
-  "Mistral-Small-3.2-24B-Instruct-2506",
   "Meta-Llama-3_3-70B-Instruct",
+  "Mistral-Small-3.2-24B-Instruct-2506",
   "Qwen2.5-VL-72B-Instruct",
-  "qwen3-vl-30b-a3b",
-  "qwen3.6-35b-a3b",
-  "nemotron3-nano-30b",
-  "nemotron3-omni-30b",
-  "Qwen3.5-9B",
   "gemma-4-26b-a4b",
+  "Qwen3.5-9B",
+  "nemotron3-nano-30b",
+  "qwen3.6-35b-a3b",
+  "DeepSeek-V4.1-Flash-1017",
+  "Olala-v1.0-mini-7A1B",
+  "laguna-xs-2.1",
+  "qwen3-vl-30b-a3b",
+  "nemotron3-omni-30b",
   "Qwen3.6-27B",
   "Qwen3.8-27B",
   "gpt-oss-20b",
   "gpt-oss-120b",
-  "DeepSeek-V4.1-Flash-1017",
   "Qwen3.5-397B-A17B",
 ];
+
+export const OVH_THINKING_MODELS = new Set([
+  "gemma-4-26b-a4b",
+  "Qwen3.5-9B",
+  "nemotron3-nano-30b",
+  "qwen3.6-35b-a3b",
+  "DeepSeek-V4.1-Flash-1017",
+  "qwen3-vl-30b-a3b",
+  "nemotron3-omni-30b",
+  "Qwen3.6-27B",
+  "Qwen3.8-27B",
+  "Qwen3.5-397B-A17B",
+]);
 
 const MODE_PROMPTS: Record<string, string> = {
   guide:
@@ -41,7 +57,7 @@ const SYSTEM_BASE = `Anda adalah Tutor Pribadi Data Science, Machine Learning, D
 Aturan ketat gaya bahasa:
 1. Jawab dengan Bahasa Indonesia yang jelas, lugas, dan tanpa kalimat pembuka kosong.
 2. Dilarang memakai tanda hubung (-), em dash, atau en dash sebagai penghubung antar kata maupun kalimat pada prosa. Pakai koma, titik, kurung, titik dua, atau kata "yaitu". Daftar memakai tanda bintang (*) atau angka. Tanda hubung hanya diizinkan di dalam backtick atau blok kode.
-3. Dasarkan jawaban pada kutipan Knowledge Base lokal di bawah dan sertakan rujukan sumber lokal bila pertanyaan terkait materi belajar.`;
+3. Dasarkan jawaban pada kutipan Knowledge Base lokal di bawah dan jelaskan secara ringkas serta langsung ke inti.`;
 
 export function buildOvhMessages(
   messages: Array<{ role: string; content: string }>,
@@ -53,13 +69,13 @@ export function buildOvhMessages(
   if (activeContext) {
     parts.push("\nKonteks halaman atau cell yang sedang dikerjakan pengguna:");
     for (const [k, v] of Object.entries(activeContext)) {
-      if (v) parts.push(`* ${k}: ${String(v).slice(0, 2200)}`);
+      if (v) parts.push(`* ${k}: ${String(v).slice(0, 1800)}`);
     }
   }
   if (citations.length > 0) {
     parts.push("\nKutipan Knowledge Base lokal:");
     citations.slice(0, 3).forEach((c, i) => {
-      parts.push(`[${i + 1}] ${c.title}:\n${c.excerpt.slice(0, 520)}`);
+      parts.push(`[${i + 1}] ${c.title}:\n${c.excerpt.slice(0, 480)}`);
     });
   }
   return [

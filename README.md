@@ -107,7 +107,7 @@ Detail mingguan: `docs/00-peta-belajar-1-tahun.md` dan `kurikulum/README.md`.
 
 ## Repositori GitHub
 
-* Remote: https://github.com/gauzamf22/belajar-data-science-lengkap-
+* Remote: https://github.com/gauzamf22/gauza-learnds
 * Status: semua file sudah di-push ke branch `main`
 * Catatan: repo saat ini publik. Jika aturan ARA mewajibkan privat, ubah visibility di GitHub Settings sebelum lomba.
 
@@ -134,5 +134,5 @@ Notebook Kaggle bersifat self contained, memakai dataset bawaan Scikit Learn dan
 * [x] Handbook dan PDF
 * [x] Notebook Kaggle dan pipeline push
 * [ ] Enam belas minggu ARA dijalankan pengguna
-* [x] Push remote GitHub ke `gauzamf22/belajar-data-science-lengkap-`
+* [x] Push remote GitHub ke `gauzamf22/gauza-learnds`
 * [ ] Ubah visibility repo menjadi privat jika disyaratkan ARA
