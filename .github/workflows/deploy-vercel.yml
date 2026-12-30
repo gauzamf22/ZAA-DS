@@ -1,26 +1,23 @@
-name: Deploy Frontend ke Vercel
+name: Deploy Frontend ke Vercel (Manual Dispatch)
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "website/frontend/**"
-      - "website/shared/**"
-      - "kurikulum/**"
-      - "notebooks/**"
-      - "docs/**"
-      - "sql/**"
+  workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: ${{ secrets.VERCEL_TOKEN != '' && secrets.VERCEL_ORG_ID != '' && secrets.VERCEL_PROJECT_ID != '' }}
     env:
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
       - uses: actions/checkout@v4
+      - name: Cek ketersediaan secret Vercel
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "Secret Vercel belum diset. Auto deploy sudah ditangani langsung oleh integrasi GitHub Vercel."
+            exit 0
+          fi
       - uses: pnpm/action-setup@v4
         with:
           version: 10.29.3
@@ -28,8 +25,10 @@ jobs:
         with:
           node-version: "22"
       - name: Install Vercel CLI
+        if: env.VERCEL_TOKEN != ''
         run: pnpm add -g vercel@latest
       - name: Pull env, Build, dan Deploy Produksi
+        if: env.VERCEL_TOKEN != ''
         working-directory: website/frontend
         run: |
           vercel pull --yes --environment=production
