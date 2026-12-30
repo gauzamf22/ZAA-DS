@@ -8,7 +8,7 @@ on:
 
 jobs:
   content-validation:
-    name: Validasi Konten, 460 Kuis, dan Anti Tanda Hubung Prosa
+    name: Validasi Konten, 470 Kuis, dan Anti Tanda Hubung Prosa
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
