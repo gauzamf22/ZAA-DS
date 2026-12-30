@@ -297,14 +297,15 @@ def register_user(name: str, email: str, password: str, ip: str = "", device: st
 
 def authenticate_user(email: str, password: str, ip: str = "", device: str = "") -> dict[str, Any]:
     init_auth_db()
-    clean_email = (email or "").strip().lower()[:140]
+    raw_ident = (email or "").strip().lower()[:140]
+    clean_email = OWNER_EMAIL if raw_ident in ("admin", "owner") else raw_ident
     conn, is_pg = _open_db()
     try:
         cur = conn.cursor()
         cur.execute(_q("SELECT id, email, name, password_hash, role, created_at FROM users WHERE email = ?", is_pg), (clean_email,))
         row = _fetchone_dict(cur, is_pg)
         if not row or not _verify_password(password or "", row["password_hash"]):
-            raise PermissionError("Email atau kata sandi salah.")
+            raise PermissionError("Username, email, atau kata sandi salah.")
 
         role = "owner" if clean_email == OWNER_EMAIL else row["role"]
         now_ms = int(time.time() * 1000)
@@ -324,6 +325,60 @@ def authenticate_user(email: str, password: str, ip: str = "", device: str = "")
         ip=ip,
     )
     return {"user": user, "token": issue_token(user)}
+
+
+def get_user_by_id(user_id: str) -> dict[str, Any] | None:
+    init_auth_db()
+    conn, is_pg = _open_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(_q("SELECT id, email, name, role, created_at, last_login_at FROM users WHERE id = ?", is_pg), (user_id,))
+        row = _fetchone_dict(cur, is_pg)
+        if not row:
+            return None
+        if str(row.get("email", "")).lower() == OWNER_EMAIL:
+            row["role"] = "owner"
+        return row
+    finally:
+        conn.close()
+
+
+def change_user_password(user_id: str, old_password: str, new_password: str) -> dict[str, Any]:
+    init_auth_db()
+    if len(new_password or "") < 8:
+        raise ValueError("Kata sandi baru minimal 8 karakter.")
+    conn, is_pg = _open_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(_q("SELECT id, password_hash FROM users WHERE id = ?", is_pg), (user_id,))
+        row = _fetchone_dict(cur, is_pg)
+        if not row or not _verify_password(old_password or "", row["password_hash"]):
+            raise PermissionError("Kata sandi lama tidak sesuai.")
+        new_hash = _hash_password(new_password)
+        cur.execute(_q("UPDATE users SET password_hash = ? WHERE id = ?", is_pg), (new_hash, user_id))
+        conn.commit()
+        return {"ok": True}
+    finally:
+        conn.close()
+
+
+def delete_member_user(target_user_id: str) -> dict[str, Any]:
+    init_auth_db()
+    conn, is_pg = _open_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(_q("SELECT id, email, role FROM users WHERE id = ?", is_pg), (target_user_id,))
+        row = _fetchone_dict(cur, is_pg)
+        if not row:
+            raise KeyError("Akun pengguna tidak ditemukan.")
+        if row["role"] == "owner" or str(row["email"]).lower() == OWNER_EMAIL:
+            raise PermissionError("Akun Admin/Owner utama tidak dapat dihapus.")
+        cur.execute(_q("DELETE FROM user_presence WHERE actor_key = ? OR user_id = ?", is_pg), (target_user_id, target_user_id))
+        cur.execute(_q("DELETE FROM users WHERE id = ?", is_pg), (target_user_id,))
+        conn.commit()
+        return {"ok": True, "deleted_user_id": target_user_id, "deleted_email": row["email"]}
+    finally:
+        conn.close()
 
 
 def record_telemetry(

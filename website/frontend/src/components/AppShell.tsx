@@ -500,7 +500,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {authUser?.role === "owner" && (
             <div>
               <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
-                Owner
+                Admin
               </p>
               <Link
                 href="/admin"
@@ -511,7 +511,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 }`}
               >
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)]" />
-                <span className="truncate">Pantauan Live Owner</span>
+                <span className="truncate">Panel Admin & User</span>
               </Link>
             </div>
           )}
@@ -570,14 +570,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ))}
               {authUser?.role === "owner" && (
                 <div>
-                  <p className="mb-1 px-2 text-[11px] font-semibold uppercase text-[var(--accent)]">Owner</p>
+                  <p className="mb-1 px-2 text-[11px] font-semibold uppercase text-[var(--accent)]">Admin</p>
                   <Link
                     href="/admin"
                     onClick={() => setSidebarOpen(false)}
                     className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[var(--accent)] hover:bg-[var(--bg-subtle)]"
                   >
                     <ShieldCheck className="h-4 w-4" />
-                    <span>Pantauan Live Owner</span>
+                    <span>Panel Admin & User</span>
                   </Link>
                 </div>
               )}

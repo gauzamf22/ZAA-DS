@@ -2,20 +2,35 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Activity,
+  CheckCircle2,
   Clock,
   Database,
   Eye,
+  KeyRound,
+  Lock,
   Monitor,
   Radio,
   RefreshCw,
   Search,
   ShieldAlert,
   ShieldCheck,
+  Trash2,
   Users,
 } from "lucide-react";
-import { AuthUser, fetchOwnerOverview, getStoredUser, OwnerOverviewData, refreshAuthMe } from "@/lib/auth-client";
+import {
+  AuthUser,
+  changeOwnPassword,
+  deleteAdminUser,
+  fetchOwnerOverview,
+  getStoredUser,
+  OwnerOverviewData,
+  refreshAuthMe,
+} from "@/lib/auth-client";
+
+type AdminTab = "overview" | "users" | "activity" | "security";
 
 function relativeAgo(tsMs: number | null | undefined, nowMs: number): string {
   if (!tsMs) return "belum ada";
@@ -26,22 +41,45 @@ function relativeAgo(tsMs: number | null | undefined, nowMs: number): string {
   if (min < 60) return `${min} mnt lalu`;
   const hr = Math.floor(min / 60);
   if (hr < 24) return `${hr} jam lalu`;
-  return new Date(tsMs).toLocaleDateString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  return new Date(tsMs).toLocaleDateString("id-ID", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 function formatClock(tsMs: number): string {
-  return new Date(tsMs).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  return new Date(tsMs).toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false,
+  });
 }
 
 export default function OwnerAdminPage() {
+  const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [checked, setChecked] = useState(false);
+  const [activeTab, setActiveTab] = useState<AdminTab>("overview");
   const [data, setData] = useState<OwnerOverviewData | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [autoRefresh, setAutoRefresh] = useState(true);
+
   const [userFilter, setUserFilter] = useState("");
+  const [roleFilter, setRoleFilter] = useState<"all" | "owner" | "member" | "online">("all");
   const [eventFilter, setEventFilter] = useState("all");
+  const [selectedUserEmail, setSelectedUserEmail] = useState<string>("");
+  const [deletingId, setDeletingId] = useState<string>("");
+
+  const [oldPw, setOldPw] = useState("");
+  const [newPw, setNewPw] = useState("");
+  const [pwLoading, setPwLoading] = useState(false);
+  const [pwMsg, setPwMsg] = useState("");
+  const [pwErr, setPwErr] = useState("");
 
   const loadOverview = useCallback(async () => {
     setLoading(true);
@@ -50,7 +88,7 @@ export default function OwnerAdminPage() {
       const res = await fetchOwnerOverview();
       setData(res);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal mengambil data pantauan.");
+      setError(err instanceof Error ? err.message : "Gagal mengambil data pantauan Admin.");
     } finally {
       setLoading(false);
     }
@@ -64,9 +102,12 @@ export default function OwnerAdminPage() {
       setChecked(true);
       if (fresh?.role === "owner") {
         void loadOverview();
+      } else if (fresh) {
+        // User biasa (member) tidak punya akses Admin, langsung kembalikan ke Workspace
+        router.replace("/workspace");
       }
     });
-  }, [loadOverview]);
+  }, [loadOverview, router]);
 
   useEffect(() => {
     if (!autoRefresh || user?.role !== "owner") return;
@@ -79,25 +120,67 @@ export default function OwnerAdminPage() {
   const filteredUsers = useMemo(() => {
     const list = data?.users || [];
     const q = userFilter.trim().toLowerCase();
-    if (!q) return list;
-    return list.filter(
-      (u) =>
+    return list.filter((u) => {
+      if (roleFilter === "owner" && u.role !== "owner") return false;
+      if (roleFilter === "member" && u.role !== "member") return false;
+      if (roleFilter === "online" && !u.is_online) return false;
+      if (!q) return true;
+      return (
         u.name.toLowerCase().includes(q) ||
         u.email.toLowerCase().includes(q) ||
         (u.current_path || "").toLowerCase().includes(q)
-    );
-  }, [data?.users, userFilter]);
+      );
+    });
+  }, [data?.users, userFilter, roleFilter]);
 
   const filteredEvents = useMemo(() => {
-    const list = data?.recent_events || [];
-    if (eventFilter === "all") return list;
-    return list.filter((e) => e.event_type === eventFilter);
-  }, [data?.recent_events, eventFilter]);
+    let list = data?.recent_events || [];
+    if (eventFilter !== "all") {
+      list = list.filter((e) => e.event_type === eventFilter);
+    }
+    if (selectedUserEmail) {
+      list = list.filter((e) => (e.email || "").toLowerCase() === selectedUserEmail.toLowerCase());
+    }
+    return list;
+  }, [data?.recent_events, eventFilter, selectedUserEmail]);
+
+  const handleDeleteMember = async (id: string, email: string) => {
+    if (!window.confirm(`Hapus akun pengguna ${email} dari database?`)) return;
+    setDeletingId(id);
+    setNotice("");
+    setError("");
+    try {
+      await deleteAdminUser(id);
+      setNotice(`Akun ${email} berhasil dihapus.`);
+      await loadOverview();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal menghapus akun.");
+    } finally {
+      setDeletingId("");
+    }
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPwErr("");
+    setPwMsg("");
+    setPwLoading(true);
+    try {
+      await changeOwnPassword(oldPw, newPw);
+      setOldPw("");
+      setNewPw("");
+      setPwMsg("Kata sandi Admin berhasil diperbarui.");
+    } catch (err) {
+      setPwErr(err instanceof Error ? err.message : "Gagal mengubah kata sandi.");
+    } finally {
+      setPwLoading(false);
+    }
+  };
 
   if (!checked) {
     return (
       <div className="py-12 text-center text-sm text-[var(--text-secondary)]">
-        Memeriksa hak akses Owner...
+        Memverifikasi hak akses Admin ZAA&apos;DS...
       </div>
     );
   }
@@ -107,22 +190,16 @@ export default function OwnerAdminPage() {
       <div className="mx-auto max-w-lg py-12">
         <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center">
           <ShieldAlert className="mx-auto h-10 w-10 text-amber-500" />
-          <h1 className="mt-3 text-lg font-bold">Area Khusus Pemilik ZAA&apos;DS</h1>
+          <h1 className="mt-3 text-lg font-bold">Area Khusus Admin ZAA&apos;DS</h1>
           <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
-            Halaman pemantauan pengunjung real time ini dilindungi autentikasi backend dan hanya dapat dibuka oleh akun pemilik repositori.
+            Halaman ini dilindungi validasi CORS dan peran backend (RBAC). Pengguna biasa hanya mengakses Workspace belajar.
           </p>
           <div className="mt-5 flex justify-center gap-2">
             <Link
-              href="/auth"
+              href="/workspace"
               className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
             >
-              Masuk Akun Owner
-            </Link>
-            <Link
-              href="/"
-              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold"
-            >
-              Kembali ke Beranda
+              Kembali ke Workspace
             </Link>
           </div>
         </div>
@@ -132,16 +209,24 @@ export default function OwnerAdminPage() {
 
   const nowMs = data?.server_time_ms || Date.now();
   const sum = data?.summary;
+  const totalMembers = (data?.users || []).filter((u) => u.role !== "owner").length;
+
+  const tabs: Array<{ id: AdminTab; label: string; count?: number }> = [
+    { id: "overview", label: "Ringkasan & Online", count: sum?.online_now ?? 0 },
+    { id: "users", label: "Section User", count: sum?.total_users ?? 0 },
+    { id: "activity", label: "Log Aktivitas", count: data?.recent_events.length ?? 0 },
+    { id: "security", label: "CORS & Keamanan" },
+  ];
 
   return (
     <div className="space-y-6">
-      {/* Header Owner Monitor */}
+      {/* Header Panel Admin */}
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent)]/15 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
               <ShieldCheck className="h-3.5 w-3.5" />
-              Owner Live Telemetry
+              Panel Admin ZAA&apos;DS
             </span>
             {data?.storage && (
               <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
@@ -149,12 +234,16 @@ export default function OwnerAdminPage() {
                 {data.storage.toUpperCase()}
               </span>
             )}
+            <span className="inline-flex items-center gap-1 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-2 py-0.5 font-mono text-[10px] text-[var(--accent)]">
+              <Lock className="h-3 w-3" />
+              CORS + RBAC Aktif
+            </span>
           </div>
           <h1 className="mt-1.5 text-xl font-extrabold tracking-tight sm:text-2xl">
-            Pantauan Pengguna & Aktivitas Real Time ZAA&apos;DS
+            Pusat Pantauan Admin & Manajemen User
           </h1>
           <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-            Pantau siapa yang sedang online, halaman yang dibuka, aksi belajar, dan seluruh akun terdaftar secara langsung.
+            Akses eksklusif pemilik: pantau pengunjung online, kelola daftar user, audit aktivitas, dan cek validasi CORS secara langsung.
           </p>
         </div>
 
@@ -189,6 +278,12 @@ export default function OwnerAdminPage() {
         </div>
       )}
 
+      {notice && (
+        <div className="rounded-xl border border-[var(--accent)]/40 bg-[var(--accent)]/10 p-4 text-xs text-[var(--accent)]">
+          {notice}
+        </div>
+      )}
+
       {/* KPI Cards */}
       <section className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
@@ -198,17 +293,19 @@ export default function OwnerAdminPage() {
           </div>
           <p className="mt-2 font-mono text-2xl font-bold text-[var(--accent)]">{sum?.online_now ?? 0}</p>
           <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
-            {sum?.online_members ?? 0} akun + {sum?.online_guests ?? 0} tamu (3 mnt terakhir)
+            {sum?.online_members ?? 0} akun + {sum?.online_guests ?? 0} tamu (3 mnt)
           </p>
         </div>
 
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
           <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span>Akun Terdaftar</span>
+            <span>Total User</span>
             <Users className="h-4 w-4 text-[var(--accent)]" />
           </div>
           <p className="mt-2 font-mono text-2xl font-bold">{sum?.total_users ?? 0}</p>
-          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">Total pengguna Sign Up</p>
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+            {totalMembers} member + 1 admin
+          </p>
         </div>
 
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
@@ -222,199 +319,427 @@ export default function OwnerAdminPage() {
 
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
           <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-            <span>Total Event Tercatat</span>
+            <span>Total Event DB</span>
             <Eye className="h-4 w-4 text-[var(--accent)]" />
           </div>
           <p className="mt-2 font-mono text-2xl font-bold">{sum?.total_events ?? 0}</p>
-          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">Sepanjang waktu di database</p>
+          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">Tercatat persisten di PostgreSQL</p>
         </div>
       </section>
 
-      {/* Sedang Online Sekarang & Halaman Terpopuler */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-2">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold">Sedang Aktif di Website Sekarang ({data?.online_users.length ?? 0})</h2>
-            <span className="text-[11px] text-[var(--text-secondary)]">Diperbarui otomatis tiap 10 detik</span>
+      {/* Navigasi Section Admin */}
+      <div className="flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-3">
+        {tabs.map((t) => {
+          const active = activeTab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setActiveTab(t.id)}
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-semibold transition cursor-pointer ${
+                active
+                  ? "bg-[var(--accent)] text-white"
+                  : "border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              <span>{t.label}</span>
+              {typeof t.count === "number" && (
+                <span
+                  className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] ${
+                    active ? "bg-white/20 text-white" : "bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {t.count}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* TAB 1: Ringkasan & Online Live */}
+      {activeTab === "overview" && (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-2">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-bold">Sedang Aktif Sekarang ({data?.online_users.length ?? 0})</h2>
+              <span className="text-[11px] text-[var(--text-secondary)]">Otomatis tiap 10 detik</span>
+            </div>
+
+            <div className="mt-3 space-y-2">
+              {(data?.online_users || []).length === 0 ? (
+                <p className="rounded-lg border border-dashed border-[var(--border-subtle)] p-6 text-center text-xs text-[var(--text-secondary)]">
+                  Belum ada pengunjung lain yang terdeteksi dalam 3 menit terakhir.
+                </p>
+              ) : (
+                (data?.online_users || []).map((item) => (
+                  <div
+                    key={item.actor_key}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
+                        <span className="font-bold">{item.name}</span>
+                        {item.email && <span className="font-mono text-[11px] text-[var(--text-secondary)]">{item.email}</span>}
+                        <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
+                          {item.role}
+                        </span>
+                      </div>
+                      <p className="mt-1 truncate text-[11px] text-[var(--text-secondary)]">
+                        Halaman: <code className="font-mono text-[var(--accent)]">{item.current_path}</code> | Aksi: {item.current_action}
+                      </p>
+                    </div>
+                    <div className="text-right font-mono text-[10px] text-[var(--text-secondary)]">
+                      <p className="inline-flex items-center gap-1">
+                        <Monitor className="h-3 w-3" /> {item.device || "Web"}
+                      </p>
+                      <p>
+                        {item.ip_masked} | {relativeAgo(item.last_seen_at, nowMs)}
+                      </p>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </section>
+
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+            <h2 className="text-sm font-bold">Halaman Paling Ramai (24 Jam)</h2>
+            <div className="mt-3 space-y-2.5">
+              {(data?.top_pages || []).length === 0 ? (
+                <p className="text-xs text-[var(--text-secondary)]">Belum ada data kunjungan 24 jam terakhir.</p>
+              ) : (
+                (data?.top_pages || []).map((p) => {
+                  const maxHits = Math.max(1, ...(data?.top_pages || []).map((x) => Number(x.hits)));
+                  const pct = Math.max(8, Math.round((Number(p.hits) / maxHits) * 100));
+                  return (
+                    <div key={p.path} className="space-y-1">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <code className="truncate font-mono text-[11px]">{p.path}</code>
+                        <span className="shrink-0 font-mono font-bold text-[var(--accent)]">{p.hits}</span>
+                      </div>
+                      <div className="h-1.5 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                        <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${pct}%` }} />
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* TAB 2: Section User Lengkap (Khusus Admin) */}
+      {activeTab === "users" && (
+        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-bold">Section Manajemen User ({filteredUsers.length})</h2>
+              <p className="text-[11px] text-[var(--text-secondary)]">
+                Pantau seluruh pengguna yang masuk, lihat log per user, atau hapus akun uji coba.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="flex gap-1">
+                {(
+                  [
+                    ["all", "Semua"],
+                    ["online", "Online"],
+                    ["member", "User"],
+                    ["owner", "Admin"],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setRoleFilter(id)}
+                    className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                      roleFilter === id
+                        ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
+                        : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <div className="relative w-full sm:w-56">
+                <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[var(--text-secondary)]" />
+                <input
+                  type="text"
+                  value={userFilter}
+                  onChange={(e) => setUserFilter(e.target.value)}
+                  placeholder="Cari nama, email, halaman..."
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-1.5 pl-8 pr-3 text-xs outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="mt-3 space-y-2">
-            {(data?.online_users || []).length === 0 ? (
-              <p className="rounded-lg border border-dashed border-[var(--border-subtle)] p-6 text-center text-xs text-[var(--text-secondary)]">
-                Belum ada pengunjung lain yang terdeteksi dalam 3 menit terakhir.
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[740px] text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--border-subtle)] text-[11px] text-[var(--text-secondary)]">
+                  <th className="py-2 pr-3">Pengguna</th>
+                  <th className="py-2 pr-3">Status & Peran</th>
+                  <th className="py-2 pr-3">Halaman & Aktivitas Terakhir</th>
+                  <th className="py-2 pr-3">Total Aksi</th>
+                  <th className="py-2 pr-3">Terakhir Aktif</th>
+                  <th className="py-2 text-right">Aksi Admin</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border-subtle)]">
+                {filteredUsers.map((u) => (
+                  <tr key={u.id}>
+                    <td className="py-2.5 pr-3">
+                      <p className="font-semibold">{u.name}</p>
+                      <p className="font-mono text-[11px] text-[var(--text-secondary)]">{u.email}</p>
+                    </td>
+                    <td className="py-2.5 pr-3">
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                          u.is_online
+                            ? "bg-[var(--accent)]/15 text-[var(--accent)]"
+                            : "bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${u.is_online ? "bg-[var(--accent)]" : "bg-zinc-400"}`} />
+                        {u.is_online ? "Online" : "Offline"} · {u.role === "owner" ? "Admin" : "User"}
+                      </span>
+                    </td>
+                    <td className="py-2.5 pr-3">
+                      <code className="font-mono text-[11px] text-[var(--accent)]">{u.current_path || "/"}</code>
+                      <p className="text-[11px] text-[var(--text-secondary)]">{u.current_action || "Terdaftar"}</p>
+                    </td>
+                    <td className="py-2.5 pr-3 font-mono font-semibold">{u.total_events ?? 0}</td>
+                    <td className="py-2.5 pr-3 font-mono text-[11px] text-[var(--text-secondary)]">
+                      {relativeAgo(u.last_seen_at || u.last_login_at, nowMs)}
+                    </td>
+                    <td className="py-2.5 text-right">
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedUserEmail(u.email);
+                            setActiveTab("activity");
+                          }}
+                          className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] font-semibold hover:border-[var(--accent)] cursor-pointer"
+                        >
+                          Log
+                        </button>
+                        {u.role !== "owner" && (
+                          <button
+                            type="button"
+                            disabled={deletingId === u.id}
+                            onClick={() => void handleDeleteMember(u.id, u.email)}
+                            title="Hapus user"
+                            className="rounded-md border border-red-500/30 bg-red-500/10 p-1 text-red-500 hover:bg-red-500/20 disabled:opacity-50 cursor-pointer"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* TAB 3: Log Aktivitas Real Time */}
+      {activeTab === "activity" && (
+        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-sm font-bold">Log Aktivitas Terbaru ({filteredEvents.length})</h2>
+              {selectedUserEmail && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedUserEmail("")}
+                  className="rounded-full bg-[var(--accent)]/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent)] cursor-pointer"
+                >
+                  Filter: {selectedUserEmail} (Hapus)
+                </button>
+              )}
+            </div>
+            <div className="flex flex-wrap gap-1.5 text-[11px]">
+              {[
+                ["all", "Semua"],
+                ["page_view", "Halaman"],
+                ["signup", "Sign Up"],
+                ["signin", "Sign In"],
+                ["ai_chat", "AI Chat"],
+              ].map(([id, label]) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setEventFilter(id)}
+                  className={`rounded-lg border px-2.5 py-1 font-semibold cursor-pointer ${
+                    eventFilter === id
+                      ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-3 max-h-[460px] space-y-1.5 overflow-y-auto pr-1">
+            {filteredEvents.length === 0 ? (
+              <p className="py-6 text-center text-xs text-[var(--text-secondary)]">
+                Belum ada log yang cocok dengan filter ini.
               </p>
             ) : (
-              (data?.online_users || []).map((item) => (
+              filteredEvents.map((ev) => (
                 <div
-                  key={item.actor_key}
-                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5 text-xs"
+                  key={ev.id}
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs"
                 >
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
-                      <span className="font-bold">{item.name}</span>
-                      {item.email && <span className="font-mono text-[11px] text-[var(--text-secondary)]">{item.email}</span>}
-                      <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] uppercase">
-                        {item.role}
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-secondary)]">
+                      <Clock className="h-3 w-3" />
+                      {formatClock(ev.created_at)}
+                    </span>
+                    <span className="rounded bg-[var(--accent)]/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent)]">
+                      {ev.event_type}
+                    </span>
+                    <span className="font-semibold">{ev.name}</span>
+                    {ev.email && (
+                      <span className="hidden font-mono text-[11px] text-[var(--text-secondary)] sm:inline">
+                        ({ev.email})
                       </span>
-                    </div>
-                    <p className="mt-1 truncate text-[11px] text-[var(--text-secondary)]">
-                      Halaman: <code className="font-mono text-[var(--accent)]">{item.current_path}</code> | Aksi: {item.current_action}
-                    </p>
+                    )}
+                    <span className="text-[var(--text-secondary)]">{ev.detail}</span>
+                    <code className="truncate font-mono text-[11px] text-[var(--accent)]">{ev.path}</code>
                   </div>
-                  <div className="text-right font-mono text-[10px] text-[var(--text-secondary)]">
-                    <p className="inline-flex items-center gap-1">
-                      <Monitor className="h-3 w-3" /> {item.device || "Web"}
-                    </p>
-                    <p>
-                      {item.ip_masked} | {relativeAgo(item.last_seen_at, nowMs)}
-                    </p>
-                  </div>
+                  <span className="shrink-0 font-mono text-[10px] text-[var(--text-secondary)]">{ev.ip_masked}</span>
                 </div>
               ))
             )}
           </div>
         </section>
+      )}
 
-        <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-          <h2 className="text-sm font-bold">Halaman Paling Ramai (24 Jam)</h2>
-          <div className="mt-3 space-y-2.5">
-            {(data?.top_pages || []).length === 0 ? (
-              <p className="text-xs text-[var(--text-secondary)]">Belum ada data kunjungan 24 jam terakhir.</p>
-            ) : (
-              (data?.top_pages || []).map((p) => {
-                const maxHits = Math.max(1, ...(data?.top_pages || []).map((x) => Number(x.hits)));
-                const pct = Math.max(8, Math.round((Number(p.hits) / maxHits) * 100));
-                return (
-                  <div key={p.path} className="space-y-1">
-                    <div className="flex items-center justify-between gap-2 text-xs">
-                      <code className="truncate font-mono text-[11px]">{p.path}</code>
-                      <span className="shrink-0 font-mono font-bold text-[var(--accent)]">{p.hits}</span>
-                    </div>
-                    <div className="h-1.5 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
-                      <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: `${pct}%` }} />
-                    </div>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        </section>
-      </div>
-
-      {/* Daftar Seluruh Akun Terdaftar */}
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-sm font-bold">Daftar Akun Terdaftar ({filteredUsers.length})</h2>
-          <div className="relative w-full sm:w-64">
-            <Search className="pointer-events-none absolute left-2.5 top-2 h-3.5 w-3.5 text-[var(--text-secondary)]" />
-            <input
-              type="text"
-              value={userFilter}
-              onChange={(e) => setUserFilter(e.target.value)}
-              placeholder="Cari nama, email, halaman..."
-              className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-1.5 pl-8 pr-3 text-xs outline-none focus:border-[var(--accent)]"
-            />
-          </div>
-        </div>
-
-        <div className="mt-3 overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-xs">
-            <thead>
-              <tr className="border-b border-[var(--border-subtle)] text-[11px] text-[var(--text-secondary)]">
-                <th className="py-2 pr-3">Pengguna</th>
-                <th className="py-2 pr-3">Status</th>
-                <th className="py-2 pr-3">Halaman & Aktivitas Terakhir</th>
-                <th className="py-2 pr-3">Total Aksi</th>
-                <th className="py-2">Terakhir Terlihat</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border-subtle)]">
-              {filteredUsers.map((u) => (
-                <tr key={u.id}>
-                  <td className="py-2.5 pr-3">
-                    <p className="font-semibold">{u.name}</p>
-                    <p className="font-mono text-[11px] text-[var(--text-secondary)]">{u.email}</p>
-                  </td>
-                  <td className="py-2.5 pr-3">
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                        u.is_online
-                          ? "bg-[var(--accent)]/15 text-[var(--accent)]"
-                          : "bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
-                      }`}
-                    >
-                      <span className={`h-1.5 w-1.5 rounded-full ${u.is_online ? "bg-[var(--accent)]" : "bg-zinc-400"}`} />
-                      {u.is_online ? "Online" : "Offline"} ({u.role})
-                    </span>
-                  </td>
-                  <td className="py-2.5 pr-3">
-                    <code className="font-mono text-[11px] text-[var(--accent)]">{u.current_path || "/"}</code>
-                    <p className="text-[11px] text-[var(--text-secondary)]">{u.current_action || "Terdaftar"}</p>
-                  </td>
-                  <td className="py-2.5 pr-3 font-mono font-semibold">{u.total_events ?? 0}</td>
-                  <td className="py-2.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                    {relativeAgo(u.last_seen_at || u.last_login_at, nowMs)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* Live Activity Feed */}
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-sm font-bold">Log Aktivitas Terbaru ({filteredEvents.length})</h2>
-          <div className="flex flex-wrap gap-1.5 text-[11px]">
-            {[
-              ["all", "Semua"],
-              ["page_view", "Halaman"],
-              ["signup", "Sign Up"],
-              ["signin", "Sign In"],
-              ["ai_chat", "AI Chat"],
-            ].map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setEventFilter(id)}
-                className={`rounded-lg border px-2.5 py-1 font-semibold cursor-pointer ${
-                  eventFilter === id
-                    ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-3 max-h-[420px] space-y-1.5 overflow-y-auto pr-1">
-          {filteredEvents.map((ev) => (
-            <div
-              key={ev.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs"
-            >
-              <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[var(--text-secondary)]">
-                  <Clock className="h-3 w-3" />
-                  {formatClock(ev.created_at)}
-                </span>
-                <span className="rounded bg-[var(--accent)]/12 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[var(--accent)]">
-                  {ev.event_type}
-                </span>
-                <span className="font-semibold">{ev.name}</span>
-                {ev.email && <span className="hidden font-mono text-[11px] text-[var(--text-secondary)] sm:inline">({ev.email})</span>}
-                <span className="text-[var(--text-secondary)]">{ev.detail}</span>
-                <code className="truncate font-mono text-[11px] text-[var(--accent)]">{ev.path}</code>
-              </div>
-              <span className="shrink-0 font-mono text-[10px] text-[var(--text-secondary)]">{ev.ip_masked}</span>
+      {/* TAB 4: Validasi CORS, Pemisahan Role Admin vs User, & Ganti Kata Sandi Admin */}
+      {activeTab === "security" && (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4">
+            <div>
+              <h2 className="text-sm font-bold">Validasi CORS & Pemisahan Peran (Admin vs User)</h2>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Seluruh endpoint autentikasi dan admin dilindungi whitelist Origin CORS ketat dan validasi peran langsung ke database.
+              </p>
             </div>
-          ))}
+
+            <div className="space-y-2 text-xs">
+              <div className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5">
+                <span className="font-semibold">Penegakan CORS Origin</span>
+                <span className="inline-flex items-center gap-1 font-mono font-semibold text-[var(--accent)]">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  AKTIF (403 untuk domain asing)
+                </span>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5">
+                <span className="font-semibold">Pemisahan Admin vs User</span>
+                <span className="inline-flex items-center gap-1 font-mono font-semibold text-[var(--accent)]">
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                  RBAC DB + Route Guard
+                </span>
+              </div>
+              <div className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2.5">
+                <span className="font-semibold">Origin Request Saat Ini</span>
+                <code className="font-mono text-[11px] text-[var(--accent)]">
+                  {data?.security?.request_origin || "terverifikasi"}
+                </code>
+              </div>
+            </div>
+
+            <div>
+              <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)]">
+                Whitelist Origin Diizinkan
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  data?.security?.allowed_origins || [
+                    "https://zaa-ds.vercel.app",
+                    "https://gauzads-learning.vercel.app",
+                    "http://localhost:3000",
+                    "http://127.0.0.1:3000",
+                  ]
+                ).map((org) => (
+                  <code
+                    key={org}
+                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-mono text-[11px]"
+                  >
+                    {org}
+                  </code>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-4">
+            <div className="flex items-center gap-2">
+              <KeyRound className="h-4 w-4 text-[var(--accent)]" />
+              <h2 className="text-sm font-bold">Ubah Kata Sandi Admin</h2>
+            </div>
+            <p className="text-xs text-[var(--text-secondary)]">
+              Kamu dapat mengganti kata sandi akun Admin (<code className="font-mono">{user.email}</code>) kapan saja di sini.
+            </p>
+
+            <form onSubmit={handleChangePassword} className="space-y-3">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">
+                  Kata Sandi Lama
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={oldPw}
+                  onChange={(e) => setOldPw(e.target.value)}
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">
+                  Kata Sandi Baru (minimal 8 karakter)
+                </label>
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  value={newPw}
+                  onChange={(e) => setNewPw(e.target.value)}
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+              {pwErr && (
+                <div className="rounded-lg border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-500">
+                  {pwErr}
+                </div>
+              )}
+              {pwMsg && (
+                <div className="rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3 py-2 text-xs text-[var(--accent)]">
+                  {pwMsg}
+                </div>
+              )}
+              <button
+                type="submit"
+                disabled={pwLoading}
+                className="rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:opacity-95 disabled:opacity-50 cursor-pointer"
+              >
+                {pwLoading ? "Menyimpan..." : "Simpan Kata Sandi Baru"}
+              </button>
+            </form>
+          </section>
         </div>
-      </section>
+      )}
     </div>
   );
 }

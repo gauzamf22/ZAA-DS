@@ -73,6 +73,13 @@ export interface OwnerOverviewData {
   users: OwnerUserItem[];
   recent_events: OwnerEventItem[];
   top_pages: Array<{ path: string; hits: number }>;
+  security?: {
+    cors_enforced: boolean;
+    rbac_enforced: boolean;
+    request_origin: string;
+    allowed_origins: string[];
+    admin_email: string;
+  };
 }
 
 const TOKEN_KEY = "zaads_auth_token_v1";
@@ -279,7 +286,7 @@ export async function sendTelemetry(eventType: string, path: string, detail: str
 
 export async function fetchOwnerOverview(): Promise<OwnerOverviewData> {
   const token = getAuthToken();
-  if (!token) throw new Error("Silakan login dengan akun pemilik terlebih dahulu.");
+  if (!token) throw new Error("Silakan login dengan akun Admin terlebih dahulu.");
   const res = await fetchAuthBackend("/api/auth/admin/overview", {
     method: "GET",
     headers: { Authorization: `Bearer ${token}` },
@@ -289,4 +296,35 @@ export async function fetchOwnerOverview(): Promise<OwnerOverviewData> {
     throw new Error(typeof data.detail === "string" ? data.detail : `Gagal memuat pantauan (${res.status})`);
   }
   return data as OwnerOverviewData;
+}
+
+export async function deleteAdminUser(targetUserId: string): Promise<{ ok: boolean; deleted_email?: string }> {
+  const token = getAuthToken();
+  if (!token) throw new Error("Sesi Admin tidak ditemukan.");
+  const res = await fetchAuthBackend(`/api/auth/admin/users/${encodeURIComponent(targetUserId)}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(typeof data.detail === "string" ? data.detail : `Gagal menghapus user (${res.status})`);
+  }
+  return data as { ok: boolean; deleted_email?: string };
+}
+
+export async function changeOwnPassword(oldPassword: string, newPassword: string): Promise<void> {
+  const token = getAuthToken();
+  if (!token) throw new Error("Silakan login terlebih dahulu.");
+  const res = await fetchAuthBackend("/api/auth/change-password", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ old_password: oldPassword, new_password: newPassword }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(typeof data.detail === "string" ? data.detail : `Gagal memperbarui kata sandi (${res.status})`);
+  }
 }

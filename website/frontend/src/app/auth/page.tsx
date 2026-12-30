@@ -218,16 +218,16 @@ function AuthPageInner() {
 
           <div>
             <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">
-              Alamat Email
+              {mode === "signin" ? "Email atau Username" : "Alamat Email"}
             </label>
             <div className="relative">
               <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[var(--text-secondary)]" />
               <input
-                type="email"
+                type={mode === "signin" ? "text" : "email"}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="nama@email.com"
+                placeholder={mode === "signin" ? "admin atau nama@email.com" : "nama@email.com"}
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-2 pl-9 pr-3 text-sm outline-none focus:border-[var(--accent)]"
               />
             </div>

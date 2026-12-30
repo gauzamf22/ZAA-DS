@@ -88,20 +88,52 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+ALLOWED_CORS_ORIGINS = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "https://zaa-ds.vercel.app",
+    "https://gauzads-learning.vercel.app",
+]
+ALLOWED_CORS_ORIGIN_REGEX = r"^https://(zaa-ds|frontend-[a-z0-9-]+-gauzamf22s-projects)\.vercel\.app$"
+import re as _re
+
+_CORS_REGEX_COMPILED = _re.compile(ALLOWED_CORS_ORIGIN_REGEX)
+
+
+def is_origin_allowed(origin: str) -> bool:
+    clean = (origin or "").strip()
+    if not clean:
+        return True
+    return clean in ALLOWED_CORS_ORIGINS or bool(_CORS_REGEX_COMPILED.match(clean))
+
+
 app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:3000",
-        "http://127.0.0.1:3000",
-        "https://zaa-ds.vercel.app",
-        "https://gauzads-learning.vercel.app",
-    ],
-    allow_origin_regex=r"https://(zaa-ds|frontend-[a-z0-9-]+-gauzamf22s-projects)\.vercel\.app",
+    allow_origins=ALLOWED_CORS_ORIGINS,
+    allow_origin_regex=ALLOWED_CORS_ORIGIN_REGEX,
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization", "X-No-Hop"],
 )
+
+
+@app.middleware("http")
+async def strict_cors_origin_guard(request: Request, call_next):
+    origin = request.headers.get("origin", "").strip()
+    path = request.url.path
+    # Tolak eksplisit request lintas origin tidak sah ke endpoint auth/admin
+    if origin and not is_origin_allowed(origin):
+        if path.startswith("/api/auth"):
+            return JSONResponse(
+                status_code=403,
+                headers={"Vary": "Origin"},
+                content={"detail": "Origin tidak diizinkan oleh kebijakan CORS ZAA'DS."},
+            )
+    resp = await call_next(request)
+    if origin:
+        resp.headers["Vary"] = "Origin"
+    return resp
 
 
 @app.middleware("http")

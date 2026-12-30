@@ -1,4 +1,4 @@
-"""Router Autentikasi (Sign Up, Sign In, Me), Telemetri Aktivitas, dan Dashboard Pemantauan Owner."""
+"""Router Autentikasi (Sign Up, Sign In, Me), Validasi CORS/RBAC, Telemetri Aktivitas, dan Panel Admin Owner."""
 from __future__ import annotations
 
 from typing import Any
@@ -7,14 +7,25 @@ from fastapi import APIRouter, Header, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from app.services.auth_store import (
+    OWNER_EMAIL,
     authenticate_user,
+    change_user_password,
+    delete_member_user,
     get_owner_monitoring_overview,
+    get_user_by_id,
     record_telemetry,
     register_user,
     verify_token,
 )
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+
+CORS_POLICY_SUMMARY = [
+    "https://zaa-ds.vercel.app",
+    "https://gauzads-learning.vercel.app",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+]
 
 
 class SignUpReq(BaseModel):
@@ -24,8 +35,13 @@ class SignUpReq(BaseModel):
 
 
 class SignInReq(BaseModel):
-    email: str = Field(..., min_length=5, max_length=140)
+    email: str = Field(..., min_length=3, max_length=140)
     password: str = Field(..., min_length=1, max_length=128)
+
+
+class ChangePasswordReq(BaseModel):
+    old_password: str = Field(..., min_length=1, max_length=128)
+    new_password: str = Field(..., min_length=8, max_length=128)
 
 
 class TelemetryReq(BaseModel):
@@ -58,6 +74,18 @@ def _bearer_user(authorization: str | None) -> dict[str, Any] | None:
     }
 
 
+def _require_owner(authorization: str | None) -> dict[str, Any]:
+    user = _bearer_user(authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Silakan login dengan akun Admin terlebih dahulu.")
+    db_user = get_user_by_id(user["id"])
+    if not db_user:
+        raise HTTPException(status_code=401, detail="Sesi akun tidak ditemukan di database.")
+    if db_user.get("role") != "owner":
+        raise HTTPException(status_code=403, detail="Akses ditolak: endpoint ini khusus Admin ZAA'DS.")
+    return db_user
+
+
 @router.post("/signup")
 def signup(req: SignUpReq, request: Request) -> dict[str, Any]:
     ua = request.headers.get("user-agent", "")[:120]
@@ -85,7 +113,23 @@ def me(authorization: str | None = Header(default=None)) -> dict[str, Any]:
     user = _bearer_user(authorization)
     if not user:
         raise HTTPException(status_code=401, detail="Sesi login tidak valid atau sudah kedaluwarsa.")
-    return {"ok": True, "user": user}
+    db_user = get_user_by_id(user["id"])
+    if not db_user:
+        raise HTTPException(status_code=401, detail="Akun sudah tidak aktif atau dihapus.")
+    return {"ok": True, "user": db_user}
+
+
+@router.post("/change-password")
+def update_password(req: ChangePasswordReq, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user = _bearer_user(authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Silakan login terlebih dahulu.")
+    try:
+        return change_user_password(user["id"], req.old_password, req.new_password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
 @router.post("/telemetry")
@@ -108,10 +152,25 @@ def ingest_telemetry(
 
 
 @router.get("/admin/overview")
-def admin_overview(authorization: str | None = Header(default=None)) -> dict[str, Any]:
-    user = _bearer_user(authorization)
-    if not user:
-        raise HTTPException(status_code=401, detail="Silakan login dengan akun pemilik (owner) terlebih dahulu.")
-    if user.get("role") != "owner":
-        raise HTTPException(status_code=403, detail="Akses ditolak: halaman pantauan ini khusus pemilik ZAA'DS.")
-    return get_owner_monitoring_overview()
+def admin_overview(request: Request, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    _require_owner(authorization)
+    data = get_owner_monitoring_overview()
+    data["security"] = {
+        "cors_enforced": True,
+        "rbac_enforced": True,
+        "request_origin": request.headers.get("origin", "") or "direct",
+        "allowed_origins": CORS_POLICY_SUMMARY,
+        "admin_email": OWNER_EMAIL,
+    }
+    return data
+
+
+@router.delete("/admin/users/{target_user_id}")
+def admin_delete_user(target_user_id: str, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    _require_owner(authorization)
+    try:
+        return delete_member_user(target_user_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
