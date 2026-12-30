@@ -1,13 +1,67 @@
 import { NextRequest } from "next/server";
-import { searchLocalKnowledge } from "@/lib/knowledge";
-import { buildOvhMessages, OVH_BASE_URL, OVH_FREE_MODELS, POLLINATIONS_CHAT_URL } from "@/lib/ovh-ai";
+import { searchLocalKnowledge, type KnowledgeHit } from "@/lib/knowledge";
+import {
+  buildOvhMessages,
+  OVH_BASE_URL,
+  OVH_FREE_MODELS,
+  OVH_THINKING_MODELS,
+  POLLINATIONS_CHAT_URL,
+  POLLINATIONS_SIMPLE_URL,
+} from "@/lib/ovh-ai";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const GROQ_CHAT_URL = "https://api.groq.com/openai/v1/chat/completions";
 const modelCooldownUntil = new Map<string, number>();
 let ovhIpCooldownUntil = 0;
+
+interface FreeKeyProvider {
+  envKey: string;
+  url: string;
+  models: string[];
+  label: string;
+  extraHeaders?: Record<string, string>;
+}
+
+const FREE_KEY_PROVIDERS: FreeKeyProvider[] = [
+  {
+    envKey: "GROQ_API_KEY",
+    url: "https://api.groq.com/openai/v1/chat/completions",
+    models: ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+    label: "Groq",
+  },
+  {
+    envKey: "CEREBRAS_API_KEY",
+    url: "https://api.cerebras.ai/v1/chat/completions",
+    models: ["llama-3.3-70b", "llama3.1-8b"],
+    label: "Cerebras",
+  },
+  {
+    envKey: "GEMINI_API_KEY",
+    url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+    models: ["gemini-2.5-flash", "gemini-2.0-flash"],
+    label: "Gemini",
+  },
+  {
+    envKey: "SAMBANOVA_API_KEY",
+    url: "https://api.sambanova.ai/v1/chat/completions",
+    models: ["Meta-Llama-3.3-70B-Instruct"],
+    label: "SambaNova",
+  },
+  {
+    envKey: "OPENROUTER_API_KEY",
+    url: "https://openrouter.ai/api/v1/chat/completions",
+    models: ["meta-llama/llama-3.3-70b-instruct:free", "google/gemma-3-27b-it:free"],
+    label: "OpenRouter",
+    extraHeaders: { "HTTP-Referer": "https://gauzads-learning.vercel.app", "X-Title": "Gauza DS Lab" },
+  },
+  {
+    envKey: "MISTRAL_API_KEY",
+    url: "https://api.mistral.ai/v1/chat/completions",
+    models: ["mistral-small-latest"],
+    label: "Mistral",
+  },
+];
 
 function isCoolingDown(modelId: string): boolean {
   const until = modelCooldownUntil.get(modelId);
@@ -21,6 +75,13 @@ function isCoolingDown(modelId: string): boolean {
 
 function markCooldown(modelId: string, ms = 45_000): void {
   modelCooldownUntil.set(modelId, Date.now() + ms);
+}
+
+function stripThinkingText(text: string): string {
+  return text
+    .replace(/<(?:think|thought)>[\s\S]*?<\/(?:think|thought)>/gi, "")
+    .replace(/^[\s\S]*?<\/(?:think|thought)>\s*/i, "")
+    .trim();
 }
 
 class ThinkStreamFilter {
@@ -80,7 +141,8 @@ async function streamOpenAiEndpoint(
   modelLabel: string,
   fullMessages: Array<{ role: string; content: string }>,
   send: (obj: unknown) => void,
-  timeoutMs: number
+  timeoutMs: number,
+  extraBody?: Record<string, unknown>
 ): Promise<"ok" | "rate_limited" | "failed"> {
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), timeoutMs);
@@ -93,13 +155,29 @@ async function streamOpenAiEndpoint(
         model: modelId,
         messages: fullMessages,
         temperature: 0.35,
-        max_tokens: 1600,
+        max_tokens: 1500,
         stream: true,
+        ...(extraBody || {}),
       }),
     });
     clearTimeout(timer);
-    if (resp.status === 429) return "rate_limited";
+    if (resp.status === 429 || resp.status === 402) return "rate_limited";
     if (!resp.ok || !resp.body) return "failed";
+
+    const contentType = resp.headers.get("content-type") || "";
+    // Tangani bila penyedia langsung mengembalikan JSON non-SSE
+    if (contentType.includes("application/json")) {
+      const json = await resp.json();
+      const rawContent = json?.choices?.[0]?.message?.content;
+      const clean = typeof rawContent === "string" ? stripThinkingText(rawContent) : "";
+      if (clean) {
+        send({ type: "meta", model: modelLabel });
+        send({ type: "token", content: clean });
+        send({ type: "done", model: modelLabel });
+        return "ok";
+      }
+      return "failed";
+    }
 
     let emitted = false;
     const thinkFilter = new ThinkStreamFilter();
@@ -157,6 +235,162 @@ async function streamOpenAiEndpoint(
   }
 }
 
+async function fetchOpenAiOnce(
+  url: string,
+  headers: Record<string, string>,
+  modelId: string,
+  modelLabel: string,
+  fullMessages: Array<{ role: string; content: string }>,
+  send: (obj: unknown) => void,
+  timeoutMs: number
+): Promise<boolean> {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), timeoutMs);
+  try {
+    const resp = await fetch(url, {
+      method: "POST",
+      headers,
+      signal: abort.signal,
+      body: JSON.stringify({
+        model: modelId,
+        messages: fullMessages,
+        temperature: 0.35,
+        max_tokens: 1400,
+        stream: false,
+      }),
+    });
+    clearTimeout(timer);
+    if (!resp.ok) return false;
+    const text = await resp.text();
+    let answer = "";
+    try {
+      const json = JSON.parse(text);
+      answer = json?.choices?.[0]?.message?.content || "";
+    } catch {
+      answer = text;
+    }
+    const clean = stripThinkingText(answer);
+    if (!clean || clean.length < 3 || clean.startsWith("<!doctype")) return false;
+    send({ type: "meta", model: modelLabel });
+    send({ type: "token", content: clean });
+    send({ type: "done", model: modelLabel });
+    return true;
+  } catch {
+    clearTimeout(timer);
+    return false;
+  }
+}
+
+async function fetchPollinationsSimple(
+  fullMessages: Array<{ role: string; content: string }>,
+  send: (obj: unknown) => void
+): Promise<boolean> {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 14_000);
+  try {
+    const resp = await fetch(POLLINATIONS_SIMPLE_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "User-Agent": "GauzaDS-Tutor/2.0" },
+      signal: abort.signal,
+      body: JSON.stringify({
+        messages: fullMessages,
+        model: "openai",
+        seed: Math.floor(Math.random() * 100000),
+      }),
+    });
+    clearTimeout(timer);
+    if (!resp.ok) return false;
+    const raw = await resp.text();
+    const clean = stripThinkingText(raw);
+    if (!clean || clean.length < 3 || clean.startsWith("<!doctype") || clean.includes("FREE_LIMIT")) return false;
+    send({ type: "meta", model: "Pollinations: Direct AI" });
+    send({ type: "token", content: clean });
+    send({ type: "done", model: "Pollinations: Direct AI" });
+    return true;
+  } catch {
+    clearTimeout(timer);
+    return false;
+  }
+}
+
+async function tryCloudBackendHop(
+  cloudUrl: string,
+  payload: Record<string, unknown>,
+  send: (obj: unknown) => void
+): Promise<boolean> {
+  const abort = new AbortController();
+  const timer = setTimeout(() => abort.abort(), 16_000);
+  try {
+    const resp = await fetch(`${cloudUrl.replace(/\/+$/, "")}/api/ai/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-No-Hop": "1" },
+      signal: abort.signal,
+      body: JSON.stringify(payload),
+    });
+    clearTimeout(timer);
+    if (!resp.ok || !resp.body) return false;
+
+    const reader = resp.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    let emitted = false;
+    let modelName = "Cloud AI";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split("\n");
+      buf = lines.pop() || "";
+      for (const line of lines) {
+        if (!line.startsWith("data:")) continue;
+        try {
+          const ev = JSON.parse(line.slice(5).trim());
+          if (ev.type === "meta" && ev.model) modelName = String(ev.model);
+          if (ev.type === "token" && ev.content) {
+            if (String(ev.content).includes("sedang sangat padat")) return false;
+            if (!emitted) {
+              send({ type: "meta", model: modelName });
+              emitted = true;
+            }
+            send({ type: "token", content: ev.content });
+          }
+        } catch {
+          // abaikan
+        }
+      }
+    }
+    if (emitted) {
+      send({ type: "done", model: modelName });
+      return true;
+    }
+    return false;
+  } catch {
+    clearTimeout(timer);
+    return false;
+  }
+}
+
+function buildLocalRagFallback(question: string, citations: KnowledgeHit[]): string {
+  if (citations.length === 0) {
+    return (
+      `Berikut ringkasan cepat dari basis pengetahuan lokal untuk pertanyaan "${question.slice(0, 120)}":\n\n` +
+      `* Buka menu **Kurikulum 57 Minggu** atau tekan **Ctrl K** di atas untuk melompat langsung ke materi, rumus, dan notebook praktiknya.\n` +
+      `* Kirim ulang pesan dalam beberapa detik agar jawaban penuh dari server LLM aktif kembali.`
+    );
+  }
+  const lines = [
+    `Berikut rangkuman materi lokal yang paling relevan dengan pertanyaanmu:\n`,
+  ];
+  citations.slice(0, 3).forEach((c, idx) => {
+    const cleanExcerpt = c.excerpt.replace(/\s+/g, " ").trim().slice(0, 340);
+    lines.push(`${idx + 1}. **${c.title}**\n   ${cleanExcerpt}${c.excerpt.length > 340 ? "..." : ""}`);
+  });
+  lines.push(
+    `\nKamu bisa langsung membuka halaman rujukan lewat pencarian **Ctrl K** di bagian atas atau kirim pertanyaan lanjutan untuk penjelasan lebih spesifik.`
+  );
+  return lines.join("\n\n");
+}
+
 export async function POST(req: NextRequest) {
   const body = (await req.json()) as {
     messages: Array<{ role: string; content: string }>;
@@ -165,6 +399,7 @@ export async function POST(req: NextRequest) {
     active_context?: Record<string, unknown>;
     top_k?: number;
   };
+  const noHop = req.headers.get("x-no-hop") === "1";
 
   const messages = body.messages || [];
   const mode = body.mode || "guide";
@@ -190,32 +425,42 @@ export async function POST(req: NextRequest) {
       };
       send({ type: "citations", citations });
 
-      // Tier 0 (Super Kilat 0,25 detik): Groq gratis bila GROQ_API_KEY diset di Vercel/env
-      const groqKey = (process.env.GROQ_API_KEY || "").trim();
-      if (groqKey) {
-        const groqStatus = await streamOpenAiEndpoint(
-          GROQ_CHAT_URL,
-          { "Content-Type": "application/json", Authorization: `Bearer ${groqKey}` },
-          "llama-3.3-70b-versatile",
-          "Groq: llama-3.3-70b-versatile",
-          fullMessages,
-          send,
-          10_000
-        );
-        if (groqStatus === "ok") {
-          controller.close();
-          return;
+      // Layer 0: Penyedia Free Tier Super Cepat bila API Key gratis dipasang di env Vercel
+      for (const prov of FREE_KEY_PROVIDERS) {
+        const key = (process.env[prov.envKey] || "").trim();
+        if (!key) continue;
+        for (const mId of prov.models) {
+          const status = await streamOpenAiEndpoint(
+            prov.url,
+            {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${key}`,
+              ...(prov.extraHeaders || {}),
+            },
+            mId,
+            `${prov.label}: ${mId}`,
+            fullMessages,
+            send,
+            10_000
+          );
+          if (status === "ok") {
+            controller.close();
+            return;
+          }
+          if (status === "rate_limited") break;
         }
       }
 
-      // Tier 1: OVHcloud gratis (langsung lompat jika IP sedang 429 beruntun 2x agar tidak membuang waktu!)
+      // Layer 1: OVHcloud Gratis (17 model live; 3 model non-thinking tercepat duluan; langsung short-circuit saat 429)
       const ovhKey = (process.env.OVH_AI_API_KEY || "").trim();
       const ovhHeaders: Record<string, string> = { "Content-Type": "application/json" };
       if (ovhKey) ovhHeaders.Authorization = `Bearer ${ovhKey}`;
 
       if (Date.now() > ovhIpCooldownUntil || Boolean(ovhKey)) {
-        let consecutive429 = 0;
-        for (const modelId of candidateModels.slice(0, 6)) {
+        for (const modelId of candidateModels.slice(0, 4)) {
+          const extraBody = OVH_THINKING_MODELS.has(modelId)
+            ? { chat_template_kwargs: { enable_thinking: false } }
+            : undefined;
           const status = await streamOpenAiEndpoint(
             `${OVH_BASE_URL}/chat/completions`,
             ovhHeaders,
@@ -223,18 +468,18 @@ export async function POST(req: NextRequest) {
             modelId,
             fullMessages,
             send,
-            9_000
+            8_500,
+            extraBody
           );
           if (status === "ok") {
             controller.close();
             return;
           }
           if (status === "rate_limited") {
-            markCooldown(modelId, 45_000);
-            consecutive429 += 1;
-            // Short circuit segera setelah 2x HTTP 429 agar langsung loncat ke streaming Pollinations
-            if (consecutive429 >= 2 && !ovhKey) {
-              ovhIpCooldownUntil = Date.now() + 25_000;
+            markCooldown(modelId, 35_000);
+            if (!ovhKey) {
+              // Batas anonim OVH bersifat per IP: langsung pindah ke Layer 2 tanpa buang detik
+              ovhIpCooldownUntil = Date.now() + 20_000;
               break;
             }
           } else {
@@ -243,38 +488,55 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // Tier 2: Pollinations.ai streaming penuh (gratis tanpa API key, kuota terpisah dari OVHcloud)
-      const pollStatus = await streamOpenAiEndpoint(
+      // Layer 2: Pollinations.ai 4 jalur cadangan gratis tanpa API key
+      const pollHeaders = { "Content-Type": "application/json", "User-Agent": "GauzaDS-Tutor/2.0" };
+      const pollStream = await streamOpenAiEndpoint(
         POLLINATIONS_CHAT_URL,
-        { "Content-Type": "application/json", "User-Agent": "BelajarDS-Tutor/1.0" },
+        pollHeaders,
         "openai",
         "Pollinations: Fast AI",
         fullMessages,
         send,
-        28_000
+        14_000
       );
-      if (pollStatus === "ok") {
+      if (pollStream === "ok") {
         controller.close();
         return;
       }
 
-      // Tier 3: Sintesis instan dari Knowledge Base lokal
-      if (citations.length > 0) {
-        const localSummary = [
-          "Server AI cloud sedang sangat padat sesaat, berikut ringkasan langsung dari materi lokal:",
-          "",
-          ...citations.slice(0, 3).map((c, i) => `**${i + 1}. ${c.title}**\n${c.excerpt}`),
-        ].join("\n\n");
-        send({ type: "meta", model: "Knowledge Base Lokal" });
-        send({ type: "token", content: localSummary });
-        send({ type: "done", model: "Knowledge Base Lokal" });
+      if (await fetchOpenAiOnce(POLLINATIONS_CHAT_URL, pollHeaders, "openai-fast", "Pollinations: OpenAI Fast", fullMessages, send, 11_000)) {
         controller.close();
         return;
       }
 
-      send({ type: "meta", model: "Mode Hemat" });
-      send({ type: "token", content: "Server AI sedang padat sesaat. Coba kirim ulang 5 detik lagi ya!" });
-      send({ type: "done", model: "Mode Hemat" });
+      if (await fetchOpenAiOnce(POLLINATIONS_CHAT_URL, pollHeaders, "openai", "Pollinations: OpenAI", fullMessages, send, 11_000)) {
+        controller.close();
+        return;
+      }
+
+      if (await fetchPollinationsSimple(fullMessages, send)) {
+        controller.close();
+        return;
+      }
+
+      // Layer 3: Lompat ke Cloud Backend (IP server terpisah = kuota gratis baru!)
+      const cloudUrl = (process.env.NEXT_PUBLIC_CLOUD_BACKEND_URL || "").trim();
+      if (!noHop && cloudUrl) {
+        const hopped = await tryCloudBackendHop(
+          cloudUrl,
+          { messages, mode, model: body.model || "auto", active_context: body.active_context || {}, top_k: 3 },
+          send
+        );
+        if (hopped) {
+          controller.close();
+          return;
+        }
+      }
+
+      // Layer 4: Sintesis langsung dari Knowledge Base Lokal (tidak pernah macet dengan pesan error kosong)
+      send({ type: "meta", model: "Knowledge Base Lokal" });
+      send({ type: "token", content: buildLocalRagFallback(lastUser, citations) });
+      send({ type: "done", model: "Knowledge Base Lokal" });
       controller.close();
     },
   });
@@ -283,6 +545,7 @@ export async function POST(req: NextRequest) {
     headers: {
       "Content-Type": "text/event-stream",
       "Cache-Control": "no-cache",
+      Connection: "keep-alive",
     },
   });
 }

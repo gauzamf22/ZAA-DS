@@ -205,7 +205,7 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
   const pref = getBackendPreference();
   const localUrl = getLocalBackendUrl();
   const cloudUrl = getCloudBackendUrl();
-  const isWakeableCloud = /hf\.space|huggingface\.co|onrender\.com|koyeb\.app/i.test(cloudUrl);
+  const isWakeableCloud = /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(cloudUrl);
   const checkedAt = nowTimeLabel();
 
   // 1. Coba Docker lokal terlebih dahulu bila mode auto atau local
@@ -268,7 +268,7 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
 export async function traceAllBackends(): Promise<DualBackendTrace> {
   const localUrl = getLocalBackendUrl();
   const cloudUrl = getCloudBackendUrl();
-  const isWakeableCloud = /hf\.space|huggingface\.co|onrender\.com|koyeb\.app/i.test(cloudUrl);
+  const isWakeableCloud = /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(cloudUrl);
   const checkedAt = nowTimeLabel();
 
   const [localRes, cloudRes] = await Promise.all([
@@ -291,11 +291,13 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
   };
 
   let cloudItem: EndpointTraceItem;
-  const cloudLabel = /onrender\.com/i.test(cloudUrl)
+  const cloudLabel = /railway\.app/i.test(cloudUrl)
+    ? "Cloud Backend (Railway)"
+    : /onrender\.com/i.test(cloudUrl)
     ? "Cloud Backend (Render.com)"
     : /hf\.space/i.test(cloudUrl)
     ? "Cloud Backend (HF Spaces)"
-    : "Cloud Backend (Render.com)";
+    : "Cloud Backend (Railway / Render)";
   if (!cloudUrl) {
     cloudItem = {
       label: cloudLabel,
