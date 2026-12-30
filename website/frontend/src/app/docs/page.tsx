@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Dokumen Inti, 15 Deep Dive, Diagram & Handbook PDF',
+  description: "Kumpulan 15 dokumen inti, 15 bahasan mendalam, 15 diagram arsitektur, dan PDF Handbook lengkap kurikulum ZAA'DS.",
+  alternates: { canonical: 'https://zaa-ds.vercel.app/docs' },
+  openGraph: { title: 'Dokumen Inti, 15 Deep Dive, Diagram & Handbook PDF | ZAA\'DS', description: "Kumpulan 15 dokumen inti, 15 bahasan mendalam, 15 diagram arsitektur, dan PDF Handbook lengkap kurikulum ZAA'DS.", url: 'https://zaa-ds.vercel.app/docs' },
+};
+
 import Link from "next/link";
 import { Download, FileText, Image as ImageIcon } from "lucide-react";
 import { getAllDocs, getDiagramsList } from "@/lib/content";

@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'AI Tutor Gratis 5 Lapis dengan Histori Sesi',
+  description: 'Ruang tanya jawab AI Tutor gratis terhubung ke 450+ chunk materi lokal (Mode Guide, Tulis Kode, Debug Error) dengan riwayat chat tersimpan.',
+  alternates: { canonical: 'https://zaa-ds.vercel.app/ai-tutor' },
+  openGraph: { title: 'AI Tutor Gratis 5 Lapis dengan Histori Sesi | ZAA\'DS', description: 'Ruang tanya jawab AI Tutor gratis terhubung ke 450+ chunk materi lokal (Mode Guide, Tulis Kode, Debug Error) dengan riwayat chat tersimpan.', url: 'https://zaa-ds.vercel.app/ai-tutor' },
+};
+
 import { AiAssistantPanel } from "@/components/AiAssistantPanel";
 
 export default function AiTutorPage() {

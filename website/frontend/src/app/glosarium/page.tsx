@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Glosarium Data Science & AI dengan Analogi Pemula',
+  description: 'Kamus istilah Data Science, Statistika, Machine Learning, dan AI dijelaskan memakai analogi sehari hari khusus pemula.',
+  alternates: { canonical: 'https://zaa-ds.vercel.app/glosarium' },
+  openGraph: { title: 'Glosarium Data Science & AI dengan Analogi Pemula | ZAA\'DS', description: 'Kamus istilah Data Science, Statistika, Machine Learning, dan AI dijelaskan memakai analogi sehari hari khusus pemula.', url: 'https://zaa-ds.vercel.app/glosarium' },
+};
+
 import { getDocContent } from "@/lib/content";
 import { MarkdownViewer } from "@/components/MarkdownViewer";
 

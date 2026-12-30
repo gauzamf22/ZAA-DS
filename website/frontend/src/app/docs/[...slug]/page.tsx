@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -9,6 +10,19 @@ export function generateStaticParams() {
   const docs = getAllDocs().map((d) => ({ slug: d.slug.split("/") }));
   docs.push({ slug: ["README"] });
   return docs;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const doc = getDocContent(slug);
+  if (!doc) return { title: "Dokumen Materi" };
+  const canonical = `https://zaa-ds.vercel.app/docs/${slug.join("/")}`;
+  return {
+    title: doc.title,
+    description: `Panduan lengkap ${doc.title} dalam kurikulum Data Science, Machine Learning, CV, Deep Learning, dan AI ZAA'DS.`,
+    alternates: { canonical },
+    openGraph: { title: `${doc.title} | ZAA'DS`, url: canonical },
+  };
 }
 
 export default async function DocDetailPage({ params }: { params: Promise<{ slug: string[] }> }) {

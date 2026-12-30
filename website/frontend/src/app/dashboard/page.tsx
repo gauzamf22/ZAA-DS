@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Dasbor & Peta Belajar 1 Tahun ZAA'DS",
+  description: 'Ringkasan statistik kurikulum, jalur belajar 4 langkah terarah, dan pintasan cepat ke seluruh modul Data Science & AI.',
+  alternates: { canonical: 'https://zaa-ds.vercel.app/dashboard' },
+  openGraph: { title: "Dasbor & Peta Belajar 1 Tahun | ZAA'DS", description: "Ringkasan statistik kurikulum, jalur belajar 4 langkah terarah, dan pintasan cepat ke seluruh modul Data Science & AI.", url: "https://zaa-ds.vercel.app/dashboard" },
+};
+
 import Link from "next/link";
 import {
   ArrowRight,

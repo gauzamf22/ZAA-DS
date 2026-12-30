@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Notebook Lab Interaktif (38 Notebook)',
+  description: 'Jalankan 38 notebook Data Science, Tabular ML, GBDT, PCD, Computer Vision, Deep Learning, dan RAG langsung di browser atau GPU lokal.',
+  alternates: { canonical: 'https://zaa-ds.vercel.app/notebook' },
+  openGraph: { title: 'Notebook Lab Interaktif (38 Notebook) | ZAA\'DS', description: 'Jalankan 38 notebook Data Science, Tabular ML, GBDT, PCD, Computer Vision, Deep Learning, dan RAG langsung di browser atau GPU lokal.', url: 'https://zaa-ds.vercel.app/notebook' },
+};
+
 import Link from "next/link";
 import { Code2, Flame, Sparkles } from "lucide-react";
 import { getAllNotebooks } from "@/lib/content";

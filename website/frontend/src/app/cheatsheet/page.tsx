@@ -1,3 +1,12 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: 'Cheatsheet Sintaks Berwarna Python, Pandas, ML & SQL',
+  description: 'Contekan cepat sintaks Python, NumPy, Pandas, Matplotlib, Scikit Learn, dan SQL berwarna untuk latihan harian.',
+  alternates: { canonical: 'https://zaa-ds.vercel.app/cheatsheet' },
+  openGraph: { title: 'Cheatsheet Sintaks Berwarna Python, Pandas, ML & SQL | ZAA\'DS', description: 'Contekan cepat sintaks Python, NumPy, Pandas, Matplotlib, Scikit Learn, dan SQL berwarna untuk latihan harian.', url: 'https://zaa-ds.vercel.app/cheatsheet' },
+};
+
 import { getDocContent } from "@/lib/content";
 import { MarkdownViewer } from "@/components/MarkdownViewer";
 
