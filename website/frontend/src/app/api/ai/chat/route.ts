@@ -55,7 +55,7 @@ const FREE_KEY_PROVIDERS: FreeKeyProvider[] = [
     url: "https://openrouter.ai/api/v1/chat/completions",
     models: ["meta-llama/llama-3.3-70b-instruct:free", "google/gemma-3-27b-it:free"],
     label: "OpenRouter",
-    extraHeaders: { "HTTP-Referer": "https://gauzads-learning.vercel.app", "X-Title": "Gauza DS Lab" },
+    extraHeaders: { "HTTP-Referer": "https://zaa-ds.vercel.app", "X-Title": "ZAA'DS" },
   },
   {
     envKey: "MISTRAL_API_KEY",

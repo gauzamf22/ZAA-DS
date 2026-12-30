@@ -11,7 +11,7 @@
 
 <br />
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-gauzads--learning.vercel.app-2f7d57?style=for-the-badge&logo=vercel&logoColor=white)](https://gauzads-learning.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-zaa--ds.vercel.app-2f7d57?style=for-the-badge&logo=vercel&logoColor=white)](https://zaa-ds.vercel.app)
 [![Cloud Backend](https://img.shields.io/badge/Cloud_API-Railway_24%2F7-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://ds-backend-production-ea4091cb.up.railway.app/api/health)
 [![GitHub Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=for-the-badge&color=2e6f54&logo=github)](https://github.com/gauzamf22/ZAA-DS/stargazers)
 [![GitHub Release](https://img.shields.io/github/v/release/gauzamf22/ZAA-DS?style=for-the-badge&color=1f5c42)](https://github.com/gauzamf22/ZAA-DS/releases)
@@ -19,7 +19,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge)](LICENSE)
 
 <p>
-  <a href="https://gauzads-learning.vercel.app"><strong>Coba Live Website »</strong></a>
+  <a href="https://zaa-ds.vercel.app"><strong>Coba Live Website »</strong></a>
   &nbsp;•&nbsp;
   <a href="#daftar-lengkap-17-menu-website">17 Menu Lab</a>
   &nbsp;•&nbsp;
@@ -55,7 +55,7 @@ Banyak pemula bingung saat belajar Data Science dan AI karena materi tersebar di
 
 | Layanan | Alamat | Keterangan |
 |---|---|---|
-| **Website Utama (Vercel)** | `https://gauzads-learning.vercel.app` | Next.js 15 Hibrida (Docker Lokal RTX + Cloud Railway + Browser WASM) |
+| **Website Utama (Vercel)** | `https://zaa-ds.vercel.app` | Next.js 15 Hibrida (Docker Lokal RTX + 2 Node Cloud Railway Round Robin + Browser WASM) |
 | **Backend Cloud 24 Jam (Railway)** | `https://ds-backend-production-ea4091cb.up.railway.app` | FastAPI Python 3.13, IPython Kernel, SQLite & DuckDB, 21 Dataset, Workspace API |
 | **Swagger API Docs** | `https://ds-backend-production-ea4091cb.up.railway.app/docs` | Dokumentasi interaktif seluruh endpoint REST & WebSocket |
 | **GHCR Docker Packages** | `ghcr.io/gauzamf22/zaa-ds-backend:latest` | Image Docker resmi siap `docker pull` (`zaa-ds-backend` & `zaa-ds-frontend`) |
@@ -118,7 +118,7 @@ Tersedia seragam di Website (`website/frontend/src/app/api/ai/chat/route.ts`), B
 ## Cara Menjalankan
 
 ### 1. Pakai Langsung di Browser (0 Detik Setup)
-Buka **`https://gauzads-learning.vercel.app`**. Website otomatis terhubung ke Cloud Backend Railway (`https://ds-backend-production-ea4091cb.up.railway.app`) dengan cadangan Browser WASM.
+Buka **`https://zaa-ds.vercel.app`**. Website otomatis terhubung ke klaster 2 node Cloud Backend Railway Round Robin dengan cadangan Browser WASM.
 
 ### 2. Tarik Paket Docker Resmi dari GitHub Packages (GHCR)
 ```bash

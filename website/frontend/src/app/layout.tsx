@@ -7,7 +7,7 @@ const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://gauzads-learning.vercel.app"),
+  metadataBase: new URL("https://zaa-ds.vercel.app"),
   title: {
     default: "ZAA'DS | From Beginner to Advanced (Data Science, CV, DL & AI)",
     template: "%s | ZAA'DS",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "ZAA'DS | From Beginner to Advanced",
     description:
       "Platform open source setara Kaggle: 57 minggu kurikulum, 38 notebook, 470 kuis instan, 21 dataset, Workspace Pribadi, dan Router AI Gratis 5 Lapis.",
-    url: "https://gauzads-learning.vercel.app",
+    url: "https://zaa-ds.vercel.app",
     siteName: "ZAA'DS",
     images: [{ url: "/og-banner.png", width: 1280, height: 640, alt: "ZAA'DS From Beginner to Advanced" }],
     locale: "id_ID",

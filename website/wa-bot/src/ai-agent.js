@@ -10,7 +10,7 @@ const CLOUD_BACKEND_URL = (
   process.env.LOCAL_BACKEND_URL ||
   "https://ds-backend-production-ea4091cb.up.railway.app"
 ).replace(/\/+$/, "");
-const SITE_URL = (process.env.SITE_URL || "https://gauzads-learning.vercel.app").replace(/\/+$/, "");
+const SITE_URL = (process.env.SITE_URL || "https://zaa-ds.vercel.app").replace(/\/+$/, "");
 
 const OVH_FREE_MODELS = [
   "Meta-Llama-3_3-70B-Instruct",
