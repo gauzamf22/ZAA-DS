@@ -1,6 +1,6 @@
 # Checklist minggu-05-simulasi-ara
 
-Tema: Simulasi ARA
+Tema: Simulasi Lomba
 
 ## Baca dan Pahami
 
@@ -22,7 +22,7 @@ Tema: Simulasi ARA
 ## Deliverable
 
 * [ ] Submission simulasi selesai.
-* [ ] Commit dengan pesan `minggu-02: Simulasi ARA`.
+* [ ] Commit dengan pesan `minggu-02: Simulasi Lomba`.
 
 ## Refleksi
 

@@ -2,11 +2,11 @@
   "slug": "minggu-05-simulasi-ara",
   "meetingNumber": 5,
   "title": "Minggu 05 Simulasi Ara",
-  "tema": "Simulasi ARA",
+  "tema": "Simulasi Lomba",
   "questions": [
     {
       "id": "m05-q1",
-      "question": "Pada Minggu 05 (Simulasi ARA), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
+      "question": "Pada Minggu 05 (Simulasi Lomba), apakah deliverable wajib yang harus diselesaikan di akhir pertemuan?",
       "options": [
         "Submission simulasi",
         "15 pertanyaan bisnis",
@@ -19,7 +19,7 @@
     },
     {
       "id": "m05-q2",
-      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 05 (Simulasi ARA)?",
+      "question": "Manakah bahasan inti yang termasuk dalam rincian pembelajaran Minggu 05 (Simulasi Lomba)?",
       "options": [
         "Menginstal sistem operasi baru sebelum menjalankan script Python",
         "Menghapus seluruh data validasi agar skor latih mencapai 100 persen",

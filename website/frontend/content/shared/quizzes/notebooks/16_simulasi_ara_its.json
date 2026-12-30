@@ -5,7 +5,7 @@
   "questions": [
     {
       "id": "nb-16-q1",
-      "question": "Pada kamus istilah notebook `16_simulasi_ara_its.ipynb`, apa arti singkat dari istilah `rubrik ARA`?",
+      "question": "Pada kamus istilah notebook `16_simulasi_ara_its.ipynb`, apa arti singkat dari istilah `rubrik Lomba`?",
       "options": [
         "penilaian notebook: EDA, processing, model",
         "Proses menghapus seluruh file dataset dari folder lokal sebelum analisis",
@@ -13,7 +13,7 @@
         "Perintah mematikan kernel Python setiap kali sel selesai dieksekusi"
       ],
       "correctIndex": 0,
-      "explanation": "Dalam tabel Kamus Istilah notebook `16_simulasi_ara_its.ipynb`, `rubrik ARA` berarti: penilaian notebook: EDA, processing, model.",
+      "explanation": "Dalam tabel Kamus Istilah notebook `16_simulasi_ara_its.ipynb`, `rubrik Lomba` berarti: penilaian notebook: EDA, processing, model.",
       "reference": "notebooks/16_simulasi_ara_its.ipynb"
     },
     {

@@ -19,7 +19,7 @@ Script akan:
 ## Daftar Isi
 
 * Bagian 1: Peta belajar 1 tahun dan setup.
-* Bagian 2: Struktur proyek, flow data science, strategi ARA.
+* Bagian 2: Struktur proyek, flow data science, strategi Lomba.
 * Bagian 3: Glosarium, cheatsheet, roadmap AI modern, troubleshooting.
 * Bagian 4: Referensi repo, ide proyek, interview, learning log.
 * Bagian 5: 15 deep dive materi tambahan.

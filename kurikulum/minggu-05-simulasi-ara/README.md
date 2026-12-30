@@ -1,10 +1,10 @@
 # Minggu 05 Simulasi Ara
 
-Bulan 2: ARA dan Python lanjut
+Bulan 2: Lomba dan Python lanjut
 
 ## Tema
 
-Simulasi ARA
+Simulasi Lomba
 
 ## Tujuan Pembelajaran
 

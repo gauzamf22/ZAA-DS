@@ -44,7 +44,7 @@ Setiap topik di atas wajib dijelaskan dalam empat lapis: definisi, analogi, fung
 
 1. Buat blend 3 model
 2. Cari bobot terbaik di OOF
-3. Validasi submission ARA
+3. Validasi submission Lomba
 4. Catat skor
 5. Commit
 

@@ -48,7 +48,7 @@ Jika clone gagal, script mencatat di laporan dan melanjutkan repo berikutnya. Ul
 
 1. Fase fondasi: repo 1 sampai 6.
 2. Fase ML: repo 7 sampai 9.
-3. Fase ARA dan MLOps: repo 10 sampai 13.
+3. Fase Lomba dan MLOps: repo 10 sampai 13.
 4. Fase AI modern: repo 14 sampai 28.
 
 Setelah clone selesai, file `references/README.md` akan memuat commit hash dan ukuran tiap repo.

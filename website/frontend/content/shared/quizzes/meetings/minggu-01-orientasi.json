@@ -66,7 +66,7 @@
         "Karena nilai akhir 100 persen ditentukan dari kecepatan eksekusi"
       ],
       "correctIndex": 0,
-      "explanation": "Komposisi ARA menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
+      "explanation": "Komposisi Lomba menilai Kaggle privat 45 persen, publik 15 persen, dan rubrik notebook 40 persen; kepercayaan utama harus pada Local CV yang stabil.",
       "reference": "kurikulum/minggu-01-orientasi/README.md"
     }
   ]

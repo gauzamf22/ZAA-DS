@@ -228,7 +228,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold">Arena Kompetisi ARA, 12 Studi Kasus, dan Latihan Interview</h1>
+        <h1 className="text-2xl font-bold">Arena Kompetisi Lomba, 12 Studi Kasus, dan Latihan Interview</h1>
         <p className="text-sm text-[var(--text-secondary)]">
           Latihan kompetisi ala Kaggle lengkap dengan papan peringkat eksperimen pribadi, studi kasus end to end, dan bank wawancara.
         </p>
@@ -237,7 +237,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
       <div className="flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-2 text-sm">
         {(
           [
-            ["ara", "Simulasi ARA & Leaderboard"],
+            ["ara", "Simulasi Lomba & Leaderboard"],
             ["cases", `12 Studi Kasus Data Science`],
             ["interview", `Bank Soal Interview (${interviewLines.length})`],
           ] as const
@@ -362,7 +362,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
             </div>
 
             <AiAssistantPanel
-              title="AI Coach Kompetisi ARA"
+              title="AI Coach Kompetisi Lomba"
               compact
               activeContext={{ page: "Simulasi Lomba DS", cell_code: code }}
               onInsertCode={(c) => setCode(c)}

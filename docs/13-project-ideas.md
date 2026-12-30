@@ -13,12 +13,12 @@ Setiap ide memuat tujuan, data, langkah kunci, metrik, dan artefak. Pilih satu p
 | 7 | Menengah | A/B test landing page | sintetis | p value, power | memo keputusan |
 | 8 | Menengah | Forecasting penjualan | sintetis 730 hari | MAE, RMSE, MAPE | backtest table |
 | 9 | Menengah | Spam classifier | sms_spam | F1, PR AUC | klasifikasi teks |
-| 10 | Menengah | Simulasi ARA | ara_practice | ROC AUC, blend | submission dan slide |
+| 10 | Menengah | Simulasi Lomba | ara_practice | ROC AUC, blend | submission dan slide |
 | 11 | Menengah | Anomaly transaksi | sintetis | precision at k | daftar anomali |
 | 12 | Menengah | Feature store sederhana | titanic, telco | konsistensi fitur | modul `src` dan test |
 | 13 | Lanjut | Rekomendasi produk | transaksi sintetis | precision at k | demo rekomendasi |
 | 14 | Lanjut | MLP digits | load_digits | akurasi | perbandingan model |
-| 15 | Lanjut | RAG FAQ ARA | faq_ara | retrieval hit rate | demo RAG lokal |
+| 15 | Lanjut | RAG FAQ Lomba | faq_ara | retrieval hit rate | demo RAG lokal |
 | 16 | Lanjut | Causal DiD | sintetis | estimasi efek | laporan causal |
 | 17 | Lanjut | Model deployment API | churn | latency, error rate | FastAPI dan Docker |
 | 18 | Lanjut | Monitoring drift | churn | PSI, alert | dashboard sederhana |

@@ -58,7 +58,7 @@ git init -b main
 git status
 ```
 
-Repo ini sudah memiliki `.gitignore`. Jangan pernah menambahkan token, `.env`, atau isi folder `references/` ke Git. Remote GitHub dibuat privat selama lomba ARA. Panduan push ada di `docs/08-publish-github-kaggle.md`.
+Repo ini sudah memiliki `.gitignore`. Jangan pernah menambahkan token, `.env`, atau isi folder `references/` ke Git. Remote GitHub dibuat privat selama lomba. Panduan push ada di `docs/08-publish-github-kaggle.md`.
 
 ## 6. Kaggle Token
 
@@ -78,7 +78,7 @@ python scripts/make_extra_data.py
 python scripts/setup_sql.py
 ```
 
-Perintah ini mengunduh lima dataset publik, membuat data simulasi ARA, dan membangun `data/processed/belajar.db`.
+Perintah ini mengunduh lima dataset publik, membuat data simulasi Lomba, dan membangun `data/processed/belajar.db`.
 
 ## 8. PDF dan Diagram
 

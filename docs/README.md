@@ -9,7 +9,7 @@ Folder ini adalah lapis teori dari repo. Semua dokumen ditulis dalam Bahasa Indo
 | `00-peta-belajar-1-tahun.md` | Peta 52 minggu, fase, checkpoint, estimasi jam, dan proyek bulanan |
 | `01-setup-lokal-windows.md` | Instalasi Python, venv, Jupyter, Git, Kaggle token, verifikasi |
 | `02-struktur-proyek-dan-notebook.md` | Struktur folder, anatomi notebook, konvensi nama, data flow, Git workflow |
-| `03-flow-data-science-crisp-dm.md` | CRISP DM, alur 8 fase, alur proyek ML, alur ARA, dan diagram |
+| `03-flow-data-science-crisp-dm.md` | CRISP DM, alur 8 fase, alur proyek ML, alur Lomba, dan diagram |
 | `04-strategi-ara-its-8.md` | Aturan, scoring, timeline 16 hari, strategi 8 hari lomba, rubrik, slide, Q&A |
 | `05-glosarium-analogi.md` | 60 lebih istilah dengan definisi, fungsi, dan analogi |
 | `06-cheatsheet.md` | Referensi cepat Python, NumPy, Pandas, SQL, Scikit Learn, metrik, plot |

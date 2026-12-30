@@ -34,7 +34,7 @@ Implikasi praktis:
 | 10 | notebook 11 bagian LightGBM dan explainability | model GBDT dan importance |
 | 11 | notebook 16 bagian EDA sampai CV | simulasi setengah jalan |
 | 12 | notebook 16 bagian FE, model, blend, submission | submission simulasi |
-| 13 | notebook 17 | template rubrik ARA |
+| 13 | notebook 17 | template rubrik Lomba |
 | 14 | ulang notebook 16 dari awal tanpa melihat | uji ingatan dan perbaiki error |
 | 15 | docs 04 | strategi lomba dan checklist |
 | 16 | buat slide dan latihan presentasi 5 kali | deck dan Q&A |
@@ -79,7 +79,7 @@ Gunakan seed 42 di semua tempat. Simpan skor OOF untuk membandingkan eksperimen.
 4. Kolom ID tidak masuk fitur.
 5. Tanggal diubah menjadi fitur kalender dan selisih hari.
 
-## Rubrik Notebook ARA
+## Rubrik Notebook Lomba
 
 | Bagian | Bobot | Isi minimal |
 |---|---:|---|

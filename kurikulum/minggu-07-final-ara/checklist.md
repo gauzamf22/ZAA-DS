@@ -1,6 +1,6 @@
 # Checklist minggu-07-final-ara
 
-Tema: Final ARA
+Tema: Final Lomba
 
 ## Baca dan Pahami
 
@@ -22,7 +22,7 @@ Tema: Final ARA
 ## Deliverable
 
 * [ ] Slide 10 sampai 12 dan latihan Q&A selesai.
-* [ ] Commit dengan pesan `minggu-02: Final ARA`.
+* [ ] Commit dengan pesan `minggu-02: Final Lomba`.
 
 ## Refleksi
 

@@ -14,7 +14,7 @@ export default function DocsIndexPage() {
         <div>
           <h1 className="text-2xl font-bold">Dokumentasi 100% Asli, 15 Deep Dive, dan 15 Diagram</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Seluruh dokumen teori, peta belajar, strategi ARA, glosarium, cheatsheet, 15 deep dive, dan PDF Handbook lengkap.
+            Seluruh dokumen teori, peta belajar, strategi Lomba, glosarium, cheatsheet, 15 deep dive, dan PDF Handbook lengkap.
           </p>
         </div>
         <a

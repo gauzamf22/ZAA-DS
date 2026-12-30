@@ -49,7 +49,7 @@ export default function HomePage() {
     },
     {
       step: "Langkah 03",
-      title: "Simulasi Kompetisi ARA & 12 Studi Kasus",
+      title: "Simulasi Kompetisi Lomba & 12 Studi Kasus",
       desc: "Latih alur tabular anti leakage, optimasi threshold biaya, XGBoost/LightGBM/CatBoost, dan rekam skor ke Leaderboard pribadi.",
       href: "/kasus",
       cta: "Buka Arena Kompetisi",

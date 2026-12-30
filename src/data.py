@@ -51,7 +51,7 @@ def load_faq():
 
 
 def make_ara_practice_data(n_train=2000, n_test=800, seed=42):
-    """Buat data simulasi churn untuk latihan ARA.
+    """Buat data simulasi churn untuk latihan Lomba.
 
     Mengembalikan dict berisi train, test, sample_submission, dan labels.
     Data sengaja memiliki missing value, duplikat, outlier, dan kolom jebakan
@@ -122,7 +122,7 @@ def make_ara_practice_data(n_train=2000, n_test=800, seed=42):
         ).where(churn == 1, np.nan)
         df = pd.DataFrame(
             {
-                "customer_id": [f"ARA{i:06d}" for i in range(start_id, start_id + n)],
+                "customer_id": [f"Lomba{i:06d}" for i in range(start_id, start_id + n)],
                 "tenure_months": tenure,
                 "monthly_charges": monthly,
                 "total_charges": total,
@@ -192,8 +192,8 @@ def make_ab_test_data(n=20000, seed=42):
 
 FAQ_ROWS = [
     ("Apa itu Lomba DS?", "Lomba DS adalah kompetisi analitik data tahunan yang diselenggarakan ITS dengan fokus pemodelan data tabular dan presentasi solusi."),
-    ("Apa target utama ARA?", "Target utama adalah membangun model prediksi yang akurat, memahami data, dan mengomunikasikan keputusan secara jelas."),
-    ("Berapa komponen penilaian ARA?", "Penilaian ARA terdiri dari skor Kaggle 60 persen dan notebook 40 persen, lalu final menyumbang 65 persen dari total."),
+    ("Apa target utama Lomba?", "Target utama adalah membangun model prediksi yang akurat, memahami data, dan mengomunikasikan keputusan secara jelas."),
+    ("Berapa komponen penilaian Lomba?", "Penilaian Lomba terdiri dari skor Kaggle 60 persen dan notebook 40 persen, lalu final menyumbang 65 persen dari total."),
     ("Apa itu data leakage?", "Data leakage terjadi ketika model belajar dari informasi yang tidak tersedia saat prediksi atau bocor dari target ke fitur."),
     ("Apa contoh data leakage?", "Menggunakan kolom cancellation_reason yang hanya terisi ketika churn bernilai 1 adalah contoh data leakage."),
     ("Apa itu cross validation?", "Cross validation adalah teknik membagi data latih menjadi beberapa fold untuk mengukur performa model secara lebih stabil."),

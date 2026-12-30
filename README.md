@@ -27,12 +27,12 @@ Seluruh materi berbahasa Indonesia, 100% selaras dengan notebook & dataset lokal
 ## Angka Kunci Isi Platform
 
 * **57 Pertemuan Terstruktur** (`kurikulum/`, 15 bulan penuh dari orientasi sampai spesialisasi AI modern)
-* **37 Notebook Interaktif** (22 wajib + 6 opsional + 9 lanjutan termasuk XGBoost/LightGBM/CatBoost/SHAP, Big Data DuckDB/Polars, PyTorch GPU, RAG, LoRA, PCD Step by Step, dan CV Klasik + CNN)
+* **38 Notebook Interaktif** (22 wajib + 6 opsional + 10 lanjutan termasuk XGBoost/LightGBM/CatBoost/SHAP, Big Data DuckDB/Polars, PyTorch GPU, RAG, LoRA, PCD Step by Step, CV Klasik + CNN, dan Tabular Grandmaster + Tabular Deep Learning)
 * **470 Soal Kuis Pilihan Ganda** (285 pertemuan + 140 notebook + 45 AI/ML/PCD/CV/DL) dengan koreksi **langsung hijau (benar) / merah (salah)** dan pembahasan otomatis
-* **21 Dataset Nyata & Ringan** (dataset inti, 9 dataset Kaggle nyata, data simulasi ARA, 106 gambar ringan PCD & digit tulisan tangan `102,6 KB`, serta 2 dataset Big Data Parquet ZSTD 1,74 juta baris untuk lokal)
+* **21 Dataset Nyata & Ringan** (dataset inti, 9 dataset Kaggle nyata, data simulasi Lomba, 106 gambar ringan PCD & digit tulisan tangan `102,6 KB`, serta 2 dataset Big Data Parquet ZSTD 1,74 juta baris untuk lokal)
 * **30 Tantangan SQL Auto Grader** (20 SQLite + 10 Big Data DuckDB) & 20 query rujukan `Q01` sampai `Q20`
-* **13 Ensiklopedia Algoritma & 8 Kamus Rumus Statistika** lengkap dengan persamaan matematika KaTeX dan pemetaan simbol rumus ke sintaks Python
-* **12 Studi Kasus Industri, 40+ Soal Interview, & Simulasi Leaderboard ARA** dengan evaluasi CSV instan (< 5 ms)
+* **14 Ensiklopedia Algoritma & 8 Kamus Rumus Statistika** lengkap dengan persamaan matematika KaTeX dan pemetaan simbol rumus ke sintaks Python
+* **12 Studi Kasus Industri, 40+ Soal Interview, & Simulasi Leaderboard Lomba** dengan evaluasi CSV instan (< 5 ms)
 * **15 Dokumen Inti, 15 Bahasan Mendalam, 15 Diagram Arsitektur, PDF Handbook, & 55 Repo GitHub Pilihan**
 
 ---
@@ -61,7 +61,7 @@ flowchart LR
 | **Kurikulum 57 Minggu** | `/kurikulum` | Urutan materi Minggu 01 sampai Minggu 57 lengkap checklist, refleksi, dan 285 kuis |
 | **Notebook Lab** | `/notebook` | Editor & runner 37 notebook bergaya Kaggle dengan grafik inline, Variable Inspector, AI sisip kode, dan 140 kuis |
 | **Workspace & File Baru** | `/workspace` | Buat folder proyek baru, buat notebook `.ipynb` baru dari 5 template siap pakai (ML, EDA, PCD, DL PyTorch, Kosong), tulis & jalankan `.py`/`.sql`/`.md` |
-| **Dataset Hub** | `/datasets` | Katalog 21 dataset (lokal, Kaggle, ARA, gambar PCD, & Big Data) lengkap preview tabel dan profil kolom |
+| **Dataset Hub** | `/datasets` | Katalog 21 dataset (lokal, Kaggle, Lomba, gambar PCD, & Big Data) lengkap preview tabel dan profil kolom |
 | **SQL Studio & Big Data** | `/sql` | Editor SQL interaktif (SQLite & DuckDB OLAP), 20 query referensi `Q01` sampai `Q20`, dan 30 tantangan auto grader |
 | **Kompetisi & Kasus** | `/kasus` | Simulasi Lomba DS, papan peringkat pribadi instan (< 5 ms) + upload CSV, 12 studi kasus, & latihan interview |
 | **Algoritma & Arsitektur** | `/algoritma` | 13 algoritma utama + 8 rumus statistika inti dalam persamaan KaTeX, peta simbol ke Python, dan kode siap jalan |
@@ -169,6 +169,7 @@ python scripts/build_pdf.py
   * `a07_mlops_packaging_fastapi_drift_hf_deploy.ipynb`
   * `a08_pengolahan_citra_digital_step_by_step.ipynb` *(Akuisisi Citra, Ruang Warna, CLAHE, Konvolusi, Canny, Morfologi, Segmentasi Otsu)*
   * `a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb` *(Ekstraksi Fitur HOG/LBP/Hu Moments + ML Klasik vs CNN PyTorch)*
+  * `a10_tabular_grandmaster_oof_target_encoding_dan_tabular_dl.ipynb` *(OOF Target Encoding, GroupKFold, Rank Averaging, Neural Tabular MLP, & Optimasi Threshold)*
 
 ---
 
@@ -181,7 +182,7 @@ python scripts/build_pdf.py
 | **Bot WhatsApp 24/7** | `website/wa-bot/` | Baileys v7 + Cron 07:00 WIB (jadwal harian, kuis interaktif, progres, & AI Tutor langsung dari WhatsApp) |
 | **Katalog & Kuis** | `website/shared/` | 470 soal kuis JSON, 30 latihan SQL, 12 kasus, 13 algoritma + rumus statistika, 21 dataset, 55 repo GitHub |
 | **Kurikulum & Teori** | `kurikulum/`, `docs/` | 57 pertemuan mingguan, 15 dokumen inti, 15 deep dive, handbook, PDF, 15 diagram |
-| **Praktik & Data** | `notebooks/`, `data/`, `sql/`, `src/`, `scripts/` | 37 notebook, dataset lokal/Kaggle/ARA/PCD/Big Data, `belajar.db`, utilitas & skrip otomasi |
+| **Praktik & Data** | `notebooks/`, `data/`, `sql/`, `src/`, `scripts/` | 37 notebook, dataset lokal/Kaggle/Lomba/PCD/Big Data, `belajar.db`, utilitas & skrip otomasi |
 | **CI/CD & Deploy** | `.github/workflows/`, `render.yaml`, `railway.json` | Validasi otomatis konten, pytest, build Next.js & Docker, publikasi otomatis GHCR Package |
 
 ---
@@ -218,7 +219,7 @@ flowchart TD
 ## Roadmap 1 Tahun
 
 * **Bulan 1**: Orientasi, Python, NumPy, Pandas, cleaning, visualisasi, statistik, dan SQL.
-* **Bulan 2**: Fondasi ML, regresi, klasifikasi, feature engineering, GBDT, explainability, dan simulasi ARA.
+* **Bulan 2**: Fondasi ML, regresi, klasifikasi, feature engineering, GBDT, explainability, dan simulasi Lomba.
 * **Bulan 3**: Unsupervised, time series, NLP, deep learning dasar, dan AI modern.
 * **Bulan 4 sampai 6**: Pengolahan Citra Digital (PCD), CV Klasik + ML, proyek nyata, MLOps, deployment, capstone, dan portofolio.
 * **Bulan 7 sampai 12**: Spesialisasi Deep Learning, LLM/RAG/Agents, Big Data & GPU tuning, mock interview, dan persiapan lomba.
@@ -230,7 +231,7 @@ flowchart TD
 * [x] Struktur monorepo, lisensi MIT, CI/CD GitHub Actions, & GHCR Docker Packages
 * [x] 57 pertemuan kurikulum, 15 dokumen inti, 15 deep dive, 15 diagram, Handbook & PDF
 * [x] 37 notebook (22 wajib + 6 opsional + 9 lanjutan termasuk PCD & CV/DL) & 470 kuis instan
-* [x] 21 dataset (lokal, Kaggle, ARA, 106 gambar ringan PCD/Digit, Big Data Parquet lokal)
+* [x] 21 dataset (lokal, Kaggle, Lomba, 106 gambar ringan PCD/Digit, Big Data Parquet lokal)
 * [x] Website produksi live di `https://gauzads-learning.vercel.app` & Workspace Pribadi `/workspace`
 * [x] Backend Cloud FastAPI live 24 jam di Railway + dukungan Docker Lokal RTX 4050 & Blueprint Render
 * [x] Bot WhatsApp pengingat 07:00 WIB & AI Tutor live 24 jam di Railway

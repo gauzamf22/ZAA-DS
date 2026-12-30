@@ -12,7 +12,7 @@ Tema: Ensemble dan blend
 
 * [ ] Buat blend 3 model
 * [ ] Cari bobot terbaik di OOF
-* [ ] Validasi submission ARA
+* [ ] Validasi submission Lomba
 * [ ] Catat skor
 * [ ] Commit
 * [ ] Jalankan notebook terkait dengan `Restart & Run All`.

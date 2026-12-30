@@ -1,10 +1,10 @@
 # Minggu 06 Lomba Ara
 
-Bulan 2: ARA dan Python lanjut
+Bulan 2: Lomba dan Python lanjut
 
 ## Tema
 
-Lomba ARA 8 hari
+Lomba 8 hari
 
 ## Tujuan Pembelajaran
 
@@ -43,7 +43,7 @@ Setiap topik di atas wajib dijelaskan dalam empat lapis: definisi, analogi, fung
 
 ## Latihan
 
-1. Ikuti jadwal harian ARA
+1. Ikuti jadwal harian Lomba
 2. Submit maksimal 5 per hari
 3. Pilih 3 final
 4. Rapikan notebook sesuai rubrik

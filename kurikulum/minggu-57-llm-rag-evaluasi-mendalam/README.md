@@ -34,7 +34,7 @@ LLM 13 tahap: tokenizer BPE byte-level, attention, transformer block, language m
 
 ## Dataset
 
-`data/raw/faq_ara.csv` (30 FAQ ARA).
+`data/raw/faq_ara.csv` (30 FAQ Lomba).
 
 ## Rincian Pembahasan Lengkap per Tahap
 

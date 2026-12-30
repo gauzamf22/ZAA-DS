@@ -18,7 +18,7 @@ Folder ini berisi notebook Kaggle dan metadata untuk publikasi melalui API.
 * `code_file`: `notebook.ipynb`
 * `language`: `python`
 * `kernel_type`: `notebook`
-* `is_private`: `true` secara default sesuai aturan ARA
+* `is_private`: `true` secara default sesuai aturan Lomba
 * `enable_gpu`: `false`
 * `enable_tpu`: `false`
 * `enable_internet`: `false`

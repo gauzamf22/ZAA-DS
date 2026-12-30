@@ -16,7 +16,7 @@ Tema: LLM, RAG, agent, evaluasi, serving
 * [ ] Jalankan optional 03 attention (`Restart & Run All`).
 * [ ] Latih BPE byte-level 64 dan 128 merge; catat fertilitas token.
 * [ ] Implementasikan causal self attention dan multi-head; cek matriks attention.
-* [ ] Jalankan RAG hybrid RRF + rerank + MMR pada FAQ ARA.
+* [ ] Jalankan RAG hybrid RRF + rerank + MMR pada FAQ Lomba.
 * [ ] Evaluasi hit@k, MRR, nDCG, faithfulness, sitasi pada 16 pertanyaan.
 * [ ] Uji guardrail 20 pola prompt injection.
 * [ ] Jalankan agent 2 alat dan periksa audit log.

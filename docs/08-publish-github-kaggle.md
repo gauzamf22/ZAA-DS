@@ -15,7 +15,7 @@ Semua file sensitif sudah masuk `.gitignore`, termasuk `.venv/`, `.env`, `refere
 
 ## Bagian 2: Push GitHub
 
-Repo ARA harus privat selama lomba. Repo yang dipakai di proyek ini adalah `gauzamf22/belajar-data-science-lengkap-` dan sudah di-push ke branch `main`. Jika aturan ARA mewajibkan privat, ubah visibility lewat GitHub Settings. Perintah umum:
+Repo Lomba harus privat selama lomba. Repo yang dipakai di proyek ini adalah `gauzamf22/belajar-data-science-lengkap-` dan sudah di-push ke branch `main`. Jika aturan Lomba mewajibkan privat, ubah visibility lewat GitHub Settings. Perintah umum:
 
 ```bash
 git remote add origin https://github.com/gauzamf22/belajar-data-science-lengkap-.git
@@ -86,7 +86,7 @@ Kaggle membatasi judul maksimal 50 karakter. Judul rencana yang lebih panjang di
 
 ## Bagian 6: Private atau Public
 
-Default `is_private: true` sesuai aturan ARA. Ubah menjadi `false` hanya jika lomba selesai atau kamu sengaja ingin portofolio publik. Ini keputusan pemilik akun.
+Default `is_private: true` sesuai aturan Lomba. Ubah menjadi `false` hanya jika lomba selesai atau kamu sengaja ingin portofolio publik. Ini keputusan pemilik akun.
 
 ## Troubleshooting
 

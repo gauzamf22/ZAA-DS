@@ -1,6 +1,6 @@
 # Minggu 01 Orientasi
 
-Bulan 1: Fondasi dan sprint ARA
+Bulan 1: Fondasi dan sprint Lomba
 
 ## Tema
 
