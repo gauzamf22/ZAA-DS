@@ -3,9 +3,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
+  Archive,
   ChevronDown,
   ChevronRight,
+  CloudDownload,
   Code2,
+  Copy,
   Download,
   Eye,
   FileCode2,
@@ -14,6 +17,8 @@ import {
   Folder,
   FolderOpen,
   FolderPlus,
+  Image as ImageIcon,
+  Loader2,
   Pencil,
   Play,
   Redo2,
@@ -25,6 +30,16 @@ import {
 } from "lucide-react";
 import { AUTH_CHANGE_EVENT, getEffectiveClientId } from "@/lib/auth-client";
 import { getBackendUrl, probeBackendHealth } from "@/lib/backend-client";
+import {
+  importDatasetFromGoogleDrive,
+  isImageExt,
+  MAX_GDRIVE_DATASET_MB,
+  MAX_IMAGE_RAW_BYTES,
+  MAX_IMAGES_PER_WORKSPACE,
+  parseImageRecord,
+  uploadAndCompressWorkspaceImage,
+} from "@/lib/image-upload";
+import { buildZipBlob, dataUrlToBytes, type ZipInputEntry } from "@/lib/zip-export";
 import { runPyodideCell, type CellOutput } from "@/lib/pyodide-runner";
 import { CodeCellEditor } from "./CodeCellEditor";
 import { CellOutputRenderer } from "./CellOutputRenderer";
@@ -51,7 +66,8 @@ interface PersonalWorkspaceUiState {
   expanded: Record<string, boolean>;
 }
 
-const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB per file
+const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB per file skrip/data teks
+const MAX_NOTEBOOK_UPLOAD_BYTES = 12 * 1024 * 1024; // 12 MB per notebook .ipynb (termasuk notebook PCD besar)
 const ALLOWED_EXTS = new Set([
   ".ipynb",
   ".py",
@@ -348,11 +364,18 @@ export function WorkspaceHub({
 
   const [scriptOutputs, setScriptOutputs] = useState<CellOutput[]>([]);
   const [runningScript, setRunningScript] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
   const [feedback, setFeedback] = useState("");
   const [formError, setFormError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
   const [dragNode, setDragNode] = useState<{ path: string; type: "file" | "folder" } | null>(null);
   const [dropFolderTarget, setDropFolderTarget] = useState<string | null>(null);
+
+  // Modal Google Drive Import
+  const [gdriveOpen, setGdriveOpen] = useState(false);
+  const [gdriveUrl, setGdriveUrl] = useState("");
+  const [gdriveLoading, setGdriveLoading] = useState(false);
+  const [gdriveError, setGdriveError] = useState("");
 
   // Modal buat item baru
   const [createMode, setCreateMode] = useState<null | "folder" | "notebook" | "file">(null);
@@ -746,7 +769,9 @@ export function WorkspaceHub({
     setFormError("");
   };
 
-  // Drag & Drop atau Upload File dari Komputer Lokal (anti menimpa file yang sudah ada secara diam-diam)
+  // Drag & Drop atau Upload File & Gambar dari Komputer Lokal
+  // Gambar: kompres WebP via Cloudflare Edge -> Backend (maks 5 MB, maks 30 gambar)
+  // Notebook .ipynb: mendukung sampai 12 MB (otomatis ringankan output lama jika terlalu besar untuk localStorage)
   const ingestUploadedFiles = async (fileList: FileList | File[]) => {
     const incoming = Array.from(fileList);
     if (incoming.length === 0) return;
@@ -755,22 +780,75 @@ export function WorkspaceHub({
     const rejected: string[] = [];
     const prefix = selectedFolder ? `${selectedFolder}/` : "";
     const workingFiles = { ...storeRef.current.files };
+    let currentImageCount = Object.keys(workingFiles).filter((k) => isImageExt(getExt(k))).length;
+    let lastSavingsNote = "";
 
-    for (const file of incoming) {
-      const ext = getExt(file.name);
-      if (!ALLOWED_EXTS.has(ext)) {
-        rejected.push(`${file.name} (ekstensi tidak didukung)`);
-        continue;
+    const hasImages = incoming.some((f) => isImageExt(getExt(f.name)));
+    if (hasImages) setUploadingImage(true);
+
+    try {
+      for (const file of incoming) {
+        const ext = getExt(file.name);
+        if (isImageExt(ext)) {
+          if (currentImageCount >= MAX_IMAGES_PER_WORKSPACE) {
+            rejected.push(`${file.name} (batas maksimal ${MAX_IMAGES_PER_WORKSPACE} gambar tercapai)`);
+            continue;
+          }
+          if (file.size > MAX_IMAGE_RAW_BYTES) {
+            rejected.push(`${file.name} (melebihi batas 5 MB)`);
+            continue;
+          }
+          try {
+            const safeName = file.name.replace(/[\\/:*?"<>|]+/g, "_");
+            const desiredWebp = `${prefix}${safeName.replace(/\.[^/.]+$/, "")}.webp`;
+            const finalPath = uniqueUploadPath(workingFiles, desiredWebp);
+            const { record } = await uploadAndCompressWorkspaceImage(file, finalPath);
+            const serialized = JSON.stringify(record);
+            workingFiles[finalPath] = serialized;
+            accepted.push({ path: finalPath, content: serialized });
+            currentImageCount += 1;
+            lastSavingsNote = `WebP hemat ${record.saved_pct}% (${record.compressed_by})`;
+          } catch (err) {
+            rejected.push(err instanceof Error ? err.message : `Gagal mengunggah ${file.name}`);
+          }
+          continue;
+        }
+
+        if (!ALLOWED_EXTS.has(ext)) {
+          rejected.push(`${file.name} (ekstensi tidak didukung)`);
+          continue;
+        }
+
+        const sizeLimit = ext === ".ipynb" ? MAX_NOTEBOOK_UPLOAD_BYTES : MAX_UPLOAD_BYTES;
+        if (file.size > sizeLimit) {
+          rejected.push(`${file.name} (melebihi batas ${Math.round(sizeLimit / 1048576)} MB)`);
+          continue;
+        }
+
+        let text = await file.text();
+        // Jika notebook .ipynb sangat besar (>1,5 MB karena cache gambar output lama), bersihkan output lama agar tetap ringan dijalankan ulang
+        if (ext === ".ipynb" && text.length > 1_500_000) {
+          try {
+            const parsed = JSON.parse(text) as { cells?: Array<{ cell_type?: string; outputs?: unknown[] }> };
+            if (Array.isArray(parsed.cells)) {
+              for (const c of parsed.cells) {
+                if (c.cell_type === "code") c.outputs = [];
+              }
+              text = JSON.stringify(parsed, null, 2);
+              lastSavingsNote = "Notebook besar diringankan (sel kode utuh, siap dijalankan ulang)";
+            }
+          } catch {
+            // biarkan teks asli
+          }
+        }
+
+        const safeName = file.name.replace(/[\\/:*?"<>|]+/g, "_");
+        const finalPath = uniqueUploadPath(workingFiles, `${prefix}${safeName}`);
+        workingFiles[finalPath] = text;
+        accepted.push({ path: finalPath, content: text });
       }
-      if (file.size > MAX_UPLOAD_BYTES) {
-        rejected.push(`${file.name} (melebihi 2 MB)`);
-        continue;
-      }
-      const text = await file.text();
-      const safeName = file.name.replace(/[\\/:*?"<>|]+/g, "_");
-      const finalPath = uniqueUploadPath(workingFiles, `${prefix}${safeName}`);
-      workingFiles[finalPath] = text;
-      accepted.push({ path: finalPath, content: text });
+    } finally {
+      if (hasImages) setUploadingImage(false);
     }
 
     if (accepted.length > 0) {
@@ -789,12 +867,89 @@ export function WorkspaceHub({
         flash(
           rejected.length > 0
             ? `${accepted.length} file diunggah, ${rejected.length} dilewati.`
+            : lastSavingsNote
+            ? `${accepted.length} file diunggah: ${lastSavingsNote}.`
             : `${accepted.length} file berhasil diunggah ke Workspace.`
         );
       }
     } else if (rejected.length > 0) {
       flash(`Gagal unggah: ${rejected[0]}`);
     }
+  };
+
+  const handleGDriveImport = async () => {
+    setGdriveError("");
+    if (!gdriveUrl.trim()) {
+      setGdriveError("Masukkan link Google Drive publik terlebih dahulu.");
+      return;
+    }
+    setGdriveLoading(true);
+    try {
+      const res = await importDatasetFromGoogleDrive(gdriveUrl.trim(), selectedFolder);
+      const prefix = selectedFolder ? `${selectedFolder}/` : "";
+      const safeStem = (res.file_name.replace(/\.[^/.]+$/, "") || "gdrive_dataset").replace(/[^a-zA-Z0-9._ -]/g, "_");
+      const loaderPath = uniqueUploadPath(storeRef.current.files, `${prefix}load_${safeStem}.py`);
+      const fileListLines = res.files
+        .slice(0, 12)
+        .map((f) => `# - ${f.rel_path} (${(f.size / 1024).toFixed(1)} KB)`)
+        .join("\n");
+      const loaderCode =
+        `# Dataset diimpor dari Google Drive Publik: ${res.file_name}\n` +
+        `# Total: ${res.total_files} file (${(res.total_bytes / 1024).toFixed(1)} KB)\n` +
+        `${fileListLines}\n\n` +
+        `${res.python_snippet}\n`;
+
+      commitStoreMutation((draft) => {
+        for (const anc of ancestorFolders(loaderPath)) {
+          if (!draft.folders.includes(anc)) draft.folders.push(anc);
+        }
+        draft.files[loaderPath] = loaderCode;
+        return draft;
+      }, loaderPath);
+      expandAncestors([loaderPath]);
+      setGdriveOpen(false);
+      setGdriveUrl("");
+      flash(`Dataset '${res.file_name}' (${res.total_files} file) siap dijalankan!`);
+    } catch (err) {
+      setGdriveError(err instanceof Error ? err.message : "Gagal mengimpor dari Google Drive.");
+    } finally {
+      setGdriveLoading(false);
+    }
+  };
+
+  const exportZipArchive = (folderScope?: string) => {
+    const cur = storeRef.current;
+    const prefix = folderScope ? `${folderScope}/` : "";
+    const enc = new TextEncoder();
+    const entries: ZipInputEntry[] = [];
+
+    for (const [fpath, content] of Object.entries(cur.files)) {
+      if (prefix && !fpath.startsWith(prefix)) continue;
+      const entryPath = prefix ? fpath.slice(prefix.length) : fpath;
+      const imgRec = parseImageRecord(content);
+      if (imgRec) {
+        entries.push({ path: entryPath, data: dataUrlToBytes(imgRec.data_url) });
+      } else {
+        entries.push({ path: entryPath, data: enc.encode(content) });
+      }
+    }
+
+    if (entries.length === 0) {
+      flash(folderScope ? `Folder '${folderScope}' masih kosong.` : "Workspace masih kosong, belum ada file untuk diunduh.");
+      return;
+    }
+
+    const blob = buildZipBlob(entries);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    const zipName = folderScope
+      ? `${folderScope.replace(/[\\/]+/g, "_")}.zip`
+      : "zaads_workspace_hasil.zip";
+    a.download = zipName;
+    a.click();
+    URL.revokeObjectURL(url);
+    flash(`Berhasil mengunduh '${zipName}' (${entries.length} file).`);
   };
 
   const isInternalDrag = (e: React.DragEvent): boolean =>
@@ -1072,6 +1227,14 @@ export function WorkspaceHub({
 
   const handleDownloadActive = () => {
     if (!activeFilePath) return;
+    const imgRec = parseImageRecord(activeTextContent);
+    if (imgRec) {
+      const a = document.createElement("a");
+      a.href = imgRec.data_url;
+      a.download = activeFilePath.split("/").pop() || "gambar.webp";
+      a.click();
+      return;
+    }
     const blob = new Blob([activeTextContent], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -1184,12 +1347,27 @@ export function WorkspaceHub({
                 <Code2 className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
               ) : node.ext === ".py" ? (
                 <FileCode2 className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+              ) : node.ext && isImageExt(node.ext) ? (
+                <ImageIcon className="h-3.5 w-3.5 shrink-0 text-sky-500" />
               ) : (
                 <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)]" />
               )}
               <span className="truncate">{node.name}</span>
             </div>
             <div className="flex shrink-0 items-center gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+              {node.type === "folder" && (
+                <button
+                  type="button"
+                  title={`Unduh isi folder '${node.name}' sebagai ZIP`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    exportZipArchive(node.path);
+                  }}
+                  className="rounded p-1 text-[var(--text-secondary)] hover:text-[var(--accent)] cursor-pointer"
+                >
+                  <Archive className="h-3 w-3" />
+                </button>
+              )}
               <button
                 type="button"
                 title="Ganti nama"
@@ -1237,7 +1415,7 @@ export function WorkspaceHub({
         ref={fileInputRef}
         type="file"
         multiple
-        accept=".ipynb,.py,.sql,.md,.txt,.json,.csv,.yaml,.yml,.toml,.sh,.ts,.tsx,.js,.jsx,.html,.css"
+        accept=".ipynb,.py,.sql,.md,.txt,.json,.csv,.yaml,.yml,.toml,.sh,.ts,.tsx,.js,.jsx,.html,.css,.png,.jpg,.jpeg,.webp,.gif,.bmp"
         className="hidden"
         onChange={(e) => {
           if (e.target.files?.length) {
@@ -1260,7 +1438,7 @@ export function WorkspaceHub({
               </code>
             </p>
             <p className="mt-2 font-mono text-[11px] text-[var(--text-secondary)]">
-              Mendukung .ipynb, .py, .sql, .csv, .json, .md, .txt (maks 2 MB)
+              Notebook (.ipynb maks 12 MB), Kode (.py/.sql/.csv maks 2 MB), &amp; Gambar (.png/.jpg/.webp/.bmp maks 5 MB, kompres WebP Cloudflare)
             </p>
           </div>
         </div>
@@ -1350,6 +1528,62 @@ export function WorkspaceHub({
         </div>
       )}
 
+      {/* Modal Impor Dataset dari Google Drive Publik */}
+      {gdriveOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-xl">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <CloudDownload className="h-4 w-4 text-[var(--accent)]" />
+                <h2 className="text-sm font-bold">Impor Dataset dari Google Drive Publik</h2>
+              </div>
+              <button type="button" onClick={() => setGdriveOpen(false)} className="p-1 cursor-pointer">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+              Tempel link file Google Drive publik (<code>Anyone with the link</code>) berupa <code>.zip</code>, <code>.csv</code>, <code>.parquet</code>, atau gambar. File otomatis diekstrak di server backend agar bisa langsung dijalankan di notebook.
+            </p>
+            <div className="mt-2.5 rounded-lg border border-[var(--accent)]/30 bg-[var(--accent)]/8 px-3 py-2 text-[11px] text-[var(--text-primary)]">
+              <b>Batas Maksimal Dataset:</b> {MAX_GDRIVE_DATASET_MB} MB total per akun (maks 120 file di dalam arsip ZIP).
+            </div>
+            <input
+              autoFocus
+              type="url"
+              value={gdriveUrl}
+              onChange={(e) => {
+                setGdriveUrl(e.target.value);
+                setGdriveError("");
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") void handleGDriveImport();
+              }}
+              placeholder="https://drive.google.com/file/d/FILE_ID/view?usp=sharing"
+              className="mt-3 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--accent)]"
+            />
+            {gdriveError && <p className="mt-2 text-xs text-rose-500">{gdriveError}</p>}
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setGdriveOpen(false)}
+                className="rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 text-xs font-semibold cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={gdriveLoading}
+                onClick={() => void handleGDriveImport()}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-1.5 text-xs font-semibold text-white disabled:opacity-50 cursor-pointer"
+              >
+                {gdriveLoading && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
+                <span>{gdriveLoading ? "Mengunduh..." : "Impor ke Workspace"}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header Workspace & Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -1360,6 +1594,12 @@ export function WorkspaceHub({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
+          {uploadingImage && (
+            <span className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/15 px-2.5 py-1.5 font-semibold text-sky-600 dark:text-sky-400">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              <span>Kompresi Cloudflare / WebP...</span>
+            </span>
+          )}
           {feedback && (
             <span className="rounded-lg bg-[var(--accent)]/15 px-2.5 py-1.5 font-semibold text-[var(--accent)]">
               {feedback}
@@ -1387,11 +1627,34 @@ export function WorkspaceHub({
           </button>
           <button
             type="button"
+            onClick={() => {
+              setGdriveOpen(true);
+              setGdriveError("");
+            }}
+            title="Impor dataset publik (.zip / .csv / gambar) dari Google Drive (maks 25 MB)"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
+          >
+            <CloudDownload className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>Google Drive</span>
+          </button>
+          <button
+            type="button"
             onClick={() => fileInputRef.current?.click()}
+            title="Unggah file kode, notebook, atau gambar (kompres WebP Cloudflare maks 5 MB)"
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
           >
             <Upload className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span>Unggah File</span>
+            <span>Unggah</span>
+          </button>
+          <button
+            type="button"
+            disabled={totalFilesCount === 0}
+            onClick={() => exportZipArchive()}
+            title="Unduh seluruh Workspace dan hasil running notebook sebagai ZIP"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] disabled:opacity-40 cursor-pointer"
+          >
+            <Archive className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>Unduh ZIP</span>
           </button>
           <button
             type="button"
@@ -1654,8 +1917,12 @@ export function WorkspaceHub({
             className="mt-3 flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 text-[11px] font-medium text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
           >
             <Upload className="h-3.5 w-3.5" />
-            <span>Tarik & lepas file lokal ke sini</span>
+            <span>Tarik &amp; lepas file / gambar ke sini</span>
           </button>
+
+          <p className="mt-2 rounded-lg bg-[var(--bg-canvas)] px-2.5 py-2 text-[10px] leading-relaxed text-[var(--text-secondary)]">
+            <b>Batas Cloud:</b> Gambar maks <b>5 MB</b>/file (kompres WebP Cloudflare, maks {MAX_IMAGES_PER_WORKSPACE} gambar) · Dataset / Google Drive maks <b>{MAX_GDRIVE_DATASET_MB} MB</b> total · Notebook maks <b>12 MB</b>.
+          </p>
         </div>
 
         {/* Area Editor & Runner Ala Colab / Kaggle */}
@@ -1722,6 +1989,58 @@ export function WorkspaceHub({
               workspaceFilePath={activeFilePath}
               onSaveNotebook={handleSaveNotebookFromWorkbench}
             />
+          ) : activeFileExt && isImageExt(activeFileExt) && parseImageRecord(activeTextContent) ? (
+            (() => {
+              const imgRec = parseImageRecord(activeTextContent)!;
+              const pySnippet = `import base64, io\nimport numpy as np\nfrom PIL import Image\n\n# Muat gambar terkompresi dari Workspace (${activeFilePath})\n# Path server backend (jika aktif): my-workspace/uploads/<uid>/${imgRec.backend_path || activeFilePath}\nprint("Dimensi:", (${imgRec.width}, ${imgRec.height}), "| Format:", "${imgRec.mime}")`;
+              return (
+                <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <ImageIcon className="h-4 w-4 shrink-0 text-sky-500" />
+                        <span className="truncate font-mono text-xs font-bold text-[var(--accent)]">
+                          {activeFilePath}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                        {imgRec.width} x {imgRec.height} px · Asli {(imgRec.original_bytes / 1024).toFixed(1)} KB -&gt; WebP{" "}
+                        {(imgRec.compressed_bytes / 1024).toFixed(1)} KB (Hemat {imgRec.saved_pct}%) · {imgRec.compressed_by}
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void navigator.clipboard.writeText(pySnippet);
+                          flash("Cuplikan Python PIL disalin.");
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
+                      >
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Salin Kode PIL</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleDownloadActive}
+                        className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-white hover:opacity-95 cursor-pointer"
+                      >
+                        <Download className="h-3.5 w-3.5" />
+                        <span>Unduh WebP</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-center overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                    <img
+                      src={imgRec.data_url}
+                      alt={activeFilePath}
+                      className="max-h-[480px] max-w-full rounded-lg object-contain shadow-sm"
+                    />
+                  </div>
+                </div>
+              );
+            })()
           ) : (
             <div className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">

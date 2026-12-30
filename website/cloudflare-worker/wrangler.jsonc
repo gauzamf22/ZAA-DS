@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "zaads-image-compressor",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-30",
+  "images": {
+    "binding": "IMAGES"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "BACKEND_ORIGIN_PRIMARY": "https://ds-backend-production-ea4091cb.up.railway.app",
+    "BACKEND_ORIGIN_SECONDARY": "https://ds-backend-2-production.up.railway.app",
+    "MAX_IMAGE_BYTES": "5242880",
+    "MAX_DIMENSION": "1280",
+    "WEBP_QUALITY": "78"
+  }
+}

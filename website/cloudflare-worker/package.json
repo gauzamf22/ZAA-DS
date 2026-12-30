@@ -1,0 +1,17 @@
+{
+  "name": "zaads-image-compressor",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloudflare Edge Worker untuk kompresi gambar WebP sebelum diteruskan ke backend ZAA'DS",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "types": "wrangler types",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20260401.0",
+    "typescript": "^5.8.2",
+    "wrangler": "^4.14.0"
+  }
+}

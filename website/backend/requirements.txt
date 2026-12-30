@@ -7,6 +7,7 @@ scipy>=1.15.0
 scikit-learn>=1.6.0
 lightgbm>=4.6.0
 Pillow>=11.0.0
+opencv-python-headless>=4.10.0
 nbformat>=5.10.4
 nbclient>=0.10.4
 pypdf>=5.0.0
@@ -30,6 +31,7 @@ pyarrow>=19.0.0
 
 # FastAPI Backend & Stateful Jupyter Kernel
 fastapi>=0.115.0
+python-multipart>=0.0.20
 uvicorn[standard]>=0.34.0
 websockets>=14.0
 ipykernel>=6.29.5
