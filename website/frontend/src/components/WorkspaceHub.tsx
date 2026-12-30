@@ -45,6 +45,12 @@ interface PersonalWorkspaceStore {
   files: Record<string, string>;
 }
 
+interface PersonalWorkspaceUiState {
+  activeFilePath: string;
+  selectedFolder: string;
+  expanded: Record<string, boolean>;
+}
+
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB per file
 const ALLOWED_EXTS = new Set([".ipynb", ".py", ".sql", ".md", ".txt", ".json", ".csv"]);
 
@@ -53,6 +59,36 @@ type NbTemplateId = "blank" | "eda" | "ml" | "pcd" | "dl";
 function getWorkspaceStorageKey(): string {
   const uid = getEffectiveClientId();
   return `zaads_personal_workspace_v2_${uid}`;
+}
+
+function getWorkspaceUiKey(): string {
+  const uid = getEffectiveClientId();
+  return `zaads_personal_workspace_ui_v2_${uid}`;
+}
+
+function readUiState(): PersonalWorkspaceUiState {
+  if (typeof window === "undefined") return { activeFilePath: "", selectedFolder: "", expanded: {} };
+  try {
+    const raw = window.localStorage.getItem(getWorkspaceUiKey());
+    if (!raw) return { activeFilePath: "", selectedFolder: "", expanded: {} };
+    const parsed = JSON.parse(raw) as Partial<PersonalWorkspaceUiState>;
+    return {
+      activeFilePath: typeof parsed.activeFilePath === "string" ? parsed.activeFilePath : "",
+      selectedFolder: typeof parsed.selectedFolder === "string" ? parsed.selectedFolder : "",
+      expanded: parsed.expanded && typeof parsed.expanded === "object" ? parsed.expanded : {},
+    };
+  } catch {
+    return { activeFilePath: "", selectedFolder: "", expanded: {} };
+  }
+}
+
+function saveUiState(ui: PersonalWorkspaceUiState): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(getWorkspaceUiKey(), JSON.stringify(ui));
+  } catch {
+    // abaikan
+  }
 }
 
 function emptyWorkspaceStore(): PersonalWorkspaceStore {
@@ -264,6 +300,11 @@ export function WorkspaceHub({
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const storeRef = useRef<PersonalWorkspaceStore>(emptyWorkspaceStore());
+  const currentUidRef = useRef<string>("");
+  const activeFilePathRef = useRef<string>("");
+  const activeFileExtRef = useRef<string>("");
+  const activeTextRef = useRef<string>("");
+  const hydratedRef = useRef<boolean>(false);
 
   const [store, setStore] = useState<PersonalWorkspaceStore>(() => emptyWorkspaceStore());
   const [undoStack, setUndoStack] = useState<PersonalWorkspaceStore[]>([]);
@@ -392,21 +433,101 @@ export function WorkspaceHub({
     flash("Redo berhasil diterapkan.");
   }, [redoStack, syncActiveFileWithStore, expandAncestors, flash]);
 
-  // Muat workspace bersih khusus akun aktif (awalnya kosong!) + sinkronisasi lintas tab
+  // Sinkronkan ref untuk flush aman saat pindah halaman
   useEffect(() => {
-    const loadUserWorkspace = () => {
+    activeFilePathRef.current = activeFilePath;
+    activeFileExtRef.current = activeFileExt;
+    activeTextRef.current = activeTextContent;
+  }, [activeFilePath, activeFileExt, activeTextContent]);
+
+  // Simpan state tampilan (file aktif, folder aktif, folder terbuka) agar tetap sama saat balik ke Workspace
+  useEffect(() => {
+    if (!hydratedRef.current) return;
+    saveUiState({ activeFilePath, selectedFolder, expanded });
+  }, [activeFilePath, selectedFolder, expanded]);
+
+  // Autosave file teks (.py/.sql/.md/.json/.csv/.txt) 350ms + flush saat keluar halaman
+  useEffect(() => {
+    if (!hydratedRef.current || !activeFilePath || activeFileExt === ".ipynb") return;
+    if (storeRef.current.files[activeFilePath] === undefined) return;
+    if (storeRef.current.files[activeFilePath] === activeTextContent) return;
+
+    const timer = setTimeout(() => {
+      const next = cloneStore(storeRef.current);
+      next.files[activeFilePath] = activeTextContent;
+      if (saveUserStore(next)) {
+        storeRef.current = next;
+        setStore(next);
+      }
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [activeFilePath, activeFileExt, activeTextContent]);
+
+  useEffect(() => {
+    const flushText = () => {
+      const fp = activeFilePathRef.current;
+      const ext = activeFileExtRef.current;
+      const txt = activeTextRef.current;
+      if (!fp || ext === ".ipynb") return;
+      if (storeRef.current.files[fp] === undefined || storeRef.current.files[fp] === txt) return;
+      const next = cloneStore(storeRef.current);
+      next.files[fp] = txt;
+      if (saveUserStore(next)) {
+        storeRef.current = next;
+      }
+    };
+    window.addEventListener("pagehide", flushText);
+    return () => {
+      window.removeEventListener("pagehide", flushText);
+      flushText();
+    };
+  }, []);
+
+  // Muat workspace bersih khusus akun aktif + pulihkan file & folder terakhir dibuka saat kembali dari halaman lain
+  useEffect(() => {
+    const loadUserWorkspace = (force = false) => {
+      const uid = getEffectiveClientId();
+      // PENTING: Jangan reset workspace jika AUTH_CHANGE_EVENT hanya me-refresh token akun yang sama!
+      if (!force && currentUidRef.current === uid) return;
+      currentUidRef.current = uid;
+
       const s = readUserStore();
+      const ui = readUiState();
       storeRef.current = s;
       setStore(s);
       setUndoStack([]);
       setRedoStack([]);
-      setSelectedFolder("");
-      setActiveFilePath("");
-      setActiveNotebookObj(null);
-      setActiveTextContent("");
+
+      const validSelectedFolder =
+        ui.selectedFolder && s.folders.includes(ui.selectedFolder) ? ui.selectedFolder : "";
+      setSelectedFolder(validSelectedFolder);
+      setExpanded(ui.expanded || {});
+
+      if (ui.activeFilePath && s.files[ui.activeFilePath] !== undefined) {
+        const content = s.files[ui.activeFilePath];
+        const ext = getExt(ui.activeFilePath);
+        setActiveFilePath(ui.activeFilePath);
+        setActiveFileExt(ext);
+        setActiveTextContent(content);
+        setPreviewMarkdown(false);
+        if (ext === ".ipynb") {
+          setActiveNotebookObj(parseNotebookSafe(content, ui.activeFilePath));
+          setNotebookRevision((r) => r + 1);
+        } else {
+          setActiveNotebookObj(null);
+        }
+      } else {
+        setActiveFilePath("");
+        setActiveFileExt("");
+        setActiveTextContent("");
+        setActiveNotebookObj(null);
+      }
+      hydratedRef.current = true;
     };
-    loadUserWorkspace();
-    window.addEventListener(AUTH_CHANGE_EVENT, loadUserWorkspace);
+
+    loadUserWorkspace(true);
+    const onAuthChange = () => loadUserWorkspace(false);
+    window.addEventListener(AUTH_CHANGE_EVENT, onAuthChange);
 
     const onStorage = (ev: StorageEvent) => {
       if (ev.key === getWorkspaceStorageKey()) {
@@ -430,7 +551,7 @@ export function WorkspaceHub({
     });
 
     return () => {
-      window.removeEventListener(AUTH_CHANGE_EVENT, loadUserWorkspace);
+      window.removeEventListener(AUTH_CHANGE_EVENT, onAuthChange);
       window.removeEventListener("storage", onStorage);
     };
   }, []);
@@ -667,14 +788,31 @@ export function WorkspaceHub({
   };
 
   const handleSaveNotebookFromWorkbench = useCallback(
-    (nbJson: string) => {
-      if (!activeFilePath) return;
+    (nbJson: string, opts?: { silent?: boolean; filePath?: string }) => {
+      const targetPath = opts?.filePath || activeFilePathRef.current || activeFilePath;
+      if (!targetPath || storeRef.current.files[targetPath] === undefined) return;
+      if (opts?.silent) {
+        // Autosave senyap: tulis langsung ke store & localStorage sesuai path asli notebook tanpa menimpa file lain
+        if (storeRef.current.files[targetPath] === nbJson) return;
+        const next = cloneStore(storeRef.current);
+        next.files[targetPath] = nbJson;
+        if (saveUserStore(next)) {
+          storeRef.current = next;
+          setStore(next);
+          if (activeFilePathRef.current === targetPath) {
+            setActiveTextContent(nbJson);
+          }
+        }
+        return;
+      }
       const ok = commitStoreMutation((draft) => {
-        draft.files[activeFilePath] = nbJson;
+        draft.files[targetPath] = nbJson;
         return draft;
       });
       if (ok) {
-        setActiveTextContent(nbJson);
+        if (activeFilePathRef.current === targetPath) {
+          setActiveTextContent(nbJson);
+        }
         flash("Notebook tersimpan ke Workspace pribadi.");
       }
     },
@@ -1296,6 +1434,7 @@ export function WorkspaceHub({
               quizQuestions={[]}
               datasets={datasets}
               workspaceMode
+              workspaceFilePath={activeFilePath}
               onSaveNotebook={handleSaveNotebookFromWorkbench}
             />
           ) : (

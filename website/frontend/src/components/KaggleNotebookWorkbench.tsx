@@ -67,7 +67,8 @@ interface KaggleNotebookWorkbenchProps {
   quizQuestions: QuizQuestion[];
   datasets: DatasetQuickItem[];
   workspaceMode?: boolean;
-  onSaveNotebook?: (nbJson: string) => void;
+  workspaceFilePath?: string;
+  onSaveNotebook?: (nbJson: string, opts?: { silent?: boolean; filePath?: string }) => void;
 }
 
 function normalizeCells(raw: RawNotebook): NbCell[] {
@@ -88,6 +89,7 @@ export function KaggleNotebookWorkbench({
   quizQuestions,
   datasets,
   workspaceMode = false,
+  workspaceFilePath,
   onSaveNotebook,
 }: KaggleNotebookWorkbenchProps) {
   const [cells, setCells] = useState<NbCell[]>(() => normalizeCells(initialNotebook));
@@ -104,7 +106,82 @@ export function KaggleNotebookWorkbench({
   const [aiTrigger, setAiTrigger] = useState<{ text: string; mode?: "guide" | "code" | "debug"; nonce: number } | null>(null);
   const [saveFeedback, setSaveFeedback] = useState("");
   const wsRef = useRef<WebSocket | null>(null);
+  const cellsRef = useRef<NbCell[]>(cells);
+  const onSaveRef = useRef(onSaveNotebook);
+  const didMountRef = useRef(false);
+  const dirtyRef = useRef(false);
   const lsKey = `nb_copy_${relPath}`;
+
+  useEffect(() => {
+    cellsRef.current = cells;
+  }, [cells]);
+
+  useEffect(() => {
+    onSaveRef.current = onSaveNotebook;
+  }, [onSaveNotebook]);
+
+  const serializeCellsToIpynb = useCallback(
+    (list: NbCell[]) => ({
+      cells: list.map((c) => ({
+        id: c.id,
+        cell_type: c.cell_type,
+        metadata: {},
+        source: c.source.split("\n").map((line, i, arr) => (i < arr.length - 1 ? line + "\n" : line)),
+        ...(c.cell_type === "code" ? { execution_count: c.execution_count, outputs: c.outputs } : {}),
+      })),
+      metadata: initialNotebook.metadata || {
+        kernelspec: { display_name: "Python 3", language: "python", name: "python3" },
+      },
+      nbformat: 4,
+      nbformat_minor: 5,
+    }),
+    [initialNotebook.metadata]
+  );
+
+  // Autosave 350ms + flush saat berpindah halaman / unmount agar edit notebook tidak pernah hilang
+  useEffect(() => {
+    if (!didMountRef.current) {
+      didMountRef.current = true;
+      return;
+    }
+    dirtyRef.current = true;
+    const timer = setTimeout(() => {
+      const nbJson = JSON.stringify(serializeCellsToIpynb(cellsRef.current), null, 2);
+      if (onSaveRef.current) {
+        onSaveRef.current(nbJson, { silent: true, filePath: workspaceFilePath });
+      } else {
+        try {
+          window.localStorage.setItem(lsKey, nbJson);
+        } catch {
+          // abaikan
+        }
+      }
+      dirtyRef.current = false;
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [cells, lsKey, serializeCellsToIpynb, workspaceFilePath]);
+
+  useEffect(() => {
+    const flushNow = () => {
+      if (!dirtyRef.current) return;
+      const nbJson = JSON.stringify(serializeCellsToIpynb(cellsRef.current), null, 2);
+      if (onSaveRef.current) {
+        onSaveRef.current(nbJson, { silent: true, filePath: workspaceFilePath });
+      } else {
+        try {
+          window.localStorage.setItem(lsKey, nbJson);
+        } catch {
+          // abaikan
+        }
+      }
+      dirtyRef.current = false;
+    };
+    window.addEventListener("pagehide", flushNow);
+    return () => {
+      window.removeEventListener("pagehide", flushNow);
+      flushNow();
+    };
+  }, [lsKey, serializeCellsToIpynb, workspaceFilePath]);
 
   const cloneCells = (list: NbCell[]): NbCell[] => list.map((c) => ({ ...c, outputs: [...c.outputs] }));
 
@@ -365,26 +442,14 @@ export function KaggleNotebookWorkbench({
     }
   };
 
-  const buildIpynbPayload = () => ({
-    cells: cells.map((c) => ({
-      id: c.id,
-      cell_type: c.cell_type,
-      metadata: {},
-      source: c.source.split("\n").map((line, i, arr) => (i < arr.length - 1 ? line + "\n" : line)),
-      ...(c.cell_type === "code" ? { execution_count: c.execution_count, outputs: c.outputs } : {}),
-    })),
-    metadata: initialNotebook.metadata || {
-      kernelspec: { display_name: "Python 3", language: "python", name: "python3" },
-    },
-    nbformat: 4,
-    nbformat_minor: 5,
-  });
+  const buildIpynbPayload = () => serializeCellsToIpynb(cells);
 
   const handleSave = async () => {
     const nbObj = buildIpynbPayload();
     const nbJson = JSON.stringify(nbObj, null, 2);
+    dirtyRef.current = false;
     if (onSaveNotebook) {
-      onSaveNotebook(nbJson);
+      onSaveNotebook(nbJson, { silent: false, filePath: workspaceFilePath });
       setIsModified(false);
       setSaveFeedback("Tersimpan");
       setTimeout(() => setSaveFeedback(""), 2000);

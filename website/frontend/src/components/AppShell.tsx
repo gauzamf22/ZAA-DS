@@ -10,6 +10,7 @@ import {
   Brain,
   Cloud,
   Code2,
+  Compass,
   Cpu,
   Database,
   FileText,
@@ -60,6 +61,7 @@ const NAV_GROUPS = [
   {
     label: "Utama",
     items: [
+      { href: "/onboarding", label: "Panduan Alur Fitur", icon: Compass },
       { href: "/workspace", label: "Workspace & File Baru", icon: FolderGit2 },
       { href: "/dashboard", label: "Peta Progres 1 Tahun", icon: Home },
       { href: "/kurikulum", label: "Kurikulum 57 Minggu", icon: GraduationCap },
@@ -274,11 +276,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isStandalonePage) {
     const publicLinks = [
-      { href: "/#tentang", label: "Tentang" },
       { href: "/#cara-pakai", label: "Cara Pakai" },
-      { href: "/#modul", label: "Ruang Praktik" },
-      { href: "/#kurikulum-singkat", label: "Kurikulum Singkat" },
-      { href: "/#faq", label: "FAQ" },
+      { href: "/#fitur", label: "Fitur" },
+      { href: "/#kurikulum-singkat", label: "Kurikulum" },
     ];
 
     return (
@@ -419,11 +419,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link href={authUser ? "/workspace" : "/auth"} className="hover:text-[var(--accent)]">
                 {authUser ? "Workspace" : "Masuk / Daftar"}
               </Link>
-              <Link href="/#cara-pakai" className="hover:text-[var(--accent)]">
-                Cara Pakai
+              <Link href="/#fitur" className="hover:text-[var(--accent)]">
+                Fitur
               </Link>
-              <Link href="/#faq" className="hover:text-[var(--accent)]">
-                FAQ
+              <Link href="/#kurikulum-singkat" className="hover:text-[var(--accent)]">
+                Kurikulum
               </Link>
               <a
                 href="https://github.com/gauzamf22/ZAA-DS"

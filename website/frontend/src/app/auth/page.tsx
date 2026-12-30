@@ -25,6 +25,7 @@ import {
   signOutUser,
   signUpWithEmail,
 } from "@/lib/auth-client";
+import { isOnboardingDone } from "@/lib/onboarding";
 
 function sanitizeNextPath(raw: string | null): string {
   if (!raw) return "/workspace";
@@ -90,12 +91,14 @@ function AuthPageInner() {
           ? await signUpWithEmail(name, email, password)
           : await signInWithEmail(email, password);
       setUser(signed);
+      const shouldShowGuide = mode === "signup" || !isOnboardingDone();
+      const destination = shouldShowGuide ? "/onboarding" : nextPath;
       setNotice(
-        mode === "signup"
-          ? "Akun berhasil dibuat. Langsung masuk ke Workspace..."
+        shouldShowGuide
+          ? "Berhasil masuk. Membuka panduan alur fitur ZAA'DS..."
           : "Berhasil masuk. Mengarahkan ke Workspace..."
       );
-      router.replace(nextPath);
+      router.replace(destination);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kendala saat autentikasi.");
     } finally {
