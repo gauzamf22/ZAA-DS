@@ -318,6 +318,153 @@ flowchart TD
 
 ---
 
+## Perbandingan ZAA'DS dengan Platform Belajar Lain
+
+Kenapa **ZAA'DS** dirancang untuk jauh lebih unggul dan praktis dibanding jalur belajar biasa?
+
+| Aspek | **ZAA'DS (Open Source)** | Kaggle Learn | Bootcamp / Kursus Berbayar | Google Colab + YouTube | Platform Interaktif Berbayar |
+|---|---|---|---|---|---|
+| **Biaya & Lisensi** | **100% Gratis (MIT License)**, bisa di *self host* & dikustomisasi | Gratis, tetapi materi terbatas dasar | Jutaan rupiah, akses sering berakhir | Gratis, tetapi tidak terstruktur | Langganan bulanan berbayar |
+| **Kelengkapan Kurikulum** | **Utuh 57 Minggu**: Python, SQL, Big Data, Tabular Grandmaster, PCD, CV, Deep Learning, LLM/RAG, & MLOps | Kursus mikro terpisah tanpa peta 1 tahun | Bervariasi, jarang sampai Tabular DL, PCD, & MLOps produksi | Terpecah di puluhan channel & sering usang | Umumnya berhenti di level pemula/menengah |
+| **Eksekusi Kode & GPU** | **Hibrida 3 Lapis**: Docker Lokal GPU RTX + Klaster Cloud 2 Node Round Robin + Browser WASM offline | Cloud dengan batas kuota mingguan & tanpa integrasi lokal | Biasanya hanya video tanpa lab terintegrasi | Sesi sering putus (*timeout*) & wajib unggah ulang data | Sandbox sempit, tidak bisa buat struktur proyek bebas |
+| **Workspace & Proyek Bebas** | **Ada `/workspace`**: buat folder, 5 template `.ipynb`, `.py`, `.sql`, `.md` | Notebook satu file per kernel | Tidak tersedia | File tercecer di Google Drive | Tidak tersedia |
+| **Kuis, SQL, & Rumus** | **470 Kuis koreksi instan** + 30 SQL Auto Grader (SQLite & DuckDB) + **Rumus KaTeX dipetakan ke Python** | Latihan pendek tanpa kamus rumus ke sintaks | Kuis jarang interaktif instan | Tidak ada auto grader atau kuis | Ada latihan, tetapi terbatas bahasa Inggris |
+| **AI Tutor & Pengingat Harian** | **AI Tutor Gratis 5 Lapis Anti Macet** (tersambung RAG 450+ chunk + riwayat sesi) & **Bot WA 07:00 WIB** | Tidak ada AI Tutor kurikulum lokal | Mentor antre & terbatas jam kerja | Harus copy paste manual ke chat luar | AI terbatas paywall berbayar |
+| **Bahasa & Aksesibilitas** | **100% Bahasa Indonesia** ramah pemula dengan analogi nyata | Bahasa Inggris | Campuran | Campuran & tidak konsisten | Bahasa Inggris |
+
+### 5 Keunggulan Utama ZAA'DS
+1. **Satu Pintu dari Nol sampai Produksi**: Tidak perlu berpindah antara 20 tab untuk belajar teori, matematika, kode Python, SQL Big Data, Pengolahan Citra Digital, hingga MLOps.
+2. **Tidak Pernah Down Saat Ramai**: Klaster 2 node Round Robin di Railway secara otomatis menyeimbangkan beban dan langsung jatuh ke **Browser WASM (Pyodide + sql.js)** bila trafik melonjak tinggi.
+3. **Jembatan Matematika ke Kode**: Setiap algoritma & rumus statistika ditulis memakai persamaan **KaTeX** lengkap dengan tabel pemetaan setiap simbol rumus langsung ke baris sintaks Python.
+4. **Siap Dipakai Pribadi Maupun Komunitas**: Sudah dilengkapi sistem akun **Sign Up / Sign In** terisolasi per pengguna, penyimpanan sesi chat ganda (`localStorage` + PostgreSQL), serta paket Docker resmi di GHCR.
+5. **Teruji Keamanan 7 Lapis**: Diaudit mengikuti standar *Cloudflare Security Audit* sehingga aman dibuka publik maupun dijalankan mandiri.
+
+---
+
+## Arsitektur Lengkap ZAA'DS (Frontend, Backend, AI, Database, & Keamanan)
+
+> **Tip Interaktif di GitHub**: Arahkan kursor ke pojok kanan atas setiap diagram di bawah untuk memakai tombol **Zoom In, Zoom Out, Pan (geser), dan Reset** secara interaktif langsung di halaman README ini.
+
+### 1. Arsitektur Sistem End to End (Hibrida 3 Lapis + Klaster 2 Node)
+
+```mermaid
+flowchart TD
+    User["Pengunjung & Member (HP / Tablet / Desktop)"] --> Vercel["Frontend Next.js 15 di Vercel (zaa-ds.vercel.app)"]
+
+    subgraph FrontendLayer["Lapisan Frontend & Client"]
+        Vercel --> Landing["Landing Page Interaktif (Three.js + PowerShell 3D)"]
+        Vercel --> Workbench["Workbench (57 Minggu, 38 Notebook, Workspace, SQL, Algoritma)"]
+        Vercel --> AuthUI["Autentikasi (/auth) & Pantauan Owner (/admin)"]
+        Vercel --> WASM["Fallback Instan Browser WASM (Pyodide Python + sql.js)"]
+        Vercel --> LB["Client Round Robin Load Balancer + Circuit Breaker"]
+    end
+
+    LB -->|"Prioritas 1: Saat Docker Nyala"| LocalDocker["Docker Lokal (FastAPI :8000 + GPU RTX 4050 + Parquet 1,74 Juta Baris)"]
+    LB -->|"Prioritas 2: Round Robin Node 1"| Node1["Railway Node 1: ds-backend (FastAPI + Kernel Pool + DuckDB)"]
+    LB -->|"Prioritas 2: Round Robin Node 2"| Node2["Railway Node 2: ds-backend-2 (FastAPI + Kernel Pool + DuckDB)"]
+    LB -->|"Prioritas 3: Saat Penuh / Offline"| WASM
+
+    Node1 --> PG[("Shared PostgreSQL di Railway (Users, Presence, Events, Chat Sessions)")]
+    Node2 --> PG
+    LocalDocker --> SQLiteLocal[("SQLite Lokal (app_progress.db & belajar.db)")]
+
+    Vercel --> AIRouter["Router AI Gratis 5 Lapis (/api/ai/chat)"]
+    Node1 --> AIRouter
+    Node2 --> AIRouter
+    WABot["Bot WhatsApp 24/7 di Railway (Baileys v7 + Cron 07:00 WIB)"] --> AIRouter
+    WABot --> WAUser["WhatsApp Pengguna (Jadwal, Kuis, & Tanya AI)"]
+```
+
+### 2. Arsitektur Frontend, Autentikasi, & Pemantauan Live Owner
+
+```mermaid
+flowchart LR
+    Browser["Browser Pengguna"] --> Shell["AppShell (Sticky Sidebar + Navbar Dinamis)"]
+    Shell -->|"Belum Login"| GuestBtn["Tombol Masuk (/auth) + Visitor ID Anonim"]
+    Shell -->|"Sudah Login"| MemberBtn["Navbar Statis Workspace (/workspace) + Token JWT"]
+    Shell -->|"Role = Owner"| OwnerBtn["Badge & Menu Pantauan Live Owner (/admin)"]
+
+    Shell --> Tracker["Activity Tracker (page_view + Heartbeat 35 dtk)"]
+    Tracker -->|"POST /api/auth/telemetry"| BackendAuth["FastAPI Auth & Telemetry Router"]
+    BackendAuth --> PGDB[("PostgreSQL: users, user_presence, user_events")]
+
+    OwnerBtn -->|"GET /api/auth/admin/overview (Auto Refresh 10 dtk)"| BackendAuth
+    BackendAuth -->|"Verifikasi Role Owner (401/403 untuk Non Owner)"| AdminDash["Dashboard Live: Online Now, Daftar User, Log Aktivitas, Top Pages"]
+
+    Browser --> ChatUI["AI Chat Panel (200 Sesi + Cross Tab Sync)"]
+    ChatUI --> LS["localStorage (Simpan Instan & Flush pagehide)"]
+    ChatUI -->|"PUT/GET /api/progress/chat-sessions (per user_id)"| PGDB
+```
+
+### 3. Arsitektur Router AI Tutor Gratis 5 Lapis Anti Macet
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor Pengguna
+    participant UI as Chat UI (Web / WA Bot)
+    participant RAG as Local BM25 RAG (452+ Chunk)
+    participant L0 as Lapis 0: 6 Free API Keys (Opsional)
+    participant L1 as Lapis 1: OVHcloud (Round Robin 3 Model Cepat)
+    participant L2 as Lapis 2: Pollinations (4 Jalur Tanpa Kunci)
+    participant L3 as Lapis 3: Cross IP Cloud Hop (Node 1 & 2)
+    participant L4 as Lapis 4: Local RAG Synthesizer
+
+    Pengguna->>UI: Kirim pertanyaan (Guide / Tulis Kode / Debug)
+    UI->>RAG: Cari 3 kutipan materi paling relevan
+    RAG-->>UI: Kembalikan konteks kurikulum lokal
+    UI->>L0: Cek kunci gratis (Groq / Cerebras / Gemini / dll)
+    alt Kunci Lapis 0 tersedia & sehat
+        L0-->>UI: Stream jawaban bersih (0,2 sampai 0,5 dtk)
+    else Lanjut ke Lapis 1 (Zero Key)
+        UI->>L1: Panggil model non reasoning (Llama 3.3 / Mistral / Qwen2.5)
+        alt OVHcloud OK
+            L1-->>UI: Stream jawaban (ThinkStreamFilter aktif)
+        else HTTP 429 (Short Circuit Instan)
+            UI->>L2: Rotasi 4 jalur Pollinations (stream -> fast -> direct)
+            alt Pollinations OK
+                L2-->>UI: Kembalikan jawaban bersih
+            else Lompat Lintas IP Server
+                UI->>L3: Hop Round Robin ke IP Server Railway (kuota terpisah)
+                alt Cloud Hop OK
+                    L3-->>UI: Stream jawaban dari IP cadangan
+                else Semua server luar padat bersamaan
+                    UI->>L4: Sintesis jawaban langsung dari chunk RAG lokal
+                    L4-->>UI: Jawaban lokal (tidak pernah error buntu)
+                end
+            end
+        end
+    end
+    UI-->>Pengguna: Tampilkan jawaban bersih & simpan ke sesi chat
+```
+
+### 4. Arsitektur Keamanan 7 Lapis (Cloudflare Security Audit)
+
+```mermaid
+flowchart LR
+    Req["HTTP / WebSocket Request"] --> Hdr["1. HTTP Security Headers (HSTS, nosniff, X-Frame, Permissions)"]
+    Hdr --> CORS["2. CORS Whitelist Ketat (zaa-ds.vercel.app & localhost)"]
+    CORS --> RL["3. Per IP Sliding Window Rate Limiter + Uvicorn Concurrency Cap"]
+    RL --> AuthCheck["4. PBKDF2 SHA 256 (260k) + HMAC JWT & Owner Role Guard"]
+    AuthCheck --> RouteSplit{"Jenis Endpoint"}
+
+    RouteSplit -->|"Python Kernel"| KGuard["5. Cloud Kernel Sandbox (Env Sanitized, Blokir OS/Subprocess, RLIMIT CPU/FSIZE, Anti OOM 4 Kernel)"]
+    RouteSplit -->|"SQL Studio"| SGuard["6. SQLite Read Only (?mode=ro) + DuckDB enable_external_access=false (Anti LFI)"]
+    RouteSplit -->|"Workspace & File"| FGuard["7. Path resolve() + is_relative_to() + Kuota 512 KB/file & 25 MB + Mermaid Strict XSS"]
+```
+
+### Ringkasan Tech Stack Lengkap
+
+| Lapisan | Teknologi & Komponen |
+|---|---|
+| **Frontend & UI** | Next.js 15 (App Router, SSG/SSR), React 19, TypeScript, Tailwind CSS, Three.js (3D PowerShell Hero), CodeMirror 6, Shiki, KaTeX, Mermaid (`strict`), Pyodide WASM, sql.js |
+| **Backend & Compute** | FastAPI (Python 3.13), Uvicorn (bounded concurrency), IPython / Jupyter Kernel Pool (WebSocket streaming & Variable Inspector), DuckDB OLAP, Polars, PyArrow, Scikit Learn, LightGBM, XGBoost, Pillow |
+| **Database & Storage** | Dual Driver: Shared **PostgreSQL** (`psycopg2`) pada klaster cloud Railway + **SQLite** lokal (`belajar.db`, `kaggle_lab.db`, `app_progress.db`), ditambah sinkronisasi `localStorage` lintas tab |
+| **AI & RAG Engine** | BM25 Full Knowledge RAG (452 sampai 906 chunk), Router AI 5 Lapis (6 penyedia Free Tier opsional + 17 model OVHcloud + 4 jalur Pollinations + Cross IP Hop + Local RAG Fallback), `ThinkStreamFilter` |
+| **DevOps, SEO, & Bot** | Vercel (`zaa-ds.vercel.app`, 143 URL dynamic `sitemap.xml`, JSON LD `@graph`), Railway (2 Node Round Robin + Postgres + Bot WA Baileys v7), GitHub Actions CI/CD, GHCR Docker Packages (`zaa-ds-*`) |
+
+---
+
 ## Lisensi
 
 Dilisensikan di bawah **MIT License**. Lihat berkas [LICENSE](LICENSE) untuk rincian lengkap.
