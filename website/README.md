@@ -20,7 +20,7 @@ Ruang belajar pribadi lengkap dari nol sampai tingkat lanjut (Data Science 1 tah
    * Semua sesi percakapan otomatis tersimpan di riwayat sebelah kiri dan dinamai otomatis dari pesan pertamamu.
 5. **Latihan Query di SQL Studio (`/sql`) & Dataset Hub (`/datasets`)**: Kerjakan 20 query referensi `Q01` sampai `Q20`, taklukkan 30 tantangan **Auto Grader** (`SQLite` & `DuckDB Big Data`), dan eksplor profil 19 dataset Kaggle nyata.
 6. **Uji Pemahaman Lewat Kuis 5 Soal**: Setiap pertemuan dan setiap notebook memiliki 5 soal pilihan ganda (total **460 soal**) lengkap dengan pembahasan instan (bisa juga latihan cepat lewat perintah `kuis` di Bot WA).
-7. **Uji Diri di Kompetisi & Studi Kasus (`/kasus`)**: Kerjakan 12 studi kasus nyata, ikuti simulasi kompetisi **ARA ITS 8.0** beserta papan peringkat pribadimu, dan latih 40+ kartu soal interview kerja.
+7. **Uji Diri di Kompetisi & Studi Kasus (`/kasus`)**: Kerjakan 12 studi kasus nyata, ikuti simulasi kompetisi **Lomba DS** beserta papan peringkat pribadimu, dan latih 40+ kartu soal interview kerja.
 8. **Naik Kelas ke Jalur Lanjutan**: Setelah fondasi Data Science mantap, lanjut bertahap ke **Algoritma & Arsitektur** (`/algoritma`), **Big Data & GPU Lab** (`/bigdata`), **MLOps & HF Spaces** (`/mlops`), lalu **AI & ML Full Maxing** (`/ai-ml-mastery`, Fase 14 sampai 20).
 
 ---
@@ -34,7 +34,7 @@ Ruang belajar pribadi lengkap dari nol sampai tingkat lanjut (Data Science 1 tah
 | **Notebook Lab (`/notebook`)** | Tempat praktik kode Python interaktif (22 wajib + 6 opsional + 7 lanjutan), mirip Kaggle Notebook, lengkap dengan AI 1 klik sisip kode dan 140 soal kuis. |
 | **Dataset Hub (`/datasets`)** | Katalog 19 dataset nyata (Kaggle + lokal + Big Data) lengkap dengan preview tabel dan profil tipe kolom. |
 | **SQL Studio & Big Data (`/sql`)** | Editor SQL interaktif (`SQLite` & `DuckDB Big Data`), 20 query referensi `Q01` sampai `Q20`, dan 30 tantangan berpenilaian otomatis. |
-| **Kompetisi & Kasus (`/kasus`)** | Simulasi lomba ARA ITS 8.0 + papan peringkat pribadi, 12 studi kasus lengkap, dan latihan soal interview kerja. |
+| **Kompetisi & Kasus (`/kasus`)** | Simulasi Lomba DS + papan peringkat pribadi, 12 studi kasus lengkap, dan latihan soal interview kerja. |
 | **Algoritma & Arsitektur (`/algoritma`)** | Ensiklopedia visual cara kerja algoritma (Linear, XGBoost, LightGBM, CatBoost, SHAP, Optuna, CNN, Transformer, LLM, GRPO) yang kodenya bisa langsung dijalankan. |
 | **Big Data & GPU Lab (`/bigdata`)** | Panduan & eksperimen Parquet, perbandingan kecepatan Polars vs Pandas, DuckDB OLAP jutaan baris, dan tuning GPU RTX 4050. |
 | **MLOps & HF Spaces (`/mlops`)** | Cara mengemas model (`joblib`, ONNX), membungkus ke FastAPI & Docker, CI/CD, pemantauan drift PSI, dan deploy demo ML. |

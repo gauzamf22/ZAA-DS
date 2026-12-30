@@ -25,7 +25,7 @@ def main():
 
     readme = """# ARA Practice Dataset
 
-Dataset simulasi untuk latihan notebook 16 dan 17 sebelum lomba ARA ITS 8.0.
+Dataset simulasi untuk latihan notebook 16 dan 17 sebelum Lomba DS.
 
 ## File
 

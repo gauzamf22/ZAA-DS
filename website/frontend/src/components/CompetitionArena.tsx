@@ -364,7 +364,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
             <AiAssistantPanel
               title="AI Coach Kompetisi ARA"
               compact
-              activeContext={{ page: "Simulasi ARA ITS 8.0", cell_code: code }}
+              activeContext={{ page: "Simulasi Lomba DS", cell_code: code }}
               onInsertCode={(c) => setCode(c)}
             />
           </div>

@@ -32,7 +32,7 @@
     },
     {
       "id": "m53-q3",
-      "question": "Sesuai panduan Strategi ARA ITS 8.0 di `docs/04-strategi-ara-its-8.md`, mengapa peserta tidak boleh overfit mengejar Public Leaderboard?",
+      "question": "Sesuai panduan Strategi Lomba DS di `docs/04-strategi-ara-its-8.md`, mengapa peserta tidak boleh overfit mengejar Public Leaderboard?",
       "options": [
         "Karena Public Leaderboard hanya melihat 30 persen data uji (bobot 15 persen), sedangkan Privat 45 persen dan Notebook 40 persen",
         "Karena skor Public Leaderboard selalu bernilai nol",

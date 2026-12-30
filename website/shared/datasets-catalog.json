@@ -69,7 +69,7 @@
     {
       "id": "faq_ara",
       "group": "Asli Repo",
-      "title": "FAQ Kompetisi ARA ITS",
+      "title": "FAQ Kompetisi Lomba DS",
       "path": "data/raw/faq_ara.csv",
       "format": "csv",
       "level": "Menengah",

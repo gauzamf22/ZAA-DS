@@ -1,0 +1,71 @@
+{
+  "slug": "fase-13",
+  "title": "Computer Vision Klasik, Ekstraksi Fitur Citra, dan Machine Learning",
+  "questions": [
+    {
+      "id": "f13-q1",
+      "question": "Apa informasi utama yang ditangkap oleh deskriptor HOG (Histogram of Oriented Gradients) dari sebuah citra?",
+      "options": [
+        "Distribusi arah dan kekuatan gradien tepi lokal untuk merepresentasikan bentuk dan struktur objek",
+        "Daftar alamat URL tempat gambar pertama kali diunduh",
+        "Jumlah total file gambar di dalam satu folder hard disk",
+        "Tingkat kompresi file JPEG saja tanpa melihat piksel"
+      ],
+      "correctIndex": 0,
+      "explanation": "HOG membagi citra menjadi sel kecil lalu menghitung histogram arah gradien tepi, sehingga sangat kuat mendeskripsikan siluet dan bentuk objek untuk input SVM atau Random Forest.",
+      "reference": "advanced/a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb"
+    },
+    {
+      "id": "f13-q2",
+      "question": "Pada klasifikasi citra berbasis CV Klasik + Machine Learning, mengapa fitur citra yang diekstrak (seperti HOG dan statistik warna) harus masuk StandardScaler sebelum SVM RBF?",
+      "options": [
+        "Agar fitur dengan rentang nilai besar tidak mendominasi perhitungan jarak kernel RBF pada SVM",
+        "Agar jumlah kelas target otomatis berubah menjadi biner",
+        "Agar SVM tidak perlu memakai data validasi silang",
+        "Agar gambar otomatis diubah menjadi resolusi 4K"
+      ],
+      "correctIndex": 0,
+      "explanation": "Kernel RBF SVM menghitung jarak Euclidean kuadrat antar vektor fitur; tanpa standarisasi Z Score, fitur berskala besar akan mendominasi fitur berskala kecil.",
+      "reference": "advanced/a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb"
+    },
+    {
+      "id": "f13-q3",
+      "question": "Apa perbedaan mendasar antara pendekatan CV Klasik + ML (HOG + SVM) dengan Deep Learning (CNN)?",
+      "options": [
+        "Pada CV Klasik fitur dirancang manual oleh manusia, sedangkan pada CNN filter fitur dipelajari otomatis dari data lewat backpropagation",
+        "CV Klasik hanya bisa berjalan di GPU, sedangkan CNN hanya bisa berjalan di kalkulator",
+        "CNN tidak membutuhkan label atau fungsi loss sama sekali",
+        "CV Klasik selalu lebih akurat di semua tugas pengenalan wajah dan objek kompleks"
+      ],
+      "correctIndex": 0,
+      "explanation": "CNN mempelajari bobot kernel konvolusi secara end to end dari tepi sederhana di lapisan awal hingga bentuk semantik kompleks di lapisan dalam.",
+      "reference": "advanced/a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb"
+    },
+    {
+      "id": "f13-q4",
+      "question": "Jika input citra berukuran 32x32 masuk ke lapisan Conv2D dengan kernel K=3, padding P=1, dan stride S=1, berapakah ukuran spasial outputnya?",
+      "options": [
+        "32x32 (tetap sama karena padding 1 menjaga ukuran spasial)",
+        "16x16 (menyusut separuh)",
+        "64x64 (membesar dua kali lipat)",
+        "3x3 (sama dengan ukuran kernel)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Berdasarkan rumus `H_out = floor((32 + 2*1 - 3) / 1) + 1 = 32`, padding 1 dengan kernel 3x3 dan stride 1 mempertahankan dimensi spasial.",
+      "reference": "advanced/a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb"
+    },
+    {
+      "id": "f13-q5",
+      "question": "Dalam Object Detection (seperti YOLO), apa fungsi metrik IoU (Intersection over Union) dan algoritma NMS (Non Maximum Suppression)?",
+      "options": [
+        "IoU mengukur tingkat tumpang tindih kotak prediksi dengan ground truth, sedangkan NMS menghapus kotak deteksi ganda pada objek yang sama",
+        "IoU mengompres ukuran file model, sedangkan NMS mengubah warna latar belakang",
+        "IoU menghitung jumlah epoch latih, sedangkan NMS memilih learning rate",
+        "Keduanya hanya dipakai untuk klasifikasi teks sentimen"
+      ],
+      "correctIndex": 0,
+      "explanation": "IoU membagi luas irisan dengan luas gabungan dua bounding box (0 sampai 1), dan NMS menyaring kotak bertumpuk berdasar ambang IoU agar tiap objek punya satu kotak terbaik.",
+      "reference": "advanced/a09_cv_klasik_ml_dan_deep_learning_cnn.ipynb"
+    }
+  ]
+}

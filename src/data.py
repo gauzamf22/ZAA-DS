@@ -191,7 +191,7 @@ def make_ab_test_data(n=20000, seed=42):
 
 
 FAQ_ROWS = [
-    ("Apa itu ARA ITS 8.0?", "ARA ITS 8.0 adalah kompetisi analitik data tahunan yang diselenggarakan ITS dengan fokus pemodelan data tabular dan presentasi solusi."),
+    ("Apa itu Lomba DS?", "Lomba DS adalah kompetisi analitik data tahunan yang diselenggarakan ITS dengan fokus pemodelan data tabular dan presentasi solusi."),
     ("Apa target utama ARA?", "Target utama adalah membangun model prediksi yang akurat, memahami data, dan mengomunikasikan keputusan secara jelas."),
     ("Berapa komponen penilaian ARA?", "Penilaian ARA terdiri dari skor Kaggle 60 persen dan notebook 40 persen, lalu final menyumbang 65 persen dari total."),
     ("Apa itu data leakage?", "Data leakage terjadi ketika model belajar dari informasi yang tidak tersedia saat prediksi atau bocor dari target ke fitur."),

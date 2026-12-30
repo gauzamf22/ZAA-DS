@@ -2,7 +2,7 @@
   "competitions": [
     {
       "id": "ara-its-8-churn",
-      "title": "Simulasi Kompetisi ARA ITS 8.0: Prediksi Churn Pelanggan",
+      "title": "Simulasi Kompetisi Lomba DS: Prediksi Churn Pelanggan",
       "badge": "Kompetisi Utama",
       "metric": "ROC AUC dan PR AUC",
       "train_path": "data/ara_practice/train.csv",

@@ -73,7 +73,7 @@ flowchart LR
     J --> K[Deploy dan monitoring]
 ```
 
-## Alur ARA ITS 8.0
+## Alur Lomba DS
 
 ```mermaid
 flowchart TD
