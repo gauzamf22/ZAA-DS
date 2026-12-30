@@ -14,6 +14,8 @@ export const maxDuration = 60;
 
 const modelCooldownUntil = new Map<string, number>();
 let ovhIpCooldownUntil = 0;
+let ovhFastRrIdx = 0;
+let cloudHopRrIdx = 0;
 
 interface FreeKeyProvider {
   envKey: string;
@@ -408,7 +410,11 @@ export async function POST(req: NextRequest) {
   const citations = searchLocalKnowledge(`${lastUser} ${ctxHint}`, Math.min(body.top_k || 3, 4));
   const fullMessages = buildOvhMessages(messages, mode, citations, body.active_context);
 
-  const ordered = [...OVH_FREE_MODELS];
+  // Rotasi Round Robin pada 3 model non-reasoning tercepat agar beban banyak pengguna terbagi merata
+  const fastTop3 = OVH_FREE_MODELS.slice(0, 3);
+  const shift = ovhFastRrIdx % fastTop3.length;
+  ovhFastRrIdx = (ovhFastRrIdx + 1) % 100000;
+  const ordered = [...fastTop3.slice(shift), ...fastTop3.slice(0, shift), ...OVH_FREE_MODELS.slice(3)];
   if (body.model && body.model !== "auto") {
     const idx = ordered.indexOf(body.model);
     if (idx >= 0) ordered.splice(idx, 1);
@@ -519,17 +525,27 @@ export async function POST(req: NextRequest) {
         return;
       }
 
-      // Layer 3: Lompat ke Cloud Backend (IP server terpisah = kuota gratis baru!)
-      const cloudUrl = (process.env.NEXT_PUBLIC_CLOUD_BACKEND_URL || "").trim();
-      if (!noHop && cloudUrl) {
-        const hopped = await tryCloudBackendHop(
-          cloudUrl,
-          { messages, mode, model: body.model || "auto", active_context: body.active_context || {}, top_k: 3 },
-          send
-        );
-        if (hopped) {
-          controller.close();
-          return;
+      // Layer 3: Lompat Round Robin ke replika Cloud Backend (IP server terpisah = kuota gratis baru!)
+      const cloudUrls = [
+        ...(process.env.NEXT_PUBLIC_CLOUD_BACKEND_URLS || "").split(/[\s,;]+/),
+        process.env.NEXT_PUBLIC_CLOUD_BACKEND_URL || "",
+      ]
+        .map((u) => u.trim().replace(/\/+$/, ""))
+        .filter((u, idx, arr) => /^https?:\/\//i.test(u) && arr.indexOf(u) === idx);
+      if (!noHop && cloudUrls.length > 0) {
+        const hopStart = cloudHopRrIdx % cloudUrls.length;
+        cloudHopRrIdx = (cloudHopRrIdx + 1) % 100000;
+        const rotatedHops = [...cloudUrls.slice(hopStart), ...cloudUrls.slice(0, hopStart)];
+        for (const hopUrl of rotatedHops) {
+          const hopped = await tryCloudBackendHop(
+            hopUrl,
+            { messages, mode, model: body.model || "auto", active_context: body.active_context || {}, top_k: 3 },
+            send
+          );
+          if (hopped) {
+            controller.close();
+            return;
+          }
         }
       }
 

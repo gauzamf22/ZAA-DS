@@ -11,9 +11,19 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, AsyncIterator
 
+import psutil
 from jupyter_client import KernelManager
 
 from app.config import KERNEL_EXEC_TIMEOUT, PREWARM_KERNEL, SOURCE_ROOT
+
+IS_CLOUD_MODE = os.environ.get("BACKEND_MODE", "").lower() == "fastapi-cloud"
+MAX_ACTIVE_KERNELS = int(os.environ.get("MAX_ACTIVE_KERNELS", "4" if IS_CLOUD_MODE else "12"))
+KERNEL_IDLE_TTL_SEC = int(os.environ.get("KERNEL_IDLE_TTL_SEC", "300" if IS_CLOUD_MODE else "1800"))
+MAX_MEMORY_PCT = float(os.environ.get("MAX_KERNEL_MEMORY_PCT", "88.0"))
+
+
+class KernelBusyError(RuntimeError):
+    """Dilempar saat kapasitas kernel server penuh agar frontend otomatis beralih ke Browser WASM."""
 
 ANSI_ESCAPE = re.compile(r"\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])")
 
@@ -124,6 +134,33 @@ class StatefulKernelPool:
 
     def start_prewarm(self) -> None:
         self._refill_warm_async()
+        threading.Thread(target=self._idle_reaper_loop, daemon=True).start()
+
+    def _shutdown_session(self, sess: KernelSession) -> None:
+        try:
+            sess.kc.stop_channels()
+            sess.km.shutdown_kernel(now=True)
+        except Exception:
+            pass
+
+    def _reap_idle_kernels(self) -> int:
+        now = time.time()
+        to_close: list[KernelSession] = []
+        with self._pool_lock:
+            for sid, sess in list(self._sessions.items()):
+                if not sess.km.is_alive() or (sess.status == "idle" and (now - sess.last_used) > KERNEL_IDLE_TTL_SEC):
+                    to_close.append(self._sessions.pop(sid))
+        for sess in to_close:
+            self._shutdown_session(sess)
+        return len(to_close)
+
+    def _idle_reaper_loop(self) -> None:
+        while not self._shutdown:
+            time.sleep(45)
+            try:
+                self._reap_idle_kernels()
+            except Exception:
+                pass
 
     def get_or_create(self, session_id: str) -> KernelSession:
         with self._pool_lock:
@@ -131,6 +168,30 @@ class StatefulKernelPool:
             if existing and existing.km.is_alive():
                 existing.last_used = time.time()
                 return existing
+
+        # Bersihkan kernel idle terlebih dahulu sebelum membuat kernel baru (anti OOM)
+        self._reap_idle_kernels()
+
+        evicted: KernelSession | None = None
+        with self._pool_lock:
+            if len(self._sessions) >= MAX_ACTIVE_KERNELS:
+                idle_candidates = [s for s in self._sessions.values() if s.status == "idle"]
+                if idle_candidates:
+                    oldest = min(idle_candidates, key=lambda s: s.last_used)
+                    evicted = self._sessions.pop(oldest.session_id, None)
+                else:
+                    raise KernelBusyError("Seluruh slot kernel server sedang sibuk; beralih otomatis ke Browser WASM.")
+
+        if evicted:
+            self._shutdown_session(evicted)
+
+        try:
+            if psutil.virtual_memory().percent >= MAX_MEMORY_PCT:
+                raise KernelBusyError("Memori server mendekati batas aman; beralih otomatis ke Browser WASM.")
+        except KernelBusyError:
+            raise
+        except Exception:
+            pass
 
         try:
             km, kc = self._warm_queue.get_nowait()

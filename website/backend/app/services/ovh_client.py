@@ -38,6 +38,7 @@ FREE_KEY_PROVIDERS = [
 
 _COOLDOWN_UNTIL: dict[str, float] = {}
 _OVH_IP_COOLDOWN_UNTIL: float = 0.0
+_OVH_RR_IDX: int = 0
 _THINK_BLOCK_RE = re.compile(r"<(?:think|thought)>[\s\S]*?</(?:think|thought)>", flags=re.IGNORECASE)
 _THINK_OPEN_RE = re.compile(r"<(?:think|thought)>", flags=re.IGNORECASE)
 _THINK_CLOSE_RE = re.compile(r"</(?:think|thought)>", flags=re.IGNORECASE)
@@ -243,8 +244,11 @@ async def stream_ovh_chat(
     preferred_model: str | None = None,
     temperature: float = 0.35,
 ) -> AsyncIterator[dict[str, Any]]:
-    global _OVH_IP_COOLDOWN_UNTIL
-    ordered = list(OVH_FREE_MODELS)
+    global _OVH_IP_COOLDOWN_UNTIL, _OVH_RR_IDX
+    top3 = list(OVH_FREE_MODELS[:3])
+    shift = _OVH_RR_IDX % max(1, len(top3))
+    _OVH_RR_IDX = (_OVH_RR_IDX + 1) % 100000
+    ordered = top3[shift:] + top3[:shift] + list(OVH_FREE_MODELS[3:])
     if preferred_model and preferred_model != "auto":
         if preferred_model in ordered:
             ordered.remove(preferred_model)

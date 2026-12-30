@@ -81,6 +81,42 @@ const MODELS = [
 
 const SESSIONS_STORAGE_KEY = "ds_ai_chat_sessions_v1";
 const ACTIVE_SESSION_PREFIX = "ds_ai_active_session_";
+const CLIENT_ID_STORAGE_KEY = "ds_chat_client_id_v1";
+
+function getOrCreateClientId(): string {
+  if (typeof window === "undefined") return "ssr";
+  try {
+    const existing = window.localStorage.getItem(CLIENT_ID_STORAGE_KEY);
+    if (existing && existing.length >= 6) return existing;
+    const fresh = `zaa_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+    window.localStorage.setItem(CLIENT_ID_STORAGE_KEY, fresh);
+    return fresh;
+  } catch {
+    return "zaa_local";
+  }
+}
+
+function mergeSessionsList(localList: ChatSession[], remoteList: ChatSession[]): ChatSession[] {
+  const byId = new Map<string, ChatSession>();
+  for (const s of [...remoteList, ...localList]) {
+    if (!s || !s.id) continue;
+    const prev = byId.get(s.id);
+    if (!prev) {
+      byId.set(s.id, s);
+    } else {
+      const prevLen = prev.messages?.length || 0;
+      const curLen = s.messages?.length || 0;
+      if (curLen > prevLen || (curLen === prevLen && (s.updatedAt || 0) >= (prev.updatedAt || 0))) {
+        byId.set(s.id, s);
+      }
+    }
+  }
+  const all = Array.from(byId.values());
+  // Prioritaskan sesi berisi pesan agar percakapan nyata tidak pernah terhapus oleh draft kosong
+  const nonEmpty = all.filter((s) => (s.messages?.length || 0) > 0).sort((a, b) => b.updatedAt - a.updatedAt);
+  const empty = all.filter((s) => (s.messages?.length || 0) === 0).sort((a, b) => b.updatedAt - a.updatedAt).slice(0, 5);
+  return [...nonEmpty.slice(0, 195), ...empty].sort((a, b) => b.updatedAt - a.updatedAt);
+}
 
 function makeId(): string {
   return `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -153,9 +189,43 @@ function loadAllSessions(): ChatSession[] {
 function saveAllSessions(sessions: ChatSession[]): void {
   if (typeof window === "undefined") return;
   try {
-    window.localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(sessions.slice(0, 60)));
+    const merged = mergeSessionsList(sessions, []);
+    window.localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(merged));
   } catch {
-    // abaikan jika kuota storage penuh
+    // Jika kuota penuh, simpan 80 sesi berisi pesan terbaru agar riwayat inti tetap aman
+    try {
+      const trimmed = sessions.filter((s) => (s.messages?.length || 0) > 0).slice(0, 80);
+      window.localStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(trimmed));
+    } catch {
+      // abaikan
+    }
+  }
+}
+
+async function syncSessionsToBackend(sessions: ChatSession[]): Promise<void> {
+  if (typeof window === "undefined" || !isBackendOnlineCached()) return;
+  const nonEmpty = sessions.filter((s) => (s.messages?.length || 0) > 0);
+  if (nonEmpty.length === 0) return;
+  try {
+    await fetch(`${getBackendUrl()}/api/progress/chat-sessions`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ client_id: getOrCreateClientId(), sessions: nonEmpty.slice(0, 200) }),
+    });
+  } catch {
+    // fallback localStorage sudah menyimpan penuh
+  }
+}
+
+async function deleteSessionFromBackend(sessionId: string): Promise<void> {
+  if (typeof window === "undefined" || !isBackendOnlineCached()) return;
+  try {
+    await fetch(
+      `${getBackendUrl()}/api/progress/chat-sessions/${encodeURIComponent(sessionId)}?client_id=${encodeURIComponent(getOrCreateClientId())}`,
+      { method: "DELETE" }
+    );
+  } catch {
+    // abaikan
   }
 }
 
@@ -205,7 +275,7 @@ export function AiAssistantPanel({
   const bottomRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
-  // Muat seluruh riwayat session dari localStorage saat pertama kali dibuka
+  // Muat seluruh riwayat session dari localStorage + sinkronisasi dari SQLite backend (anti hilang!)
   useEffect(() => {
     const stored = loadAllSessions().sort((a, b) => b.updatedAt - a.updatedAt);
     const savedActive = window.localStorage.getItem(`${ACTIVE_SESSION_PREFIX}${contextKey}`);
@@ -224,16 +294,73 @@ export function AiAssistantPanel({
       saveAllSessions(nextList);
     }
     setHydrated(true);
+
+    // Sinkronisasi tambahan dari backend SQLite (per client_id pribadi) agar aman lintas sesi
+    const clientId = getOrCreateClientId();
+    if (isBackendOnlineCached()) {
+      void fetch(`${getBackendUrl()}/api/progress/chat-sessions?client_id=${encodeURIComponent(clientId)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (data?.sessions && Array.isArray(data.sessions) && data.sessions.length > 0) {
+            setSessions((prev) => {
+              const merged = mergeSessionsList(prev, data.sessions);
+              saveAllSessions(merged);
+              return merged;
+            });
+          }
+        })
+        .catch(() => {
+          // abaikan jika backend offline
+        });
+    }
+
+    // Sinkronisasi real time lintas tab browser agar tab lain tidak saling menimpa
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key === SESSIONS_STORAGE_KEY && ev.newValue) {
+        try {
+          const incoming = JSON.parse(ev.newValue);
+          if (Array.isArray(incoming)) {
+            setSessions((prev) => mergeSessionsList(prev, incoming));
+          }
+        } catch {
+          // abaikan
+        }
+      }
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, [contextKey]);
 
-  // Simpan setiap perubahan session ke localStorage otomatis
+  const sessionsRef = useRef<ChatSession[]>([]);
+  sessionsRef.current = sessions;
+
+  // Simpan setiap perubahan session ke localStorage langsung + sinkronisasi halus ke SQLite backend
   useEffect(() => {
     if (!hydrated || sessions.length === 0) return;
     saveAllSessions(sessions);
     if (activeSessionId) {
       window.localStorage.setItem(`${ACTIVE_SESSION_PREFIX}${contextKey}`, activeSessionId);
     }
+    const syncTimer = setTimeout(() => {
+      void syncSessionsToBackend(sessions);
+    }, 900);
+    return () => clearTimeout(syncTimer);
   }, [sessions, activeSessionId, hydrated, contextKey]);
+
+  // Pastikan sesi tersimpan sebelum tab ditutup atau direfresh
+  useEffect(() => {
+    const flushNow = () => {
+      if (sessionsRef.current.length > 0) {
+        saveAllSessions(sessionsRef.current);
+      }
+    };
+    window.addEventListener("pagehide", flushNow);
+    window.addEventListener("beforeunload", flushNow);
+    return () => {
+      window.removeEventListener("pagehide", flushNow);
+      window.removeEventListener("beforeunload", flushNow);
+    };
+  }, []);
 
   const activeSession = useMemo(
     () => sessions.find((s) => s.id === activeSessionId) || sessions[0] || null,
@@ -279,6 +406,7 @@ export function AiAssistantPanel({
   };
 
   const deleteSession = (id: string) => {
+    void deleteSessionFromBackend(id);
     setSessions((prev) => {
       const remaining = prev.filter((s) => s.id !== id);
       if (remaining.length === 0) {

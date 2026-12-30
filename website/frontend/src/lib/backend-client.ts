@@ -58,9 +58,69 @@ const STORAGE_PREF_KEY = "ds_backend_preference";
 
 let _activeBackendUrl: string | null = null;
 let _lastBackendOnline = false;
+let _rrIndex = 0;
+const _nodeCooldownUntil = new Map<string, number>();
 
 export function isBackendOnlineCached(): boolean {
   return _lastBackendOnline;
+}
+
+export function reportBackendFailure(url: string, cooldownMs = 30_000): void {
+  const clean = cleanUrl(url);
+  if (!clean) return;
+  _nodeCooldownUntil.set(clean, Date.now() + cooldownMs);
+  if (_activeBackendUrl === clean) {
+    _activeBackendUrl = null;
+  }
+}
+
+function isNodeCooling(url: string): boolean {
+  const until = _nodeCooldownUntil.get(url);
+  if (!until) return false;
+  if (Date.now() > until) {
+    _nodeCooldownUntil.delete(url);
+    return false;
+  }
+  return true;
+}
+
+function splitUrlList(raw: string | undefined | null): string[] {
+  if (!raw) return [];
+  const out: string[] = [];
+  for (const part of raw.split(/[\s,;]+/)) {
+    const clean = cleanUrl(part);
+    if (clean && /^https?:\/\//i.test(clean) && !out.includes(clean)) {
+      out.push(clean);
+    }
+  }
+  return out;
+}
+
+export function getCloudBackendPool(): string[] {
+  const urls: string[] = [];
+  const pushAll = (list: string[]) => {
+    for (const u of list) {
+      if (!isLocalhostUrl(u) && !urls.includes(u)) urls.push(u);
+    }
+  };
+  if (typeof window !== "undefined") {
+    pushAll(splitUrlList(window.localStorage.getItem(STORAGE_CLOUD_KEY)));
+    pushAll(splitUrlList(window.localStorage.getItem(STORAGE_LEGACY_KEY)));
+  }
+  pushAll(splitUrlList(process.env.NEXT_PUBLIC_CLOUD_BACKEND_URLS));
+  pushAll(splitUrlList(process.env.NEXT_PUBLIC_CLOUD_BACKEND_URL));
+  pushAll(splitUrlList(process.env.NEXT_PUBLIC_BACKEND_URL));
+  return urls;
+}
+
+export function getNextCloudBackendUrl(): string {
+  const pool = getCloudBackendPool();
+  if (pool.length === 0) return "";
+  const healthy = pool.filter((u) => !isNodeCooling(u));
+  const candidates = healthy.length > 0 ? healthy : pool;
+  const chosen = candidates[_rrIndex % candidates.length];
+  _rrIndex = (_rrIndex + 1) % 100000;
+  return chosen;
 }
 
 function cleanUrl(url: string | undefined | null): string {
@@ -88,17 +148,8 @@ export function getLocalBackendUrl(): string {
 }
 
 export function getCloudBackendUrl(): string {
-  if (typeof window !== "undefined") {
-    const saved = cleanUrl(window.localStorage.getItem(STORAGE_CLOUD_KEY));
-    if (saved) return saved;
-    const legacy = cleanUrl(window.localStorage.getItem(STORAGE_LEGACY_KEY));
-    if (legacy && !isLocalhostUrl(legacy)) return legacy;
-  }
-  const cloudEnv = cleanUrl(process.env.NEXT_PUBLIC_CLOUD_BACKEND_URL);
-  if (cloudEnv) return cloudEnv;
-  const fallbackEnv = cleanUrl(process.env.NEXT_PUBLIC_BACKEND_URL);
-  if (fallbackEnv && !isLocalhostUrl(fallbackEnv)) return fallbackEnv;
-  return "";
+  const pool = getCloudBackendPool();
+  return pool[0] || "";
 }
 
 export function getBackendPreference(): BackendPreference {
@@ -143,16 +194,20 @@ export function setCustomBackendUrl(url: string): void {
 }
 
 export function getBackendUrl(): string {
-  if (_activeBackendUrl) return _activeBackendUrl;
   const pref = getBackendPreference();
   const localUrl = getLocalBackendUrl();
-  const cloudUrl = getCloudBackendUrl();
-  if (pref === "cloud" && cloudUrl) return cloudUrl;
+  const pool = getCloudBackendPool();
   if (pref === "local") return localUrl;
-  if (typeof window !== "undefined" && !isLocalhostUrl(window.location.origin) && cloudUrl) {
-    return cloudUrl;
+  // Pada mode cloud dengan banyak replika, lakukan Round Robin antar node sehat
+  if ((pref === "cloud" || (_activeBackendUrl && !isLocalhostUrl(_activeBackendUrl))) && pool.length > 1) {
+    return getNextCloudBackendUrl();
   }
-  return localUrl || cloudUrl || "http://localhost:8000";
+  if (_activeBackendUrl && !isNodeCooling(_activeBackendUrl)) return _activeBackendUrl;
+  if (pref === "cloud" && pool.length > 0) return getNextCloudBackendUrl();
+  if (typeof window !== "undefined" && !isLocalhostUrl(window.location.origin) && pool.length > 0) {
+    return getNextCloudBackendUrl();
+  }
+  return localUrl || pool[0] || "http://localhost:8000";
 }
 
 export function getWsUrl(path: string): string {
@@ -225,29 +280,46 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
     }
   }
 
-  // 2. Jika Docker lokal tidak menyala, otomatis pakai Backend Cloud (HF Spaces / Render / VPS)
-  if ((pref === "auto" || pref === "cloud") && cloudUrl) {
-    const cloudProbe = await probeSingleEndpoint(cloudUrl, Math.max(timeoutMs, 5500), isWakeableCloud);
-    if (cloudProbe.status === "ready" && cloudProbe.data) {
-      _activeBackendUrl = cloudUrl;
-      _lastBackendOnline = true;
-      return {
-        ...(cloudProbe.data as Partial<BackendHealth>),
-        ok: true,
-        mode: "fastapi-cloud",
-        backendUrl: cloudUrl,
-        latencyMs: cloudProbe.latencyMs,
-        checkedAt,
-      };
+  // 2. Jika Docker lokal tidak menyala, otomatis pakai Backend Cloud dengan Round Robin & Failover antar replika
+  const cloudPool = getCloudBackendPool();
+  if ((pref === "auto" || pref === "cloud") && cloudPool.length > 0) {
+    // Susun urutan dimulai dari indeks Round Robin agar beban terbagi rata lintas replika
+    const startIdx = _rrIndex % cloudPool.length;
+    _rrIndex = (_rrIndex + 1) % 100000;
+    const rotated = [...cloudPool.slice(startIdx), ...cloudPool.slice(0, startIdx)];
+    let wakingCandidate: { url: string; latencyMs: number } | null = null;
+
+    for (const candidateUrl of rotated) {
+      const wakeable = /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(candidateUrl);
+      const cloudProbe = await probeSingleEndpoint(candidateUrl, Math.max(timeoutMs, 5000), wakeable);
+      if (cloudProbe.status === "ready" && cloudProbe.data) {
+        _nodeCooldownUntil.delete(candidateUrl);
+        _activeBackendUrl = candidateUrl;
+        _lastBackendOnline = true;
+        return {
+          ...(cloudProbe.data as Partial<BackendHealth>),
+          ok: true,
+          mode: "fastapi-cloud",
+          backendUrl: candidateUrl,
+          latencyMs: cloudProbe.latencyMs,
+          checkedAt,
+        };
+      }
+      if (cloudProbe.status === "waking" && !wakingCandidate) {
+        wakingCandidate = { url: candidateUrl, latencyMs: cloudProbe.latencyMs };
+      } else {
+        reportBackendFailure(candidateUrl, 30_000);
+      }
     }
-    if (cloudProbe.status === "waking") {
-      _activeBackendUrl = cloudUrl;
+
+    if (wakingCandidate) {
+      _activeBackendUrl = wakingCandidate.url;
       return {
         ok: false,
         waking: true,
         mode: "waking-cloud",
-        backendUrl: cloudUrl,
-        latencyMs: cloudProbe.latencyMs,
+        backendUrl: wakingCandidate.url,
+        latencyMs: wakingCandidate.latencyMs,
         checkedAt,
         gpu: { available: false, name: "Membangunkan Cloud", vram_used_mb: 0, vram_total_mb: 0, utilization_pct: 0 },
       };

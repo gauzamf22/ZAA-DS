@@ -4,12 +4,16 @@ from __future__ import annotations
 import os
 import platform
 import subprocess
+import time
+from collections import defaultdict, deque
 from contextlib import asynccontextmanager
 from typing import Any
 
 import psutil
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
+from fastapi.responses import JSONResponse
 
 from app.config import OVH_FREE_MODELS, SOURCE_ROOT
 from app.routers import ai, competitions, datasets, kernel, notebooks, progress, sql, workspace
@@ -76,6 +80,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -87,6 +92,43 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Pelindung traffic spike & anti flood per IP agar server tidak pernah down saat ramai pengunjung
+_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+_RATE_WINDOW_SEC = 60.0
+_RATE_LIMIT_GENERAL = int(os.environ.get("RATE_LIMIT_GENERAL_PER_MIN", "240"))
+_RATE_LIMIT_HEAVY = int(os.environ.get("RATE_LIMIT_HEAVY_PER_MIN", "50"))
+
+
+@app.middleware("http")
+async def rate_limit_guard(request: Request, call_next):
+    path = request.url.path
+    if path in ("/", "/api/health", "/api/system/diagnostics") or request.method == "OPTIONS":
+        return await call_next(request)
+
+    xff = request.headers.get("x-forwarded-for", "")
+    client_ip = (xff.split(",")[0].strip() if xff else "") or (request.client.host if request.client else "unknown")
+    is_heavy = path.startswith(("/api/kernel/execute", "/api/ai/chat", "/api/sql/execute"))
+    bucket_key = f"{client_ip}:{'H' if is_heavy else 'G'}"
+    limit = _RATE_LIMIT_HEAVY if is_heavy else _RATE_LIMIT_GENERAL
+
+    now = time.monotonic()
+    q = _RATE_BUCKETS[bucket_key]
+    while q and (now - q[0]) > _RATE_WINDOW_SEC:
+        q.popleft()
+    if len(q) >= limit:
+        return JSONResponse(
+            status_code=429,
+            headers={"Retry-After": "10"},
+            content={"detail": "Permintaan terlalu cepat, coba ulang beberapa detik lagi.", "fallback": "browser-wasm"},
+        )
+    q.append(now)
+    # Jaga ukuran kamus rate limit agar memori tetap konstan
+    if len(_RATE_BUCKETS) > 4000:
+        stale = [k for k, dq in list(_RATE_BUCKETS.items()) if not dq or (now - dq[-1]) > _RATE_WINDOW_SEC]
+        for k in stale[:2000]:
+            _RATE_BUCKETS.pop(k, None)
+    return await call_next(request)
 
 app.include_router(kernel.router)
 app.include_router(sql.router)
