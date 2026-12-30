@@ -221,7 +221,7 @@ export async function uploadAndCompressWorkspaceImage(
           },
         };
       }
-      if (res.status >= 500) {
+      if (res.status >= 500 || (res.status === 404 && typeof data.detail !== "string")) {
         reportBackendFailure(base, 25_000);
         continue;
       }
@@ -282,6 +282,11 @@ export async function importDatasetFromGoogleDrive(
       if (res.ok && data?.ok) {
         return data as GDriveImportResult;
       }
+      if (res.status === 404 && typeof data.detail !== "string") {
+        reportBackendFailure(base, 25_000);
+        lastErr = "Node backend sedang memulai ulang, mencoba node cadangan...";
+        continue;
+      }
       if (res.status >= 400 && res.status < 500) {
         throw new Error(typeof data.detail === "string" ? data.detail : `Impor Google Drive gagal (${res.status}).`);
       }
@@ -299,7 +304,10 @@ export async function importDatasetFromGoogleDrive(
         throw err;
       }
       reportBackendFailure(base, 25_000);
-      lastErr = err instanceof Error ? err.message : String(err);
+      const rawMsg = err instanceof Error ? err.message : String(err);
+      lastErr = /failed to fetch|networkerror|abort/i.test(rawMsg)
+        ? "Server cloud sedang sibuk atau memulai ulang. Coba lagi 10 detik lagi."
+        : rawMsg;
     }
   }
   throw new Error(lastErr);

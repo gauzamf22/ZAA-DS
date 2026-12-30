@@ -17,6 +17,7 @@ import {
   Folder,
   FolderOpen,
   FolderPlus,
+  Globe,
   Image as ImageIcon,
   Loader2,
   Pencil,
@@ -1225,6 +1226,149 @@ export function WorkspaceHub({
     flash(`Berhasil diubah nama menjadi '${cleanNewName}'.`);
   };
 
+  const handleCreateScrapingTemplate = () => {
+    const prefix = selectedFolder ? `${selectedFolder}/` : "";
+    let fullPath = `${prefix}scraping_colab_starter.ipynb`;
+    let idx = 2;
+    while (storeRef.current.files[fullPath] !== undefined) {
+      fullPath = `${prefix}scraping_colab_starter_${idx}.ipynb`;
+      idx += 1;
+    }
+    const scrapingNb = {
+      cells: [
+        {
+          cell_type: "markdown",
+          metadata: {},
+          source: [
+            "# Web Scraping, Search Engine, Berita & X/Twitter (Mode Colab)\n",
+            "Runtime cloud ZAA'DS sudah dilengkapi pustaka scraping siap pakai: `requests`, `beautifulsoup4`, `lxml`, `feedparser`, `ddgs` (DuckDuckGo), `googlesearch-python`, `trafilatura`, `tweepy`, `wikipedia`, `yfinance`, `textblob`, dan `wordcloud`.",
+          ],
+        },
+        {
+          cell_type: "code",
+          execution_count: null,
+          metadata: {},
+          outputs: [],
+          source: [
+            "# 1. Scraping Halaman HTML & Tabel (BeautifulSoup + pandas.read_html)\n",
+            "import requests\n",
+            "from bs4 import BeautifulSoup\n",
+            "import pandas as pd\n\n",
+            "url = 'https://quotes.toscrape.com/'\n",
+            "resp = requests.get(url, headers={'User-Agent': 'Mozilla/5.0'}, timeout=15)\n",
+            "soup = BeautifulSoup(resp.text, 'lxml')\n\n",
+            "rows = []\n",
+            "for q in soup.select('.quote')[:8]:\n",
+            "    rows.append({\n",
+            "        'kutipan': q.select_one('.text').get_text(strip=True),\n",
+            "        'penulis': q.select_one('.author').get_text(strip=True),\n",
+            "        'tag': ', '.join(t.get_text(strip=True) for t in q.select('.tag'))\n",
+            "    })\n\n",
+            "df_quotes = pd.DataFrame(rows)\n",
+            "print(f'Berhasil scraping {len(df_quotes)} kutipan:')\n",
+            "df_quotes.head()",
+          ],
+        },
+        {
+          cell_type: "code",
+          execution_count: null,
+          metadata: {},
+          outputs: [],
+          source: [
+            "# 2. Scraping Pencarian Web & Google News RSS (Tanpa API Key)\n",
+            "from urllib.parse import quote\n",
+            "import feedparser\n",
+            "import pandas as pd\n",
+            "from ddgs import DDGS\n\n",
+            "kata_kunci = 'Data Science Indonesia'\n\n",
+            "# A) Google News RSS (stabil, cepat, tanpa batas API)\n",
+            "rss_url = f'https://news.google.com/rss/search?q={quote(kata_kunci)}&hl=id&gl=ID&ceid=ID:id'\n",
+            "feed = feedparser.parse(rss_url)\n",
+            "df_news = pd.DataFrame([\n",
+            "    {'judul': e.title, 'terbit': getattr(e, 'published', ''), 'tautan': e.link}\n",
+            "    for e in feed.entries[:8]\n",
+            "])\n",
+            "print('Google News RSS:', len(df_news), 'berita ditemukan')\n",
+            "print(df_news[['judul', 'terbit']].head())\n\n",
+            "# B) DuckDuckGo Web Search (ddgs)\n",
+            "try:\n",
+            "    ddg_res = list(DDGS().text(kata_kunci, max_results=5))\n",
+            "    df_search = pd.DataFrame(ddg_res)\n",
+            "    print('\\nDuckDuckGo Search:', len(df_search), 'hasil')\n",
+            "    print(df_search[['title', 'href']].head())\n",
+            "except Exception as exc:\n",
+            "    print('Catatan DuckDuckGo:', exc)",
+          ],
+        },
+        {
+          cell_type: "code",
+          execution_count: null,
+          metadata: {},
+          outputs: [],
+          source: [
+            "# 3. Scraping X / Twitter (API v2 tweepy) + Analisis Sentimen (TextBlob)\n",
+            "import tweepy\n",
+            "from textblob import TextBlob\n",
+            "import pandas as pd\n\n",
+            "# Isi Bearer Token milikmu dari developer.x.com untuk menarik tweet resmi X API v2:\n",
+            "X_BEARER_TOKEN = ''\n\n",
+            "if X_BEARER_TOKEN:\n",
+            "    client = tweepy.Client(bearer_token=X_BEARER_TOKEN)\n",
+            "    tweets = client.search_recent_tweets(query='data science lang:en -is:retweet', max_results=10)\n",
+            "    texts = [t.text for t in (tweets.data or [])]\n",
+            "else:\n",
+            "    print('Mode demo: isi X_BEARER_TOKEN untuk menarik tweet langsung dari X API v2.')\n",
+            "    texts = [\n",
+            "        'Open source data science tools make machine learning super fast and accessible!',\n",
+            "        'Training computer vision models with OpenCV and PyTorch is amazing.',\n",
+            "        'Dirty missing values in raw datasets can be frustrating to clean.'\n",
+            "    ]\n\n",
+            "df_sent = pd.DataFrame([\n",
+            "    {'teks': t, 'polaritas': round(TextBlob(t).sentiment.polarity, 3)}\n",
+            "    for t in texts\n",
+            "])\n",
+            "df_sent",
+          ],
+        },
+        {
+          cell_type: "code",
+          execution_count: null,
+          metadata: {},
+          outputs: [],
+          source: [
+            "# 4. Ekstraksi Artikel Penuh (trafilatura) & Data Saham/Kripto (yfinance)\n",
+            "import trafilatura\n",
+            "import yfinance as yf\n\n",
+            "# Contoh unduh data saham 5 hari terakhir\n",
+            "hist = yf.Ticker('BBCA.JK').history(period='5d')\n",
+            "print('Saham BBCA.JK (5 hari terakhir):')\n",
+            "print(hist[['Open', 'High', 'Low', 'Close', 'Volume']])\n\n",
+            "# Contoh ekstrak teks bersih artikel web\n",
+            "downloaded = trafilatura.fetch_url('https://en.wikipedia.org/wiki/Data_science')\n",
+            "clean_text = trafilatura.extract(downloaded) or ''\n",
+            "print('\\nCuplikan artikel bersih:', clean_text[:300], '...')",
+          ],
+        },
+      ],
+      metadata: {
+        kernelspec: { display_name: "Python 3 (ZAA'DS Cloud)", language: "python", name: "python3" },
+        language_info: { name: "python", version: "3.13" },
+      },
+      nbformat: 4,
+      nbformat_minor: 5,
+    };
+
+    commitStoreMutation((draft) => {
+      for (const anc of ancestorFolders(fullPath)) {
+        if (!draft.folders.includes(anc)) draft.folders.push(anc);
+      }
+      draft.files[fullPath] = JSON.stringify(scrapingNb, null, 2);
+      return draft;
+    }, fullPath);
+    if (selectedFolder) setExpanded((prev) => ({ ...prev, [selectedFolder]: true }));
+    flash(`Template Scraping Colab '${fullPath}' siap dijalankan.`);
+  };
+
   const handleDownloadActive = () => {
     if (!activeFilePath) return;
     const imgRec = parseImageRecord(activeTextContent);
@@ -1624,6 +1768,15 @@ export function WorkspaceHub({
           >
             <Redo2 className="h-3.5 w-3.5" />
             <span>Redo</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleCreateScrapingTemplate}
+            title="Buat notebook siap jalan untuk Web Scraping, Google Search/News, X/Twitter, & yfinance"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
+          >
+            <Globe className="h-3.5 w-3.5 text-[var(--accent)]" />
+            <span>Template Scraping</span>
           </button>
           <button
             type="button"

@@ -115,6 +115,74 @@ class KernelSession:
     last_used: float = field(default_factory=time.time)
 
 
+_CLOUD_SSRF_GUARD_CODE = """
+def _install_zaads_ssrf_guard():
+    import ipaddress as _ipaddr
+    import socket as _sock
+    from urllib.parse import urlparse as _urlparse
+
+    def _assert_public_url(url):
+        try:
+            parsed = _urlparse(str(url))
+        except Exception:
+            return
+        scheme = (parsed.scheme or "").lower()
+        if scheme not in ("http", "https"):
+            return
+        host = (parsed.hostname or "").strip().lower()
+        if not host:
+            raise PermissionError("Hostname tujuan tidak valid.")
+        if host in ("localhost", "ip6-localhost", "metadata.google.internal") or host.endswith((".internal", ".local", ".localhost")):
+            raise PermissionError(f"Akses ke jaringan internal ({host}) diblokir pada mode cloud.")
+        try:
+            infos = _sock.getaddrinfo(host, parsed.port or (443 if scheme == "https" else 80))
+        except Exception:
+            return
+        for info in infos:
+            ip_str = info[4][0]
+            try:
+                ip_obj = _ipaddr.ip_address(ip_str)
+                if ip_obj.is_private or ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_reserved or ip_obj.is_multicast:
+                    raise PermissionError(f"Akses ke IP privat/internal ({ip_str}) diblokir pada mode cloud.")
+            except ValueError:
+                pass
+
+    try:
+        import requests.adapters as _req_adp
+        _orig_send = _req_adp.HTTPAdapter.send
+        def _safe_req_send(self, request, *args, **kwargs):
+            _assert_public_url(getattr(request, "url", ""))
+            return _orig_send(self, request, *args, **kwargs)
+        _req_adp.HTTPAdapter.send = _safe_req_send
+    except Exception:
+        pass
+
+    try:
+        import urllib.request as _ureq
+        _orig_open = _ureq.OpenerDirector.open
+        def _safe_uopen(self, fullurl, *args, **kwargs):
+            target = fullurl.full_url if hasattr(fullurl, "full_url") else str(fullurl)
+            _assert_public_url(target)
+            return _orig_open(self, fullurl, *args, **kwargs)
+        _ureq.OpenerDirector.open = _safe_uopen
+    except Exception:
+        pass
+
+    try:
+        import httpx as _httpx
+        _orig_hsend = _httpx.Client.send
+        def _safe_hsend(self, request, *args, **kwargs):
+            _assert_public_url(str(getattr(request, "url", "")))
+            return _orig_hsend(self, request, *args, **kwargs)
+        _httpx.Client.send = _safe_hsend
+    except Exception:
+        pass
+
+_install_zaads_ssrf_guard()
+del _install_zaads_ssrf_guard
+"""
+
+
 class StatefulKernelPool:
     def __init__(self) -> None:
         self._sessions: dict[str, KernelSession] = {}
@@ -138,7 +206,7 @@ class StatefulKernelPool:
                 "  resource.setrlimit(resource.RLIMIT_CPU, (25, 25))\n"
                 "  resource.setrlimit(resource.RLIMIT_FSIZE, (16 * 1024 * 1024, 16 * 1024 * 1024))\n"
                 "except Exception:\n"
-                "  pass\n",
+                "  pass\n" + _CLOUD_SSRF_GUARD_CODE,
             )
         return km, kc
 
