@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: '55 Repositori GitHub Open Source Data Science & AI',
-  description: 'Kurasi 55 repositori GitHub terbaik untuk belajar Data Science, Machine Learning, Computer Vision, Deep Learning, dan LLM.',
+  title: '92 Referensi Open Source GitHub, Hugging Face & Kaggle',
+  description: 'Kurasi 92 sumber belajar open source Data Science, AI, CV, LLM, serta arsip kompetisi Satria Data, GEMASTIK, Arkavidia, dan JOINTS UGM.',
   alternates: { canonical: 'https://zaa-ds.vercel.app/referensi' },
-  openGraph: { title: '55 Repositori GitHub Open Source Data Science & AI | ZAA\'DS', description: 'Kurasi 55 repositori GitHub terbaik untuk belajar Data Science, Machine Learning, Computer Vision, Deep Learning, dan LLM.', url: 'https://zaa-ds.vercel.app/referensi' },
+  openGraph: { title: '92 Referensi Open Source GitHub, Hugging Face & Kaggle | ZAA\'DS', description: 'Kurasi 92 sumber belajar open source Data Science, AI, CV, LLM, serta arsip kompetisi Satria Data, GEMASTIK, Arkavidia, dan JOINTS UGM.', url: 'https://zaa-ds.vercel.app/referensi' },
 };
 
 import { getSharedJson } from "@/lib/content";

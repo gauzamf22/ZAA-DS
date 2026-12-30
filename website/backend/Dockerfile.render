@@ -30,6 +30,7 @@ COPY sql /app/source/sql
 COPY src /app/source/src
 COPY data/kaggle /app/source/data/kaggle
 COPY data/ara_practice /app/source/data/ara_practice
+COPY data/competitions /app/source/data/competitions
 COPY data/images_pcd /app/source/data/images_pcd
 COPY data/raw /app/source/data/raw
 COPY data/processed /app/source/data/processed

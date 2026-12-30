@@ -16,7 +16,134 @@
         "Format submission wajib 800 baris dengan kolom customer_id dan churn bernilai probabilitas antara 0 sampai 1.",
         "Catat hipotesis dan perubahan skor CV pada setiap iterasi sebelum mengunggah submission."
       ],
-      "starter_code": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.metrics import roc_auc_score\nfrom sklearn.pipeline import Pipeline\nfrom lightgbm import LGBMClassifier\nfrom src import data as repo_data\nfrom src.features import build_preprocessor\nfrom src.ara import validate_submission, save_submission\nfrom src.paths import REPORTS\n\ntrain = repo_data.load_ara_train().drop_duplicates()\ntest = repo_data.load_ara_test()\n\n# Wajib hapus kolom jebakan leakage dan ID\ndrop_cols = ['customer_id', 'cancellation_reason', 'signup_date', 'churn']\nX = train.drop(columns=[c for c in drop_cols if c in train.columns])\ny = train['churn']\nX_test = test.drop(columns=[c for c in ['customer_id', 'signup_date'] if c in test.columns])\n\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\noof = np.zeros(len(X))\npreds = np.zeros(len(X_test))\n\nfor tr_idx, va_idx in cv.split(X, y):\n    pipe = Pipeline([\n        ('pre', build_preprocessor(X.iloc[tr_idx], scale_numeric=False)),\n        ('model', LGBMClassifier(n_estimators=200, learning_rate=0.05, random_state=42, verbosity=-1))\n    ])\n    pipe.fit(X.iloc[tr_idx], y.iloc[tr_idx])\n    oof[va_idx] = pipe.predict_proba(X.iloc[va_idx])[:, 1]\n    preds += pipe.predict_proba(X_test)[:, 1] / 5\n\nprint('OOF ROC AUC:', round(roc_auc_score(y, oof), 4))\nsub = pd.DataFrame({'customer_id': test['customer_id'], 'churn': preds})\nprint(validate_submission(sub, test))\nsave_submission(sub, REPORTS / 'submission_ara.csv')\nprint('Tersimpan di reports/submission_ara.csv, sekarang klik Evaluasi di Leaderboard!')"
+      "starter_code": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import StratifiedKFold\nfrom sklearn.metrics import roc_auc_score\nfrom sklearn.pipeline import Pipeline\nfrom lightgbm import LGBMClassifier\nfrom src import data as repo_data\nfrom src.features import build_preprocessor\nfrom src.ara import validate_submission, save_submission\nfrom src.paths import REPORTS\n\ntrain = repo_data.load_ara_train().drop_duplicates()\ntest = repo_data.load_ara_test()\n\n# Wajib hapus kolom jebakan leakage dan ID\ndrop_cols = ['customer_id', 'cancellation_reason', 'signup_date', 'churn']\nX = train.drop(columns=[c for c in drop_cols if c in train.columns])\ny = train['churn']\nX_test = test.drop(columns=[c for c in ['customer_id', 'signup_date'] if c in test.columns])\n\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\noof = np.zeros(len(X))\npreds = np.zeros(len(X_test))\n\nfor tr_idx, va_idx in cv.split(X, y):\n    pipe = Pipeline([\n        ('pre', build_preprocessor(X.iloc[tr_idx], scale_numeric=False)),\n        ('model', LGBMClassifier(n_estimators=200, learning_rate=0.05, random_state=42, verbosity=-1))\n    ])\n    pipe.fit(X.iloc[tr_idx], y.iloc[tr_idx])\n    oof[va_idx] = pipe.predict_proba(X.iloc[va_idx])[:, 1]\n    preds += pipe.predict_proba(X_test)[:, 1] / 5\n\nprint('OOF ROC AUC:', round(roc_auc_score(y, oof), 4))\nsub = pd.DataFrame({'customer_id': test['customer_id'], 'churn': preds})\nprint(validate_submission(sub, test))\nsave_submission(sub, REPORTS / 'submission_ara.csv')\nprint('Tersimpan di reports/submission_ara.csv, sekarang klik Evaluasi di Leaderboard!')",
+      "organizer": "ZAA'DS Arena (Simulasi Tabular)",
+      "year": "2026",
+      "category": "Tabular Classification",
+      "dataset_storage_note": "Dataset penuh tersimpan di Railway (data/ara_practice/) sehingga langsung bisa dijalankan & dinilai ke Leaderboard.",
+      "problem_statement": "Memprediksi probabilitas pelanggan berhenti berlangganan (churn) dari data transaksi dan profil layanan tanpa terjebak kolom data leakage cancellation_reason.",
+      "solution_breakdown": [
+        "Audit data leakage terlebih dahulu: kolom cancellation_reason hanya muncul setelah pelanggan churn, sehingga wajib dibuang sebelum split CV.",
+        "Gunakan StratifiedKFold 5 fold dengan seluruh imputasi, encoding, dan scaling di dalam scikit-learn Pipeline agar skor OOF ROC AUC jujur.",
+        "Rekayasa fitur rasio biaya per bulan terhadap masa langganan, jumlah tiket komplain, lalu lakukan blending OOF LightGBM + XGBoost + CatBoost.",
+        "Kalibrasi probabilitas (Isotonic/Platt) dan optimasi threshold sesuai matriks biaya retensi bisnis."
+      ]
+    },
+    {
+      "id": "satria-data-bdc-2026-ewaste",
+      "title": "Satria Data BDC 2026 (Semifinal SD2026040000440): Unsupervised Hierarchical Visual Clustering E-Waste",
+      "badge": "Satria Data BDC 2026",
+      "organizer": "Puspresnas / Kemendikbudristek (BDC 2026)",
+      "year": "2026",
+      "category": "Computer Vision & Unsupervised Clustering",
+      "metric": "Coverage, Silhouette, ARI_g, Nuisance Excess NE(pi), Macro Recall KNN",
+      "train_path": "data/competitions/satria_data_bdc_2026_ewaste/ewaste_features_sample.csv",
+      "test_path": "3.793 citra kurasi dHash/pHash (full images via Kaggle BDC 2026)",
+      "target": "16 Klaster Induk (P00-P15) + 4 Dimensi Keputusan (RRP, WRO, CSO, TPC)",
+      "kaggle_url": "https://www.kaggle.com/competitions?search=satria+data+big+data+challenge",
+      "hf_url": "https://huggingface.co/nvidia/C-RADIO",
+      "github_url": "https://github.com/facebookresearch/dinov2",
+      "dataset_storage_note": "Dataset matriks embedding 640 sampel representatif (16 klaster P00-P15 + fitur nuisance + 4 skor keputusan) tersimpan langsung di Railway agar bisa langsung di-run (<150 KB). Dataset citra mentah 3.793 gambar tersedia di portal resmi Kaggle BDC Satria Data 2026.",
+      "problem_statement": "Klasifikasi e-waste konvensional selalu mengasumsikan kategori perangkat dan kondisi fisik sudah terlabel sejak awal, padahal citra lapangan sangat heterogen tanpa label dan rawan bias latar belakang (akuisisi). Tantangannya: (1) bangun metode clustering hierarkis & atribut visual kontinu yang tahan variasi latar belakang, (2) buktikan secara kuantitatif bahwa klaster merepresentasikan identitas objek bukan background (kontrol negatif & audit Nuisance Excess), dan (3) petakan temuan visual ke 4 dimensi keputusan pengolahan e-waste (RRP, WRO, CSO, TPC) berbasis citra semata.",
+      "rules": [
+        "Kurasi dataset awal 3.961 citra menjadi 3.793 citra unik memakai perceptual hashing (dHash dan pHash) untuk mencegah duplikasi dan kebocoran evaluasi.",
+        "Ekstraksi fitur dual backbone ViT pralatih: C-RADIOv4-SO400M (slot distilasi DINOv3 R_D -> PCA 256 -> Global G) dan DINOv3-ViT-L/16 (patch layer 24 -> VLAD 32x64 -> power norm + PCA 512 whitening -> Lokal L).",
+        "Isolasi foreground tanpa anotasi memakai peta kemiripan kosinus token global vs patch DINOv3, filter Gaussian (sigma=0,8), thresholding Otsu/kuantil, dan seleksi komponen terhubung.",
+        "Audit wajib terhadap bias pemotretan: hitung skor Nuisance Excess NE(pi) menggunakan vektor fitur akuisisi n_i (21 dimensi) dan uji kontrol negatif berbasis histogram latar H_BG (target ARI mendekati 0).",
+        "Setiap klaster induk dievaluasi dengan 8x resampling 80/20 (Coverage >= 0,95, Silhouette >= 0,26, ARI_g >= 0,84, Macro Recall KNN >= 0,84)."
+      ],
+      "solution_breakdown": [
+        "1. Dual Backbone ViT + Foreground Isolation: C-RADIOv4-SO400M menangkap semantik global (G_i in R^256), sedangkan token spasial DINOv3-ViT-L/16 diagregasi via VLAD menjadi morfologi lokal (L_i in R^512). Masker foreground tanpa label dihitung dari kemiripan kosinus token CLS vs patch lalu di-crop dengan margin 0,04 ke kanvas letterbox 512x512 untuk menghasilkan representasi bebas latar (G_f, L_f) dan fusi dual (G_dual, L_dual).",
+        "2. Visual Concept Dictionary & Audit Nuisance NE(pi): Token mid (layer 18) dan late (layer 24) DINOv3 digabung lalu dikelompokkan dengan MiniBatch K-Means (K=512) membentuk kamus konsep visual. Histogram konsep area latar (fg=0) direduksi PCA-8 dan digabung statistik keabuan/ketajaman/metadata menjadi n_i (21 fitur). Audit kontrol negatif latar menghasilkan ARI = 0,096 (bukti kuat klaster tidak digerakkan latar), sementara uji 6 degradasi visual menjaga konsistensi assignment 96,3% - 99,4%.",
+        "3. Seleksi Klaster Induk K-Means (K=16): Dari grid search K-Means, HDBSCAN (gagal coverage 0,66-0,67), Leiden-CPM, dan mutual k-NN, hanya G_f (K=16) yang lolos seluruh gerbang dengan NE(pi) terendah (0,396 vs 0,404), Coverage = 1,000, Silhouette = 0,478, ARI_g = 0,954, dan Macro Recall KNN = 0,965. Dari 16 klaster (P00-P15), P00 ditetapkan sebagai Abstain (residu campuran), 3 klaster accepted_broad_only (P02 PCB, P09 Layar, P13 Audio), dan 12 klaster Operational.",
+        "4. Subklaster Validasi & Faktor Kontinu FastICA: Setiap klaster induk dipecah menjadi 28 subklaster visual tervalidasi (ARI_g = 0,981, pencocokan Hungarian berbasis Jaccard) dan 48 raw-visual leaves. Sisa variasi kontinu (seperti layar retak atau kondisi laptop terbongkar) diekstrak dari residu log-rasio tetangga terdekat memakai FastICA (3/16 faktor global diterima, 13/24 faktor family-local diterima).",
+        "5. Sistem Pendukung Keputusan 4 Dimensi (Skala 1-4): Label semantik + kondisi fisik subklaster/ICA dipetakan dengan bukti literatur ke RRP (Resource Recovery Potential), WRO (Whole-device Reuse Opportunity), CSO (Component Salvage Opportunity), dan TPC (Treatment Complexity/Priority). Contoh nyata: Smartphone (P01) punya acuan WRO=4, namun subklaster layar utuh disesuaikan menjadi 3 dan layar retak/pecah turun tajam ke 1."
+      ],
+      "starter_code": "import pandas as pd\nimport numpy as np\nfrom sklearn.cluster import KMeans\nfrom sklearn.decomposition import FastICA\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.metrics import silhouette_score, adjusted_rand_score, balanced_accuracy_score\nfrom sklearn.model_selection import StratifiedKFold, cross_val_predict\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.preprocessing import StandardScaler\nfrom src.paths import DATA\n\n# Muat dataset fitur representatif BDC 2026 E-Waste (tersimpan di Railway)\ndf = pd.read_csv(DATA / 'competitions' / 'satria_data_bdc_2026_ewaste' / 'ewaste_features_sample.csv')\nG_cols = [c for c in df.columns if c.startswith('G_')]\nnuisance_cols = ['fg_ratio', 'brightness_mean', 'edge_strength']\n\nX_G = df[G_cols].values\nX_nuis = StandardScaler().fit_transform(df[nuisance_cols].values)\n\n# 1. Parent Clustering K-Means (K=16) sesuai metodologi SD2026040000440\nkm_parent = KMeans(n_clusters=16, n_init=10, random_state=42)\npred_parent = km_parent.fit_predict(X_G)\nsil = silhouette_score(X_G, pred_parent)\nari_sem = adjusted_rand_score(df['parent_cluster_id'], pred_parent)\n\n# 2. Kontrol Negatif berbasis fitur akuisisi/nuisance saja\npred_nuis = KMeans(n_clusters=16, n_init=10, random_state=42).fit_predict(X_nuis)\nari_neg_control = adjusted_rand_score(pred_parent, pred_nuis)\n\n# 3. Audit Nuisance Excess NE(pi) dengan Regresi Logistik\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\nnuis_pred = cross_val_predict(LogisticRegression(max_iter=500), X_nuis, pred_parent, cv=cv)\nba = balanced_accuracy_score(pred_parent, nuis_pred)\nne_score = (ba - 1/16) / (1 - 1/16)\n\n# 4. Validasi Stabilitas KNN + FastICA atribut kontinu\nknn_pred = cross_val_predict(KNeighborsClassifier(n_neighbors=7, metric='cosine'), X_G, pred_parent, cv=cv)\nknn_rec = balanced_accuracy_score(pred_parent, knn_pred)\nica = FastICA(n_components=3, random_state=42, max_iter=500)\nica_factors = ica.fit_transform(X_G)\n\nprint(f'Jumlah sampel: {len(df)} | Klaster K=16')\nprint(f'Silhouette Score        : {sil:.4f}')\nprint(f'ARI vs Label Semantik   : {ari_sem:.4f}')\nprint(f'Kontrol Negatif (Latar) : ARI = {ari_neg_control:.4f} (ideal mendekati 0)')\nprint(f'Nuisance Excess NE(pi)  : {ne_score:.4f} (makin kecil makin bebas bias akuisisi)')\nprint(f'Macro Recall KNN        : {knn_rec:.4f}')\nprint(f'FastICA shape           : {ica_factors.shape}')\nprint('\\nRingkasan 4 Dimensi Keputusan Penanganan E-Waste (RRP, WRO, CSO, TPC):')\nprint(df.groupby(['parent_cluster_id', 'semantic_label', 'use_class'])[['rrp_score', 'wro_score', 'cso_score', 'tpc_score']].mean().round(2).head(8))"
+    },
+    {
+      "id": "arkavidia-10-datavidia-ispu",
+      "title": "Arkavidia 10.0 / Datavidia ITB: Klasifikasi Kualitas Udara ISPU DKI Jakarta (DKI1-DKI5)",
+      "badge": "Arkavidia / Datavidia ITB",
+      "organizer": "HMIF ITB (Arkavidia Datavidia)",
+      "year": "2025-2026",
+      "category": "Spatiotemporal Tabular & Imbalanced Multiclass",
+      "metric": "Macro F1-Score",
+      "train_path": "data/competitions/arkavidia_10_datavidia_ispu/train.csv",
+      "test_path": "data/competitions/arkavidia_10_datavidia_ispu/test.csv",
+      "target": "kategori (BAIK, SEDANG, TIDAK_SEHAT, SANGAT_TIDAK_SEHAT)",
+      "kaggle_url": "https://www.kaggle.com/competitions?search=datavidia+arkavidia",
+      "github_url": "https://github.com/search?q=arkavidia+datavidia+ispu&type=repositories",
+      "hf_url": "https://huggingface.co/datasets?search=air+quality+indonesia",
+      "dataset_storage_note": "Dataset latihan 1.500 baris harian lintas 5 stasiun DKI1-DKI5 (polutan + cuaca + NDVI) tersimpan langsung di Railway untuk praktik langsung.",
+      "problem_statement": "Memetakan dan mengklasifikasikan kategori harian Indeks Standar Pencemar Udara (ISPU) di 5 stasiun pemantauan DKI Jakarta (DKI1 Bundaran HI hingga DKI5 Kebon Jeruk) dengan menggabungkan variabel polutan, cuaca, indeks vegetasi (NDVI), dan pola musiman pada distribusi kelas yang sangat tidak seimbang.",
+      "rules": [
+        "Wajib menggunakan Time-Based Validation (split kronologis) agar tidak ada kebocoran data masa depan (future leakage).",
+        "Metrik penilaian utama adalah Macro F1-Score sehingga kelas minoritas seperti BAIK dan SANGAT_TIDAK_SEHAT berbobot sama penting dengan kelas mayoritas.",
+        "Dilarang memakai kolom target kontinu ispu_max secara langsung pada data uji; boleh dilatih sebagai auxiliary regression target (Regression-to-Classification)."
+      ],
+      "solution_breakdown": [
+        "1. Strategi Regression-to-Classification: Karena kategori ISPU berasal dari nilai polutan tertinggi (0-50 BAIK, 51-100 SEDANG, 101-200 TIDAK_SEHAT, >200 SANGAT_TIDAK_SEHAT), melatih model regresi untuk memprediksi ispu_max lalu mencari ambang batas optimal (Optuna/SciPy) sering mengalahkan klasifikasi softmax mentah pada Macro F1.",
+        "2. Fitur Lag & Rolling Lintas Stasiun: Tambahkan lag 1, 3, 7 hari per stasiun untuk PM2.5/PM10, interaksi curah hujan vs kecepatan angin (efek pencucian polutan), fitur siklikal sin/cos bulan, serta rata-rata spasial polutan dari 4 stasiun tetangga.",
+        "3. Penanganan Imbalance Macro F1: Gunakan class_weight='balanced' atau focal/sample weighting pada LightGBM dan CatBoost, lalu optimasi multiplier probabilitas OOF khusus untuk memaksimalkan Macro F1."
+      ],
+      "starter_code": "import pandas as pd\nimport numpy as np\nfrom sklearn.metrics import f1_score, classification_report\nfrom lightgbm import LGBMClassifier\nfrom src.paths import DATA\n\ntrain = pd.read_csv(DATA / 'competitions' / 'arkavidia_10_datavidia_ispu' / 'train.csv')\ntrain['tanggal'] = pd.to_datetime(train['tanggal'])\ntrain = train.sort_values(['stasiun', 'tanggal']).reset_index(drop=True)\n\n# Feature engineering lag & siklikal (tanpa kebocoran masa depan)\ntrain['bulan_sin'] = np.sin(2 * np.pi * train['tanggal'].dt.month / 12)\ntrain['bulan_cos'] = np.cos(2 * np.pi * train['tanggal'].dt.month / 12)\ntrain['pm25_lag1'] = train.groupby('stasiun')['pm25'].shift(1).fillna(train['pm25'])\ntrain['rain_wind_ratio'] = train['curah_hujan_mm'] / (train['kecepatan_angin'] + 0.1)\ntrain['stasiun_code'] = train['stasiun'].astype('category').cat.codes\n\nfeats = ['stasiun_code', 'pm10', 'pm25', 'so2', 'co', 'o3', 'no2', 'suhu_c', 'kelembapan_pct', 'kecepatan_angin', 'curah_hujan_mm', 'ndvi_vegetasi', 'bulan_sin', 'bulan_cos', 'pm25_lag1', 'rain_wind_ratio']\ncutoff = train['tanggal'].quantile(0.8)\ntr = train[train['tanggal'] <= cutoff]\nva = train[train['tanggal'] > cutoff]\n\nmodel = LGBMClassifier(n_estimators=220, learning_rate=0.05, class_weight='balanced', random_state=42, verbosity=-1)\nmodel.fit(tr[feats], tr['kategori'])\npreds = model.predict(va[feats])\n\nprint('Validation Macro F1 (Time-Split):', round(f1_score(va['kategori'], preds, average='macro'), 4))\nprint(classification_report(va['kategori'], preds, zero_division=0))"
+    },
+    {
+      "id": "joints-inspire-ugm-2026-tickets",
+      "title": "JOINTS x INSPIRE UGM 2026: Peramalan Penjualan Tiket Bioskop (Mixture of Experts)",
+      "badge": "JOINTS x INSPIRE UGM",
+      "organizer": "Himakom & OmahTI UGM (JOINTS DSC 2026)",
+      "year": "2026",
+      "category": "Time-Series Forecasting & Tabular Regression",
+      "metric": "RMSE dan SMAPE",
+      "train_path": "data/competitions/joints_inspire_ugm_2026_tickets/train.csv",
+      "test_path": "data/competitions/joints_inspire_ugm_2026_tickets/test.csv",
+      "target": "tickets_sold",
+      "kaggle_url": "https://www.kaggle.com/competitions?search=joints+ugm+data+competition",
+      "github_url": "https://github.com/ElFariss/joints-dsc-2026",
+      "hf_url": "https://huggingface.co/datasets?search=time+series+forecasting",
+      "dataset_storage_note": "Dataset time-series 1.200 baris lintas 6 kota & 5 genre tersimpan di Railway untuk eksperimen langsung.",
+      "problem_statement": "Meramalkan volume harian penjualan tiket bioskop lintas kota dan genre film berdasarkan kalender akhir pekan/hari libur, jumlah layar tayang, diskon promo, rating film, dan tren hype media sosial dengan error peramalan (RMSE/SMAPE) sekecil mungkin.",
+      "rules": [
+        "Wajib menggunakan TimeSeriesSplit atau Expanding Window Validation agar evaluasi mencerminkan peramalan periode masa depan.",
+        "Transformasi target log1p(y) sangat disarankan karena distribusi penjualan tiket miring kanan (right-skewed) saat musim libur dan film blockbuster.",
+        "Lakukan post-processing non-negatif (clip >= 0) dan pembulatan yang konsisten dengan metrik SMAPE/RMSE."
+      ],
+      "solution_breakdown": [
+        "1. Mixture of Forecasting Experts (Terinspirasi Finalis Top 4 JOINTS DSC 2026): Gabungkan prediksi model tree-based (LightGBM/XGBoost) untuk menangkap interaksi non-linear promo x weekend dengan model linear teregulasi (Ridge pada fitur spline/log) yang lebih stabil saat ekstrapolasi tren naik.",
+        "2. Fitur Kalender & Interaksi Bisnis: Bangun fitur rolling mean/std 7 & 14 hari per kota (hanya pakai data masa lalu / shifted), interaksi is_weekend * indeks_hype_sosmed, serta rasio hype per layar.",
+        "3. Optimasi Target Log-Space: Latih model memprediksi np.log1p(tickets_sold) agar kesalahan relatif pada kota kecil dan kota besar seimbang, lalu kembalikan dengan np.expm1 dan optimasi bobot blending lewat Nelder-Mead / Ridge Meta-Learner."
+      ],
+      "starter_code": "import pandas as pd\nimport numpy as np\nfrom sklearn.metrics import root_mean_squared_error\nfrom sklearn.linear_model import Ridge\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.pipeline import Pipeline\nfrom lightgbm import LGBMRegressor\nfrom src.paths import DATA\n\ndf = pd.read_csv(DATA / 'competitions' / 'joints_inspire_ugm_2026_tickets' / 'train.csv')\ndf['tanggal'] = pd.to_datetime(df['tanggal'])\ndf = df.sort_values('tanggal').reset_index(drop=True)\ndf['hype_x_weekend'] = df['indeks_hype_sosmed'] * (1 + df['is_weekend'])\ndf['hype_per_layar'] = df['indeks_hype_sosmed'] / (df['jumlah_layar'] + 1)\n\ncat_cols = ['kota', 'genre_utama']\nnum_cols = ['hari_ke', 'is_weekend', 'is_holiday', 'jumlah_layar', 'diskon_promo_pct', 'rating_film', 'indeks_hype_sosmed', 'hype_x_weekend', 'hype_per_layar']\n\nsplit = int(len(df) * 0.8)\ntr, va = df.iloc[:split], df.iloc[split:]\ny_tr_log = np.log1p(tr['tickets_sold'])\n\npre = ColumnTransformer([('cat', OneHotEncoder(handle_unknown='ignore'), cat_cols), ('num', StandardScaler(), num_cols)])\npipe_ridge = Pipeline([('pre', pre), ('m', Ridge(alpha=2.0))])\npipe_lgb = Pipeline([('pre', pre), ('m', LGBMRegressor(n_estimators=250, learning_rate=0.04, random_state=42, verbosity=-1))])\n\npipe_ridge.fit(tr[cat_cols + num_cols], y_tr_log)\npipe_lgb.fit(tr[cat_cols + num_cols], y_tr_log)\n\np_ridge = np.expm1(pipe_ridge.predict(va[cat_cols + num_cols]))\np_lgb = np.expm1(pipe_lgb.predict(va[cat_cols + num_cols]))\np_blend = np.clip(0.35 * p_ridge + 0.65 * p_lgb, 0, None)\n\ndef smape(y_true, y_pred):\n    return 100 * np.mean(2 * np.abs(y_pred - y_true) / (np.abs(y_true) + np.abs(y_pred) + 1e-8))\n\nprint('RMSE Ridge :', round(root_mean_squared_error(va['tickets_sold'], p_ridge), 2))\nprint('RMSE LGBM  :', round(root_mean_squared_error(va['tickets_sold'], p_lgb), 2))\nprint('RMSE Blend :', round(root_mean_squared_error(va['tickets_sold'], p_blend), 2), '| SMAPE:', round(smape(va['tickets_sold'], p_blend), 2), '%')"
+    },
+    {
+      "id": "gemastik-penambangan-data-sentiment",
+      "title": "GEMASTIK XVII-XVIII (Divisi III Penambangan Data): Analisis Sentimen Layanan Publik Indonesia",
+      "badge": "GEMASTIK Penambangan Data",
+      "organizer": "Kemendikbudristek / Puspresnas (GEMASTIK)",
+      "year": "2024-2026",
+      "category": "Indonesian NLP & 10-Fold Stratified CV",
+      "metric": "Macro F1-Score",
+      "train_path": "data/competitions/gemastik_data_mining_sentiment/train.csv",
+      "test_path": "data/competitions/gemastik_data_mining_sentiment/test.csv",
+      "target": "sentimen (positif, netral, negatif)",
+      "kaggle_url": "https://www.kaggle.com/competitions/hcf-anomali-hitam-road-to-gemastik",
+      "github_url": "https://github.com/rudyhendrawn/gemastik24-data-mining",
+      "hf_url": "https://huggingface.co/datasets/indonlp/NusaX-senti",
+      "dataset_storage_note": "Dataset latihan 900 ulasan layanan publik Bahasa Indonesia tersimpan di Railway; dataset NLP Indonesia berskala besar (NusaX, Google Play Review) terhubung gratis via Hugging Face Datasets.",
+      "problem_statement": "Membangun model klasifikasi sentimen multi-kelas (positif, netral, negatif) atas ulasan masyarakat terhadap fasilitas layanan publik (Puskesmas, RSUD, Dukcapil) dalam Bahasa Indonesia non-baku untuk memetakan prioritas perbaikan layanan daerah.",
+      "rules": [
+        "Gunakan 5-Fold atau 10-Fold Stratified Cross Validation untuk memastikan stabilitas Macro F1 pada kelas netral yang biasanya paling minoritas.",
+        "Lakukan pembersihan teks Bahasa Indonesia (slang, tanda baca, angka) di dalam Pipeline agar tidak terjadi kebocoran kosakata TF-IDF ke fold validasi.",
+        "Gabungkan fitur teks (TF-IDF word + char n-gram) dengan fitur metadata (kota, kategori layanan, panjang ulasan) dan uji interpretabilitas kata paling berpengaruh."
+      ],
+      "solution_breakdown": [
+        "1. Pipeline Cepat & Kuat (Baseline hingga Medali): TF-IDF gabungan word (1,2)-gram dan char_wb (3,5)-gram mampu menangani typo Bahasa Indonesia (misal: 'antrian' vs 'antrean', 'gk' vs 'tidak') jauh lebih tahan banting dibanding word-only.",
+        "2. Upgrade ke Transformer Indonesia: Pada GPU lokal atau Colab/HF, fine-tuning IndoBERT (indobenchmark/indobert-base-p1) atau XLM-RoBERTa lalu ensembling probabilitas OOF bersama TF-IDF + LogisticRegression/LinearSVC sering meningkatkan Macro F1 sebesar +3% hingga +6%.",
+        "3. Analisis Kesalahan (Error Analysis) Wajib untuk Presentasi Final GEMASTIK: Tampilkan confusion matrix, contoh kalimat sarkasme yang salah prediksi, serta dashboard rekomendasi kebijakan per kota/instansi bagi dewan juri."
+      ],
+      "starter_code": "import pandas as pd\nimport numpy as np\nfrom sklearn.model_selection import StratifiedKFold, cross_val_predict\nfrom sklearn.feature_extraction.text import TfidfVectorizer\nfrom sklearn.linear_model import LogisticRegression\nfrom sklearn.pipeline import FeatureUnion, Pipeline\nfrom sklearn.metrics import f1_score, classification_report\nfrom src.paths import DATA\n\ndf = pd.read_csv(DATA / 'competitions' / 'gemastik_data_mining_sentiment' / 'train.csv')\n\npipe = Pipeline([\n    ('vec', FeatureUnion([\n        ('word', TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)),\n        ('char', TfidfVectorizer(analyzer='char_wb', ngram_range=(3, 5), min_df=3, sublinear_tf=True)),\n    ])),\n    ('clf', LogisticRegression(C=3.0, max_iter=1000, class_weight='balanced'))\n])\n\ncv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)\noof_pred = cross_val_predict(pipe, df['ulasan'], df['sentimen'], cv=cv)\nprint('5-Fold OOF Macro F1:', round(f1_score(df['sentimen'], oof_pred, average='macro'), 4))\nprint(classification_report(df['sentimen'], oof_pred))"
     }
   ],
   "cases": [

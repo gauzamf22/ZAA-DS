@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Award, CheckCircle2, Play, Trophy, Upload } from "lucide-react";
+import { Award, BookOpen, CheckCircle2, Database, ExternalLink, Play, Trophy, Upload } from "lucide-react";
 import { getBackendUrl, probeBackendHealth } from "@/lib/backend-client";
 import { isPyodideLoaded, readPyodideTextFile, runPyodideCell, type CellOutput } from "@/lib/pyodide-runner";
 import { CodeCellEditor } from "./CodeCellEditor";
@@ -12,10 +12,19 @@ interface CompetitionItem {
   id: string;
   title: string;
   badge: string;
+  organizer?: string;
+  year?: string;
+  category?: string;
   metric: string;
   train_path: string;
   test_path: string;
   target: string;
+  kaggle_url?: string;
+  github_url?: string;
+  hf_url?: string;
+  dataset_storage_note?: string;
+  problem_statement?: string;
+  solution_breakdown?: string[];
   rules: string[];
   starter_code: string;
 }
@@ -52,7 +61,9 @@ interface CompetitionArenaProps {
 
 export function CompetitionArena({ competitions, cases, interviewMarkdown }: CompetitionArenaProps) {
   const [section, setSection] = useState<"ara" | "cases" | "interview">("ara");
-  const comp = competitions[0];
+  const [selectedCompIdx, setSelectedCompIdx] = useState(0);
+  const comp = competitions[selectedCompIdx] || competitions[0];
+  const isLiveLeaderboardComp = comp?.id === "ara-its-8-churn";
   const [activeCase, setActiveCase] = useState<CaseItem>(cases[0]);
   const [code, setCode] = useState<string>(comp?.starter_code || "");
   const [outputs, setOutputs] = useState<CellOutput[]>([]);
@@ -228,16 +239,16 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold">Arena Kompetisi Lomba, 12 Studi Kasus, dan Latihan Interview</h1>
+        <h1 className="text-2xl font-bold">Arena Kompetisi Nasional (Satria Data, Arkavidia, JOINTS, GEMASTIK) & 12 Studi Kasus</h1>
         <p className="text-sm text-[var(--text-secondary)]">
-          Latihan kompetisi ala Kaggle lengkap dengan papan peringkat eksperimen pribadi, studi kasus end to end, dan bank wawancara.
+          Lengkap dengan soal, dataset latihan siap run di Railway, tautan penuh Kaggle/GitHub/Hugging Face, pembahasan metodologi pemenang, dan leaderboard eksperimen.
         </p>
       </div>
 
       <div className="flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-2 text-sm">
         {(
           [
-            ["ara", "Simulasi Lomba & Leaderboard"],
+            ["ara", `Kompetisi Nasional (${competitions.length}) & Leaderboard`],
             ["cases", `12 Studi Kasus Data Science`],
             ["interview", `Bank Soal Interview (${interviewLines.length})`],
           ] as const
@@ -261,112 +272,215 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
       </div>
 
       {section === "ara" && comp && (
-        <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-          <div className="space-y-4 xl:col-span-8">
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-              <div className="flex items-center gap-2">
-                <Trophy className="h-5 w-5 text-amber-600" />
-                <h2 className="text-lg font-bold">{comp.title}</h2>
-              </div>
-              <p className="mt-1 text-xs font-mono text-[var(--text-secondary)]">
-                Metrik: {comp.metric} | Train: {comp.train_path} | Test: {comp.test_path}
-              </p>
-              <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-                {comp.rules.map((r, i) => (
-                  <li key={i}>{r}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-              <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-sm font-bold">Notebook Starter Kompetisi (Jalankan untuk Membuat Submission)</span>
-                <button
-                  type="button"
-                  disabled={running}
-                  onClick={() => void runCode(code, "arena-ara")}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
-                >
-                  <Play className="h-3.5 w-3.5" />
-                  <span>{running ? "Menjalankan..." : "Jalankan Eksperimen"}</span>
-                </button>
-              </div>
-              <CodeCellEditor value={code} onChange={setCode} language="python" minHeight="260px" />
-              <CellOutputRenderer outputs={outputs} />
-            </div>
+        <div className="space-y-4">
+          {/* Selector Kompetisi Nasional */}
+          <div className="flex flex-wrap gap-2">
+            {competitions.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setSelectedCompIdx(idx);
+                  setCode(item.starter_code);
+                  setOutputs([]);
+                  setSubMsg("");
+                }}
+                className={`rounded-xl border px-3.5 py-2 text-left text-xs transition cursor-pointer ${
+                  selectedCompIdx === idx
+                    ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-xs"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]"
+                }`}
+              >
+                <span className="block font-bold">{item.badge}</span>
+                <span className={`block text-[10px] ${selectedCompIdx === idx ? "text-white/80" : "text-[var(--text-secondary)]"}`}>
+                  {item.category || "Kompetisi DS"} {item.year ? `· ${item.year}` : ""}
+                </span>
+              </button>
+            ))}
           </div>
 
-          <div className="space-y-4 xl:col-span-4">
-            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
-              <div className="mb-2 flex items-center gap-2">
-                <Award className="h-4 w-4 text-amber-600" />
-                <h3 className="text-sm font-bold">Evaluasi & Papan Peringkat Pribadi</h3>
-              </div>
-              <input
-                type="text"
-                value={subLabel}
-                onChange={(e) => setSubLabel(e.target.value)}
-                placeholder="Nama eksperimen (misal: FE Rasio + Blend XGB/LGB)"
-                className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs outline-none focus:border-[var(--accent)]"
-              />
-              <div className="mt-2 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => void evaluateAraSubmission()}
-                  className="flex-1 rounded-lg bg-[var(--accent)] py-2 text-xs font-semibold text-white hover:opacity-90 cursor-pointer"
-                >
-                  Nilai reports/submission_ara.csv
-                </button>
-                <button
-                  type="button"
-                  onClick={() => csvUploadRef.current?.click()}
-                  title="Unggah file CSV submission langsung dari laptop"
-                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs font-semibold hover:border-[var(--accent)] cursor-pointer"
-                >
-                  <Upload className="h-3.5 w-3.5" />
-                  <span>CSV</span>
-                </button>
-                <input
-                  ref={csvUploadRef}
-                  type="file"
-                  accept=".csv"
-                  className="hidden"
-                  onChange={async (e) => {
-                    const f = e.target.files?.[0];
-                    if (!f) return;
-                    const txt = await f.text();
-                    scoreCsvInBrowserInstant(txt, f.name);
-                    e.target.value = "";
-                  }}
-                />
-              </div>
-              {subMsg && <p className="mt-2 text-xs font-medium text-[var(--accent)]">{subMsg}</p>}
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
+            <div className="space-y-4 xl:col-span-8">
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 space-y-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Trophy className="h-5 w-5 shrink-0 text-amber-600" />
+                    <h2 className="text-lg font-bold">{comp.title}</h2>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 text-[11px]">
+                    {comp.kaggle_url && (
+                      <a href={comp.kaggle_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 font-semibold text-sky-600 dark:text-sky-400 hover:bg-sky-500/20">
+                        <span>Kaggle</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                    {comp.github_url && (
+                      <a href={comp.github_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 font-semibold hover:border-[var(--accent)]">
+                        <span>GitHub</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                    {comp.hf_url && (
+                      <a href={comp.hf_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 font-semibold text-amber-600 dark:text-amber-400 hover:bg-amber-500/20">
+                        <span>Hugging Face</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
 
-              <div className="mt-4 space-y-2">
-                {leaderboard.length === 0 ? (
-                  <p className="text-xs text-[var(--text-secondary)]">Belum ada skor tercatat. Jalankan starter lalu klik Nilai Submission.</p>
-                ) : (
-                  leaderboard.map((e, i) => (
-                    <div key={e.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs">
-                      <div className="flex items-center justify-between font-semibold">
-                        <span>#{i + 1} {e.label}</span>
-                        <span className="font-mono text-emerald-600 dark:text-emerald-400">AUC {e.roc_auc}</span>
-                      </div>
-                      <p className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                        PR AUC: {e.pr_auc} | F1: {e.f1} | LogLoss: {e.log_loss}
-                      </p>
-                    </div>
-                  ))
+                <p className="text-xs font-mono text-[var(--text-secondary)]">
+                  Metrik: {comp.metric} | Train: {comp.train_path} | Target: {comp.target}
+                </p>
+
+                {comp.dataset_storage_note && (
+                  <div className="flex items-start gap-2 rounded-lg border border-[var(--accent)]/25 bg-[var(--accent)]/8 p-2.5 text-xs">
+                    <Database className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" />
+                    <span>{comp.dataset_storage_note}</span>
+                  </div>
                 )}
+
+                {comp.problem_statement && (
+                  <div>
+                    <p className="text-xs font-bold uppercase tracking-wider text-[var(--accent)]">Deskripsi Soal & Tantangan</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[var(--text-primary)]">{comp.problem_statement}</p>
+                  </div>
+                )}
+
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)]">Aturan & Kriteria Evaluasi</p>
+                  <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">
+                    {comp.rules.map((r, i) => (
+                      <li key={i}>{r}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {comp.solution_breakdown && comp.solution_breakdown.length > 0 && (
+                  <div className="rounded-xl border border-emerald-600/25 bg-emerald-600/6 p-4">
+                    <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                      <BookOpen className="h-4 w-4" />
+                      <span>Pembahasan Mendalam & Metodologi Solusi Pemenang</span>
+                    </div>
+                    <div className="mt-2.5 space-y-2 text-xs leading-relaxed text-[var(--text-primary)]">
+                      {comp.solution_breakdown.map((step, i) => (
+                        <p key={i} className="rounded-lg bg-[var(--bg-surface)]/80 p-2.5 border border-[var(--border-subtle)]">
+                          {step}
+                        </p>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-sm font-bold">Kode Solusi & Eksperimen Siap Jalan (Railway Cloud / WASM)</span>
+                  <button
+                    type="button"
+                    disabled={running}
+                    onClick={() => void runCode(code, `arena-${comp.id}`)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"
+                  >
+                    <Play className="h-3.5 w-3.5" />
+                    <span>{running ? "Menjalankan..." : "Jalankan Eksperimen"}</span>
+                  </button>
+                </div>
+                <CodeCellEditor value={code} onChange={setCode} language="python" minHeight="260px" />
+                <CellOutputRenderer outputs={outputs} />
               </div>
             </div>
 
-            <AiAssistantPanel
-              title="AI Coach Kompetisi Lomba"
-              compact
-              activeContext={{ page: "Simulasi Lomba DS", cell_code: code }}
-              onInsertCode={(c) => setCode(c)}
-            />
+            <div className="space-y-4 xl:col-span-4">
+              {isLiveLeaderboardComp ? (
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+                  <div className="mb-2 flex items-center gap-2">
+                    <Award className="h-4 w-4 text-amber-600" />
+                    <h3 className="text-sm font-bold">Evaluasi & Papan Peringkat Pribadi</h3>
+                  </div>
+                  <input
+                    type="text"
+                    value={subLabel}
+                    onChange={(e) => setSubLabel(e.target.value)}
+                    placeholder="Nama eksperimen (misal: FE Rasio + Blend XGB/LGB)"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs outline-none focus:border-[var(--accent)]"
+                  />
+                  <div className="mt-2 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void evaluateAraSubmission()}
+                      className="flex-1 rounded-lg bg-[var(--accent)] py-2 text-xs font-semibold text-white hover:opacity-90 cursor-pointer"
+                    >
+                      Nilai reports/submission_ara.csv
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => csvUploadRef.current?.click()}
+                      title="Unggah file CSV submission langsung dari laptop"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 text-xs font-semibold hover:border-[var(--accent)] cursor-pointer"
+                    >
+                      <Upload className="h-3.5 w-3.5" />
+                      <span>CSV</span>
+                    </button>
+                    <input
+                      ref={csvUploadRef}
+                      type="file"
+                      accept=".csv"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const f = e.target.files?.[0];
+                        if (!f) return;
+                        const txt = await f.text();
+                        scoreCsvInBrowserInstant(txt, f.name);
+                        e.target.value = "";
+                      }}
+                    />
+                  </div>
+                  {subMsg && <p className="mt-2 text-xs font-medium text-[var(--accent)]">{subMsg}</p>}
+
+                  <div className="mt-4 space-y-2">
+                    {leaderboard.length === 0 ? (
+                      <p className="text-xs text-[var(--text-secondary)]">Belum ada skor tercatat. Jalankan starter lalu klik Nilai Submission.</p>
+                    ) : (
+                      leaderboard.map((e, i) => (
+                        <div key={e.id} className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs">
+                          <div className="flex items-center justify-between font-semibold">
+                            <span>#{i + 1} {e.label}</span>
+                            <span className="font-mono text-emerald-600 dark:text-emerald-400">AUC {e.roc_auc}</span>
+                          </div>
+                          <p className="mt-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
+                            PR AUC: {e.pr_auc} | F1: {e.f1} | LogLoss: {e.log_loss}
+                          </p>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 space-y-2.5">
+                  <div className="flex items-center gap-2">
+                    <Award className="h-4 w-4 text-amber-600" />
+                    <h3 className="text-sm font-bold">Ringkasan Arsip Kompetisi</h3>
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    <b>Penyelenggara:</b> {comp.organizer || "Nasional"} ({comp.year || "2026"})
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    <b>Kategori:</b> {comp.category || "Data Science"}
+                  </p>
+                  <p className="text-xs text-[var(--text-secondary)]">
+                    <b>Strategi Storage Gratis:</b> Dataset latihan ringkas disimpan di Railway agar langsung bisa di-run di sini. Untuk dataset mentah gigabyte, gunakan Hugging Face Datasets (gratis 50 GB+ streaming), Kaggle API, atau Google Drive Publik (impor langsung di menu Workspace).
+                  </p>
+                </div>
+              )}
+
+              <AiAssistantPanel
+                title={`AI Coach ${comp.badge}`}
+                compact
+                activeContext={{ page: comp.title, cell_code: code }}
+                onInsertCode={(c) => setCode(c)}
+              />
+            </div>
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
 {
-  "total": 19,
+  "total": 25,
   "datasets": [
     {
       "id": "titanic",
@@ -323,6 +323,58 @@
       "sql_db": null,
       "sql_table": null,
       "description": "Seratus file citra PNG 32x32 nyata (kelas angka 0 sampai 9, split train/val) beserta indeks CSV ringan untuk latihan PIL, PyTorch Dataset/DataLoader, HOG+SVM, dan MiniCNN."
+    },
+    {
+      "id": "satria_bdc_2026_ewaste",
+      "group": "Kompetisi Nasional (Railway)",
+      "title": "Satria Data BDC 2026: E-Waste Visual Embeddings (SD2026040000440)",
+      "path": "data/competitions/satria_data_bdc_2026_ewaste/ewaste_features_sample.csv",
+      "format": "csv",
+      "level": "Lanjut",
+      "domain": "Computer Vision & Unsupervised Clustering",
+      "target": "parent_cluster_id / RRP-WRO-CSO-TPC",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "640 sampel representatif 16 klaster induk e-waste (P00-P15) lengkap embedding C-RADIOv4/DINOv3 PCA-16, fitur nuisance akuisisi, faktor ICA, dan 4 dimensi keputusan pengolahan."
+    },
+    {
+      "id": "arkavidia_10_ispu",
+      "group": "Kompetisi Nasional (Railway)",
+      "title": "Arkavidia 10.0 / Datavidia ITB: ISPU DKI Jakarta (DKI1-DKI5)",
+      "path": "data/competitions/arkavidia_10_datavidia_ispu/train.csv",
+      "format": "csv",
+      "level": "Menengah",
+      "domain": "Spatiotemporal & Imbalanced Multiclass",
+      "target": "kategori",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "Data harian kualitas udara (PM10, PM2.5, SO2, CO, O3, NO2), cuaca, dan NDVI vegetasi lintas 5 stasiun DKI Jakarta untuk klasifikasi Macro F1."
+    },
+    {
+      "id": "joints_ugm_2026_tickets",
+      "group": "Kompetisi Nasional (Railway)",
+      "title": "JOINTS x INSPIRE UGM 2026: Peramalan Tiket Bioskop",
+      "path": "data/competitions/joints_inspire_ugm_2026_tickets/train.csv",
+      "format": "csv",
+      "level": "Menengah",
+      "domain": "Time-Series Forecasting",
+      "target": "tickets_sold",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "Deret waktu penjualan tiket bioskop lintas kota, genre, promo, hari libur, dan hype media sosial untuk latihan Mixture of Forecasting Experts."
+    },
+    {
+      "id": "gemastik_sentiment_id",
+      "group": "Kompetisi Nasional (Railway)",
+      "title": "GEMASTIK Penambangan Data: Sentimen Layanan Publik ID",
+      "path": "data/competitions/gemastik_data_mining_sentiment/train.csv",
+      "format": "csv",
+      "level": "Menengah",
+      "domain": "Indonesian NLP",
+      "target": "sentimen",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "Ulasan masyarakat Bahasa Indonesia terhadap fasilitas layanan publik untuk latihan TF-IDF word/char n-gram, 10-fold CV, dan fine-tuning IndoBERT."
     }
   ]
 }

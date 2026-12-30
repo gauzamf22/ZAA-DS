@@ -1,0 +1,721 @@
+review_id,kota,layanan,rating_bintang,ulasan,sentimen
+GMK_0001,Malang,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Malang, selesai sekitar pukul sebelas.",netral
+GMK_0002,Surabaya,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0003,Yogyakarta,RSUD,4,"Pelayanan RSUD di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0004,Yogyakarta,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0005,Jakarta,Mall Pelayanan Publik,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0006,Surabaya,RSUD,4,"Dokter dan perawat RSUD Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0007,Malang,RSUD,3,Antrean RSUD di Malang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0008,Malang,Mall Pelayanan Publik,3,Antrean Mall Pelayanan Publik di Malang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0009,Semarang,RSUD,2,Antrean RSUD di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0010,Jakarta,Klinik Pratama,2,Antrean Klinik Pratama di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0011,Bandung,Dukcapil,2,"Obat yang diresepkan kosong di apotek Dukcapil Bandung, sangat mengecewakan warga.",negatif
+GMK_0012,Semarang,Klinik Pratama,3,Antrean Klinik Pratama di Semarang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0013,Jakarta,Puskesmas,3,Antrean Puskesmas di Jakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0014,Semarang,Puskesmas,5,"Dokter dan perawat Puskesmas Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0015,Jakarta,Klinik Pratama,5,"Pelayanan Klinik Pratama di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0016,Surabaya,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0017,Malang,Dukcapil,4,"Pelayanan Dukcapil di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0018,Semarang,Puskesmas,1,Antrean Puskesmas di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0019,Semarang,Dukcapil,3,Antrean Dukcapil di Semarang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0020,Malang,Puskesmas,1,"Obat yang diresepkan kosong di apotek Puskesmas Malang, sangat mengecewakan warga.",negatif
+GMK_0021,Jakarta,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0022,Malang,Dukcapil,5,"Dokter dan perawat Dukcapil Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0023,Surabaya,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0024,Bandung,Puskesmas,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0025,Yogyakarta,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0026,Yogyakarta,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0027,Jakarta,Dukcapil,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0028,Surabaya,RSUD,4,"Dokter dan perawat RSUD Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0029,Bandung,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0030,Bandung,Klinik Pratama,4,"Pelayanan Klinik Pratama di Bandung sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0031,Surabaya,Mall Pelayanan Publik,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0032,Yogyakarta,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0033,Bandung,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0034,Yogyakarta,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0035,Semarang,Puskesmas,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0036,Jakarta,Puskesmas,5,"Dokter dan perawat Puskesmas Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0037,Surabaya,Dukcapil,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0038,Yogyakarta,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0039,Malang,RSUD,2,"Obat yang diresepkan kosong di apotek RSUD Malang, sangat mengecewakan warga.",negatif
+GMK_0040,Semarang,RSUD,5,Apresiasi untuk petugas RSUD di Semarang yang responsif membantu warga lansia.,positif
+GMK_0041,Surabaya,RSUD,5,"Pelayanan RSUD di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0042,Semarang,Dukcapil,5,"Pelayanan Dukcapil di Semarang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0043,Semarang,Mall Pelayanan Publik,4,Apresiasi untuk petugas Mall Pelayanan Publik di Semarang yang responsif membantu warga lansia.,positif
+GMK_0044,Yogyakarta,Klinik Pratama,1,Antrean Klinik Pratama di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0045,Malang,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0046,Yogyakarta,RSUD,1,Antrean RSUD di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0047,Jakarta,Dukcapil,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0048,Yogyakarta,Klinik Pratama,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0049,Surabaya,RSUD,2,"Obat yang diresepkan kosong di apotek RSUD Surabaya, sangat mengecewakan warga.",negatif
+GMK_0050,Yogyakarta,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0051,Yogyakarta,Mall Pelayanan Publik,2,Antrean Mall Pelayanan Publik di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0052,Yogyakarta,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0053,Surabaya,Dukcapil,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0054,Malang,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Malang yang responsif membantu warga lansia.,positif
+GMK_0055,Surabaya,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0056,Bandung,Mall Pelayanan Publik,3,"Datang pukul delapan untuk kontrol rutin di Mall Pelayanan Publik Bandung, selesai sekitar pukul sebelas.",netral
+GMK_0057,Semarang,RSUD,2,Antrean RSUD di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0058,Jakarta,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0059,Yogyakarta,Puskesmas,3,Antrean Puskesmas di Yogyakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0060,Jakarta,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0061,Surabaya,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0062,Semarang,RSUD,2,Antrean RSUD di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0063,Surabaya,Puskesmas,1,"Obat yang diresepkan kosong di apotek Puskesmas Surabaya, sangat mengecewakan warga.",negatif
+GMK_0064,Semarang,Mall Pelayanan Publik,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0065,Bandung,Mall Pelayanan Publik,1,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Bandung, sangat mengecewakan warga.",negatif
+GMK_0066,Surabaya,Dukcapil,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0067,Malang,Dukcapil,1,"Obat yang diresepkan kosong di apotek Dukcapil Malang, sangat mengecewakan warga.",negatif
+GMK_0068,Yogyakarta,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0069,Semarang,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0070,Jakarta,Klinik Pratama,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0071,Jakarta,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0072,Bandung,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0073,Yogyakarta,RSUD,1,Antrean RSUD di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0074,Bandung,Puskesmas,4,"Dokter dan perawat Puskesmas Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0075,Bandung,Mall Pelayanan Publik,1,Antrean Mall Pelayanan Publik di Bandung sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0076,Jakarta,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0077,Semarang,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Semarang yang responsif membantu warga lansia.,positif
+GMK_0078,Malang,RSUD,4,"Dokter dan perawat RSUD Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0079,Semarang,Puskesmas,4,"Dokter dan perawat Puskesmas Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0080,Surabaya,Mall Pelayanan Publik,4,Apresiasi untuk petugas Mall Pelayanan Publik di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0081,Surabaya,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0082,Jakarta,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0083,Surabaya,Dukcapil,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0084,Semarang,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0085,Malang,Klinik Pratama,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0086,Yogyakarta,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0087,Semarang,Dukcapil,2,"Obat yang diresepkan kosong di apotek Dukcapil Semarang, sangat mengecewakan warga.",negatif
+GMK_0088,Semarang,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0089,Surabaya,Klinik Pratama,4,"Dokter dan perawat Klinik Pratama Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0090,Jakarta,RSUD,5,Apresiasi untuk petugas RSUD di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0091,Bandung,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0092,Surabaya,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0093,Malang,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Malang, selesai sekitar pukul sebelas.",netral
+GMK_0094,Jakarta,Mall Pelayanan Publik,4,Apresiasi untuk petugas Mall Pelayanan Publik di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0095,Semarang,Puskesmas,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0096,Semarang,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0097,Surabaya,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0098,Bandung,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Bandung yang responsif membantu warga lansia.,positif
+GMK_0099,Bandung,Puskesmas,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0100,Yogyakarta,Dukcapil,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0101,Bandung,Puskesmas,3,"Datang pukul delapan untuk kontrol rutin di Puskesmas Bandung, selesai sekitar pukul sebelas.",netral
+GMK_0102,Jakarta,RSUD,4,Apresiasi untuk petugas RSUD di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0103,Bandung,RSUD,3,Antrean RSUD di Bandung cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0104,Malang,Dukcapil,5,Apresiasi untuk petugas Dukcapil di Malang yang responsif membantu warga lansia.,positif
+GMK_0105,Semarang,RSUD,5,"Pelayanan RSUD di Semarang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0106,Malang,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0107,Bandung,RSUD,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0108,Yogyakarta,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0109,Semarang,Puskesmas,4,"Dokter dan perawat Puskesmas Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0110,Semarang,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0111,Yogyakarta,Mall Pelayanan Publik,3,"Datang pukul delapan untuk kontrol rutin di Mall Pelayanan Publik Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0112,Malang,Puskesmas,5,"Pelayanan Puskesmas di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0113,Surabaya,Puskesmas,4,"Dokter dan perawat Puskesmas Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0114,Semarang,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Semarang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0115,Yogyakarta,Klinik Pratama,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0116,Bandung,Dukcapil,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0117,Semarang,RSUD,3,Antrean RSUD di Semarang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0118,Semarang,Dukcapil,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0119,Semarang,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0120,Semarang,Klinik Pratama,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0121,Bandung,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0122,Bandung,Mall Pelayanan Publik,4,Apresiasi untuk petugas Mall Pelayanan Publik di Bandung yang responsif membantu warga lansia.,positif
+GMK_0123,Jakarta,Mall Pelayanan Publik,5,"Pelayanan Mall Pelayanan Publik di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0124,Bandung,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0125,Jakarta,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0126,Malang,Mall Pelayanan Publik,2,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Malang, sangat mengecewakan warga.",negatif
+GMK_0127,Semarang,RSUD,2,Antrean RSUD di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0128,Malang,Puskesmas,2,Antrean Puskesmas di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0129,Bandung,Mall Pelayanan Publik,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0130,Yogyakarta,Puskesmas,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0131,Jakarta,Klinik Pratama,1,Antrean Klinik Pratama di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0132,Bandung,Dukcapil,5,Apresiasi untuk petugas Dukcapil di Bandung yang responsif membantu warga lansia.,positif
+GMK_0133,Bandung,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0134,Jakarta,RSUD,4,"Pelayanan RSUD di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0135,Malang,Puskesmas,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0136,Surabaya,Puskesmas,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0137,Yogyakarta,Puskesmas,4,Apresiasi untuk petugas Puskesmas di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0138,Yogyakarta,Mall Pelayanan Publik,3,"Datang pukul delapan untuk kontrol rutin di Mall Pelayanan Publik Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0139,Jakarta,RSUD,3,Antrean RSUD di Jakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0140,Yogyakarta,Klinik Pratama,1,"Obat yang diresepkan kosong di apotek Klinik Pratama Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0141,Bandung,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0142,Malang,Klinik Pratama,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0143,Yogyakarta,RSUD,4,"Pelayanan RSUD di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0144,Yogyakarta,RSUD,5,"Dokter dan perawat RSUD Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0145,Malang,Dukcapil,3,Antrean Dukcapil di Malang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0146,Semarang,RSUD,4,Apresiasi untuk petugas RSUD di Semarang yang responsif membantu warga lansia.,positif
+GMK_0147,Yogyakarta,Dukcapil,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0148,Bandung,Dukcapil,1,"Obat yang diresepkan kosong di apotek Dukcapil Bandung, sangat mengecewakan warga.",negatif
+GMK_0149,Surabaya,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0150,Bandung,Puskesmas,4,"Dokter dan perawat Puskesmas Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0151,Bandung,RSUD,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0152,Bandung,Dukcapil,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0153,Semarang,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0154,Jakarta,Klinik Pratama,1,Antrean Klinik Pratama di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0155,Malang,Puskesmas,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0156,Yogyakarta,Dukcapil,2,Antrean Dukcapil di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0157,Yogyakarta,Puskesmas,2,Antrean Puskesmas di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0158,Bandung,Dukcapil,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0159,Semarang,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0160,Bandung,Dukcapil,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0161,Yogyakarta,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0162,Surabaya,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0163,Jakarta,Puskesmas,4,Apresiasi untuk petugas Puskesmas di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0164,Bandung,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0165,Jakarta,Klinik Pratama,2,Antrean Klinik Pratama di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0166,Yogyakarta,Mall Pelayanan Publik,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0167,Malang,Klinik Pratama,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0168,Yogyakarta,RSUD,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0169,Semarang,Puskesmas,3,Antrean Puskesmas di Semarang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0170,Yogyakarta,RSUD,5,"Pelayanan RSUD di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0171,Bandung,Puskesmas,2,"Obat yang diresepkan kosong di apotek Puskesmas Bandung, sangat mengecewakan warga.",negatif
+GMK_0172,Yogyakarta,Klinik Pratama,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0173,Semarang,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Semarang, selesai sekitar pukul sebelas.",netral
+GMK_0174,Semarang,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0175,Surabaya,Puskesmas,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0176,Bandung,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0177,Bandung,Dukcapil,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0178,Malang,Dukcapil,4,"Pelayanan Dukcapil di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0179,Jakarta,Puskesmas,3,"Datang pukul delapan untuk kontrol rutin di Puskesmas Jakarta, selesai sekitar pukul sebelas.",netral
+GMK_0180,Bandung,Klinik Pratama,4,"Pelayanan Klinik Pratama di Bandung sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0181,Surabaya,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0182,Jakarta,Puskesmas,5,"Dokter dan perawat Puskesmas Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0183,Yogyakarta,Dukcapil,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0184,Bandung,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Bandung sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0185,Jakarta,Mall Pelayanan Publik,1,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Jakarta, sangat mengecewakan warga.",negatif
+GMK_0186,Semarang,Puskesmas,5,"Pelayanan Puskesmas di Semarang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0187,Semarang,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0188,Surabaya,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0189,Yogyakarta,Mall Pelayanan Publik,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0190,Malang,Mall Pelayanan Publik,1,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Malang, sangat mengecewakan warga.",negatif
+GMK_0191,Jakarta,Puskesmas,2,"Obat yang diresepkan kosong di apotek Puskesmas Jakarta, sangat mengecewakan warga.",negatif
+GMK_0192,Malang,Dukcapil,4,"Dokter dan perawat Dukcapil Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0193,Surabaya,Dukcapil,4,"Pelayanan Dukcapil di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0194,Malang,RSUD,3,Antrean RSUD di Malang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0195,Surabaya,Puskesmas,4,Apresiasi untuk petugas Puskesmas di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0196,Malang,Puskesmas,5,"Pelayanan Puskesmas di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0197,Jakarta,Puskesmas,4,"Dokter dan perawat Puskesmas Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0198,Semarang,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Semarang yang responsif membantu warga lansia.,positif
+GMK_0199,Jakarta,Mall Pelayanan Publik,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0200,Malang,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Malang yang responsif membantu warga lansia.,positif
+GMK_0201,Bandung,Mall Pelayanan Publik,3,Antrean Mall Pelayanan Publik di Bandung cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0202,Surabaya,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0203,Bandung,Dukcapil,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0204,Surabaya,Dukcapil,3,Antrean Dukcapil di Surabaya cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0205,Bandung,Klinik Pratama,1,Antrean Klinik Pratama di Bandung sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0206,Surabaya,RSUD,3,Antrean RSUD di Surabaya cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0207,Semarang,Klinik Pratama,1,Antrean Klinik Pratama di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0208,Malang,Klinik Pratama,5,"Pelayanan Klinik Pratama di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0209,Semarang,Dukcapil,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0210,Semarang,Mall Pelayanan Publik,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0211,Malang,Klinik Pratama,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0212,Bandung,Klinik Pratama,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0213,Surabaya,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0214,Surabaya,Puskesmas,1,"Obat yang diresepkan kosong di apotek Puskesmas Surabaya, sangat mengecewakan warga.",negatif
+GMK_0215,Surabaya,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0216,Bandung,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Bandung yang responsif membantu warga lansia.,positif
+GMK_0217,Surabaya,RSUD,3,Antrean RSUD di Surabaya cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0218,Bandung,RSUD,4,Apresiasi untuk petugas RSUD di Bandung yang responsif membantu warga lansia.,positif
+GMK_0219,Surabaya,Klinik Pratama,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0220,Yogyakarta,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0221,Malang,Dukcapil,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0222,Jakarta,Mall Pelayanan Publik,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0223,Semarang,Klinik Pratama,1,"Obat yang diresepkan kosong di apotek Klinik Pratama Semarang, sangat mengecewakan warga.",negatif
+GMK_0224,Semarang,Mall Pelayanan Publik,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0225,Yogyakarta,Puskesmas,5,"Dokter dan perawat Puskesmas Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0226,Bandung,Klinik Pratama,2,"Obat yang diresepkan kosong di apotek Klinik Pratama Bandung, sangat mengecewakan warga.",negatif
+GMK_0227,Bandung,Mall Pelayanan Publik,1,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Bandung, sangat mengecewakan warga.",negatif
+GMK_0228,Malang,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0229,Semarang,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0230,Semarang,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Semarang yang responsif membantu warga lansia.,positif
+GMK_0231,Surabaya,Puskesmas,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0232,Jakarta,Puskesmas,4,"Pelayanan Puskesmas di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0233,Jakarta,RSUD,2,Antrean RSUD di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0234,Jakarta,RSUD,4,"Pelayanan RSUD di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0235,Yogyakarta,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0236,Bandung,RSUD,4,"Pelayanan RSUD di Bandung sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0237,Bandung,Dukcapil,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0238,Bandung,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0239,Malang,Klinik Pratama,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0240,Bandung,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0241,Surabaya,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0242,Jakarta,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0243,Semarang,RSUD,2,Antrean RSUD di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0244,Yogyakarta,Klinik Pratama,4,"Pelayanan Klinik Pratama di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0245,Malang,Puskesmas,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0246,Semarang,Klinik Pratama,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0247,Malang,Dukcapil,4,Apresiasi untuk petugas Dukcapil di Malang yang responsif membantu warga lansia.,positif
+GMK_0248,Jakarta,Puskesmas,5,"Pelayanan Puskesmas di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0249,Surabaya,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0250,Yogyakarta,RSUD,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0251,Surabaya,Mall Pelayanan Publik,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0252,Jakarta,Puskesmas,1,Antrean Puskesmas di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0253,Surabaya,Mall Pelayanan Publik,1,Antrean Mall Pelayanan Publik di Surabaya sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0254,Bandung,Puskesmas,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0255,Malang,Mall Pelayanan Publik,3,"Datang pukul delapan untuk kontrol rutin di Mall Pelayanan Publik Malang, selesai sekitar pukul sebelas.",netral
+GMK_0256,Bandung,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0257,Malang,Mall Pelayanan Publik,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0258,Semarang,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0259,Yogyakarta,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0260,Surabaya,Klinik Pratama,2,Antrean Klinik Pratama di Surabaya sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0261,Malang,Klinik Pratama,4,"Pelayanan Klinik Pratama di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0262,Surabaya,Klinik Pratama,2,"Obat yang diresepkan kosong di apotek Klinik Pratama Surabaya, sangat mengecewakan warga.",negatif
+GMK_0263,Bandung,Mall Pelayanan Publik,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0264,Jakarta,RSUD,4,"Dokter dan perawat RSUD Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0265,Bandung,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0266,Surabaya,RSUD,2,"Obat yang diresepkan kosong di apotek RSUD Surabaya, sangat mengecewakan warga.",negatif
+GMK_0267,Malang,Puskesmas,1,"Obat yang diresepkan kosong di apotek Puskesmas Malang, sangat mengecewakan warga.",negatif
+GMK_0268,Jakarta,Klinik Pratama,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0269,Bandung,Puskesmas,2,"Obat yang diresepkan kosong di apotek Puskesmas Bandung, sangat mengecewakan warga.",negatif
+GMK_0270,Jakarta,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0271,Semarang,RSUD,4,"Dokter dan perawat RSUD Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0272,Surabaya,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0273,Yogyakarta,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0274,Malang,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0275,Yogyakarta,Dukcapil,5,"Dokter dan perawat Dukcapil Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0276,Bandung,Mall Pelayanan Publik,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0277,Surabaya,Dukcapil,4,Apresiasi untuk petugas Dukcapil di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0278,Jakarta,Dukcapil,4,"Dokter dan perawat Dukcapil Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0279,Jakarta,Puskesmas,3,Antrean Puskesmas di Jakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0280,Semarang,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0281,Surabaya,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0282,Jakarta,Klinik Pratama,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0283,Jakarta,Puskesmas,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0284,Bandung,Puskesmas,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0285,Jakarta,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0286,Yogyakarta,Mall Pelayanan Publik,3,Antrean Mall Pelayanan Publik di Yogyakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0287,Surabaya,RSUD,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0288,Yogyakarta,Puskesmas,3,Antrean Puskesmas di Yogyakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0289,Surabaya,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0290,Surabaya,Dukcapil,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0291,Bandung,RSUD,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0292,Bandung,Klinik Pratama,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0293,Bandung,RSUD,3,Antrean RSUD di Bandung cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0294,Bandung,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0295,Malang,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0296,Jakarta,Mall Pelayanan Publik,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0297,Surabaya,RSUD,4,"Dokter dan perawat RSUD Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0298,Malang,Klinik Pratama,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0299,Bandung,Mall Pelayanan Publik,5,"Dokter dan perawat Mall Pelayanan Publik Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0300,Bandung,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0301,Yogyakarta,Dukcapil,1,Antrean Dukcapil di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0302,Malang,RSUD,3,Antrean RSUD di Malang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0303,Bandung,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0304,Semarang,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Semarang, selesai sekitar pukul sebelas.",netral
+GMK_0305,Semarang,RSUD,5,Apresiasi untuk petugas RSUD di Semarang yang responsif membantu warga lansia.,positif
+GMK_0306,Semarang,Mall Pelayanan Publik,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0307,Surabaya,RSUD,3,Antrean RSUD di Surabaya cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0308,Bandung,Dukcapil,5,"Dokter dan perawat Dukcapil Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0309,Malang,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Malang yang responsif membantu warga lansia.,positif
+GMK_0310,Bandung,Puskesmas,1,Antrean Puskesmas di Bandung sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0311,Surabaya,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0312,Surabaya,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0313,Yogyakarta,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0314,Bandung,RSUD,4,Apresiasi untuk petugas RSUD di Bandung yang responsif membantu warga lansia.,positif
+GMK_0315,Yogyakarta,RSUD,1,"Obat yang diresepkan kosong di apotek RSUD Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0316,Malang,RSUD,3,Antrean RSUD di Malang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0317,Jakarta,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Jakarta, selesai sekitar pukul sebelas.",netral
+GMK_0318,Surabaya,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0319,Semarang,Dukcapil,4,Apresiasi untuk petugas Dukcapil di Semarang yang responsif membantu warga lansia.,positif
+GMK_0320,Surabaya,Puskesmas,5,"Dokter dan perawat Puskesmas Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0321,Jakarta,Puskesmas,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0322,Semarang,Klinik Pratama,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0323,Yogyakarta,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0324,Malang,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0325,Surabaya,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0326,Malang,Puskesmas,4,"Dokter dan perawat Puskesmas Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0327,Bandung,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Bandung yang responsif membantu warga lansia.,positif
+GMK_0328,Malang,RSUD,4,Apresiasi untuk petugas RSUD di Malang yang responsif membantu warga lansia.,positif
+GMK_0329,Malang,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0330,Semarang,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Semarang yang responsif membantu warga lansia.,positif
+GMK_0331,Semarang,Mall Pelayanan Publik,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0332,Semarang,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Semarang yang responsif membantu warga lansia.,positif
+GMK_0333,Jakarta,Puskesmas,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0334,Yogyakarta,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0335,Surabaya,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0336,Jakarta,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0337,Bandung,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0338,Yogyakarta,Puskesmas,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0339,Semarang,Mall Pelayanan Publik,5,"Pelayanan Mall Pelayanan Publik di Semarang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0340,Malang,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Malang, selesai sekitar pukul sebelas.",netral
+GMK_0341,Surabaya,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0342,Surabaya,RSUD,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0343,Bandung,Puskesmas,4,Apresiasi untuk petugas Puskesmas di Bandung yang responsif membantu warga lansia.,positif
+GMK_0344,Jakarta,Mall Pelayanan Publik,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0345,Semarang,Mall Pelayanan Publik,4,Apresiasi untuk petugas Mall Pelayanan Publik di Semarang yang responsif membantu warga lansia.,positif
+GMK_0346,Jakarta,Puskesmas,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0347,Jakarta,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0348,Semarang,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0349,Yogyakarta,Puskesmas,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0350,Yogyakarta,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0351,Yogyakarta,Puskesmas,5,"Dokter dan perawat Puskesmas Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0352,Surabaya,RSUD,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0353,Surabaya,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0354,Malang,Dukcapil,4,"Dokter dan perawat Dukcapil Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0355,Surabaya,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0356,Yogyakarta,Mall Pelayanan Publik,3,Antrean Mall Pelayanan Publik di Yogyakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0357,Bandung,Puskesmas,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0358,Malang,RSUD,5,Apresiasi untuk petugas RSUD di Malang yang responsif membantu warga lansia.,positif
+GMK_0359,Semarang,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Semarang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0360,Surabaya,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0361,Jakarta,Mall Pelayanan Publik,5,"Pelayanan Mall Pelayanan Publik di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0362,Malang,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0363,Bandung,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0364,Surabaya,RSUD,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0365,Surabaya,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0366,Semarang,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Semarang, selesai sekitar pukul sebelas.",netral
+GMK_0367,Malang,RSUD,4,"Dokter dan perawat RSUD Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0368,Semarang,Klinik Pratama,2,Antrean Klinik Pratama di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0369,Bandung,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0370,Bandung,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Bandung, selesai sekitar pukul sebelas.",netral
+GMK_0371,Semarang,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0372,Bandung,Dukcapil,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0373,Surabaya,Puskesmas,4,"Pelayanan Puskesmas di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0374,Malang,Klinik Pratama,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0375,Malang,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0376,Malang,Klinik Pratama,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0377,Bandung,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Bandung yang responsif membantu warga lansia.,positif
+GMK_0378,Malang,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Malang, selesai sekitar pukul sebelas.",netral
+GMK_0379,Bandung,Mall Pelayanan Publik,4,Apresiasi untuk petugas Mall Pelayanan Publik di Bandung yang responsif membantu warga lansia.,positif
+GMK_0380,Yogyakarta,Dukcapil,1,Antrean Dukcapil di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0381,Jakarta,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0382,Semarang,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Semarang, selesai sekitar pukul sebelas.",netral
+GMK_0383,Yogyakarta,Puskesmas,4,"Dokter dan perawat Puskesmas Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0384,Yogyakarta,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0385,Surabaya,RSUD,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0386,Surabaya,Mall Pelayanan Publik,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0387,Semarang,Dukcapil,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0388,Jakarta,RSUD,5,"Dokter dan perawat RSUD Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0389,Surabaya,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0390,Surabaya,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0391,Semarang,Dukcapil,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0392,Malang,Klinik Pratama,4,"Pelayanan Klinik Pratama di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0393,Jakarta,Puskesmas,4,"Dokter dan perawat Puskesmas Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0394,Malang,Puskesmas,1,Antrean Puskesmas di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0395,Semarang,Klinik Pratama,1,"Obat yang diresepkan kosong di apotek Klinik Pratama Semarang, sangat mengecewakan warga.",negatif
+GMK_0396,Jakarta,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0397,Bandung,Dukcapil,5,"Dokter dan perawat Dukcapil Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0398,Malang,Mall Pelayanan Publik,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0399,Yogyakarta,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0400,Yogyakarta,Klinik Pratama,1,Antrean Klinik Pratama di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0401,Bandung,Dukcapil,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0402,Yogyakarta,Klinik Pratama,4,"Dokter dan perawat Klinik Pratama Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0403,Yogyakarta,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0404,Malang,Mall Pelayanan Publik,2,Antrean Mall Pelayanan Publik di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0405,Jakarta,Puskesmas,4,"Pelayanan Puskesmas di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0406,Jakarta,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0407,Surabaya,Mall Pelayanan Publik,5,"Pelayanan Mall Pelayanan Publik di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0408,Yogyakarta,Puskesmas,4,"Pelayanan Puskesmas di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0409,Jakarta,Puskesmas,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0410,Bandung,Puskesmas,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0411,Jakarta,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0412,Jakarta,Klinik Pratama,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0413,Semarang,Dukcapil,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0414,Yogyakarta,Mall Pelayanan Publik,3,Antrean Mall Pelayanan Publik di Yogyakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0415,Yogyakarta,Puskesmas,3,Antrean Puskesmas di Yogyakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0416,Bandung,Klinik Pratama,3,Antrean Klinik Pratama di Bandung cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0417,Jakarta,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Jakarta, selesai sekitar pukul sebelas.",netral
+GMK_0418,Yogyakarta,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0419,Yogyakarta,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0420,Malang,Dukcapil,1,Antrean Dukcapil di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0421,Surabaya,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0422,Yogyakarta,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0423,Malang,Puskesmas,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0424,Bandung,Klinik Pratama,2,"Obat yang diresepkan kosong di apotek Klinik Pratama Bandung, sangat mengecewakan warga.",negatif
+GMK_0425,Yogyakarta,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0426,Surabaya,Klinik Pratama,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0427,Yogyakarta,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0428,Bandung,Dukcapil,3,Antrean Dukcapil di Bandung cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0429,Semarang,Puskesmas,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0430,Surabaya,Dukcapil,3,Antrean Dukcapil di Surabaya cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0431,Jakarta,Dukcapil,5,Apresiasi untuk petugas Dukcapil di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0432,Yogyakarta,Mall Pelayanan Publik,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0433,Bandung,Dukcapil,4,Apresiasi untuk petugas Dukcapil di Bandung yang responsif membantu warga lansia.,positif
+GMK_0434,Semarang,Klinik Pratama,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0435,Semarang,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0436,Surabaya,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0437,Jakarta,Klinik Pratama,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0438,Yogyakarta,Klinik Pratama,2,"Obat yang diresepkan kosong di apotek Klinik Pratama Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0439,Surabaya,Mall Pelayanan Publik,5,"Pelayanan Mall Pelayanan Publik di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0440,Surabaya,Mall Pelayanan Publik,3,"Datang pukul delapan untuk kontrol rutin di Mall Pelayanan Publik Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0441,Yogyakarta,Puskesmas,2,Antrean Puskesmas di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0442,Bandung,Klinik Pratama,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0443,Bandung,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0444,Jakarta,Dukcapil,5,"Dokter dan perawat Dukcapil Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0445,Malang,RSUD,5,Apresiasi untuk petugas RSUD di Malang yang responsif membantu warga lansia.,positif
+GMK_0446,Malang,Dukcapil,2,Antrean Dukcapil di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0447,Bandung,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0448,Semarang,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Semarang yang responsif membantu warga lansia.,positif
+GMK_0449,Jakarta,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Jakarta, selesai sekitar pukul sebelas.",netral
+GMK_0450,Jakarta,Dukcapil,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0451,Jakarta,Mall Pelayanan Publik,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0452,Malang,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0453,Semarang,Dukcapil,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0454,Semarang,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0455,Surabaya,Dukcapil,2,Antrean Dukcapil di Surabaya sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0456,Jakarta,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0457,Bandung,Dukcapil,4,"Pelayanan Dukcapil di Bandung sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0458,Jakarta,Klinik Pratama,4,"Dokter dan perawat Klinik Pratama Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0459,Yogyakarta,Mall Pelayanan Publik,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0460,Yogyakarta,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0461,Malang,RSUD,3,Antrean RSUD di Malang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0462,Semarang,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0463,Bandung,Mall Pelayanan Publik,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0464,Semarang,Dukcapil,5,"Pelayanan Dukcapil di Semarang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0465,Jakarta,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0466,Bandung,RSUD,4,"Dokter dan perawat RSUD Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0467,Yogyakarta,Klinik Pratama,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0468,Malang,Klinik Pratama,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0469,Yogyakarta,Puskesmas,2,Antrean Puskesmas di Yogyakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0470,Yogyakarta,Dukcapil,4,"Dokter dan perawat Dukcapil Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0471,Bandung,Klinik Pratama,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0472,Yogyakarta,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0473,Malang,Klinik Pratama,1,"Obat yang diresepkan kosong di apotek Klinik Pratama Malang, sangat mengecewakan warga.",negatif
+GMK_0474,Surabaya,Puskesmas,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0475,Semarang,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0476,Jakarta,Puskesmas,3,"Datang pukul delapan untuk kontrol rutin di Puskesmas Jakarta, selesai sekitar pukul sebelas.",netral
+GMK_0477,Yogyakarta,Klinik Pratama,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0478,Surabaya,Klinik Pratama,3,Antrean Klinik Pratama di Surabaya cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0479,Jakarta,Dukcapil,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0480,Jakarta,Puskesmas,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0481,Bandung,Puskesmas,4,"Dokter dan perawat Puskesmas Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0482,Semarang,Mall Pelayanan Publik,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0483,Surabaya,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0484,Jakarta,Puskesmas,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0485,Yogyakarta,Mall Pelayanan Publik,2,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0486,Surabaya,Puskesmas,3,Antrean Puskesmas di Surabaya cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0487,Surabaya,Klinik Pratama,4,"Dokter dan perawat Klinik Pratama Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0488,Bandung,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0489,Yogyakarta,Klinik Pratama,1,"Obat yang diresepkan kosong di apotek Klinik Pratama Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0490,Malang,RSUD,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0491,Yogyakarta,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Yogyakarta, selesai sekitar pukul sebelas.",netral
+GMK_0492,Bandung,Klinik Pratama,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0493,Malang,Mall Pelayanan Publik,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0494,Malang,RSUD,5,"Pelayanan RSUD di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0495,Malang,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Malang yang responsif membantu warga lansia.,positif
+GMK_0496,Malang,Puskesmas,1,Antrean Puskesmas di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0497,Surabaya,Mall Pelayanan Publik,1,Antrean Mall Pelayanan Publik di Surabaya sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0498,Malang,Klinik Pratama,1,Antrean Klinik Pratama di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0499,Bandung,Puskesmas,2,"Obat yang diresepkan kosong di apotek Puskesmas Bandung, sangat mengecewakan warga.",negatif
+GMK_0500,Bandung,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Bandung sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0501,Surabaya,Klinik Pratama,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0502,Surabaya,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0503,Jakarta,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0504,Yogyakarta,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0505,Bandung,Dukcapil,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0506,Yogyakarta,Klinik Pratama,2,"Obat yang diresepkan kosong di apotek Klinik Pratama Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0507,Surabaya,RSUD,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0508,Yogyakarta,Klinik Pratama,4,"Pelayanan Klinik Pratama di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0509,Jakarta,Klinik Pratama,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0510,Semarang,Mall Pelayanan Publik,5,"Dokter dan perawat Mall Pelayanan Publik Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0511,Yogyakarta,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0512,Surabaya,RSUD,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0513,Malang,Dukcapil,1,Antrean Dukcapil di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0514,Jakarta,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0515,Bandung,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0516,Semarang,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0517,Bandung,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0518,Malang,Dukcapil,4,"Dokter dan perawat Dukcapil Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0519,Jakarta,Puskesmas,1,"Obat yang diresepkan kosong di apotek Puskesmas Jakarta, sangat mengecewakan warga.",negatif
+GMK_0520,Semarang,Klinik Pratama,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0521,Malang,Puskesmas,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0522,Bandung,Dukcapil,5,Apresiasi untuk petugas Dukcapil di Bandung yang responsif membantu warga lansia.,positif
+GMK_0523,Surabaya,RSUD,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0524,Malang,Mall Pelayanan Publik,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0525,Semarang,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0526,Semarang,RSUD,4,Apresiasi untuk petugas RSUD di Semarang yang responsif membantu warga lansia.,positif
+GMK_0527,Yogyakarta,Klinik Pratama,5,Apresiasi untuk petugas Klinik Pratama di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0528,Bandung,RSUD,4,Apresiasi untuk petugas RSUD di Bandung yang responsif membantu warga lansia.,positif
+GMK_0529,Surabaya,RSUD,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0530,Jakarta,Mall Pelayanan Publik,5,"Pelayanan Mall Pelayanan Publik di Jakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0531,Yogyakarta,RSUD,5,"Dokter dan perawat RSUD Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0532,Semarang,RSUD,5,Apresiasi untuk petugas RSUD di Semarang yang responsif membantu warga lansia.,positif
+GMK_0533,Surabaya,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0534,Yogyakarta,Mall Pelayanan Publik,1,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0535,Yogyakarta,Klinik Pratama,5,Apresiasi untuk petugas Klinik Pratama di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0536,Bandung,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Bandung, selesai sekitar pukul sebelas.",netral
+GMK_0537,Bandung,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0538,Bandung,Mall Pelayanan Publik,2,Antrean Mall Pelayanan Publik di Bandung sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0539,Bandung,Klinik Pratama,1,"Obat yang diresepkan kosong di apotek Klinik Pratama Bandung, sangat mengecewakan warga.",negatif
+GMK_0540,Malang,Puskesmas,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0541,Surabaya,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0542,Yogyakarta,Klinik Pratama,4,"Dokter dan perawat Klinik Pratama Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0543,Semarang,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Semarang, selesai sekitar pukul sebelas.",netral
+GMK_0544,Semarang,Dukcapil,1,Antrean Dukcapil di Semarang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0545,Surabaya,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0546,Bandung,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0547,Semarang,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Semarang, selesai sekitar pukul sebelas.",netral
+GMK_0548,Surabaya,Klinik Pratama,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0549,Yogyakarta,Dukcapil,4,"Pelayanan Dukcapil di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0550,Semarang,Klinik Pratama,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0551,Surabaya,Puskesmas,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0552,Jakarta,RSUD,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0553,Yogyakarta,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0554,Yogyakarta,Puskesmas,3,Antrean Puskesmas di Yogyakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0555,Surabaya,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0556,Yogyakarta,Dukcapil,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0557,Malang,Puskesmas,5,"Dokter dan perawat Puskesmas Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0558,Surabaya,Dukcapil,4,"Pelayanan Dukcapil di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0559,Surabaya,RSUD,5,"Pelayanan RSUD di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0560,Surabaya,RSUD,4,"Dokter dan perawat RSUD Surabaya menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0561,Malang,RSUD,4,"Dokter dan perawat RSUD Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0562,Surabaya,Puskesmas,1,"Obat yang diresepkan kosong di apotek Puskesmas Surabaya, sangat mengecewakan warga.",negatif
+GMK_0563,Semarang,RSUD,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0564,Semarang,RSUD,4,Apresiasi untuk petugas RSUD di Semarang yang responsif membantu warga lansia.,positif
+GMK_0565,Bandung,RSUD,1,"Obat yang diresepkan kosong di apotek RSUD Bandung, sangat mengecewakan warga.",negatif
+GMK_0566,Jakarta,Dukcapil,1,"Obat yang diresepkan kosong di apotek Dukcapil Jakarta, sangat mengecewakan warga.",negatif
+GMK_0567,Semarang,Mall Pelayanan Publik,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0568,Bandung,RSUD,4,"Dokter dan perawat RSUD Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0569,Malang,RSUD,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0570,Malang,Mall Pelayanan Publik,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0571,Semarang,Mall Pelayanan Publik,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0572,Malang,Mall Pelayanan Publik,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0573,Malang,Puskesmas,3,Antrean Puskesmas di Malang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0574,Jakarta,RSUD,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0575,Bandung,Mall Pelayanan Publik,3,"Datang pukul delapan untuk kontrol rutin di Mall Pelayanan Publik Bandung, selesai sekitar pukul sebelas.",netral
+GMK_0576,Bandung,Dukcapil,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0577,Malang,Dukcapil,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0578,Bandung,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0579,Bandung,Klinik Pratama,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0580,Yogyakarta,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0581,Malang,Mall Pelayanan Publik,2,Antrean Mall Pelayanan Publik di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0582,Surabaya,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0583,Bandung,Mall Pelayanan Publik,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0584,Bandung,Puskesmas,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0585,Malang,Mall Pelayanan Publik,3,"Datang pukul delapan untuk kontrol rutin di Mall Pelayanan Publik Malang, selesai sekitar pukul sebelas.",netral
+GMK_0586,Malang,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0587,Jakarta,Klinik Pratama,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0588,Semarang,Dukcapil,5,"Dokter dan perawat Dukcapil Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0589,Malang,Dukcapil,5,Apresiasi untuk petugas Dukcapil di Malang yang responsif membantu warga lansia.,positif
+GMK_0590,Bandung,Klinik Pratama,1,"Obat yang diresepkan kosong di apotek Klinik Pratama Bandung, sangat mengecewakan warga.",negatif
+GMK_0591,Semarang,Puskesmas,4,"Dokter dan perawat Puskesmas Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0592,Yogyakarta,Mall Pelayanan Publik,2,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0593,Jakarta,Klinik Pratama,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0594,Semarang,Puskesmas,5,"Dokter dan perawat Puskesmas Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0595,Yogyakarta,Dukcapil,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0596,Jakarta,Puskesmas,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0597,Surabaya,Klinik Pratama,3,Antrean Klinik Pratama di Surabaya cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0598,Malang,Dukcapil,4,Apresiasi untuk petugas Dukcapil di Malang yang responsif membantu warga lansia.,positif
+GMK_0599,Jakarta,RSUD,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0600,Surabaya,Dukcapil,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0601,Jakarta,Dukcapil,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0602,Yogyakarta,RSUD,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0603,Semarang,Dukcapil,4,Apresiasi untuk petugas Dukcapil di Semarang yang responsif membantu warga lansia.,positif
+GMK_0604,Bandung,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0605,Jakarta,Mall Pelayanan Publik,2,Antrean Mall Pelayanan Publik di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0606,Semarang,Klinik Pratama,5,Apresiasi untuk petugas Klinik Pratama di Semarang yang responsif membantu warga lansia.,positif
+GMK_0607,Jakarta,RSUD,2,Antrean RSUD di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0608,Malang,Klinik Pratama,2,Antrean Klinik Pratama di Malang sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0609,Surabaya,Klinik Pratama,4,"Pelayanan Klinik Pratama di Surabaya sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0610,Semarang,RSUD,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0611,Semarang,RSUD,3,Antrean RSUD di Semarang cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0612,Malang,Dukcapil,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0613,Malang,Puskesmas,4,"Pelayanan Puskesmas di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0614,Yogyakarta,Mall Pelayanan Publik,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0615,Bandung,Klinik Pratama,3,Antrean Klinik Pratama di Bandung cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0616,Yogyakarta,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0617,Malang,Puskesmas,4,"Dokter dan perawat Puskesmas Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0618,Yogyakarta,Mall Pelayanan Publik,1,"Obat yang diresepkan kosong di apotek Mall Pelayanan Publik Yogyakarta, sangat mengecewakan warga.",negatif
+GMK_0619,Bandung,Mall Pelayanan Publik,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0620,Jakarta,Dukcapil,1,Antrean Dukcapil di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0621,Semarang,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0622,Yogyakarta,Mall Pelayanan Publik,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0623,Surabaya,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0624,Surabaya,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0625,Bandung,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Bandung, selesai sekitar pukul sebelas.",netral
+GMK_0626,Yogyakarta,Puskesmas,4,"Pelayanan Puskesmas di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0627,Yogyakarta,RSUD,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0628,Yogyakarta,Dukcapil,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0629,Malang,RSUD,1,"Obat yang diresepkan kosong di apotek RSUD Malang, sangat mengecewakan warga.",negatif
+GMK_0630,Malang,Puskesmas,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0631,Bandung,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0632,Jakarta,Dukcapil,3,Antrean Dukcapil di Jakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0633,Jakarta,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0634,Jakarta,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0635,Surabaya,Dukcapil,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0636,Semarang,Mall Pelayanan Publik,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0637,Malang,Puskesmas,4,"Pelayanan Puskesmas di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0638,Bandung,Dukcapil,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0639,Jakarta,Klinik Pratama,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0640,Malang,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0641,Yogyakarta,Klinik Pratama,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0642,Yogyakarta,Mall Pelayanan Publik,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0643,Bandung,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0644,Malang,RSUD,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0645,Yogyakarta,RSUD,1,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0646,Surabaya,Dukcapil,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0647,Surabaya,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0648,Yogyakarta,Mall Pelayanan Publik,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0649,Surabaya,Dukcapil,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0650,Semarang,RSUD,4,Apresiasi untuk petugas RSUD di Semarang yang responsif membantu warga lansia.,positif
+GMK_0651,Malang,Puskesmas,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0652,Yogyakarta,Puskesmas,5,"Dokter dan perawat Puskesmas Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0653,Jakarta,RSUD,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0654,Yogyakarta,RSUD,5,"Dokter dan perawat RSUD Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0655,Bandung,Dukcapil,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0656,Jakarta,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0657,Semarang,Klinik Pratama,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0658,Yogyakarta,Dukcapil,4,"Dokter dan perawat Dukcapil Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0659,Semarang,Puskesmas,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0660,Semarang,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0661,Jakarta,RSUD,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0662,Yogyakarta,Mall Pelayanan Publik,4,"Pelayanan Mall Pelayanan Publik di Yogyakarta sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0663,Malang,Mall Pelayanan Publik,5,"Pelayanan Mall Pelayanan Publik di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0664,Yogyakarta,Dukcapil,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0665,Bandung,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Bandung yang responsif membantu warga lansia.,positif
+GMK_0666,Malang,RSUD,4,"Pelayanan RSUD di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0667,Malang,RSUD,5,Apresiasi untuk petugas RSUD di Malang yang responsif membantu warga lansia.,positif
+GMK_0668,Yogyakarta,RSUD,4,Apresiasi untuk petugas RSUD di Yogyakarta yang responsif membantu warga lansia.,positif
+GMK_0669,Yogyakarta,RSUD,5,"Dokter dan perawat RSUD Yogyakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0670,Semarang,Klinik Pratama,4,Apresiasi untuk petugas Klinik Pratama di Semarang yang responsif membantu warga lansia.,positif
+GMK_0671,Jakarta,RSUD,4,"Dokter dan perawat RSUD Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0672,Bandung,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Bandung, selesai sekitar pukul sebelas.",netral
+GMK_0673,Yogyakarta,Dukcapil,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0674,Jakarta,Dukcapil,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0675,Malang,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Malang yang responsif membantu warga lansia.,positif
+GMK_0676,Jakarta,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Jakarta, selesai sekitar pukul sebelas.",netral
+GMK_0677,Surabaya,RSUD,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0678,Malang,Dukcapil,1,"Obat yang diresepkan kosong di apotek Dukcapil Malang, sangat mengecewakan warga.",negatif
+GMK_0679,Bandung,Mall Pelayanan Publik,4,"Dokter dan perawat Mall Pelayanan Publik Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0680,Surabaya,Mall Pelayanan Publik,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0681,Semarang,Dukcapil,2,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0682,Surabaya,Klinik Pratama,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0683,Surabaya,Dukcapil,3,"Datang pukul delapan untuk kontrol rutin di Dukcapil Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0684,Surabaya,RSUD,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0685,Jakarta,Puskesmas,5,Apresiasi untuk petugas Puskesmas di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0686,Bandung,RSUD,5,Apresiasi untuk petugas RSUD di Bandung yang responsif membantu warga lansia.,positif
+GMK_0687,Jakarta,Mall Pelayanan Publik,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0688,Jakarta,Dukcapil,2,Antrean Dukcapil di Jakarta sangat lama sampai 3 jam dan sistem pendaftaran sering error.,negatif
+GMK_0689,Yogyakarta,Puskesmas,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0690,Jakarta,Puskesmas,3,"Standar pelayanan biasa saja, parkir agak sempit tapi loket pendaftaran tetap buka tepat waktu.",netral
+GMK_0691,Surabaya,Klinik Pratama,5,Apresiasi untuk petugas Klinik Pratama di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0692,Malang,RSUD,4,"Pelayanan RSUD di Malang sangat cepat, ramah, dan antrean tertib pakai aplikasi.",positif
+GMK_0693,Semarang,Puskesmas,4,"Dokter dan perawat Puskesmas Semarang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0694,Jakarta,RSUD,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0695,Surabaya,Dukcapil,5,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0696,Surabaya,Dukcapil,5,Apresiasi untuk petugas Dukcapil di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0697,Surabaya,Mall Pelayanan Publik,4,Apresiasi untuk petugas Mall Pelayanan Publik di Surabaya yang responsif membantu warga lansia.,positif
+GMK_0698,Surabaya,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0699,Yogyakarta,Klinik Pratama,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0700,Malang,Klinik Pratama,5,Apresiasi untuk petugas Klinik Pratama di Malang yang responsif membantu warga lansia.,positif
+GMK_0701,Jakarta,RSUD,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0702,Surabaya,Klinik Pratama,4,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0703,Bandung,RSUD,5,"Dokter dan perawat RSUD Bandung menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0704,Surabaya,RSUD,3,"Datang pukul delapan untuk kontrol rutin di RSUD Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0705,Jakarta,Puskesmas,3,Antrean Puskesmas di Jakarta cukup panjang saat pagi hari namun masih berjalan sesuai nomor.,netral
+GMK_0706,Semarang,Puskesmas,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0707,Jakarta,Klinik Pratama,5,Apresiasi untuk petugas Klinik Pratama di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0708,Bandung,Mall Pelayanan Publik,5,Apresiasi untuk petugas Mall Pelayanan Publik di Bandung yang responsif membantu warga lansia.,positif
+GMK_0709,Jakarta,Klinik Pratama,5,"Dokter dan perawat Klinik Pratama Jakarta menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0710,Malang,Klinik Pratama,4,"Dokter dan perawat Klinik Pratama Malang menjelaskan detail sekali, obat langsung tersedia gratis.",positif
+GMK_0711,Semarang,Dukcapil,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0712,Malang,RSUD,4,"Proses administrasi hanya 10 menit, fasilitas modern dan staf sangat profesional.",positif
+GMK_0713,Malang,RSUD,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif
+GMK_0714,Bandung,Mall Pelayanan Publik,1,Aplikasi antrean online tidak sinkron dengan loket manual sehingga harus mengulang dari awal.,negatif
+GMK_0715,Jakarta,Mall Pelayanan Publik,3,"Informasi jadwal layanan sudah ada di papan pengumuman, alur registrasi standar.",netral
+GMK_0716,Jakarta,Dukcapil,4,Apresiasi untuk petugas Dukcapil di Jakarta yang responsif membantu warga lansia.,positif
+GMK_0717,Semarang,Puskesmas,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0718,Jakarta,RSUD,5,"Pengalaman sangat memuaskan, ruang tunggu bersih, pendaftaran online lancar tanpa hambatan.",positif
+GMK_0719,Surabaya,Klinik Pratama,3,"Datang pukul delapan untuk kontrol rutin di Klinik Pratama Surabaya, selesai sekitar pukul sebelas.",netral
+GMK_0720,Surabaya,Puskesmas,2,"Petugas loket kurang ramah saat ditanya syarat rujukan, ruang tunggu panas dan penuh.",negatif

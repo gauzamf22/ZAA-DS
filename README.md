@@ -13,9 +13,9 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-zaa--ds.vercel.app-2f7d57?style=for-the-badge&logo=vercel&logoColor=white)](https://zaa-ds.vercel.app)
 [![Cloud Backend](https://img.shields.io/badge/Cloud_API-Railway_24%2F7-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://ds-backend-production-ea4091cb.up.railway.app/api/health)
-[![GitHub Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=for-the-badge&color=2f7d57&logo=github&label=Stars)](https://github.com/gauzamf22/ZAA-DS/stargazers)
-[![GitHub Watchers](https://img.shields.io/github/watchers/gauzamf22/ZAA-DS?style=for-the-badge&color=1f5c42&logo=github&label=Watchers)](https://github.com/gauzamf22/ZAA-DS/watchers)
-[![GitHub Forks](https://img.shields.io/github/forks/gauzamf22/ZAA-DS?style=for-the-badge&color=246348&logo=github&label=Forks)](https://github.com/gauzamf22/ZAA-DS/forks)
+[![GitHub Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=for-the-badge&color=2f7d57&logo=github&label=Stars&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/stargazers)
+[![GitHub Watchers](https://img.shields.io/github/watchers/gauzamf22/ZAA-DS?style=for-the-badge&color=1f5c42&logo=github&label=Watchers&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/watchers)
+[![GitHub Forks](https://img.shields.io/github/forks/gauzamf22/ZAA-DS?style=for-the-badge&color=246348&logo=github&label=Forks&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/forks)
 [![GitHub Release](https://img.shields.io/github/v/release/gauzamf22/ZAA-DS?style=for-the-badge&color=1f5c42)](https://github.com/gauzamf22/ZAA-DS/releases)
 [![GHCR Package](https://img.shields.io/badge/GHCR-zaa--ds--backend-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/gauzamf22/ZAA-DS/pkgs/container/zaa-ds-backend)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge)](LICENSE)
@@ -473,21 +473,21 @@ Seluruh penghitung **Stars**, **Watchers**, **Forks**, dan grafik **Star History
 
 <div align="center">
 
-[![Live Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=social)](https://github.com/gauzamf22/ZAA-DS/stargazers)
+[![Live Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=social&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/stargazers)
 &nbsp;
-[![Live Watchers](https://img.shields.io/github/watchers/gauzamf22/ZAA-DS?style=social)](https://github.com/gauzamf22/ZAA-DS/watchers)
+[![Live Watchers](https://img.shields.io/github/watchers/gauzamf22/ZAA-DS?style=social&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/watchers)
 &nbsp;
-[![Live Forks](https://img.shields.io/github/forks/gauzamf22/ZAA-DS?style=social)](https://github.com/gauzamf22/ZAA-DS/forks)
+[![Live Forks](https://img.shields.io/github/forks/gauzamf22/ZAA-DS?style=social&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/forks)
 &nbsp;
-[![Last Commit](https://img.shields.io/github/last-commit/gauzamf22/ZAA-DS?style=flat-square&color=2f7d57&label=Update%20Terakhir)](https://github.com/gauzamf22/ZAA-DS/commits/main)
+[![Last Commit](https://img.shields.io/github/last-commit/gauzamf22/ZAA-DS?style=flat-square&color=2f7d57&label=Update%20Terakhir&cacheSeconds=60)](https://github.com/gauzamf22/ZAA-DS/commits/main)
 
 <br />
 
-<a href="https://star-history.com/#gauzamf22/ZAA-DS&Date">
+<a href="https://github.com/gauzamf22/ZAA-DS/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=gauzamf22/ZAA-DS&type=Date&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=gauzamf22/ZAA-DS&type=Date" />
-    <img alt="Star History Chart ZAA'DS" src="https://api.star-history.com/svg?repos=gauzamf22/ZAA-DS&type=Date" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://zaa-ds.vercel.app/api/github-stars-svg?theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://zaa-ds.vercel.app/api/github-stars-svg?theme=light" />
+    <img alt="ZAA'DS Live Star History Real Time" src="https://zaa-ds.vercel.app/api/github-stars-svg?theme=dark" width="100%" />
   </picture>
 </a>
 
