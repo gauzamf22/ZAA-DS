@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { getBackendUrl, isBackendOnlineCached } from "@/lib/backend-client";
+import { getEffectiveClientId, sendTelemetry } from "@/lib/auth-client";
 import { MarkdownViewer } from "./MarkdownViewer";
 
 export interface AiCitation {
@@ -84,16 +85,7 @@ const ACTIVE_SESSION_PREFIX = "ds_ai_active_session_";
 const CLIENT_ID_STORAGE_KEY = "ds_chat_client_id_v1";
 
 function getOrCreateClientId(): string {
-  if (typeof window === "undefined") return "ssr";
-  try {
-    const existing = window.localStorage.getItem(CLIENT_ID_STORAGE_KEY);
-    if (existing && existing.length >= 6) return existing;
-    const fresh = `zaa_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
-    window.localStorage.setItem(CLIENT_ID_STORAGE_KEY, fresh);
-    return fresh;
-  } catch {
-    return "zaa_local";
-  }
+  return getEffectiveClientId();
 }
 
 function mergeSessionsList(localList: ChatSession[], remoteList: ChatSession[]): ChatSession[] {
@@ -494,6 +486,7 @@ export function AiAssistantPanel({
       textareaRef.current.style.height = "auto";
     }
     setLoading(true);
+    void sendTelemetry("ai_chat", typeof window !== "undefined" ? window.location.pathname : "/ai-tutor", `Chat AI (${activeMode}): ${trimmed.slice(0, 60)}`);
 
     const payload = {
       messages: nextHistory.map((m) => ({ role: m.role, content: m.content })),

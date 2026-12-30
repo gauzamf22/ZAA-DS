@@ -16,7 +16,8 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import OVH_FREE_MODELS, SOURCE_ROOT
-from app.routers import ai, competitions, datasets, kernel, notebooks, progress, sql, workspace
+from app.routers import ai, auth, competitions, datasets, kernel, notebooks, progress, sql, workspace
+from app.services.auth_store import init_auth_db
 from app.services.kernel_manager import kernel_pool
 from app.services.knowledge_rag import knowledge_index
 from app.services.progress_store import init_db
@@ -67,6 +68,7 @@ def _gpu_info() -> dict[str, Any]:
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
+    init_auth_db()
     knowledge_index.build()
     kernel_pool.start_prewarm()
     yield
@@ -142,6 +144,7 @@ async def rate_limit_guard(request: Request, call_next):
             _RATE_BUCKETS.pop(k, None)
     return await call_next(request)
 
+app.include_router(auth.router)
 app.include_router(kernel.router)
 app.include_router(sql.router)
 app.include_router(datasets.router)

@@ -23,10 +23,19 @@ import {
   Moon,
   Search,
   Server,
+  ShieldCheck,
   Sun,
   Trophy,
+  User,
   X,
 } from "lucide-react";
+import {
+  AUTH_CHANGE_EVENT,
+  AuthUser,
+  getStoredUser,
+  refreshAuthMe,
+  sendTelemetry,
+} from "@/lib/auth-client";
 import {
   BackendHealth,
   BackendPreference,
@@ -45,7 +54,8 @@ const NAV_GROUPS = [
   {
     label: "Utama",
     items: [
-      { href: "/", label: "Beranda & Peta", icon: Home },
+      { href: "/", label: "Beranda (Landing)", icon: Home },
+      { href: "/dashboard", label: "Dasbor & Peta", icon: Layers },
       { href: "/kurikulum", label: "Kurikulum 57 Minggu", icon: GraduationCap },
       { href: "/notebook", label: "Notebook Lab (38)", icon: Code2 },
       { href: "/workspace", label: "Workspace & File Baru", icon: FolderGit2 },
@@ -89,6 +99,48 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [cloudInput, setCloudInput] = useState("");
   const [testingBackend, setTestingBackend] = useState(false);
   const [traceInfo, setTraceInfo] = useState<DualBackendTrace | null>(null);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+
+  useEffect(() => {
+    const syncAuth = () => setAuthUser(getStoredUser());
+    syncAuth();
+    void refreshAuthMe().then((u) => setAuthUser(u));
+    window.addEventListener(AUTH_CHANGE_EVENT, syncAuth);
+    return () => window.removeEventListener(AUTH_CHANGE_EVENT, syncAuth);
+  }, []);
+
+  // Pelacakan kunjungan & heartbeat live untuk dashboard pantauan Owner
+  useEffect(() => {
+    const pageLabel =
+      pathname === "/"
+        ? "Membuka Landing Page"
+        : pathname.startsWith("/notebook")
+        ? "Praktik di Notebook Lab"
+        : pathname.startsWith("/kurikulum")
+        ? "Belajar Kurikulum"
+        : pathname.startsWith("/sql")
+        ? "Latihan di SQL Studio"
+        : pathname.startsWith("/workspace")
+        ? "Menggunakan Workspace Pribadi"
+        : pathname.startsWith("/ai-tutor")
+        ? "Bertanya di AI Tutor"
+        : pathname.startsWith("/algoritma")
+        ? "Mempelajari Algoritma & Rumus"
+        : pathname.startsWith("/kasus")
+        ? "Mengerjakan Kompetisi & Kasus"
+        : pathname.startsWith("/admin")
+        ? "Memantau Dashboard Owner"
+        : `Membuka ${pathname}`;
+
+    void sendTelemetry("page_view", pathname, pageLabel);
+
+    const hb = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void sendTelemetry("heartbeat", pathname, pageLabel);
+      }
+    }, 35000);
+    return () => clearInterval(hb);
+  }, [pathname]);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("ds_theme");
@@ -214,6 +266,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
           ))}
+          {authUser?.role === "owner" && (
+            <div>
+              <p className="mb-1.5 px-2.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                Owner
+              </p>
+              <Link
+                href="/admin"
+                className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium transition ${
+                  pathname.startsWith("/admin")
+                    ? "bg-[var(--accent)]/12 text-[var(--accent)] font-semibold"
+                    : "text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+                }`}
+              >
+                <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                <span className="truncate">Pantauan Live Owner</span>
+              </Link>
+            </div>
+          )}
         </nav>
       </aside>
 
@@ -318,6 +388,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   : "WASM · Browser (Vercel)"}
               </span>
             </button>
+
+            <Link
+              href={authUser?.role === "owner" ? "/admin" : "/auth"}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--accent)]"
+              title={authUser ? `${authUser.name} (${authUser.email})` : "Masuk atau Daftar Akun ZAA'DS"}
+            >
+              {authUser?.role === "owner" ? (
+                <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
+              ) : (
+                <User className="h-3.5 w-3.5 text-[var(--accent)]" />
+              )}
+              <span className="hidden max-w-[110px] truncate sm:inline">
+                {authUser ? authUser.name.split(" ")[0] : "Masuk"}
+              </span>
+            </Link>
 
             <button
               type="button"
