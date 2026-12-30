@@ -127,32 +127,56 @@ const CATEGORY_TABS: Array<{ id: ModuleCategory; label: string }> = [
 
 const ROADMAP_PHASES = [
   {
+    id: "fase-1",
     phase: "Fase 01",
     weeks: "Minggu 01 s.d. 14",
     title: "Fondasi Python, EDA, & SQL",
     desc: "Sintaks Python inti, NumPy, Pandas, visualisasi Matplotlib/Seaborn, pembersihan data, serta SQLite & DuckDB SQL Studio.",
     badge: "Pemula",
+    highlights: [
+      "M01 s.d. M04: Python dasar, struktur data, NumPy, dan manipulasi Pandas",
+      "M05 s.d. M09: EDA visual, distribusi, outlier, dan pembersihan dataset nyata",
+      "M10 s.d. M14: SQLite, Join, Window Function, CTE, dan 30 auto grader SQL",
+    ],
   },
   {
+    id: "fase-2",
     phase: "Fase 02",
     weeks: "Minggu 15 s.d. 30",
     title: "Statistika, ML Klasik, & Tabular",
     desc: "Persamaan statistika ke Python, Scikit Learn, XGBoost, LightGBM, CatBoost, Optuna, SHAP, OOF Target Encoding, dan Tabular DL.",
     badge: "Menengah",
+    highlights: [
+      "M15 s.d. M19: Probabilitas, uji hipotesis, regresi, klasifikasi, dan metrik bisnis",
+      "M20 s.d. M25: Feature engineering, Cross Validation anti bocor, dan imbalanced data",
+      "M26 s.d. M30: XGBoost, LightGBM, CatBoost, Optuna, SHAP, serta Tabular Deep Learning",
+    ],
   },
   {
+    id: "fase-3",
     phase: "Fase 03",
     weeks: "Minggu 31 s.d. 44",
     title: "Big Data, Arena Lomba, & MLOps",
     desc: "Polars, Parquet, DuckDB jutaan baris, akselerasi GPU RTX, simulasi lomba tabular, kemasan FastAPI/Docker, dan HF Spaces.",
     badge: "Mahir",
+    highlights: [
+      "M31 s.d. M35: Polars vs Pandas, format Parquet, DuckDB OLAP jutaan baris",
+      "M36 s.d. M39: Simulasi lomba DS, ensembling OOF, dan evaluasi CSV leaderboard",
+      "M40 s.d. M44: Kemasan ONNX/Joblib, FastAPI, Docker, CI/CD, Drift PSI, dan HF Spaces",
+    ],
   },
   {
+    id: "fase-4",
     phase: "Fase 04",
     weeks: "Minggu 45 s.d. 57",
     title: "PCD, Computer Vision, DL, & LLM",
     desc: "Akuisisi citra, CLAHE/Canny/HOG, PyTorch CNN & Transfer Learning, Transformer, RAG, Fine Tuning LoRA, hingga AI Agents.",
     badge: "Full Maxing",
+    highlights: [
+      "M45 s.d. M48: Pengolahan Citra Digital (akuisisi, histogram, filter, Canny, morfologi)",
+      "M49 s.d. M52: PyTorch Tensor, Autograd, CNN, ResNet/ViT, dan segmentasi citra",
+      "M53 s.d. M57: NLP Transformer, Embeddings, RAG, Fine Tuning LoRA, dan AI Agents",
+    ],
   },
 ];
 
@@ -182,6 +206,7 @@ const FAQ_ITEMS = [
 export function LandingInteractive({ stats }: { stats: LandingStats }) {
   const [activeStepId, setActiveStepId] = useState(USAGE_STEPS[0].id);
   const [activeCategory, setActiveCategory] = useState<ModuleCategory>("semua");
+  const [activePhaseId, setActivePhaseId] = useState(ROADMAP_PHASES[0].id);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
 
@@ -222,6 +247,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
 
   const activeStep = USAGE_STEPS.find((s) => s.id === activeStepId) || USAGE_STEPS[0];
   const ActiveIcon = activeStep.icon;
+  const activePhase = ROADMAP_PHASES.find((p) => p.id === activePhaseId) || ROADMAP_PHASES[0];
 
   const allModules: Array<{
     title: string;
@@ -351,7 +377,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
                   className="zaa-sheen-btn inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <UserPlus className="h-4 w-4" />
-                  <span>Daftar & Mulai Gratis</span>
+                  <span>Daftar Akun</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
@@ -361,12 +387,6 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
                   <LogIn className="h-4 w-4 text-[var(--accent)]" />
                   <span>Masuk</span>
                 </Link>
-                <a
-                  href="#cara-pakai"
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2.5 text-sm font-semibold text-[var(--text-secondary)] transition hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
-                >
-                  <span>Jelajahi Fitur</span>
-                </a>
               </>
             )}
           </div>
@@ -574,36 +594,83 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         </div>
       </section>
 
-      {/* 5. Roadmap 1 Tahun (Timeline 4 Fase) */}
-      <section id="roadmap" className="zaa-reveal scroll-mt-20 space-y-5">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-            Timeline 1 Tahun
-          </p>
-          <h2 className="mt-0.5 text-xl font-bold tracking-tight sm:text-2xl">
-            Peta Perjalanan dari Minggu 01 sampai Minggu 57
-          </h2>
+      {/* 5. Kurikulum Singkat (Preview 4 Fase di Landing, Kurikulum Lengkap 57 Minggu di Workspace) */}
+      <section id="kurikulum-singkat" className="zaa-reveal scroll-mt-20 space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+              Kurikulum Singkat
+            </p>
+            <h2 className="mt-0.5 text-xl font-bold tracking-tight sm:text-2xl">
+              Ringkasan 4 Fase Belajar dari Minggu 01 sampai Minggu 57
+            </h2>
+          </div>
+          <span className="text-xs text-[var(--text-secondary)]">
+            Klik fase untuk melihat rincian singkat materi
+          </span>
         </div>
 
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          {ROADMAP_PHASES.map((rp) => (
-            <div
-              key={rp.phase}
-              className="relative flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 transition hover:-translate-y-0.5 hover:border-[var(--accent)]/60"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-[var(--accent)]">{rp.phase}</span>
-                  <span className="rounded-full bg-[var(--accent)]/12 px-2 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
-                    {rp.badge}
-                  </span>
+          {ROADMAP_PHASES.map((rp) => {
+            const selected = rp.id === activePhaseId;
+            return (
+              <button
+                key={rp.id}
+                type="button"
+                onClick={() => setActivePhaseId(rp.id)}
+                className={`relative flex flex-col justify-between rounded-2xl border p-5 text-left transition cursor-pointer ${
+                  selected
+                    ? "-translate-y-1 border-[var(--accent)] bg-[var(--accent)]/10 shadow-md"
+                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:-translate-y-0.5 hover:border-[var(--accent)]/60"
+                }`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-xs font-bold text-[var(--accent)]">{rp.phase}</span>
+                    <span className="rounded-full bg-[var(--accent)]/12 px-2 py-0.5 text-[10px] font-semibold text-[var(--accent)]">
+                      {rp.badge}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">{rp.weeks}</p>
+                  <h3 className="mt-2.5 text-sm font-bold">{rp.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">{rp.desc}</p>
                 </div>
-                <p className="mt-1 font-mono text-[11px] text-[var(--text-secondary)]">{rp.weeks}</p>
-                <h3 className="mt-2.5 text-sm font-bold">{rp.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">{rp.desc}</p>
-              </div>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Rincian Singkat Fase Aktif */}
+        <div
+          key={activePhase.id}
+          className="zaa-rise rounded-2xl border border-[var(--accent)]/35 bg-[var(--bg-surface)] p-5"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-xs font-bold text-[var(--accent)]">
+                {activePhase.phase} · {activePhase.weeks}
+              </p>
+              <h3 className="mt-0.5 text-sm font-bold">{activePhase.title}</h3>
             </div>
-          ))}
+            <Link
+              href={resolveHref("/kurikulum")}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent)] hover:underline"
+            >
+              <span>{authUser ? "Buka kurikulum lengkap di Workspace" : "Masuk untuk buka kurikulum lengkap"}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            {activePhase.highlights.map((h) => (
+              <li
+                key={h}
+                className="flex items-start gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs leading-relaxed text-[var(--text-secondary)]"
+              >
+                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -681,7 +748,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
                   className="zaa-sheen-btn inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
                 >
                   <UserPlus className="h-4 w-4" />
-                  <span>Daftar Akun Gratis</span>
+                  <span>Daftar Akun</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
@@ -689,7 +756,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
                   className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-3 text-sm font-semibold transition hover:border-[var(--accent)]"
                 >
                   <LogIn className="h-4 w-4 text-[var(--accent)]" />
-                  <span>Sudah Punya Akun? Masuk</span>
+                  <span>Masuk</span>
                 </Link>
               </>
             )}

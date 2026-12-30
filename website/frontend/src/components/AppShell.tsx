@@ -261,7 +261,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       { href: "/#tentang", label: "Tentang" },
       { href: "/#cara-pakai", label: "Cara Pakai" },
       { href: "/#modul", label: "Ruang Praktik" },
-      { href: "/#roadmap", label: "Roadmap" },
+      { href: "/#kurikulum-singkat", label: "Kurikulum Singkat" },
       { href: "/#faq", label: "FAQ" },
     ];
 
@@ -332,10 +332,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </Link>
                   <Link
                     href="/auth?mode=signup"
-                    className="zaa-sheen-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white transition hover:opacity-95 sm:px-3.5"
+                    className="zaa-sheen-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-white transition hover:opacity-95"
                   >
-                    <span className="sm:hidden">Daftar</span>
-                    <span className="hidden sm:inline">Daftar Gratis</span>
+                    <span>Daftar</span>
                   </Link>
                 </>
               )}
