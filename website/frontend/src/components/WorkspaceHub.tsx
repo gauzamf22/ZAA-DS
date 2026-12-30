@@ -325,6 +325,8 @@ export function WorkspaceHub({
   const [feedback, setFeedback] = useState("");
   const [formError, setFormError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
+  const [dragNode, setDragNode] = useState<{ path: string; type: "file" | "folder" } | null>(null);
+  const [dropFolderTarget, setDropFolderTarget] = useState<string | null>(null);
 
   // Modal buat item baru
   const [createMode, setCreateMode] = useState<null | "folder" | "notebook" | "file">(null);
@@ -763,13 +765,92 @@ export function WorkspaceHub({
     }
   };
 
+  const isInternalDrag = (e: React.DragEvent): boolean =>
+    Boolean(dragNode) || Array.from(e.dataTransfer?.types || []).includes("application/x-zaads-node");
+
+  const moveNodeToFolder = useCallback(
+    (sourcePath: string, sourceType: "file" | "folder", targetFolder: string) => {
+      const cleanTarget = targetFolder === "__ROOT__" ? "" : targetFolder.replace(/^\/+|\/+$/g, "");
+      const baseName = sourcePath.includes("/") ? sourcePath.slice(sourcePath.lastIndexOf("/") + 1) : sourcePath;
+      const newPath = cleanTarget ? `${cleanTarget}/${baseName}` : baseName;
+
+      if (newPath === sourcePath) return;
+      if (sourceType === "folder" && (cleanTarget === sourcePath || cleanTarget.startsWith(`${sourcePath}/`))) {
+        flash("Tidak bisa memindahkan folder ke dalam dirinya sendiri.");
+        return;
+      }
+
+      const cur = storeRef.current;
+      if (sourceType === "file" && cur.files[newPath] !== undefined) {
+        flash(`File '${baseName}' sudah ada di ${cleanTarget ? `${cleanTarget}/` : "Root"}.`);
+        return;
+      }
+      if (sourceType === "folder" && (cur.folders.includes(newPath) || cur.files[newPath] !== undefined)) {
+        flash(`Folder '${baseName}' sudah ada di ${cleanTarget ? `${cleanTarget}/` : "Root"}.`);
+        return;
+      }
+
+      let nextActive: string | undefined = undefined;
+      if (activeFilePathRef.current === sourcePath) {
+        nextActive = newPath;
+      } else if (sourceType === "folder" && activeFilePathRef.current.startsWith(`${sourcePath}/`)) {
+        nextActive = `${newPath}${activeFilePathRef.current.slice(sourcePath.length)}`;
+      }
+
+      const ok = commitStoreMutation((draft) => {
+        if (cleanTarget && !draft.folders.includes(cleanTarget)) {
+          draft.folders.push(cleanTarget);
+        }
+        if (sourceType === "folder") {
+          draft.folders = draft.folders.map((f) =>
+            f === sourcePath
+              ? newPath
+              : f.startsWith(`${sourcePath}/`)
+              ? `${newPath}${f.slice(sourcePath.length)}`
+              : f
+          );
+          const updatedFiles: Record<string, string> = {};
+          for (const [k, v] of Object.entries(draft.files)) {
+            if (k.startsWith(`${sourcePath}/`)) {
+              updatedFiles[`${newPath}${k.slice(sourcePath.length)}`] = v;
+            } else {
+              updatedFiles[k] = v;
+            }
+          }
+          draft.files = updatedFiles;
+        } else {
+          const content =
+            activeFilePathRef.current === sourcePath && activeFileExtRef.current !== ".ipynb"
+              ? activeTextRef.current
+              : draft.files[sourcePath] ?? "";
+          delete draft.files[sourcePath];
+          draft.files[newPath] = content;
+        }
+        return draft;
+      }, nextActive);
+
+      if (ok) {
+        if (cleanTarget) {
+          setExpanded((prev) => ({ ...prev, [cleanTarget]: true }));
+        }
+        if (sourceType === "folder" && selectedFolder === sourcePath) {
+          setSelectedFolder(newPath);
+        }
+        flash(`Dipindahkan '${baseName}' ke ${cleanTarget ? `${cleanTarget}/` : "Root"} (bisa Undo).`);
+      }
+    },
+    [commitStoreMutation, flash, selectedFolder]
+  );
+
   const handleDragOver = (e: React.DragEvent) => {
+    if (isInternalDrag(e)) return;
     e.preventDefault();
     e.stopPropagation();
     if (!isDragging) setIsDragging(true);
   };
 
   const handleDragLeave = (e: React.DragEvent) => {
+    if (isInternalDrag(e)) return;
     e.preventDefault();
     e.stopPropagation();
     const related = e.relatedTarget as Node | null;
@@ -779,6 +860,11 @@ export function WorkspaceHub({
   };
 
   const handleDrop = (e: React.DragEvent) => {
+    if (isInternalDrag(e)) {
+      setDragNode(null);
+      setDropFolderTarget(null);
+      return;
+    }
     e.preventDefault();
     e.stopPropagation();
     setIsDragging(false);
@@ -975,10 +1061,59 @@ export function WorkspaceHub({
       const isOpen = Boolean(expanded[node.path]);
       const isSelFolder = node.type === "folder" && selectedFolder === node.path;
       const isSelFile = node.type === "file" && activeFilePath === node.path;
+      const isDropHere = node.type === "folder" && dropFolderTarget === node.path;
+      const isBeingDragged = dragNode?.path === node.path;
 
       return (
         <div key={node.path}>
           <div
+            draggable
+            onDragStart={(e) => {
+              e.stopPropagation();
+              setDragNode({ path: node.path, type: node.type });
+              e.dataTransfer.effectAllowed = "move";
+              e.dataTransfer.setData(
+                "application/x-zaads-node",
+                JSON.stringify({ path: node.path, type: node.type })
+              );
+            }}
+            onDragEnd={() => {
+              setDragNode(null);
+              setDropFolderTarget(null);
+            }}
+            onDragOver={(e) => {
+              if (!isInternalDrag(e)) return;
+              if (node.type === "folder") {
+                e.preventDefault();
+                e.stopPropagation();
+                e.dataTransfer.dropEffect = "move";
+                if (dropFolderTarget !== node.path) setDropFolderTarget(node.path);
+              }
+            }}
+            onDragLeave={(e) => {
+              if (node.type === "folder" && dropFolderTarget === node.path) {
+                const rel = e.relatedTarget as Node | null;
+                if (!e.currentTarget.contains(rel)) setDropFolderTarget(null);
+              }
+            }}
+            onDrop={(e) => {
+              if (!isInternalDrag(e) || node.type !== "folder") return;
+              e.preventDefault();
+              e.stopPropagation();
+              let src = dragNode;
+              if (!src) {
+                try {
+                  src = JSON.parse(e.dataTransfer.getData("application/x-zaads-node"));
+                } catch {
+                  src = null;
+                }
+              }
+              setDragNode(null);
+              setDropFolderTarget(null);
+              if (src) {
+                moveNodeToFolder(src.path, src.type, node.path);
+              }
+            }}
             style={{ paddingLeft: `${depth * 14 + 8}px` }}
             onClick={() => {
               if (node.type === "folder") {
@@ -988,8 +1123,17 @@ export function WorkspaceHub({
                 openFile(node.path);
               }
             }}
-            className={`group flex items-center justify-between gap-1 rounded-lg py-1.5 pr-1.5 text-xs transition cursor-pointer ${
-              isSelFile || isSelFolder
+            title={
+              node.type === "folder"
+                ? "Klik buka/pilih folder, atau seret file ke sini"
+                : "Klik buka file, atau seret ke folder untuk memindahkan"
+            }
+            className={`group flex items-center justify-between gap-1 rounded-lg py-1.5 pr-1.5 text-xs transition cursor-pointer select-none ${
+              isBeingDragged ? "opacity-45" : ""
+            } ${
+              isDropHere
+                ? "bg-[var(--accent)]/20 font-semibold text-[var(--accent)] ring-1 ring-[var(--accent)]"
+                : isSelFile || isSelFolder
                 ? "bg-[var(--accent)]/12 font-semibold text-[var(--accent)]"
                 : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
             }`}
@@ -1040,7 +1184,11 @@ export function WorkspaceHub({
               </button>
             </div>
           </div>
-          {node.type === "folder" && isOpen && node.children && <div>{renderTree(node.children, depth + 1)}</div>}
+          {node.type === "folder" && isOpen && node.children && (
+            <div className="ml-3 border-l border-[var(--border-subtle)]/70 pl-0.5">
+              {renderTree(node.children, depth + 1)}
+            </div>
+          )}
         </div>
       );
     });
@@ -1351,6 +1499,38 @@ export function WorkspaceHub({
             </div>
           )}
 
+          {/* Drop target Root saat sedang menyeret file/folder dari dalam subfolder (gaya VS Code) */}
+          {dragNode && (
+            <div
+              onDragOver={(e) => {
+                if (!isInternalDrag(e)) return;
+                e.preventDefault();
+                e.stopPropagation();
+                e.dataTransfer.dropEffect = "move";
+                if (dropFolderTarget !== "__ROOT__") setDropFolderTarget("__ROOT__");
+              }}
+              onDragLeave={() => {
+                if (dropFolderTarget === "__ROOT__") setDropFolderTarget(null);
+              }}
+              onDrop={(e) => {
+                if (!isInternalDrag(e)) return;
+                e.preventDefault();
+                e.stopPropagation();
+                const src = dragNode;
+                setDragNode(null);
+                setDropFolderTarget(null);
+                if (src) moveNodeToFolder(src.path, src.type, "__ROOT__");
+              }}
+              className={`mb-2 rounded-lg border border-dashed px-2.5 py-1.5 text-center font-mono text-[11px] transition ${
+                dropFolderTarget === "__ROOT__"
+                  ? "border-[var(--accent)] bg-[var(--accent)]/15 font-semibold text-[var(--accent)]"
+                  : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]"
+              }`}
+            >
+              Lepas di sini untuk pindah ke Root /
+            </div>
+          )}
+
           {tree.length === 0 ? (
             <div className="flex flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-5 text-center">
               <FolderPlus className="h-7 w-7 text-[var(--text-secondary)]" />
@@ -1360,7 +1540,27 @@ export function WorkspaceHub({
               </p>
             </div>
           ) : (
-            <div className="max-h-[560px] flex-1 space-y-0.5 overflow-y-auto">{renderTree(tree)}</div>
+            <div
+              onDragOver={(e) => {
+                if (!isInternalDrag(e)) return;
+                if (e.target === e.currentTarget) {
+                  e.preventDefault();
+                  e.dataTransfer.dropEffect = "move";
+                  if (dropFolderTarget !== "__ROOT__") setDropFolderTarget("__ROOT__");
+                }
+              }}
+              onDrop={(e) => {
+                if (!isInternalDrag(e) || e.target !== e.currentTarget) return;
+                e.preventDefault();
+                const src = dragNode;
+                setDragNode(null);
+                setDropFolderTarget(null);
+                if (src) moveNodeToFolder(src.path, src.type, "__ROOT__");
+              }}
+              className="max-h-[560px] flex-1 space-y-0.5 overflow-y-auto pb-6"
+            >
+              {renderTree(tree)}
+            </div>
           )}
 
           <button
