@@ -13,7 +13,9 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-zaa--ds.vercel.app-2f7d57?style=for-the-badge&logo=vercel&logoColor=white)](https://zaa-ds.vercel.app)
 [![Cloud Backend](https://img.shields.io/badge/Cloud_API-Railway_24%2F7-0B0D0E?style=for-the-badge&logo=railway&logoColor=white)](https://ds-backend-production-ea4091cb.up.railway.app/api/health)
-[![GitHub Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=for-the-badge&color=2e6f54&logo=github)](https://github.com/gauzamf22/ZAA-DS/stargazers)
+[![GitHub Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=for-the-badge&color=2f7d57&logo=github&label=Stars)](https://github.com/gauzamf22/ZAA-DS/stargazers)
+[![GitHub Watchers](https://img.shields.io/github/watchers/gauzamf22/ZAA-DS?style=for-the-badge&color=1f5c42&logo=github&label=Watchers)](https://github.com/gauzamf22/ZAA-DS/watchers)
+[![GitHub Forks](https://img.shields.io/github/forks/gauzamf22/ZAA-DS?style=for-the-badge&color=246348&logo=github&label=Forks)](https://github.com/gauzamf22/ZAA-DS/forks)
 [![GitHub Release](https://img.shields.io/github/v/release/gauzamf22/ZAA-DS?style=for-the-badge&color=1f5c42)](https://github.com/gauzamf22/ZAA-DS/releases)
 [![GHCR Package](https://img.shields.io/badge/GHCR-zaa--ds--backend-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/gauzamf22/ZAA-DS/pkgs/container/zaa-ds-backend)
 [![License: MIT](https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge)](LICENSE)
@@ -462,6 +464,34 @@ flowchart LR
 | **Database & Storage** | Dual Driver: Shared **PostgreSQL** (`psycopg2`) pada klaster cloud Railway + **SQLite** lokal (`belajar.db`, `kaggle_lab.db`, `app_progress.db`), ditambah sinkronisasi `localStorage` lintas tab |
 | **AI & RAG Engine** | BM25 Full Knowledge RAG (452 sampai 906 chunk), Router AI 5 Lapis (6 penyedia Free Tier opsional + 17 model OVHcloud + 4 jalur Pollinations + Cross IP Hop + Local RAG Fallback), `ThinkStreamFilter` |
 | **DevOps, SEO, & Bot** | Vercel (`zaa-ds.vercel.app`, 143 URL dynamic `sitemap.xml`, JSON LD `@graph`), Railway (2 Node Round Robin + Postgres + Bot WA Baileys v7), GitHub Actions CI/CD, GHCR Docker Packages (`zaa-ds-*`) |
+
+---
+
+## Statistik Repositori Live (Auto Update)
+
+Seluruh penghitung **Stars**, **Watchers**, **Forks**, dan grafik **Star History** di bawah ini diperbarui otomatis secara real time langsung dari GitHub setiap kali halaman dibuka.
+
+<div align="center">
+
+[![Live Stars](https://img.shields.io/github/stars/gauzamf22/ZAA-DS?style=social)](https://github.com/gauzamf22/ZAA-DS/stargazers)
+&nbsp;
+[![Live Watchers](https://img.shields.io/github/watchers/gauzamf22/ZAA-DS?style=social)](https://github.com/gauzamf22/ZAA-DS/watchers)
+&nbsp;
+[![Live Forks](https://img.shields.io/github/forks/gauzamf22/ZAA-DS?style=social)](https://github.com/gauzamf22/ZAA-DS/forks)
+&nbsp;
+[![Last Commit](https://img.shields.io/github/last-commit/gauzamf22/ZAA-DS?style=flat-square&color=2f7d57&label=Update%20Terakhir)](https://github.com/gauzamf22/ZAA-DS/commits/main)
+
+<br />
+
+<a href="https://star-history.com/#gauzamf22/ZAA-DS&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=gauzamf22/ZAA-DS&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=gauzamf22/ZAA-DS&type=Date" />
+    <img alt="Star History Chart ZAA'DS" src="https://api.star-history.com/svg?repos=gauzamf22/ZAA-DS&type=Date" width="100%" />
+  </picture>
+</a>
+
+</div>
 
 ---
 
