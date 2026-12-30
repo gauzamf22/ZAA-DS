@@ -67,8 +67,14 @@ def _gpu_info() -> dict[str, Any]:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_db()
-    init_auth_db()
+    try:
+        init_db()
+    except Exception as exc:
+        print(f"[WARN] init_db deferred: {exc}")
+    try:
+        init_auth_db()
+    except Exception as exc:
+        print(f"[WARN] init_auth_db deferred: {exc}")
     knowledge_index.build()
     kernel_pool.start_prewarm()
     yield

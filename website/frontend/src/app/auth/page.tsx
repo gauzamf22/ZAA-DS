@@ -44,7 +44,7 @@ export default function AuthPage() {
       setUser(signed);
       setNotice(mode === "signup" ? "Akun berhasil dibuat dan langsung masuk." : "Berhasil masuk ke akunmu.");
       setTimeout(() => {
-        router.push(signed.role === "owner" ? "/admin" : "/dashboard");
+        router.push("/workspace");
       }, 450);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kendala saat autentikasi.");
@@ -75,10 +75,10 @@ export default function AuthPage() {
 
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
-              href="/dashboard"
+              href="/workspace"
               className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
             >
-              <span>Buka Dasbor Belajar</span>
+              <span>Masuk ke Workspace</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             {user.role === "owner" && (

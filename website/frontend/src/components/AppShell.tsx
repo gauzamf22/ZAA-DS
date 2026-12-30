@@ -151,9 +151,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     setLocalInput(getLocalBackendUrl());
     setCloudInput(getCloudBackendUrl());
 
-    const check = () => void probeBackendHealth().then(setHealth);
+    const check = () => void probeBackendHealth(4500).then(setHealth);
     check();
-    const iv = setInterval(check, 20000);
+    const iv = setInterval(check, 25000);
 
     const onKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -321,6 +321,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   })}
                 </div>
               ))}
+              {authUser?.role === "owner" && (
+                <div>
+                  <p className="mb-1 px-2 text-[11px] font-semibold uppercase text-[var(--accent)]">Owner</p>
+                  <Link
+                    href="/admin"
+                    onClick={() => setSidebarOpen(false)}
+                    className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[var(--accent)] hover:bg-[var(--bg-subtle)]"
+                  >
+                    <ShieldCheck className="h-4 w-4" />
+                    <span>Pantauan Live Owner</span>
+                  </Link>
+                </div>
+              )}
             </nav>
           </aside>
         </div>
@@ -350,12 +363,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </button>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Status Accelerator / Backend Hibrida (Docker Lokal + HF Spaces Cloud + WASM) */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* Status Accelerator / Backend Hibrida */}
             <button
               type="button"
               onClick={() => setBackendModal(true)}
-              className="inline-flex max-w-[185px] items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs hover:border-[var(--accent)] sm:max-w-none cursor-pointer"
+              className="inline-flex max-w-[130px] items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs hover:border-[var(--accent)] sm:max-w-none sm:gap-2 sm:px-2.5 cursor-pointer"
               title="Pengaturan koneksi Backend Docker lokal dan Server Cloud (Railway / Render)"
             >
               <span
@@ -389,20 +402,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </span>
             </button>
 
-            <Link
-              href={authUser?.role === "owner" ? "/admin" : "/auth"}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--accent)]"
-              title={authUser ? `${authUser.name} (${authUser.email})` : "Masuk atau Daftar Akun ZAA'DS"}
-            >
-              {authUser?.role === "owner" ? (
-                <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" />
-              ) : (
+            {authUser ? (
+              <div className="flex items-center gap-1.5">
+                <Link
+                  href="/workspace"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-2.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+                  title="Masuk langsung ke Workspace pribadi"
+                >
+                  <FolderGit2 className="h-3.5 w-3.5 shrink-0" />
+                  <span>Workspace</span>
+                </Link>
+                {authUser.role === "owner" && (
+                  <Link
+                    href="/admin"
+                    className="inline-flex items-center justify-center rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 p-1.5 text-[var(--accent)] hover:bg-[var(--accent)]/20"
+                    title="Pantauan Live Owner (/admin)"
+                  >
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                  </Link>
+                )}
+                <Link
+                  href="/auth"
+                  className="hidden items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1.5 text-xs font-medium hover:border-[var(--accent)] md:inline-flex"
+                  title={`${authUser.name} (${authUser.email})`}
+                >
+                  <User className="h-3.5 w-3.5 text-[var(--accent)]" />
+                  <span className="max-w-[90px] truncate">{authUser.name.split(" ")[0]}</span>
+                </Link>
+              </div>
+            ) : (
+              <Link
+                href="/auth"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs font-semibold hover:border-[var(--accent)]"
+                title="Masuk atau Daftar Akun ZAA'DS"
+              >
                 <User className="h-3.5 w-3.5 text-[var(--accent)]" />
-              )}
-              <span className="hidden max-w-[110px] truncate sm:inline">
-                {authUser ? authUser.name.split(" ")[0] : "Masuk"}
-              </span>
-            </Link>
+                <span>Masuk</span>
+              </Link>
+            )}
 
             <button
               type="button"

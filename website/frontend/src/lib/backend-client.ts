@@ -339,13 +339,18 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
 
 export async function traceAllBackends(): Promise<DualBackendTrace> {
   const localUrl = getLocalBackendUrl();
-  const cloudUrl = getCloudBackendUrl();
-  const isWakeableCloud = /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(cloudUrl);
+  const cloudPool = getCloudBackendPool();
   const checkedAt = nowTimeLabel();
 
-  const [localRes, cloudRes] = await Promise.all([
+  const [localRes, ...cloudResults] = await Promise.all([
     probeSingleEndpoint(localUrl, 1600, false),
-    cloudUrl ? probeSingleEndpoint(cloudUrl, 5500, isWakeableCloud) : Promise.resolve(null),
+    ...cloudPool.map((u) =>
+      probeSingleEndpoint(
+        u,
+        6500,
+        /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(u)
+      ).then((res) => ({ url: u, res }))
+    ),
   ]);
 
   const localGpu = (localRes.data?.gpu as BackendHealth["gpu"]) || undefined;
@@ -363,14 +368,23 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
   };
 
   let cloudItem: EndpointTraceItem;
-  const cloudLabel = /railway\.app/i.test(cloudUrl)
-    ? "Cloud Backend (Railway)"
-    : /onrender\.com/i.test(cloudUrl)
-    ? "Cloud Backend (Render.com)"
-    : /hf\.space/i.test(cloudUrl)
-    ? "Cloud Backend (HF Spaces)"
-    : "Cloud Backend (Railway / Render)";
-  if (!cloudUrl) {
+  const primaryCloudUrl = cloudPool[0] || "";
+  const readyNodes = cloudResults.filter((c) => c.res.status === "ready");
+  const wakingNodes = cloudResults.filter((c) => c.res.status === "waking");
+  const bestReady = readyNodes.sort((a, b) => a.res.latencyMs - b.res.latencyMs)[0];
+
+  const cloudLabel =
+    cloudPool.length > 1
+      ? `Klaster Cloud (${readyNodes.length}/${cloudPool.length} Node Online)`
+      : /railway\.app/i.test(primaryCloudUrl)
+      ? "Cloud Backend (Railway)"
+      : /onrender\.com/i.test(primaryCloudUrl)
+      ? "Cloud Backend (Render.com)"
+      : /hf\.space/i.test(primaryCloudUrl)
+      ? "Cloud Backend (HF Spaces)"
+      : "Cloud Backend (Railway / Render)";
+
+  if (cloudPool.length === 0) {
     cloudItem = {
       label: cloudLabel,
       url: "Belum diset",
@@ -378,47 +392,54 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
       latencyMs: 0,
       detail: "Isi URL Cloud Backend untuk mengaktifkan mode cloud otomatis",
     };
-  } else if (cloudRes?.status === "ready") {
+  } else if (bestReady) {
+    _nodeCooldownUntil.delete(bestReady.url);
+    _lastBackendOnline = true;
+    const nodeSummary = cloudResults
+      .map((c, i) => `Node ${i + 1}: ${c.res.status === "ready" ? `${c.res.latencyMs}ms` : c.res.status}`)
+      .join(" · ");
     cloudItem = {
       label: cloudLabel,
-      url: cloudUrl,
+      url: bestReady.url,
       status: "online",
-      latencyMs: cloudRes.latencyMs,
-      detail: `Python ${cloudRes.data?.python ?? "3.13"} | RAM ${cloudRes.data?.ram_total_gb ?? "?"} GB | ${cloudRes.data?.knowledge_chunks ?? 0} chunk RAG`,
+      latencyMs: bestReady.res.latencyMs,
+      detail: `${nodeSummary} | Python ${bestReady.res.data?.python ?? "3.13"} | ${bestReady.res.data?.knowledge_chunks ?? 0} chunk RAG`,
     };
-  } else if (cloudRes?.status === "waking") {
+  } else if (wakingNodes.length > 0) {
     cloudItem = {
       label: cloudLabel,
-      url: cloudUrl,
+      url: wakingNodes[0].url,
       status: "waking",
-      latencyMs: cloudRes.latencyMs,
-      detail: "Server cloud sedang bangun otomatis (tunggu 20 sampai 40 detik)",
+      latencyMs: wakingNodes[0].res.latencyMs,
+      detail: "Server cloud sedang menyelesaikan deploy atau bangun otomatis (tunggu beberapa detik)",
     };
   } else {
     cloudItem = {
       label: cloudLabel,
-      url: cloudUrl,
+      url: primaryCloudUrl,
       status: "offline",
-      latencyMs: cloudRes?.latencyMs ?? 0,
-      detail: "Tidak terjangkau atau endpoint /api/health belum aktif",
+      latencyMs: cloudResults[0]?.res.latencyMs ?? 0,
+      detail: "Seluruh node cloud sedang memuat ulang; cadangan Browser WASM tetap aktif penuh",
     };
   }
 
   const pref = getBackendPreference();
   let activeMode: BackendMode = "browser-wasm";
-  let activeUrl = cloudUrl || localUrl;
+  let activeUrl = bestReady?.url || primaryCloudUrl || localUrl;
   if ((pref === "auto" || pref === "local") && localItem.status === "online") {
     activeMode = "fastapi-local";
     activeUrl = localUrl;
     _activeBackendUrl = localUrl;
+    _lastBackendOnline = true;
   } else if ((pref === "auto" || pref === "cloud") && cloudItem.status === "online") {
     activeMode = "fastapi-cloud";
-    activeUrl = cloudUrl;
-    _activeBackendUrl = cloudUrl;
+    activeUrl = bestReady?.url || primaryCloudUrl;
+    _activeBackendUrl = activeUrl;
+    _lastBackendOnline = true;
   } else if ((pref === "auto" || pref === "cloud") && cloudItem.status === "waking") {
     activeMode = "waking-cloud";
-    activeUrl = cloudUrl;
-    _activeBackendUrl = cloudUrl;
+    activeUrl = wakingNodes[0]?.url || primaryCloudUrl;
+    _activeBackendUrl = activeUrl;
   }
 
   return { checkedAt, activeMode, activeUrl, local: localItem, cloud: cloudItem };
