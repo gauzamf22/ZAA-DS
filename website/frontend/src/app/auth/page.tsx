@@ -1,9 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle2, Lock, LogOut, Mail, ShieldCheck, User, UserPlus } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Lock,
+  LogOut,
+  Mail,
+  ShieldCheck,
+  User,
+  UserPlus,
+} from "lucide-react";
 import {
   AuthUser,
   getStoredUser,
@@ -13,9 +23,22 @@ import {
   signUpWithEmail,
 } from "@/lib/auth-client";
 
-export default function AuthPage() {
+function sanitizeNextPath(raw: string | null): string {
+  if (!raw) return "/workspace";
+  if (raw.startsWith("/") && !raw.startsWith("//") && !raw.startsWith("/auth")) {
+    return raw;
+  }
+  return "/workspace";
+}
+
+function AuthPageInner() {
   const router = useRouter();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const searchParams = useSearchParams();
+  const initialMode = searchParams.get("mode") === "signup" ? "signup" : "signin";
+  const nextPath = sanitizeNextPath(searchParams.get("next"));
+  const redirectedFromWorkspace = Boolean(searchParams.get("next"));
+
+  const [mode, setMode] = useState<"signin" | "signup">(initialMode);
   const [user, setUser] = useState<AuthUser | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -23,6 +46,10 @@ export default function AuthPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    setMode(initialMode);
+  }, [initialMode]);
 
   useEffect(() => {
     setUser(getStoredUser());
@@ -42,10 +69,14 @@ export default function AuthPage() {
           ? await signUpWithEmail(name, email, password)
           : await signInWithEmail(email, password);
       setUser(signed);
-      setNotice(mode === "signup" ? "Akun berhasil dibuat dan langsung masuk." : "Berhasil masuk ke akunmu.");
+      setNotice(
+        mode === "signup"
+          ? "Akun berhasil dibuat. Mengarahkan ke Workspace..."
+          : "Berhasil masuk. Mengarahkan ke Workspace..."
+      );
       setTimeout(() => {
-        router.push("/workspace");
-      }, 450);
+        router.push(nextPath);
+      }, 350);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Terjadi kendala saat autentikasi.");
     } finally {
@@ -55,8 +86,8 @@ export default function AuthPage() {
 
   if (user) {
     return (
-      <div className="mx-auto max-w-lg py-8">
-        <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
+      <div className="mx-auto max-w-lg py-6 sm:py-10">
+        <div className="zaa-rise rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
           <div className="flex items-center gap-3">
             <img src="/logo-zaads.svg" alt="ZAA'DS" className="h-11 w-11 rounded-xl" />
             <div>
@@ -70,13 +101,13 @@ export default function AuthPage() {
           </div>
 
           <p className="mt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
-            Sesi login kamu aktif. Seluruh progres kuis, riwayat chat AI Tutor, dan workspace tersimpan terpisah khusus untuk akun ini.
+            Sesi login kamu aktif. Seluruh progres kuis, riwayat chat AI Tutor, dan file workspace tersimpan terpisah khusus untuk akun ini.
           </p>
 
           <div className="mt-5 flex flex-wrap gap-2">
             <Link
-              href="/workspace"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+              href={nextPath}
+              className="zaa-sheen-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-white hover:opacity-95"
             >
               <span>Masuk ke Workspace</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -90,6 +121,13 @@ export default function AuthPage() {
                 <span>Pantauan Live Owner</span>
               </Link>
             )}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Landing Page</span>
+            </Link>
             <button
               type="button"
               onClick={() => {
@@ -108,17 +146,23 @@ export default function AuthPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md py-6 sm:py-10">
-      <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
+    <div className="mx-auto max-w-md py-4 sm:py-8">
+      <div className="zaa-rise rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 shadow-sm">
         <div className="flex items-center gap-3">
           <img src="/logo-zaads.svg" alt="ZAA'DS" className="h-10 w-10 rounded-xl" />
           <div>
             <h1 className="text-lg font-extrabold tracking-tight">Akun ZAA&apos;DS</h1>
             <p className="text-xs text-[var(--text-secondary)]">
-              Simpan progres, kuis, dan sesi chat secara privat per pengguna.
+              Masuk atau daftar akun untuk membuka Workspace pribadimu.
             </p>
           </div>
         </div>
+
+        {redirectedFromWorkspace && (
+          <div className="mt-4 rounded-xl border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3.5 py-2.5 text-xs leading-relaxed text-[var(--text-primary)]">
+            Silakan masuk atau daftar akun gratis terlebih dahulu agar progres belajar, kuis, dan riwayat chat AI tersimpan khusus untuk akunmu.
+          </div>
+        )}
 
         <div className="mt-5 grid grid-cols-2 gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-1">
           <button
@@ -222,17 +266,41 @@ export default function AuthPage() {
           <button
             type="submit"
             disabled={loading}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-50 cursor-pointer"
+            className="zaa-sheen-btn flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--accent)] py-2.5 text-sm font-semibold text-white transition hover:opacity-95 disabled:opacity-50 cursor-pointer"
           >
             {mode === "signup" ? <UserPlus className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-            <span>{loading ? "Memproses..." : mode === "signup" ? "Buat Akun ZAA'DS" : "Masuk Sekarang"}</span>
+            <span>{loading ? "Memproses..." : mode === "signup" ? "Buat Akun & Masuk Workspace" : "Masuk ke Workspace"}</span>
           </button>
         </form>
 
         <p className="mt-4 text-center text-[11px] leading-relaxed text-[var(--text-secondary)]">
           Kata sandi diamankan dengan PBKDF2 SHA 256 (260.000 iterasi) dan token bertanda tangan HMAC SHA 256.
         </p>
+
+        <div className="mt-4 border-t border-[var(--border-subtle)] pt-3 text-center">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Kembali ke Landing Page</span>
+          </Link>
+        </div>
       </div>
     </div>
+  );
+}
+
+export default function AuthPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-md py-12 text-center text-xs text-[var(--text-secondary)]">
+          Memuat halaman autentikasi ZAA&apos;DS...
+        </div>
+      }
+    >
+      <AuthPageInner />
+    </Suspense>
   );
 }

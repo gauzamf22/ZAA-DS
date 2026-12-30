@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
+  ArrowRight,
   BookOpen,
   Bot,
   Brain,
@@ -19,6 +20,8 @@ import {
   Home,
   Layers,
   Loader2,
+  LogIn,
+  LogOut,
   Menu,
   Moon,
   Search,
@@ -35,6 +38,7 @@ import {
   getStoredUser,
   refreshAuthMe,
   sendTelemetry,
+  signOutUser,
 } from "@/lib/auth-client";
 import {
   BackendHealth,
@@ -54,8 +58,8 @@ const NAV_GROUPS = [
   {
     label: "Utama",
     items: [
-      { href: "/dashboard", label: "Dasbor & Peta", icon: Home },
       { href: "/workspace", label: "Workspace & File Baru", icon: FolderGit2 },
+      { href: "/dashboard", label: "Peta Progres 1 Tahun", icon: Home },
       { href: "/kurikulum", label: "Kurikulum 57 Minggu", icon: GraduationCap },
       { href: "/notebook", label: "Notebook Lab (38)", icon: Code2 },
       { href: "/datasets", label: "Dataset Hub (21)", icon: HardDrive },
@@ -86,8 +90,10 @@ const NAV_GROUPS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [dark, setDark] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [landingMenuOpen, setLandingMenuOpen] = useState(false);
   const [health, setHealth] = useState<BackendHealth | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQ, setSearchQ] = useState("");
@@ -99,14 +105,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [testingBackend, setTestingBackend] = useState(false);
   const [traceInfo, setTraceInfo] = useState<DualBackendTrace | null>(null);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+
+  const isStandalonePage = pathname === "/" || pathname.startsWith("/auth");
 
   useEffect(() => {
-    const syncAuth = () => setAuthUser(getStoredUser());
+    const syncAuth = () => {
+      setAuthUser(getStoredUser());
+      setAuthReady(true);
+    };
     syncAuth();
-    void refreshAuthMe().then((u) => setAuthUser(u));
+    void refreshAuthMe().then((u) => {
+      setAuthUser(u);
+      setAuthReady(true);
+    });
     window.addEventListener(AUTH_CHANGE_EVENT, syncAuth);
     return () => window.removeEventListener(AUTH_CHANGE_EVENT, syncAuth);
   }, []);
+
+  // Alur wajib: Landing (/) -> Auth (/auth) -> Workspace
+  useEffect(() => {
+    if (!authReady) return;
+    if (!isStandalonePage && !authUser) {
+      router.replace(`/auth?next=${encodeURIComponent(pathname || "/workspace")}`);
+    }
+  }, [authReady, authUser, isStandalonePage, pathname, router]);
 
   // Pelacakan kunjungan & heartbeat live untuk dashboard pantauan Owner
   useEffect(() => {
@@ -226,15 +249,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.localStorage.setItem("ds_theme", next ? "dark" : "light");
   };
 
-  const isStandalonePage = pathname === "/" || pathname.startsWith("/auth");
+  const handleSignOut = () => {
+    signOutUser();
+    setAuthUser(null);
+    setSidebarOpen(false);
+    router.push("/");
+  };
 
   if (isStandalonePage) {
+    const publicLinks = [
+      { href: "/#tentang", label: "Tentang" },
+      { href: "/#cara-pakai", label: "Cara Pakai" },
+      { href: "/#modul", label: "Ruang Praktik" },
+      { href: "/#roadmap", label: "Roadmap" },
+      { href: "/#faq", label: "FAQ" },
+    ];
+
     return (
       <div className="flex min-h-screen flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-        {/* Navbar Publik Khusus Landing & Auth (Tanpa Sidebar Workspace) */}
-        <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 backdrop-blur-md">
+        {/* Navbar Publik Mandiri untuk Landing & Auth (Tanpa Sidebar Workspace) */}
+        <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/92 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-            <Link href="/" className="flex items-center gap-2.5">
+            <Link href="/" className="flex items-center gap-2.5" onClick={() => setLandingMenuOpen(false)}>
               <img src="/logo-zaads.svg" alt="ZAA'DS Logo" className="h-8 w-8 shrink-0 rounded-lg" />
               <div className="leading-tight">
                 <p className="text-sm font-extrabold tracking-tight">ZAA&apos;DS</p>
@@ -243,15 +279,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </Link>
 
             <nav className="hidden items-center gap-6 text-xs font-semibold text-[var(--text-secondary)] md:flex">
-              <Link href="/#cara-pakai" className="transition hover:text-[var(--accent)]">
-                Cara Pakai
-              </Link>
-              <Link href="/#modul" className="transition hover:text-[var(--accent)]">
-                Ruang Praktik
-              </Link>
-              <Link href="/kurikulum" className="transition hover:text-[var(--accent)]">
-                Kurikulum 57 Minggu
-              </Link>
+              {publicLinks.map((lnk) => (
+                <Link key={lnk.href} href={lnk.href} className="transition hover:text-[var(--accent)]">
+                  {lnk.label}
+                </Link>
+              ))}
               <a
                 href="https://github.com/gauzamf22/ZAA-DS"
                 target="_blank"
@@ -299,11 +331,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     <span>Masuk</span>
                   </Link>
                   <Link
-                    href="/workspace"
+                    href="/auth?mode=signup"
                     className="zaa-sheen-btn inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-2 text-xs font-semibold text-white transition hover:opacity-95 sm:px-3.5"
                   >
-                    <span className="sm:hidden">Mulai</span>
-                    <span className="hidden sm:inline">Mulai Gratis</span>
+                    <span className="sm:hidden">Daftar</span>
+                    <span className="hidden sm:inline">Daftar Gratis</span>
                   </Link>
                 </>
               )}
@@ -316,8 +348,43 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               >
                 {dark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[var(--text-secondary)]" />}
               </button>
+
+              <button
+                type="button"
+                onClick={() => setLandingMenuOpen((v) => !v)}
+                title="Menu navigasi landing"
+                className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 md:hidden cursor-pointer"
+              >
+                {landingMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
             </div>
           </div>
+
+          {landingMenuOpen && (
+            <div className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-3 md:hidden">
+              <div className="flex flex-col gap-1">
+                {publicLinks.map((lnk) => (
+                  <Link
+                    key={lnk.href}
+                    href={lnk.href}
+                    onClick={() => setLandingMenuOpen(false)}
+                    className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent)]"
+                  >
+                    {lnk.label}
+                  </Link>
+                ))}
+                <a
+                  href="https://github.com/gauzamf22/ZAA-DS"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setLandingMenuOpen(false)}
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent)]"
+                >
+                  GitHub Repository
+                </a>
+              </div>
+            </div>
+          )}
         </header>
 
         <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 overflow-x-clip px-4 py-6 sm:px-6 sm:py-10">
@@ -332,11 +399,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <span>· Open Source MIT · From Beginner to Advanced</span>
             </div>
             <div className="flex items-center gap-4">
-              <Link href="/workspace" className="hover:text-[var(--accent)]">
-                Workspace
+              <Link href={authUser ? "/workspace" : "/auth"} className="hover:text-[var(--accent)]">
+                {authUser ? "Workspace" : "Masuk / Daftar"}
               </Link>
-              <Link href="/kurikulum" className="hover:text-[var(--accent)]">
-                Kurikulum
+              <Link href="/#cara-pakai" className="hover:text-[var(--accent)]">
+                Cara Pakai
+              </Link>
+              <Link href="/#faq" className="hover:text-[var(--accent)]">
+                FAQ
               </Link>
               <a
                 href="https://github.com/gauzamf22/ZAA-DS"
@@ -344,11 +414,46 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 rel="noreferrer"
                 className="hover:text-[var(--accent)]"
               >
-                GitHub Repo
+                GitHub
               </a>
             </div>
           </div>
         </footer>
+      </div>
+    );
+  }
+
+  // Gerbang autentikasi Workspace: pengguna belum login diarahkan ke /auth terlebih dahulu
+  if (!authReady || !authUser) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-canvas)] px-4 text-[var(--text-primary)]">
+        <div className="w-full max-w-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center shadow-sm">
+          <img src="/logo-zaads.svg" alt="ZAA'DS" className="mx-auto h-11 w-11 rounded-xl" />
+          <h1 className="mt-3 text-base font-extrabold tracking-tight">
+            {!authReady ? "Memeriksa Sesi Akun ZAA'DS..." : "Masuk Terlebih Dahulu"}
+          </h1>
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
+            {!authReady
+              ? "Mohon tunggu sebentar, sedang memuat akses Workspace pribadimu."
+              : "Silakan masuk atau daftar akun gratis untuk membuka Workspace, Notebook, SQL Studio, dan AI Tutor ZAA'DS."}
+          </p>
+          <div className="mt-5 flex flex-col gap-2">
+            <Link
+              href={`/auth?next=${encodeURIComponent(pathname || "/workspace")}`}
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-semibold text-white hover:opacity-95"
+            >
+              <LogIn className="h-3.5 w-3.5" />
+              <span>Masuk / Daftar Akun</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/"
+              className="inline-flex items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
+            >
+              Kembali ke Landing Page
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
@@ -411,6 +516,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
           )}
         </nav>
+        <div className="border-t border-[var(--border-subtle)] p-3">
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--bg-canvas)] px-2.5 py-2">
+            <Link href="/auth" className="min-w-0 flex-1">
+              <p className="truncate text-xs font-semibold text-[var(--text-primary)]">{authUser.name}</p>
+              <p className="truncate font-mono text-[10px] text-[var(--text-secondary)]">{authUser.email}</p>
+            </Link>
+            <button
+              type="button"
+              onClick={handleSignOut}
+              title="Keluar dan kembali ke Landing Page"
+              className="rounded-md p-1.5 text-[var(--text-secondary)] transition hover:bg-red-500/10 hover:text-red-500 cursor-pointer"
+            >
+              <LogOut className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
       </aside>
 
       {/* Mobile Drawer */}
@@ -461,6 +582,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
               )}
             </nav>
+            <div className="border-t border-[var(--border-subtle)] p-3">
+              <div className="flex items-center justify-between gap-2 rounded-lg bg-[var(--bg-canvas)] px-2.5 py-2">
+                <Link href="/auth" onClick={() => setSidebarOpen(false)} className="min-w-0 flex-1">
+                  <p className="truncate text-xs font-semibold text-[var(--text-primary)]">{authUser.name}</p>
+                  <p className="truncate font-mono text-[10px] text-[var(--text-secondary)]">{authUser.email}</p>
+                </Link>
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  title="Keluar dan kembali ke Landing Page"
+                  className="rounded-md p-1.5 text-[var(--text-secondary)] transition hover:bg-red-500/10 hover:text-red-500 cursor-pointer"
+                >
+                  <LogOut className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
           </aside>
         </div>
       )}
