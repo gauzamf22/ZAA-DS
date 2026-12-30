@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Code2,
   Download,
+  Eye,
   FileCode2,
   FilePlus2,
   FileText,
@@ -28,6 +29,7 @@ import { runPyodideCell, type CellOutput } from "@/lib/pyodide-runner";
 import { CodeCellEditor } from "./CodeCellEditor";
 import { CellOutputRenderer } from "./CellOutputRenderer";
 import { KaggleNotebookWorkbench } from "./KaggleNotebookWorkbench";
+import { MarkdownViewer } from "./MarkdownViewer";
 
 export interface WorkspaceNode {
   type: "folder" | "file";
@@ -71,7 +73,7 @@ function readUserStore(): PersonalWorkspaceStore {
     if (!raw) return emptyWorkspaceStore();
     const parsed = JSON.parse(raw) as Partial<PersonalWorkspaceStore>;
     return {
-      folders: Array.isArray(parsed.folders) ? parsed.folders : [],
+      folders: Array.isArray(parsed.folders) ? parsed.folders.filter((x) => typeof x === "string" && x.trim()) : [],
       files: parsed.files && typeof parsed.files === "object" ? parsed.files : {},
     };
   } catch {
@@ -79,12 +81,13 @@ function readUserStore(): PersonalWorkspaceStore {
   }
 }
 
-function saveUserStore(store: PersonalWorkspaceStore): void {
-  if (typeof window === "undefined") return;
+function saveUserStore(store: PersonalWorkspaceStore): boolean {
+  if (typeof window === "undefined") return false;
   try {
     window.localStorage.setItem(getWorkspaceStorageKey(), JSON.stringify(store));
+    return true;
   } catch {
-    // abaikan jika kuota penuh
+    return false;
   }
 }
 
@@ -208,6 +211,31 @@ function getExt(name: string): string {
   return idx >= 0 ? name.slice(idx).toLowerCase() : "";
 }
 
+function sanitizeSegment(raw: string): string {
+  return raw
+    .trim()
+    .replace(/\\/g, "/")
+    .split("/")
+    .map((seg) => seg.trim().replace(/[:*?"<>|]/g, "_"))
+    .filter((seg) => seg && seg !== "." && seg !== "..")
+    .join("/");
+}
+
+function uniqueUploadPath(existingFiles: Record<string, string>, desiredPath: string): string {
+  if (existingFiles[desiredPath] === undefined) return desiredPath;
+  const slashIdx = desiredPath.lastIndexOf("/");
+  const dir = slashIdx >= 0 ? desiredPath.slice(0, slashIdx + 1) : "";
+  const fname = slashIdx >= 0 ? desiredPath.slice(slashIdx + 1) : desiredPath;
+  const extIdx = fname.lastIndexOf(".");
+  const stem = extIdx >= 0 ? fname.slice(0, extIdx) : fname;
+  const ext = extIdx >= 0 ? fname.slice(extIdx) : "";
+  let n = 2;
+  while (existingFiles[`${dir}${stem}_${n}${ext}`] !== undefined) {
+    n += 1;
+  }
+  return `${dir}${stem}_${n}${ext}`;
+}
+
 function parseNotebookSafe(content: string, fallbackTitle: string): Record<string, unknown> {
   try {
     const parsed = JSON.parse(content);
@@ -220,12 +248,22 @@ function parseNotebookSafe(content: string, fallbackTitle: string): Record<strin
   return buildNotebookTemplate(fallbackTitle, "blank");
 }
 
+function ancestorFolders(path: string): string[] {
+  const parts = path.split("/");
+  const out: string[] = [];
+  for (let i = 1; i < parts.length; i++) {
+    out.push(parts.slice(0, i).join("/"));
+  }
+  return out;
+}
+
 export function WorkspaceHub({
   datasets,
 }: {
   datasets: Array<{ id: string; title: string; path: string; format: string; rows?: number }>;
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const storeRef = useRef<PersonalWorkspaceStore>(emptyWorkspaceStore());
 
   const [store, setStore] = useState<PersonalWorkspaceStore>(() => emptyWorkspaceStore());
   const [undoStack, setUndoStack] = useState<PersonalWorkspaceStore[]>([]);
@@ -239,10 +277,12 @@ export function WorkspaceHub({
   const [activeTextContent, setActiveTextContent] = useState<string>("");
   const [activeNotebookObj, setActiveNotebookObj] = useState<Record<string, unknown> | null>(null);
   const [notebookRevision, setNotebookRevision] = useState<number>(0);
+  const [previewMarkdown, setPreviewMarkdown] = useState<boolean>(false);
 
   const [scriptOutputs, setScriptOutputs] = useState<CellOutput[]>([]);
   const [runningScript, setRunningScript] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [formError, setFormError] = useState("");
   const [isDragging, setIsDragging] = useState(false);
 
   // Modal buat item baru
@@ -256,10 +296,23 @@ export function WorkspaceHub({
   // Modal ganti nama (rename)
   const [renameTarget, setRenameTarget] = useState<WorkspaceNode | null>(null);
   const [renameValue, setRenameValue] = useState("");
+  const [renameError, setRenameError] = useState("");
 
   const flash = useCallback((msg: string) => {
     setFeedback(msg);
     setTimeout(() => setFeedback(""), 2800);
+  }, []);
+
+  const expandAncestors = useCallback((paths: string[]) => {
+    const map: Record<string, boolean> = {};
+    for (const p of paths) {
+      for (const anc of ancestorFolders(p)) {
+        map[anc] = true;
+      }
+    }
+    if (Object.keys(map).length > 0) {
+      setExpanded((prev) => ({ ...prev, ...map }));
+    }
   }, []);
 
   const syncActiveFileWithStore = useCallback(
@@ -270,6 +323,7 @@ export function WorkspaceHub({
         setActiveFileExt("");
         setActiveTextContent("");
         setActiveNotebookObj(null);
+        setPreviewMarkdown(false);
         return;
       }
       const content = nextStore.files[target];
@@ -277,6 +331,7 @@ export function WorkspaceHub({
       setActiveFilePath(target);
       setActiveFileExt(ext);
       setActiveTextContent(content);
+      setPreviewMarkdown(false);
       if (ext === ".ipynb") {
         setActiveNotebookObj(parseNotebookSafe(content, target));
         setNotebookRevision((r) => r + 1);
@@ -287,50 +342,61 @@ export function WorkspaceHub({
     [activeFilePath]
   );
 
-  // Mutasi store dengan dukungan Undo/Redo 30 langkah penuh
+  // Mutasi atomik bebas race-condition (tidak memanggil setState di dalam updater)
   const commitStoreMutation = useCallback(
-    (mutator: (draft: PersonalWorkspaceStore) => PersonalWorkspaceStore, openAfterPath?: string) => {
-      setStore((prev) => {
-        const snapshot = cloneStore(prev);
-        const next = mutator(cloneStore(prev));
-        saveUserStore(next);
-        setUndoStack((st) => [...st.slice(-29), snapshot]);
-        setRedoStack([]);
-        if (openAfterPath !== undefined) {
-          setTimeout(() => syncActiveFileWithStore(next, openAfterPath), 0);
-        }
-        return next;
-      });
+    (mutator: (draft: PersonalWorkspaceStore) => PersonalWorkspaceStore, openAfterPath?: string): boolean => {
+      const snapshot = cloneStore(storeRef.current);
+      const next = mutator(cloneStore(storeRef.current));
+      const savedOk = saveUserStore(next);
+      if (!savedOk) {
+        flash("Penyimpanan browser penuh. Hapus sebagian file besar terlebih dahulu.");
+        return false;
+      }
+      storeRef.current = next;
+      setStore(next);
+      setUndoStack((st) => [...st.slice(-29), snapshot]);
+      setRedoStack([]);
+      if (openAfterPath !== undefined) {
+        syncActiveFileWithStore(next, openAfterPath);
+      }
+      return true;
     },
-    [syncActiveFileWithStore]
+    [syncActiveFileWithStore, flash]
   );
 
   const handleUndo = useCallback(() => {
     if (undoStack.length === 0) return;
     const prevSnapshot = undoStack[undoStack.length - 1];
-    setRedoStack((st) => [...st.slice(-29), cloneStore(store)]);
+    const currentSnapshot = cloneStore(storeRef.current);
+    saveUserStore(prevSnapshot);
+    storeRef.current = prevSnapshot;
+    setRedoStack((st) => [...st.slice(-29), currentSnapshot]);
     setUndoStack((st) => st.slice(0, -1));
     setStore(prevSnapshot);
-    saveUserStore(prevSnapshot);
+    expandAncestors([...prevSnapshot.folders, ...Object.keys(prevSnapshot.files)]);
     syncActiveFileWithStore(prevSnapshot);
     flash("Undo berhasil, kembali ke perubahan sebelumnya.");
-  }, [undoStack, store, syncActiveFileWithStore, flash]);
+  }, [undoStack, syncActiveFileWithStore, expandAncestors, flash]);
 
   const handleRedo = useCallback(() => {
     if (redoStack.length === 0) return;
     const nextSnapshot = redoStack[redoStack.length - 1];
-    setUndoStack((st) => [...st.slice(-29), cloneStore(store)]);
+    const currentSnapshot = cloneStore(storeRef.current);
+    saveUserStore(nextSnapshot);
+    storeRef.current = nextSnapshot;
+    setUndoStack((st) => [...st.slice(-29), currentSnapshot]);
     setRedoStack((st) => st.slice(0, -1));
     setStore(nextSnapshot);
-    saveUserStore(nextSnapshot);
+    expandAncestors([...nextSnapshot.folders, ...Object.keys(nextSnapshot.files)]);
     syncActiveFileWithStore(nextSnapshot);
     flash("Redo berhasil diterapkan.");
-  }, [redoStack, store, syncActiveFileWithStore, flash]);
+  }, [redoStack, syncActiveFileWithStore, expandAncestors, flash]);
 
-  // Muat workspace bersih khusus akun aktif (awalnya kosong!) + cek status kernel
+  // Muat workspace bersih khusus akun aktif (awalnya kosong!) + sinkronisasi lintas tab
   useEffect(() => {
     const loadUserWorkspace = () => {
       const s = readUserStore();
+      storeRef.current = s;
       setStore(s);
       setUndoStack([]);
       setRedoStack([]);
@@ -342,10 +408,19 @@ export function WorkspaceHub({
     loadUserWorkspace();
     window.addEventListener(AUTH_CHANGE_EVENT, loadUserWorkspace);
 
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key === getWorkspaceStorageKey()) {
+        const fresh = readUserStore();
+        storeRef.current = fresh;
+        setStore(fresh);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+
     void probeBackendHealth(2200).then((h) => {
       if (h.ok) {
         if (h.mode === "fastapi-local") {
-          setRuntimeBadge(h.gpu?.available ? `Lokal RTX` : "Docker Lokal");
+          setRuntimeBadge(h.gpu?.available ? "Lokal RTX" : "Docker Lokal");
         } else {
           setRuntimeBadge(/railway\.app/i.test(h.backendUrl || "") ? "Railway Cloud" : "Cloud Backend");
         }
@@ -354,12 +429,41 @@ export function WorkspaceHub({
       }
     });
 
-    return () => window.removeEventListener(AUTH_CHANGE_EVENT, loadUserWorkspace);
+    return () => {
+      window.removeEventListener(AUTH_CHANGE_EVENT, loadUserWorkspace);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
-  // Pintasan keyboard Ctrl+Z / Ctrl+Y untuk Undo & Redo Workspace (di luar input teks)
+  const isTextDirty =
+    Boolean(activeFilePath) &&
+    activeFileExt !== ".ipynb" &&
+    store.files[activeFilePath] !== undefined &&
+    activeTextContent !== store.files[activeFilePath];
+
+  const handleSaveTextFile = useCallback(() => {
+    if (!activeFilePath || activeFileExt === ".ipynb") return;
+    if (storeRef.current.files[activeFilePath] === activeTextContent) {
+      flash("Tidak ada perubahan baru untuk disimpan.");
+      return;
+    }
+    const ok = commitStoreMutation((draft) => {
+      draft.files[activeFilePath] = activeTextContent;
+      return draft;
+    });
+    if (ok) flash("Perubahan berkas tersimpan.");
+  }, [activeFilePath, activeFileExt, activeTextContent, commitStoreMutation, flash]);
+
+  // Pintasan keyboard Ctrl+S (simpan file aktif) & Ctrl+Z / Ctrl+Y (Undo/Redo Workspace di luar input teks)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        if (activeFilePath && activeFileExt !== ".ipynb") {
+          e.preventDefault();
+          handleSaveTextFile();
+        }
+        return;
+      }
       const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
       const inEditable =
         tag === "input" ||
@@ -379,22 +483,47 @@ export function WorkspaceHub({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [handleUndo, handleRedo]);
+  }, [activeFilePath, activeFileExt, handleSaveTextFile, handleUndo, handleRedo]);
 
   const openFile = (fpath: string) => {
+    // Auto-simpan file teks yang sedang diedit sebelum berpindah agar tidak pernah hilang
+    if (activeFilePath && activeFilePath !== fpath && activeFileExt !== ".ipynb") {
+      if (storeRef.current.files[activeFilePath] !== undefined && storeRef.current.files[activeFilePath] !== activeTextContent) {
+        commitStoreMutation((draft) => {
+          draft.files[activeFilePath] = activeTextContent;
+          return draft;
+        });
+      }
+    }
     setScriptOutputs([]);
-    syncActiveFileWithStore(store, fpath);
+    syncActiveFileWithStore(storeRef.current, fpath);
   };
 
   const handleCreateSubmit = () => {
-    const raw = newName.trim().replace(/^\/+|\/+$/g, "").replace(/\.\./g, "");
-    if (!raw) return;
+    setFormError("");
+    const raw = sanitizeSegment(newName);
+    if (!raw) {
+      setFormError("Nama tidak boleh kosong atau hanya berisi karakter tidak valid.");
+      return;
+    }
     const prefix = selectedFolder ? `${selectedFolder}/` : "";
+    const cur = storeRef.current;
 
     if (createMode === "folder") {
       const fullPath = `${prefix}${raw}`;
+      if (cur.folders.includes(fullPath)) {
+        setFormError(`Folder '${fullPath}' sudah ada.`);
+        return;
+      }
+      if (cur.files[fullPath] !== undefined) {
+        setFormError(`Nama '${fullPath}' sudah dipakai oleh file.`);
+        return;
+      }
       commitStoreMutation((draft) => {
-        if (!draft.folders.includes(fullPath)) draft.folders.push(fullPath);
+        for (const anc of ancestorFolders(fullPath)) {
+          if (!draft.folders.includes(anc)) draft.folders.push(anc);
+        }
+        draft.folders.push(fullPath);
         return draft;
       });
       setExpanded((prev) => ({
@@ -403,43 +532,66 @@ export function WorkspaceHub({
         ...(selectedFolder ? { [selectedFolder]: true } : {}),
       }));
       setSelectedFolder(fullPath);
-      flash(`Folder ${fullPath} dibuat.`);
+      flash(`Folder '${fullPath}' dibuat.`);
     } else if (createMode === "notebook") {
-      const fname = raw.endsWith(".ipynb") ? raw : `${raw}.ipynb`;
+      const fname = raw.toLowerCase().endsWith(".ipynb") ? raw : `${raw}.ipynb`;
       const fullPath = `${prefix}${fname}`;
-      const nbObj = buildNotebookTemplate(fname.replace(/\.ipynb$/, ""), nbTemplate);
+      if (cur.files[fullPath] !== undefined) {
+        setFormError(`Notebook '${fullPath}' sudah ada. Gunakan nama lain.`);
+        return;
+      }
+      const nbObj = buildNotebookTemplate(fname.replace(/\.ipynb$/i, ""), nbTemplate);
       const nbStr = JSON.stringify(nbObj, null, 2);
 
       commitStoreMutation((draft) => {
-        if (selectedFolder && !draft.folders.includes(selectedFolder)) draft.folders.push(selectedFolder);
+        for (const anc of ancestorFolders(fullPath)) {
+          if (!draft.folders.includes(anc)) draft.folders.push(anc);
+        }
         draft.files[fullPath] = nbStr;
         return draft;
       }, fullPath);
-      if (selectedFolder) setExpanded((prev) => ({ ...prev, [selectedFolder]: true }));
-      flash(`Notebook ${fname} dibuat dan dibuka.`);
+      expandAncestors([fullPath]);
+      flash(`Notebook '${fname}' dibuat dan dibuka.`);
     } else if (createMode === "file") {
       const fname = raw.includes(".") ? raw : `${raw}.py`;
+      const ext = getExt(fname);
+      if (!ALLOWED_EXTS.has(ext)) {
+        setFormError("Gunakan ekstensi: .py, .ipynb, .sql, .md, .txt, .json, atau .csv.");
+        return;
+      }
       const fullPath = `${prefix}${fname}`;
-      const initial = fname.endsWith(".py")
-        ? `# Skrip Python: ${fname}\nimport numpy as np\nimport pandas as pd\n\nprint("Skrip ${fname} berjalan sukses!")\n`
-        : fname.endsWith(".sql")
-        ? `-- Query SQL: ${fname}\nSELECT * FROM titanic LIMIT 10;\n`
-        : `# ${fname}\n\nCatatan eksperimen...\n`;
+      if (cur.files[fullPath] !== undefined) {
+        setFormError(`File '${fullPath}' sudah ada. Gunakan nama lain.`);
+        return;
+      }
+      const initial =
+        ext === ".py"
+          ? `# Skrip Python: ${fname}\nimport numpy as np\nimport pandas as pd\n\nprint("Skrip ${fname} berjalan sukses!")\n`
+          : ext === ".sql"
+          ? `-- Query SQL: ${fname}\nSELECT * FROM titanic LIMIT 10;\n`
+          : ext === ".json"
+          ? `{\n  "nama": "${fname}",\n  "aktif": true\n}\n`
+          : ext === ".csv"
+          ? `id,nama,nilai\n1,sampel_a,95\n2,sampel_b,88\n`
+          : `# ${fname}\n\nCatatan eksperimen...\n`;
 
       commitStoreMutation((draft) => {
-        if (selectedFolder && !draft.folders.includes(selectedFolder)) draft.folders.push(selectedFolder);
+        for (const anc of ancestorFolders(fullPath)) {
+          if (!draft.folders.includes(anc)) draft.folders.push(anc);
+        }
         draft.files[fullPath] = initial;
         return draft;
       }, fullPath);
-      if (selectedFolder) setExpanded((prev) => ({ ...prev, [selectedFolder]: true }));
-      flash(`Berkas ${fname} dibuat.`);
+      expandAncestors([fullPath]);
+      flash(`Berkas '${fname}' dibuat.`);
     }
 
     setCreateMode(null);
     setNewName("");
+    setFormError("");
   };
 
-  // Drag & Drop atau Upload File dari Komputer Lokal
+  // Drag & Drop atau Upload File dari Komputer Lokal (anti menimpa file yang sudah ada secara diam-diam)
   const ingestUploadedFiles = async (fileList: FileList | File[]) => {
     const incoming = Array.from(fileList);
     if (incoming.length === 0) return;
@@ -447,6 +599,7 @@ export function WorkspaceHub({
     const accepted: Array<{ path: string; content: string }> = [];
     const rejected: string[] = [];
     const prefix = selectedFolder ? `${selectedFolder}/` : "";
+    const workingFiles = { ...storeRef.current.files };
 
     for (const file of incoming) {
       const ext = getExt(file.name);
@@ -460,24 +613,30 @@ export function WorkspaceHub({
       }
       const text = await file.text();
       const safeName = file.name.replace(/[\\/:*?"<>|]+/g, "_");
-      accepted.push({ path: `${prefix}${safeName}`, content: text });
+      const finalPath = uniqueUploadPath(workingFiles, `${prefix}${safeName}`);
+      workingFiles[finalPath] = text;
+      accepted.push({ path: finalPath, content: text });
     }
 
     if (accepted.length > 0) {
       const lastPath = accepted[accepted.length - 1].path;
-      commitStoreMutation((draft) => {
-        if (selectedFolder && !draft.folders.includes(selectedFolder)) draft.folders.push(selectedFolder);
+      const ok = commitStoreMutation((draft) => {
         for (const item of accepted) {
+          for (const anc of ancestorFolders(item.path)) {
+            if (!draft.folders.includes(anc)) draft.folders.push(anc);
+          }
           draft.files[item.path] = item.content;
         }
         return draft;
       }, lastPath);
-      if (selectedFolder) setExpanded((prev) => ({ ...prev, [selectedFolder]: true }));
-      flash(
-        rejected.length > 0
-          ? `${accepted.length} file diunggah, ${rejected.length} dilewati.`
-          : `${accepted.length} file berhasil diunggah ke Workspace.`
-      );
+      if (ok) {
+        expandAncestors(accepted.map((a) => a.path));
+        flash(
+          rejected.length > 0
+            ? `${accepted.length} file diunggah, ${rejected.length} dilewati.`
+            : `${accepted.length} file berhasil diunggah ke Workspace.`
+        );
+      }
     } else if (rejected.length > 0) {
       flash(`Gagal unggah: ${rejected[0]}`);
     }
@@ -507,24 +666,17 @@ export function WorkspaceHub({
     }
   };
 
-  const handleSaveTextFile = () => {
-    if (!activeFilePath) return;
-    commitStoreMutation((draft) => {
-      draft.files[activeFilePath] = activeTextContent;
-      return draft;
-    });
-    flash("Perubahan berkas tersimpan.");
-  };
-
   const handleSaveNotebookFromWorkbench = useCallback(
     (nbJson: string) => {
       if (!activeFilePath) return;
-      commitStoreMutation((draft) => {
+      const ok = commitStoreMutation((draft) => {
         draft.files[activeFilePath] = nbJson;
         return draft;
       });
-      setActiveTextContent(nbJson);
-      flash("Notebook tersimpan ke Workspace pribadi.");
+      if (ok) {
+        setActiveTextContent(nbJson);
+        flash("Notebook tersimpan ke Workspace pribadi.");
+      }
     },
     [activeFilePath, commitStoreMutation, flash]
   );
@@ -539,7 +691,10 @@ export function WorkspaceHub({
           const res = await fetch(`${getBackendUrl()}/api/kernel/execute`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ session_id: `ws-${getEffectiveClientId()}-${activeFilePath}`, code: activeTextContent }),
+            body: JSON.stringify({
+              session_id: `ws-${getEffectiveClientId()}-${activeFilePath}`,
+              code: activeTextContent,
+            }),
           });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
@@ -583,22 +738,46 @@ export function WorkspaceHub({
     if (node.type === "folder" && (selectedFolder === node.path || selectedFolder.startsWith(`${node.path}/`))) {
       setSelectedFolder("");
     }
-    flash(`${node.type === "folder" ? "Folder" : "File"} '${node.name}' dihapus (klik Undo jika ingin mengembalikan).`);
+    flash(`${node.type === "folder" ? "Folder" : "File"} '${node.name}' dihapus (klik Undo bila keliru).`);
   };
 
   const confirmRenameNode = () => {
     if (!renameTarget) return;
-    const cleanNewName = renameValue.trim().replace(/[\\/]+/g, "").replace(/\.\./g, "");
-    if (!cleanNewName || cleanNewName === renameTarget.name) {
+    setRenameError("");
+    const cleanNewName = renameValue.trim().replace(/[\\/:*?"<>|]+/g, "").replace(/\.\./g, "");
+    if (!cleanNewName) {
+      setRenameError("Nama tidak boleh kosong.");
+      return;
+    }
+    if (cleanNewName === renameTarget.name) {
       setRenameTarget(null);
       return;
     }
+
     const parent = renameTarget.path.includes("/")
       ? renameTarget.path.slice(0, renameTarget.path.lastIndexOf("/"))
       : "";
     const newPath = parent ? `${parent}/${cleanNewName}` : cleanNewName;
     const oldPath = renameTarget.path;
     const isFolder = renameTarget.type === "folder";
+    const cur = storeRef.current;
+
+    if (!isFolder) {
+      const ext = getExt(cleanNewName);
+      if (!ALLOWED_EXTS.has(ext)) {
+        setRenameError("Ekstensi harus salah satu dari .ipynb, .py, .sql, .md, .txt, .json, .csv.");
+        return;
+      }
+      if (cur.files[newPath] !== undefined) {
+        setRenameError(`File '${cleanNewName}' sudah ada di folder ini.`);
+        return;
+      }
+    } else {
+      if (cur.folders.includes(newPath) || cur.files[newPath] !== undefined) {
+        setRenameError(`Nama '${cleanNewName}' sudah digunakan.`);
+        return;
+      }
+    }
 
     let nextActive: string | undefined = undefined;
     if (activeFilePath === oldPath) {
@@ -622,7 +801,7 @@ export function WorkspaceHub({
         }
         draft.files = updatedFiles;
       } else {
-        const content = draft.files[oldPath] ?? "";
+        const content = activeFilePath === oldPath && activeFileExt !== ".ipynb" ? activeTextContent : draft.files[oldPath] ?? "";
         delete draft.files[oldPath];
         draft.files[newPath] = content;
       }
@@ -631,6 +810,7 @@ export function WorkspaceHub({
 
     if (isFolder && selectedFolder === oldPath) setSelectedFolder(newPath);
     setRenameTarget(null);
+    setRenameError("");
     flash(`Berhasil diubah nama menjadi '${cleanNewName}'.`);
   };
 
@@ -703,6 +883,7 @@ export function WorkspaceHub({
                   e.stopPropagation();
                   setRenameTarget(node);
                   setRenameValue(node.name);
+                  setRenameError("");
                 }}
                 className="rounded p-1 text-[var(--text-secondary)] hover:text-[var(--accent)] cursor-pointer"
               >
@@ -755,7 +936,10 @@ export function WorkspaceHub({
             <Upload className="mx-auto h-10 w-10 text-[var(--accent)]" />
             <p className="mt-3 text-base font-bold">Lepas File untuk Mengunggah</p>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Tujuan: <code className="font-mono text-[var(--accent)]">{selectedFolder ? `${selectedFolder}/` : "Root Workspace"}</code>
+              Tujuan:{" "}
+              <code className="font-mono text-[var(--accent)]">
+                {selectedFolder ? `${selectedFolder}/` : "Root Workspace"}
+              </code>
             </p>
             <p className="mt-2 font-mono text-[11px] text-[var(--text-secondary)]">
               Mendukung .ipynb, .py, .sql, .csv, .json, .md, .txt (maks 2 MB)
@@ -764,7 +948,7 @@ export function WorkspaceHub({
         </div>
       )}
 
-      {/* Modal Konfirmasi Hapus (Alert Yakin Mau Hapus) */}
+      {/* Modal Konfirmasi Hapus */}
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4">
           <div className="w-full max-w-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-xl">
@@ -818,12 +1002,16 @@ export function WorkspaceHub({
               autoFocus
               type="text"
               value={renameValue}
-              onChange={(e) => setRenameValue(e.target.value)}
+              onChange={(e) => {
+                setRenameValue(e.target.value);
+                setRenameError("");
+              }}
               onKeyDown={(e) => {
                 if (e.key === "Enter") confirmRenameNode();
               }}
               className="mt-3 w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--accent)]"
             />
+            {renameError && <p className="mt-1.5 text-[11px] text-rose-500">{renameError}</p>}
             <div className="mt-4 flex justify-end gap-2">
               <button
                 type="button"
@@ -844,7 +1032,7 @@ export function WorkspaceHub({
         </div>
       )}
 
-      {/* Header Workspace & Toolbar (Undo, Redo, Upload, Buat Baru) */}
+      {/* Header Workspace & Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">Workspace Pribadi, Folder & Pembuat Notebook</h1>
@@ -892,6 +1080,7 @@ export function WorkspaceHub({
             onClick={() => {
               setCreateMode("folder");
               setNewName("");
+              setFormError("");
             }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
           >
@@ -903,6 +1092,7 @@ export function WorkspaceHub({
             onClick={() => {
               setCreateMode("file");
               setNewName("");
+              setFormError("");
             }}
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
           >
@@ -914,6 +1104,7 @@ export function WorkspaceHub({
             onClick={() => {
               setCreateMode("notebook");
               setNewName("");
+              setFormError("");
             }}
             className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3.5 py-1.5 font-semibold text-white hover:opacity-90 cursor-pointer"
           >
@@ -933,14 +1124,17 @@ export function WorkspaceHub({
                   ? "Nama Folder Baru"
                   : createMode === "notebook"
                   ? "Nama Notebook Baru (.ipynb)"
-                  : "Nama File Baru (.py / .sql / .md)"}{" "}
+                  : "Nama File Baru (.py / .sql / .md / .csv / .json)"}{" "}
                 {selectedFolder ? `(di dalam ${selectedFolder}/)` : "(di root workspace)"}
               </label>
               <input
                 autoFocus
                 type="text"
                 value={newName}
-                onChange={(e) => setNewName(e.target.value)}
+                onChange={(e) => {
+                  setNewName(e.target.value);
+                  setFormError("");
+                }}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") handleCreateSubmit();
                 }}
@@ -975,7 +1169,10 @@ export function WorkspaceHub({
             <div className="flex gap-2">
               <button
                 type="button"
-                onClick={() => setCreateMode(null)}
+                onClick={() => {
+                  setCreateMode(null);
+                  setFormError("");
+                }}
                 className="rounded-lg border border-[var(--border-subtle)] px-3 py-2 text-xs font-semibold cursor-pointer"
               >
                 Batal
@@ -989,6 +1186,7 @@ export function WorkspaceHub({
               </button>
             </div>
           </div>
+          {formError && <p className="mt-2 text-xs text-rose-500">{formError}</p>}
         </div>
       )}
 
@@ -1027,7 +1225,6 @@ export function WorkspaceHub({
             <div className="max-h-[560px] flex-1 space-y-0.5 overflow-y-auto">{renderTree(tree)}</div>
           )}
 
-          {/* Mini Drop Hint */}
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
@@ -1059,6 +1256,7 @@ export function WorkspaceHub({
                   onClick={() => {
                     setCreateMode("notebook");
                     setNewName("");
+                    setFormError("");
                   }}
                   className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-white hover:opacity-95 cursor-pointer"
                 >
@@ -1070,6 +1268,7 @@ export function WorkspaceHub({
                   onClick={() => {
                     setCreateMode("folder");
                     setNewName("");
+                    setFormError("");
                   }}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 font-semibold hover:border-[var(--accent)] cursor-pointer"
                 >
@@ -1101,7 +1300,14 @@ export function WorkspaceHub({
           ) : (
             <div className="space-y-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
-                <span className="font-mono text-xs font-bold text-[var(--accent)]">{activeFilePath}</span>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs font-bold text-[var(--accent)]">{activeFilePath}</span>
+                  {isTextDirty && (
+                    <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400">
+                      Belum disimpan (Ctrl+S)
+                    </span>
+                  )}
+                </div>
                 <div className="flex flex-wrap gap-2 text-xs">
                   {activeFileExt === ".py" && (
                     <button
@@ -1112,6 +1318,16 @@ export function WorkspaceHub({
                     >
                       <Play className="h-3.5 w-3.5" />
                       <span>{runningScript ? "Menjalankan..." : "Jalankan Python"}</span>
+                    </button>
+                  )}
+                  {activeFileExt === ".md" && (
+                    <button
+                      type="button"
+                      onClick={() => setPreviewMarkdown((v) => !v)}
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
+                    >
+                      <Eye className="h-3.5 w-3.5" />
+                      <span>{previewMarkdown ? "Mode Edit" : "Pratinjau"}</span>
                     </button>
                   )}
                   <button
@@ -1132,13 +1348,20 @@ export function WorkspaceHub({
                   </button>
                 </div>
               </div>
-              <CodeCellEditor
-                value={activeTextContent}
-                onChange={setActiveTextContent}
-                language={activeFileExt === ".sql" ? "sql" : "python"}
-                minHeight="320px"
-                onRunShortcut={activeFileExt === ".py" ? () => void handleRunPythonScript() : undefined}
-              />
+
+              {activeFileExt === ".md" && previewMarkdown ? (
+                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                  <MarkdownViewer content={activeTextContent} />
+                </div>
+              ) : (
+                <CodeCellEditor
+                  value={activeTextContent}
+                  onChange={setActiveTextContent}
+                  language={activeFileExt === ".sql" ? "sql" : "python"}
+                  minHeight="320px"
+                  onRunShortcut={activeFileExt === ".py" ? () => void handleRunPythonScript() : undefined}
+                />
+              )}
               <CellOutputRenderer outputs={scriptOutputs} />
             </div>
           )}
