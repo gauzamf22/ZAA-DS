@@ -886,7 +886,7 @@ export function PowerShellThreeHero() {
       </div>
 
       {/* Three.js Interactive 3D Viewport (Instant SVG Preview -> Deferred WebGL) */}
-      <div className="relative h-56 w-full border-b border-zinc-800/80 bg-[radial-gradient(circle_at_center,_rgba(47,125,87,0.16),_rgba(12,16,22,1)_72%)] sm:h-60">
+      <div className="relative h-44 w-full border-b border-zinc-800/80 bg-[radial-gradient(circle_at_center,_rgba(47,125,87,0.16),_rgba(12,16,22,1)_72%)] sm:h-56 lg:h-60">
         {(!webglReady || !webglOk) && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <svg viewBox="0 0 200 140" className="h-36 w-52 opacity-75" aria-hidden="true">
@@ -954,14 +954,14 @@ export function PowerShellThreeHero() {
 
         {/* Real Multi-Shell Input Line (Tab autocomplete + Up/Down history) */}
         <form onSubmit={handleSubmit} className="mt-2 flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 py-1.5">
-          <span className="shrink-0 text-[#58c08a]">{activePrompt}</span>
+          <span className="max-w-[42%] shrink-0 truncate text-[#58c08a] sm:max-w-none">{activePrompt}</span>
           <input
             type="text"
             value={cmdInput}
             onChange={(e) => setCmdInput(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="dir, ls, cd notebooks, tree, cat, neofetch, run ml..."
-            className="w-full bg-transparent text-xs text-zinc-100 outline-none placeholder:text-zinc-600"
+            className="min-w-0 flex-1 bg-transparent text-xs text-zinc-100 outline-none placeholder:text-zinc-600"
           />
         </form>
       </div>

@@ -52,7 +52,33 @@ interface PersonalWorkspaceUiState {
 }
 
 const MAX_UPLOAD_BYTES = 2 * 1024 * 1024; // 2 MB per file
-const ALLOWED_EXTS = new Set([".ipynb", ".py", ".sql", ".md", ".txt", ".json", ".csv"]);
+const ALLOWED_EXTS = new Set([
+  ".ipynb",
+  ".py",
+  ".sql",
+  ".md",
+  ".txt",
+  ".json",
+  ".csv",
+  ".yaml",
+  ".yml",
+  ".toml",
+  ".sh",
+  ".ts",
+  ".tsx",
+  ".js",
+  ".jsx",
+  ".html",
+  ".css",
+  ".xml",
+  ".ini",
+  ".cfg",
+  ".log",
+  ".env",
+  "",
+]);
+
+const QUICK_EXT_CHIPS = [".py", ".ipynb", ".sql", ".md", ".json", ".csv", ".txt"];
 
 type NbTemplateId = "blank" | "eda" | "ml" | "pcd" | "dl";
 
@@ -676,10 +702,10 @@ export function WorkspaceHub({
       expandAncestors([fullPath]);
       flash(`Notebook '${fname}' dibuat dan dibuka.`);
     } else if (createMode === "file") {
-      const fname = raw.includes(".") ? raw : `${raw}.py`;
+      const fname = raw;
       const ext = getExt(fname);
       if (!ALLOWED_EXTS.has(ext)) {
-        setFormError("Gunakan ekstensi: .py, .ipynb, .sql, .md, .txt, .json, atau .csv.");
+        setFormError("Ekstensi belum didukung. Coba .py, .ipynb, .sql, .md, .json, .csv, .txt, .yaml, .sh, .js, .ts, dll.");
         return;
       }
       const fullPath = `${prefix}${fname}`;
@@ -687,16 +713,22 @@ export function WorkspaceHub({
         setFormError(`File '${fullPath}' sudah ada. Gunakan nama lain.`);
         return;
       }
-      const initial =
-        ext === ".py"
-          ? `# Skrip Python: ${fname}\nimport numpy as np\nimport pandas as pd\n\nprint("Skrip ${fname} berjalan sukses!")\n`
-          : ext === ".sql"
-          ? `-- Query SQL: ${fname}\nSELECT * FROM titanic LIMIT 10;\n`
-          : ext === ".json"
-          ? `{\n  "nama": "${fname}",\n  "aktif": true\n}\n`
-          : ext === ".csv"
-          ? `id,nama,nilai\n1,sampel_a,95\n2,sampel_b,88\n`
-          : `# ${fname}\n\nCatatan eksperimen...\n`;
+      const isNotebookFile = ext === ".ipynb";
+      const initial = isNotebookFile
+        ? JSON.stringify(buildNotebookTemplate(fname.replace(/\.ipynb$/i, ""), nbTemplate), null, 2)
+        : ext === ".py"
+        ? `# Skrip Python: ${fname}\nimport numpy as np\nimport pandas as pd\n\nprint("Skrip ${fname} berjalan sukses!")\n`
+        : ext === ".sql"
+        ? `-- Query SQL: ${fname}\nSELECT * FROM titanic LIMIT 10;\n`
+        : ext === ".json"
+        ? `{\n  "nama": "${fname}",\n  "aktif": true\n}\n`
+        : ext === ".csv"
+        ? `id,nama,nilai\n1,sampel_a,95\n2,sampel_b,88\n`
+        : ext === ".yaml" || ext === ".yml"
+        ? `name: ${fname}\nversion: 1.0\n`
+        : ext === ".md"
+        ? `# ${fname}\n\nCatatan eksperimen...\n`
+        : "";
 
       commitStoreMutation((draft) => {
         for (const anc of ancestorFolders(fullPath)) {
@@ -706,7 +738,7 @@ export function WorkspaceHub({
         return draft;
       }, fullPath);
       expandAncestors([fullPath]);
-      flash(`Berkas '${fname}' dibuat.`);
+      flash(`${isNotebookFile ? "Notebook" : "File"} '${fname}' dibuat dan dibuka.`);
     }
 
     setCreateMode(null);
@@ -989,7 +1021,7 @@ export function WorkspaceHub({
     if (!isFolder) {
       const ext = getExt(cleanNewName);
       if (!ALLOWED_EXTS.has(ext)) {
-        setRenameError("Ekstensi harus salah satu dari .ipynb, .py, .sql, .md, .txt, .json, .csv.");
+        setRenameError("Ekstensi file tidak didukung.");
         return;
       }
       if (cur.files[newPath] !== undefined) {
@@ -1205,7 +1237,7 @@ export function WorkspaceHub({
         ref={fileInputRef}
         type="file"
         multiple
-        accept=".ipynb,.py,.sql,.md,.txt,.json,.csv"
+        accept=".ipynb,.py,.sql,.md,.txt,.json,.csv,.yaml,.yml,.toml,.sh,.ts,.tsx,.js,.jsx,.html,.css"
         className="hidden"
         onChange={(e) => {
           if (e.target.files?.length) {
@@ -1383,7 +1415,7 @@ export function WorkspaceHub({
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
           >
             <FilePlus2 className="h-3.5 w-3.5 text-[var(--accent)]" />
-            <span>Skrip Baru</span>
+            <span>File Baru</span>
           </button>
           <button
             type="button"
@@ -1404,13 +1436,13 @@ export function WorkspaceHub({
       {createMode && (
         <div className="rounded-xl border border-[var(--accent)] bg-[var(--bg-surface)] p-4">
           <div className="flex flex-wrap items-end gap-3">
-            <div className="min-w-[200px] flex-1">
+            <div className="min-w-[220px] flex-1">
               <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">
                 {createMode === "folder"
                   ? "Nama Folder Baru"
                   : createMode === "notebook"
                   ? "Nama Notebook Baru (.ipynb)"
-                  : "Nama File Baru (.py / .sql / .md / .csv / .json)"}{" "}
+                  : "Nama File Bebas ala VS Code (ketik ekstensi sendiri: .py, .ipynb, .sql, .md, dll)"}{" "}
                 {selectedFolder ? `(di dalam ${selectedFolder}/)` : "(di root workspace)"}
               </label>
               <input
@@ -1428,14 +1460,41 @@ export function WorkspaceHub({
                   createMode === "folder"
                     ? "contoh: proyek_cnn"
                     : createMode === "notebook"
-                    ? "contoh: latihan_xgboost"
-                    : "contoh: train_model.py"
+                    ? "contoh: latihan_xgboost.ipynb"
+                    : "contoh: train.py, analisis.ipynb, src/utils.py, query.sql"
                 }
                 className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono text-xs outline-none focus:border-[var(--accent)]"
               />
+              {createMode === "file" && (
+                <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] text-[var(--text-secondary)]">Ekstensi cepat:</span>
+                  {QUICK_EXT_CHIPS.map((ext) => (
+                    <button
+                      key={ext}
+                      type="button"
+                      onClick={() => {
+                        const base = newName.trim()
+                          ? newName.trim().replace(/\.[^/.]+$/, "")
+                          : ext === ".ipynb"
+                          ? "notebook_baru"
+                          : "file_baru";
+                        setNewName(`${base}${ext}`);
+                        setFormError("");
+                      }}
+                      className={`rounded-md border px-2 py-0.5 font-mono text-[11px] transition cursor-pointer ${
+                        newName.toLowerCase().endsWith(ext)
+                          ? "border-[var(--accent)] bg-[var(--accent)]/15 font-semibold text-[var(--accent)]"
+                          : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--accent)]"
+                      }`}
+                    >
+                      {ext}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
-            {createMode === "notebook" && (
+            {(createMode === "notebook" || (createMode === "file" && newName.trim().toLowerCase().endsWith(".ipynb"))) && (
               <div className="min-w-[210px]">
                 <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">Template Starter</label>
                 <select
@@ -1479,11 +1538,37 @@ export function WorkspaceHub({
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
         {/* Sidebar Direktori File & Folder + Zona Drop Lokal */}
         <div className="flex flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-3 xl:col-span-3">
-          <div className="mb-2 flex items-center justify-between border-b border-[var(--border-subtle)] pb-2 text-xs">
-            <span className="font-bold">Explorer ({totalFilesCount} file)</span>
-            <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
-              {runtimeBadge}
-            </span>
+          <div className="mb-2 flex items-center justify-between gap-1 border-b border-[var(--border-subtle)] pb-2 text-xs">
+            <span className="truncate font-bold">Explorer ({totalFilesCount})</span>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                title="File Baru ala VS Code (.py, .ipynb, .sql, dll)"
+                onClick={() => {
+                  setCreateMode("file");
+                  setNewName("");
+                  setFormError("");
+                }}
+                className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent)] cursor-pointer"
+              >
+                <FilePlus2 className="h-3.5 w-3.5" />
+              </button>
+              <button
+                type="button"
+                title="Folder Baru"
+                onClick={() => {
+                  setCreateMode("folder");
+                  setNewName("");
+                  setFormError("");
+                }}
+                className="rounded p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--accent)] cursor-pointer"
+              >
+                <FolderPlus className="h-3.5 w-3.5" />
+              </button>
+              <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                {runtimeBadge}
+              </span>
+            </div>
           </div>
 
           {selectedFolder && (
