@@ -7,7 +7,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, WebSocket, WebSocketDisconnect
 from pydantic import BaseModel
 
-from app.services.kernel_manager import KernelBusyError, kernel_pool
+from app.services.kernel_manager import KernelBusyError, KernelSecurityError, kernel_pool
 
 router = APIRouter(prefix="/api/kernel", tags=["kernel"])
 
@@ -31,6 +31,8 @@ def kernel_status() -> dict[str, Any]:
 async def execute_code(req: ExecuteRequest) -> dict[str, Any]:
     try:
         return await asyncio.to_thread(kernel_pool.execute_sync, req.session_id, req.code, req.timeout)
+    except KernelSecurityError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     except KernelBusyError as exc:
         raise HTTPException(status_code=503, detail={"message": str(exc), "fallback": "browser-wasm"}) from exc
 

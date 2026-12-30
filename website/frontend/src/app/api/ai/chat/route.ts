@@ -403,7 +403,17 @@ export async function POST(req: NextRequest) {
   };
   const noHop = req.headers.get("x-no-hop") === "1";
 
-  const messages = body.messages || [];
+  const rawMessages = Array.isArray(body.messages) ? body.messages : [];
+  if (rawMessages.length === 0 || rawMessages.length > 24) {
+    return new Response(JSON.stringify({ error: "Jumlah pesan tidak valid (1 sampai 24 pesan)." }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  const messages = rawMessages.map((m) => ({
+    role: m.role === "assistant" ? "assistant" : "user",
+    content: String(m.content || "").slice(0, 6000),
+  }));
   const mode = body.mode || "guide";
   const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content || "";
   const ctxHint = body.active_context ? Object.values(body.active_context).filter(Boolean).join(" ").slice(0, 320) : "";

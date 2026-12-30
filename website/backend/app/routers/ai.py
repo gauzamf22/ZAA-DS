@@ -4,9 +4,9 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.config import OVH_FREE_MODELS
 from app.services.knowledge_rag import knowledge_index
@@ -16,16 +16,16 @@ router = APIRouter(prefix="/api/ai", tags=["ai"])
 
 
 class ChatMessage(BaseModel):
-    role: str
-    content: str
+    role: str = Field(..., max_length=20)
+    content: str = Field(..., max_length=6000)
 
 
 class AiChatReq(BaseModel):
-    messages: list[ChatMessage]
-    mode: str = "guide"
-    model: str | None = None
+    messages: list[ChatMessage] = Field(..., max_length=20)
+    mode: str = Field(default="guide", max_length=20)
+    model: str | None = Field(default=None, max_length=80)
     active_context: dict[str, Any] | None = None
-    top_k: int = 6
+    top_k: int = Field(default=4, ge=1, le=6)
 
 
 @router.get("/models")

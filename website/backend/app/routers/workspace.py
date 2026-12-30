@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 from pathlib import Path
 from typing import Any
@@ -14,6 +15,25 @@ from app.config import APP_DATA_DIR
 router = APIRouter(prefix="/api/workspace", tags=["workspace"])
 WORKSPACE_DIR = APP_DATA_DIR / "my-workspace"
 WORKSPACE_DIR.mkdir(parents=True, exist_ok=True)
+
+IS_CLOUD_MODE = os.environ.get("BACKEND_MODE", "").lower() == "fastapi-cloud"
+MAX_FILE_BYTES = 512_000
+MAX_WORKSPACE_FILES = 200
+MAX_WORKSPACE_TOTAL_BYTES = 25 * 1024 * 1024
+ALLOWED_EXTS = {".ipynb", ".py", ".sql", ".md", ".txt", ".json", ".csv"}
+
+
+def _enforce_workspace_quota(incoming_bytes: int) -> None:
+    if incoming_bytes > MAX_FILE_BYTES:
+        raise HTTPException(status_code=413, detail="Ukuran berkas melebihi batas aman 512 KB.")
+    if not IS_CLOUD_MODE:
+        return
+    files = [p for p in WORKSPACE_DIR.rglob("*") if p.is_file()]
+    if len(files) >= MAX_WORKSPACE_FILES:
+        raise HTTPException(status_code=413, detail="Jumlah berkas workspace mencapai batas aman server cloud.")
+    total_size = sum(p.stat().st_size for p in files)
+    if total_size + incoming_bytes > MAX_WORKSPACE_TOTAL_BYTES:
+        raise HTTPException(status_code=413, detail="Kapasitas total workspace cloud mencapai batas aman 25 MB.")
 
 
 def _safe_path(rel_path: str) -> Path:
@@ -96,8 +116,12 @@ def read_file(path: str) -> dict[str, Any]:
 @router.post("/file")
 def write_file(req: FileWriteReq) -> dict[str, Any]:
     target = _safe_path(req.path)
+    if target.suffix.lower() not in ALLOWED_EXTS:
+        raise HTTPException(status_code=400, detail="Ekstensi berkas tidak diizinkan pada Workspace.")
+    raw_bytes = req.content.encode("utf-8")
+    _enforce_workspace_quota(len(raw_bytes))
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(req.content, encoding="utf-8")
+    target.write_bytes(raw_bytes)
     return {"ok": True, "path": target.relative_to(WORKSPACE_DIR).as_posix(), "items": _list_tree(WORKSPACE_DIR)}
 
 

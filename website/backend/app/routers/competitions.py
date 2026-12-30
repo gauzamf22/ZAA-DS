@@ -38,6 +38,8 @@ def submit_prediction(competition_id: str, req: SubmitReq) -> dict[str, Any]:
     from src.data import load_ara_labels, load_ara_test
 
     if req.csv_text and req.csv_text.strip():
+        if len(req.csv_text.encode("utf-8")) > 2_000_000:
+            raise HTTPException(status_code=413, detail="Ukuran CSV submission melebihi batas aman 2 MB.")
         sub = pd.read_csv(io.StringIO(req.csv_text))
     elif req.use_reports_file:
         sub_path = SOURCE_ROOT / "reports" / "submission_ara.csv"

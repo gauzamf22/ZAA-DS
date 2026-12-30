@@ -21,7 +21,7 @@ function MermaidDiagram({ chart }: { chart: string }) {
         mermaid.initialize({
           startOnLoad: false,
           theme: isDark ? "dark" : "neutral",
-          securityLevel: "loose",
+          securityLevel: "strict",
         });
         const { svg: out } = await mermaid.render(`mmd_${uid}`, chart);
         if (active) {

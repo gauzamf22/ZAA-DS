@@ -25,6 +25,47 @@ MAX_MEMORY_PCT = float(os.environ.get("MAX_KERNEL_MEMORY_PCT", "88.0"))
 class KernelBusyError(RuntimeError):
     """Dilempar saat kapasitas kernel server penuh agar frontend otomatis beralih ke Browser WASM."""
 
+
+class KernelSecurityError(RuntimeError):
+    """Dilempar saat kode melanggar batas sandbox keamanan pada mode cloud publik."""
+
+
+_SECRET_ENV_SUBSTRINGS = ("KEY", "TOKEN", "SECRET", "PASSWORD", "CREDENTIAL", "AUTH", "RAILWAY_", "RENDER_", "VERCEL_", "WA_")
+_CLOUD_FORBIDDEN_CODE = re.compile(
+    r"(?:"
+    r"\b(?:subprocess|pty|ctypes|fcntl|termios|resource|socket|http\.server|xmlrpc|ftplib|smtplib|telnetlib)\b"
+    r"|os\.(?:system|popen|exec\w*|spawn\w*|fork\w*|kill|remove|unlink|rmdir|chmod|chown|environ)"
+    r"|shutil\.rmtree"
+    r"|__import__\s*\(\s*['\"](?:os|subprocess|socket|sys|shutil|ctypes)['\"]"
+    r"|open\s*\(\s*['\"](?:/etc/|/proc/|/root/|/sys/)"
+    r")",
+    flags=re.IGNORECASE,
+)
+
+
+def _sanitized_kernel_env() -> dict[str, str]:
+    safe: dict[str, str] = {}
+    for k, v in os.environ.items():
+        ku = k.upper()
+        if any(bad in ku for bad in _SECRET_ENV_SUBSTRINGS):
+            continue
+        safe[k] = v
+    safe["MPLBACKEND"] = "module://matplotlib_inline.backend_inline"
+    safe["PYTHONIOENCODING"] = "utf-8"
+    return safe
+
+
+def _validate_cloud_code(code: str) -> None:
+    if not IS_CLOUD_MODE:
+        return
+    if len(code) > 40_000:
+        raise KernelSecurityError("Ukuran kode melebihi batas aman 40 KB pada server cloud publik.")
+    m = _CLOUD_FORBIDDEN_CODE.search(code)
+    if m:
+        raise KernelSecurityError(
+            f"Perintah sistem sensitif ({m.group(0)}) diblokir pada server cloud publik. Jalankan pada Docker lokal jika memerlukan akses OS penuh."
+        )
+
 ANSI_ESCAPE = re.compile(r"\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])")
 
 BOOTSTRAP_WARMUP = f"""
@@ -82,15 +123,23 @@ class StatefulKernelPool:
         self._shutdown = False
 
     def _spawn_raw_kernel(self) -> tuple[KernelManager, Any]:
-        env = os.environ.copy()
-        env["MPLBACKEND"] = "module://matplotlib_inline.backend_inline"
-        env["PYTHONIOENCODING"] = "utf-8"
+        env = _sanitized_kernel_env()
         km = KernelManager(kernel_name="python3")
         km.start_kernel(cwd=str(SOURCE_ROOT), env=env)
         kc = km.client()
         kc.start_channels()
         kc.wait_for_ready(timeout=30)
         self._run_silent(kc, BOOTSTRAP_WARMUP)
+        if IS_CLOUD_MODE:
+            self._run_silent(
+                kc,
+                "import resource\n"
+                "try:\n"
+                "  resource.setrlimit(resource.RLIMIT_CPU, (25, 25))\n"
+                "  resource.setrlimit(resource.RLIMIT_FSIZE, (16 * 1024 * 1024, 16 * 1024 * 1024))\n"
+                "except Exception:\n"
+                "  pass\n",
+            )
         return km, kc
 
     def _run_silent(self, kc: Any, code: str) -> str:
@@ -239,6 +288,8 @@ class StatefulKernelPool:
         return None
 
     def execute_sync(self, session_id: str, code: str, timeout: int = KERNEL_EXEC_TIMEOUT) -> dict[str, Any]:
+        _validate_cloud_code(code)
+        eff_timeout = min(timeout, 25) if IS_CLOUD_MODE else timeout
         sess = self.get_or_create(session_id)
         with sess.lock:
             sess.status = "busy"
@@ -249,7 +300,7 @@ class StatefulKernelPool:
             try:
                 msg_id = sess.kc.execute(code)
                 sess.execution_count += 1
-                deadline = time.time() + timeout
+                deadline = time.time() + eff_timeout
                 while time.time() < deadline:
                     try:
                         msg = sess.kc.get_iopub_msg(timeout=0.25)

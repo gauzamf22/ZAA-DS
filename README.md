@@ -161,6 +161,63 @@ python scripts/build_pdf.py
 
 ---
 
+## Cara Setup Bot WhatsApp Pribadi (Untuk Masing Masing Pengguna)
+
+Setiap pengguna open source **ZAA'DS** bisa menjalankan **Bot Pengingat Jadwal Belajar 07:00 WIB & AI Tutor WhatsApp** sendiri memakai nomor HP cadangan:
+
+### Langkah 1: Siapkan Konfigurasi `.env` Pribadi
+```bash
+git clone https://github.com/gauzamf22/ZAA-DS.git
+cd ZAA-DS/website/wa-bot
+cp .env.example .env
+```
+Isi berkas `.env` dengan nomor milikmu sendiri:
+```env
+WA_BOT_NUMBER=62812xxxxxxxx       # Nomor WA khusus bot (format 62 tanpa +)
+WA_TARGET_NUMBER=62895xxxxxxxx    # Nomor WA utama kamu penerima pengingat
+WA_AUTH_MODE=qr                   # Login paling mudah via scan QR
+REMINDER_CRON=0 7 * * *           # Jadwal pengingat otomatis setiap 07:00 WIB
+REMINDER_TZ=Asia/Jakarta
+SITE_URL=https://zaa-ds.vercel.app
+# Opsional (untuk jawaban AI kilat 0,25 detik):
+# GROQ_API_KEY=gsk_...
+```
+
+### Langkah 2: Jalankan Lokal & Scan QR WhatsApp
+```bash
+pnpm install
+pnpm start
+```
+1. Di terminal akan muncul **QR Code**.
+2. Buka WhatsApp di HP nomor bot -> **Titik Tiga -> Perangkat Tertaut -> Tautkan Perangkat** -> scan QR.
+3. Begitu tersambung, bot langsung merespons perintah WhatsApp: `jadwal`, `selesai`, `kuis` (balas `A`/`B`/`C`/`D`), `progres`, `minggu 12`, `link`, `menu`, atau ketik pertanyaan bebas apa saja ke AI Tutor.
+
+### Langkah 3 (Opsional): Deploy 24/7 di Railway (Tetap Hidup Saat Laptop Mati)
+1. Setelah sukses scan QR di Langkah 2, ekspor sesi login aman ke base64:
+   ```bash
+   pnpm run export-auth
+   ```
+2. **Matikan `pnpm start` di laptop** (`Ctrl + C`) agar sesi WhatsApp tidak bentrok (`kode 440`).
+3. Deploy folder repo di `https://railway.com/new`, set variabel `RAILWAY_DOCKERFILE_PATH=website/wa-bot/Dockerfile`, `WA_BOT_NUMBER`, `WA_TARGET_NUMBER`, `SITE_URL`, dan tempelkan output langkah 1 ke variabel `WA_AUTH_BUNDLE`.
+
+---
+
+## Lapisan Keamanan (Security Audit)
+
+**ZAA'DS** telah diaudit mengikuti metodologi keamanan **Cloudflare Security Audit** dengan 7 lapisan perlindungan aktif:
+
+1. **Isolasi & Sanitasi Kernel Cloud**: Seluruh variabel rahasia (`*KEY*`, `*TOKEN*`, `*SECRET*`, `*PASSWORD*`, `RAILWAY_*`) dibuang dari proses anak IPython Kernel; perintah sistem sensitif (`subprocess`, `socket`, `ctypes`, `os.system`, `/etc/`, `/proc/`) diblokir pada mode cloud publik dengan batas `RLIMIT_CPU` 25 detik dan `RLIMIT_FSIZE` 16 MB.
+2. **Kunci SQL Read Only & Anti LFI DuckDB**: SQLite dibuka dalam mode baca murni (`?mode=ro`), sedangkan DuckDB mematikan `enable_external_access` dan `allow_community_extensions` serta memblokir fungsi pembaca berkas arbitrer (`read_text`, `read_csv`, `COPY`, `ATTACH`, `INSTALL`, `LOAD`).
+3. **Anti XSS Diagram & Markdown**: Mermaid dirender pada `securityLevel: "strict"` agar tidak ada eksekusi JavaScript berbahaya di dalam diagram SVG.
+4. **Anti Path Traversal & Kuota Storage**: Seluruh akses berkas memakai validasi `.resolve()` dan `is_relative_to(base)`, dilengkapi pembatasan ukuran file (512 KB/berkas, 25 MB total workspace cloud), pembatasan CSV submission (2 MB), dan kunci tulis notebook publik pada server cloud.
+5. **CORS Ketat & HTTP Security Headers**: CORS hanya mengizinkan domain resmi `zaa-ds.vercel.app` & `localhost:3000` (`allow_credentials=False`), ditambah header `Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `X-Frame-Options`, `Referrer-Policy`, dan `Permissions-Policy`.
+6. **Klaster 2 Node Round Robin, Circuit Breaker, Anti OOM, & Rate Limiter**: Membatasi maksimal 4 kernel aktif per node cloud dengan pembersih otomatis kernel idle 5 menit, batas RAM 88%, pelindung *rate limit* per IP, batas konkurensi Uvicorn, serta *failover* otomatis ke **Browser Pyodide WASM** agar server tidak pernah down saat ramai pengunjung.
+7. **Isolasi Privasi Chat per Pengguna**: Sesi chat tersimpan lokal di browser masing masing pengguna dan disinkronkan per `client_id` unik sehingga riwayat antar pengunjung tidak pernah tercampur.
+
+Lihat rincian kebijakan pelaporan kerentanan di [SECURITY.md](SECURITY.md).
+
+---
+
 ## Urutan Belajar 38 Notebook
 
 <details>

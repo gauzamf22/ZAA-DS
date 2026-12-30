@@ -12,18 +12,22 @@ from typing import Any
 from app.config import SHARED_DIR, SOURCE_ROOT
 
 FORBIDDEN_SQL = re.compile(
-    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|ATTACH|DETACH|REPLACE|TRUNCATE|VACUUM|COPY)\b",
+    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|ATTACH|DETACH|REPLACE|TRUNCATE|VACUUM|COPY|LOAD|INSTALL|EXPORT|IMPORT|CALL|SET|LOAD_EXTENSION)\b"
+    r"|\b(read_text|read_blob|read_csv|read_csv_auto|read_parquet|read_json|read_json_auto|parquet_scan|glob|httpfs|getenv)\s*\("
+    r"|/(?:etc|proc|sys|root)/",
     flags=re.IGNORECASE,
 )
 
 
 def _is_safe_readonly(sql: str) -> bool:
+    if len(sql) > 15_000:
+        return False
     cleaned = re.sub(r"--[^\n]*", "", sql)
     cleaned = re.sub(r"/\*.*?\*/", "", cleaned, flags=re.S).strip()
     if not cleaned:
         return False
     first = cleaned.split()[0].upper()
-    if first not in ("SELECT", "WITH", "PRAGMA", "EXPLAIN", "DESCRIBE", "SHOW", "SUMMARIZE"):
+    if first not in ("SELECT", "WITH", "EXPLAIN", "DESCRIBE", "SHOW", "SUMMARIZE"):
         return False
     return not bool(FORBIDDEN_SQL.search(cleaned))
 
@@ -88,6 +92,12 @@ def _connect_duckdb():
         for csv_p in sorted(k_dir.glob("*.csv")):
             vname = f"kaggle_{csv_p.stem}"
             con.execute(f"CREATE VIEW {vname} AS SELECT * FROM read_csv_auto('{csv_p.as_posix()}', ignore_errors=true)")
+    # Kunci akses file eksternal & ekstensi jarak jauh setelah view resmi terdaftar (anti LFI & SSRF)
+    try:
+        con.execute("SET allow_community_extensions = false")
+        con.execute("SET enable_external_access = false")
+    except Exception:
+        pass
     return con
 
 

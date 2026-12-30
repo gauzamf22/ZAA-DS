@@ -86,12 +86,24 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "https://zaa-ds.vercel.app",
+        "https://gauzads-learning.vercel.app",
     ],
-    allow_origin_regex=r"https://.*\.(vercel\.app|hf\.space|onrender\.com|up\.railway\.app)",
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origin_regex=r"https://(zaa-ds|frontend-[a-z0-9-]+-gauzamf22s-projects)\.vercel\.app",
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization", "X-No-Hop"],
 )
+
+
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    resp = await call_next(request)
+    resp.headers["X-Content-Type-Options"] = "nosniff"
+    resp.headers["X-Frame-Options"] = "DENY"
+    resp.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    resp.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    return resp
 
 # Pelindung traffic spike & anti flood per IP agar server tidak pernah down saat ramai pengunjung
 _RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
