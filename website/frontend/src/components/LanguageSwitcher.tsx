@@ -11,10 +11,11 @@ import {
 
 interface LanguageSwitcherProps {
   compact?: boolean;
+  onAccent?: boolean;
 }
 
 /** Tombol pengalih bahasa ringkas (ID / EN + ikon terjemahan 文A) dengan animasi halus */
-export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ compact = false, onAccent = false }: LanguageSwitcherProps) {
   const [lang, setLang] = useState<SiteLang>("id");
   const [animating, setAnimating] = useState(false);
 
@@ -55,23 +56,27 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
         onClick={toggleLanguage}
         aria-label={lang === "id" ? "Switch language to English" : "Ubah bahasa ke Indonesia"}
         title={lang === "id" ? "Bahasa Indonesia — klik untuk English (EN)" : "English — click for Bahasa Indonesia (ID)"}
-        className={`group inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-bold tracking-wide text-[var(--text-primary)] shadow-2xs transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 cursor-pointer ${
-          compact ? "h-8 px-2.5" : "h-9 px-3 sm:h-10 sm:px-3.5"
-        }`}
+        className={`group inline-flex items-center gap-1.5 rounded-lg border text-xs font-bold tracking-wide shadow-2xs transition-all duration-200 active:scale-95 cursor-pointer ${
+          onAccent
+            ? "border-white/25 bg-white/12 text-white hover:border-white/60 hover:bg-white/20"
+            : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        } ${compact ? "h-8 px-2" : "h-9 px-2.5 sm:h-10 sm:px-3.5"}`}
       >
         <span
           key={lang}
-          className={`zaa-lang-flip inline-block min-w-[20px] text-center font-mono font-extrabold uppercase ${
+          className={`zaa-lang-flip inline-block min-w-[18px] text-center font-mono font-extrabold uppercase ${
             compact ? "text-[11px]" : "text-xs sm:text-[13px]"
           }`}
         >
           {lang.toUpperCase()}
         </span>
         <Languages
-          className={`shrink-0 text-[var(--text-secondary)] transition-all duration-300 group-hover:text-[var(--accent)] ${
-            compact ? "h-3.5 w-3.5" : "h-4 w-4"
-          } ${
-            animating ? "scale-110 -rotate-12 text-[var(--accent)]" : "scale-100 rotate-0"
+          className={`shrink-0 transition-all duration-300 ${
+            onAccent
+              ? "text-white/85 group-hover:text-white"
+              : "text-[var(--text-secondary)] group-hover:text-[var(--accent)]"
+          } ${compact ? "h-3.5 w-3.5" : "h-4 w-4"} ${
+            animating ? "scale-110 -rotate-12" : "scale-100 rotate-0"
           }`}
         />
       </button>

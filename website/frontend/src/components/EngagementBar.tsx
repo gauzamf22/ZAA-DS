@@ -124,9 +124,10 @@ function ZaaSimpleMascot({ milestone }: { milestone: number }) {
 interface EngagementBarProps {
   userId?: string;
   isAdmin?: boolean;
+  onAccent?: boolean;
 }
 
-export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
+export function EngagementBar({ userId, isAdmin = false, onAccent = false }: EngagementBarProps) {
   const streakKey = `zaads_streak_v1_${userId || "guest"}`;
   const readKey = `zaads_read_notif_v1_${userId || "guest"}`;
 
@@ -613,14 +614,18 @@ export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
       : null;
 
   return (
-    <div ref={barRef} className="relative flex items-center gap-1.5">
+    <div ref={barRef} className="relative flex items-center gap-1 sm:gap-1.5">
       <button
         type="button"
         onClick={() => setOpenMenu((m) => (m === "streak" ? "none" : "streak"))}
         title={`Streak Belajar: ${streak.count} Hari`}
-        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-orange-500/35 bg-orange-500/10 px-2.5 text-xs font-bold text-orange-600 transition hover:bg-orange-500/20 dark:text-orange-400 sm:h-10 sm:px-3 sm:text-sm cursor-pointer"
+        className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs font-bold transition sm:h-10 sm:gap-1.5 sm:px-3 sm:text-sm cursor-pointer ${
+          onAccent
+            ? "border-amber-300/45 bg-amber-400/20 text-amber-100 hover:bg-amber-400/30"
+            : "border-orange-500/35 bg-orange-500/10 text-orange-600 hover:bg-orange-500/20 dark:text-orange-400"
+        }`}
       >
-        <Flame className="zaa-flame h-4 w-4 shrink-0 fill-orange-500 text-orange-500" />
+        <Flame className="zaa-flame h-3.5 w-3.5 shrink-0 fill-orange-400 text-orange-400 sm:h-4 sm:w-4" />
         <span className="font-mono">{streak.count}</span>
       </button>
 
@@ -631,9 +636,13 @@ export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
           void fetchLiveAnnouncements();
         }}
         title="Notifikasi & Update Terbaru ZAA'DS"
-        className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-10 sm:w-10 cursor-pointer"
+        className={`relative inline-flex h-8 w-8 items-center justify-center rounded-lg border transition sm:h-10 sm:w-10 cursor-pointer ${
+          onAccent
+            ? "border-white/25 bg-white/12 text-white hover:bg-white/22"
+            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+        }`}
       >
-        <Bell className="h-4 w-4" />
+        <Bell className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
         {unreadCount > 0 && (
           <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-orange-500 px-1 font-mono text-[9px] font-extrabold text-white shadow-xs">
             {unreadCount > 9 ? "9+" : unreadCount}

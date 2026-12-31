@@ -213,8 +213,8 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         />
       </div>
 
-      {/* 1. Hero Section */}
-      <section className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
+      {/* 1. Hero Section — Langsung di Kanvas Terbuka Tanpa Kartu Pembungkus */}
+      <section className="relative py-2 sm:py-4 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
         <div className="relative z-10 space-y-5 sm:space-y-6 lg:col-span-6">
           <div className="inline-flex max-w-full items-center gap-2 border-l-2 border-[var(--accent)] pl-2.5 font-mono text-[11px] font-semibold tracking-wide text-[var(--text-secondary)] sm:text-xs">
             <Terminal className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />

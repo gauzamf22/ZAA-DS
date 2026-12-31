@@ -1,37 +1,53 @@
-name: Alert Owner untuk Pull Request Eksternal
+name: PR Owner Auto-Merge & Alert Kontributor Eksternal
 
 on:
   pull_request:
     branches: [main]
-    types: [opened, reopened, synchronize]
+    types: [opened, reopened, synchronize, ready_for_review]
 
 permissions:
   pull-requests: write
-  contents: read
+  contents: write
 
 jobs:
-  owner-review-alert:
-    name: Cek Penulis PR & Kirim Notifikasi ke Pemilik
+  owner-gate-and-automerge:
+    name: Auto-Merge PR Pemilik / Alert PR Eksternal
     runs-on: ubuntu-latest
     steps:
-      - name: Periksa apakah penulis adalah pemilik repositori
+      - name: Cek Penulis PR
         uses: actions/github-script@v7
         with:
           script: |
             const pr = context.payload.pull_request;
             const author = (pr?.user?.login || '').toLowerCase();
             const owner = 'gauzamf22';
+
             if (author === owner) {
-              core.info('PR dibuka oleh pemilik repositori (@gauzamf22) — aman tanpa peringatan tambahan.');
+              if (pr.draft) {
+                core.info('PR pemilik masih berstatus draft — tidak di-merge otomatis.');
+                return;
+              }
+              try {
+                await github.rest.pulls.merge({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  pull_number: pr.number,
+                  merge_method: 'merge',
+                });
+                core.info(`PR #${pr.number} oleh @${owner} berhasil di-merge otomatis ke main.`);
+              } catch (err) {
+                core.info(`Menunggu status mergeable untuk PR #${pr.number}: ${err.message}`);
+              }
               return;
             }
+
             const body = [
               `> [!WARNING]`,
               `> **Peringatan Kontributor Eksternal untuk @${owner}**`,
               ``,
               `Pull Request ini diajukan oleh **@${pr.user.login}** menuju branch \`main\`.`,
+              `- Tidak di-merge otomatis; wajib ditinjau dan disetujui oleh **@${owner}**.`,
               `- Pastikan seluruh validasi CI (\`validate-content.mjs\`, \`typecheck\`, dan \`pytest\`) lulus 100%.`,
-              `- Tinjau perubahan secara manual sebelum menyetujui merge ke \`main\`.`,
             ].join('\n');
 
             const comments = await github.rest.issues.listComments({
