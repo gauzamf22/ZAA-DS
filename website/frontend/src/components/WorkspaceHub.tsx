@@ -614,12 +614,12 @@ export function WorkspaceHub({
     };
     window.addEventListener("storage", onStorage);
 
-    void probeBackendHealth(2200).then((h) => {
+    void probeBackendHealth(6500).then((h) => {
       if (h.ok) {
-        if (h.mode === "fastapi-local") {
-          setRuntimeBadge(h.gpu?.available ? "Lokal RTX" : "Docker Lokal");
+        if (h.mode === "fastapi-cloud") {
+          setRuntimeBadge(/railway\.app/i.test(h.backendUrl || "") ? "Railway Cloud · WASM On" : "Cloud Backend · WASM On");
         } else {
-          setRuntimeBadge(/railway\.app/i.test(h.backendUrl || "") ? "Railway Cloud" : "Cloud Backend");
+          setRuntimeBadge(h.gpu?.available ? "Lokal RTX · WASM On" : "Docker Lokal · WASM On");
         }
       } else {
         setRuntimeBadge("Browser WASM");

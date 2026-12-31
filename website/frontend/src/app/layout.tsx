@@ -57,26 +57,26 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
+      { url: "/icon-512.png?v=2", sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
-    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico?v=2"],
   },
   openGraph: {
-    title: "ZAA'DS (ZAA DS) | From Beginner to Advanced",
+    title: "ZAA'DS | Larp It Till You Learn It",
     description:
-      "Platform open source Data Science terpadu: 57 minggu kurikulum, 45 notebook interaktif, Workspace pribadi, 470 kuis instan, 37 dataset, SQL Studio, & Router AI Gratis 5 Lapis.",
+      "Larp It Till You Learn It. Open source Data Science, SQL, Big Data, Tabular ML, PCD, CV, Deep Learning, LLM & MLOps Workbench: 57 minggu kurikulum, 45 notebook interaktif, Workspace pribadi, 470 kuis instan, 37 dataset, SQL Studio, Arena Kompetisi, & AI Tutor.",
     url: "https://zaa-ds.vercel.app",
     siteName: "ZAA'DS",
     images: [
       {
-        url: "/og-banner.png",
-        width: 1280,
-        height: 640,
+        url: "/og-banner.png?v=2",
+        width: 1200,
+        height: 630,
         type: "image/png",
-        alt: "ZAA'DS From Beginner to Advanced Open Source Data Science Workbench",
+        alt: "ZAA'DS · Larp It Till You Learn It | Open Source Data Science Workbench",
       },
     ],
     locale: "id_ID",
@@ -84,10 +84,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "ZAA'DS (ZAA DS) | From Beginner to Advanced",
+    title: "ZAA'DS | Larp It Till You Learn It",
     description:
-      "Open source Data Science, SQL, Big Data, Tabular ML, PCD, CV, Deep Learning, LLM & MLOps Workbench. 57 weeks, 38 notebooks, 470 quizzes.",
-    images: ["/og-banner.png"],
+      "Larp It Till You Learn It. Open source Data Science, SQL, Big Data, Tabular ML, PCD, CV, Deep Learning, LLM & MLOps Workbench. 57 weeks, 45 notebooks, 470+ quizzes, 37 datasets.",
+    images: ["/og-banner.png?v=2"],
   },
   robots: {
     index: true,
@@ -129,7 +129,7 @@ const jsonLdGraph = {
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web, Docker, Windows, Linux, macOS",
       url: "https://zaa-ds.vercel.app",
-      image: "https://zaa-ds.vercel.app/og-banner.png",
+      image: "https://zaa-ds.vercel.app/og-banner.png?v=2",
       codeRepository: "https://github.com/gauzamf22/ZAA-DS",
       license: "https://opensource.org/licenses/MIT",
       author: {
@@ -154,7 +154,7 @@ const jsonLdGraph = {
       "@id": "https://zaa-ds.vercel.app/#course",
       name: "ZAA'DS: Kurikulum Belajar Data Science, SQL, Tabular ML, Computer Vision, Deep Learning & AI (1 Tahun)",
       description:
-        "Kurikulum 57 minggu berbahasa Indonesia dengan 38 notebook praktik, 470 kuis pilihan ganda instan, 21 dataset nyata, 30 tantangan SQL, dan AI Tutor gratis.",
+        "Larp It Till You Learn It. Kurikulum 57 minggu berbahasa Indonesia dengan 45 notebook praktik, 470 kuis pilihan ganda instan, 37 dataset nyata, 30 tantangan SQL, dan AI Tutor gratis.",
       provider: {
         "@type": "Organization",
         name: "ZAA'DS Open Source",

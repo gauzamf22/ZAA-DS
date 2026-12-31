@@ -29,7 +29,7 @@ import {
   Variable,
 } from "lucide-react";
 import type { QuizQuestion } from "@/lib/content";
-import { getBackendUrl, getWsUrl, probeBackendHealth } from "@/lib/backend-client";
+import { getBackendUrl, getWsUrl, probeBackendHealth, reportBackendFailure } from "@/lib/backend-client";
 import { buildPythonImageLoaderSnippet, type CompressedImageRecord } from "@/lib/image-upload";
 import { runPyodideCell, type CellOutput } from "@/lib/pyodide-runner";
 import { CodeCellEditor } from "./CodeCellEditor";
@@ -260,7 +260,7 @@ export function KaggleNotebookWorkbench({
   useEffect(() => {
     let active = true;
     (async () => {
-      const h = await probeBackendHealth();
+      const h = await probeBackendHealth(6500);
       if (!active) return;
       const cloudProvider = /railway\.app/i.test(h.backendUrl || "")
         ? "Railway Cloud"
@@ -273,13 +273,13 @@ export function KaggleNotebookWorkbench({
       setStatusBanner(
         h.ok
           ? h.mode === "fastapi-cloud"
-            ? `Kernel Python 3.13 ${cloudProvider}${h.ram_total_gb ? ` (${h.ram_total_gb} GB RAM)` : ""} Siap`
+            ? `Kernel Python 3.13 ${cloudProvider}${h.ram_total_gb ? ` (${h.ram_total_gb} GB RAM)` : ""} Siap · WASM Standby On`
             : h.gpu?.available
-            ? `Kernel Python 3.13 Prewarmed + ${h.gpu.name} Siap`
-            : "Kernel Python 3.13 Docker Lokal Siap"
+            ? `Kernel Python 3.13 Prewarmed + ${h.gpu.name} Siap · WASM Standby On`
+            : "Kernel Python 3.13 Docker Lokal Siap · WASM Standby On"
           : h.mode === "waking-cloud"
-          ? `Membangunkan ${cloudProvider} sementara pakai Pyodide WASM`
-          : "Mode Browser Pyodide WASM Siap"
+          ? `Membangunkan ${cloudProvider} · Cadangan Pyodide WASM Aktif`
+          : "Mode Browser Pyodide WASM Aktif"
       );
 
       if (onSaveNotebook) {
@@ -374,14 +374,25 @@ export function KaggleNotebookWorkbench({
         }
       };
       ws.onerror = async () => {
-        // Fallback HTTP REST jika WS diblokir proxy, lalu otomatis jatuh ke Pyodide WASM bila backend offline
+        // Fallback HTTP REST dengan failover ke node Railway lain / Docker Lokal, lalu baru Pyodide WASM jika semua offline
+        const failedBase = getBackendUrl();
         try {
-          const resp = await fetch(`${getBackendUrl()}/api/kernel/execute`, {
+          let resp = await fetch(`${failedBase}/api/kernel/execute`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ session_id: relPath, code }),
           });
-          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          if (!resp.ok) {
+            reportBackendFailure(failedBase, 20_000);
+            const nextHealth = await probeBackendHealth(5500);
+            if (!nextHealth.ok) throw new Error(`HTTP ${resp.status}`);
+            resp = await fetch(`${nextHealth.backendUrl}/api/kernel/execute`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ session_id: relPath, code }),
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          }
           const data = await resp.json();
           setCells((prev) =>
             prev.map((c) =>
@@ -398,8 +409,40 @@ export function KaggleNotebookWorkbench({
           );
           void refreshVariables();
         } catch {
+          reportBackendFailure(failedBase, 20_000);
+          const recheck = await probeBackendHealth(5000);
+          if (recheck.ok) {
+            try {
+              const resp2 = await fetch(`${recheck.backendUrl}/api/kernel/execute`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ session_id: relPath, code }),
+              });
+              if (resp2.ok) {
+                const data2 = await resp2.json();
+                setCells((prev) =>
+                  prev.map((c) =>
+                    c.id === cellId
+                      ? {
+                          ...c,
+                          running: false,
+                          outputs: data2.outputs || [],
+                          execution_count: data2.execution_count,
+                          elapsed_ms: data2.elapsed_ms,
+                        }
+                      : c
+                  )
+                );
+                void refreshVariables();
+                done();
+                return;
+              }
+            } catch {
+              // lanjut ke cadangan instan Browser Pyodide WASM
+            }
+          }
           setEngineMode("browser-wasm");
-          setStatusBanner("Mode Vercel: Browser Pyodide WASM Aktif");
+          setStatusBanner("Railway & Docker Offline: Cadangan Browser Pyodide WASM Aktif");
           try {
             const pyRes = await runPyodideCell(code, (msg) => setStatusBanner(msg));
             setCells((prev) =>

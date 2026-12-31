@@ -219,9 +219,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   // Jalankan probe backend hanya di dalam Workspace (nol request latar & nol error localhost di Landing/Auth)
   useEffect(() => {
     if (isStandalonePage) return;
-    const check = () => void probeBackendHealth(4500).then(setHealth);
+    const check = () => void probeBackendHealth(6500).then(setHealth);
     check();
-    const iv = setInterval(check, 25000);
+    const iv = setInterval(check, 30000);
     return () => clearInterval(iv);
   }, [isStandalonePage]);
 
@@ -261,7 +261,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const runLiveTrace = async () => {
     setTestingBackend(true);
-    const [tr, h] = await Promise.all([traceAllBackends(), probeBackendHealth(6000)]);
+    const tr = await traceAllBackends();
+    const h = await probeBackendHealth(6500);
     setTraceInfo(tr);
     setHealth(h);
     setTestingBackend(false);
@@ -306,7 +307,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-2 px-3 sm:h-[74px] sm:gap-3 sm:px-6">
             <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-2.5" onClick={() => setLandingMenuOpen(false)}>
-              <img src="/logo-zaads.svg" alt="ZAA'DS Logo" width={40} height={40} className="h-8 w-8 shrink-0 rounded-lg sm:h-10 sm:w-10" />
+              <img src="/logo-zaads.svg?v=2" alt="ZAA'DS Logo" width={40} height={40} className="h-8 w-8 shrink-0 rounded-lg sm:h-10 sm:w-10" />
               <div className="leading-tight">
                 <p className="text-sm font-extrabold tracking-tight text-[var(--text-primary)] sm:text-lg">ZAA&apos;DS</p>
                 <p className="hidden text-[11px] font-medium text-[var(--text-secondary)] lg:block">From Beginner to Advanced</p>
@@ -477,7 +478,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <footer className="border-t border-[var(--border-subtle)] bg-[var(--bg-surface)]/70">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-xs text-[var(--text-secondary)] sm:px-6">
             <div className="flex items-center gap-2">
-              <img src="/logo-zaads.svg" alt="ZAA'DS" width={20} height={20} loading="lazy" className="h-5 w-5 rounded" />
+              <img src="/logo-zaads.svg?v=2" alt="ZAA'DS" width={20} height={20} loading="lazy" className="h-5 w-5 rounded" />
               <span className="font-semibold text-[var(--text-primary)]">ZAA&apos;DS</span>
               <span>· Open Source MIT · From Beginner to Advanced</span>
             </div>
@@ -512,7 +513,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-canvas)] px-4 text-[var(--text-primary)]">
         <div className="w-full max-w-sm rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 text-center shadow-sm">
-          <img src="/logo-zaads.svg" alt="ZAA'DS" className="mx-auto h-11 w-11 rounded-xl" />
+          <img src="/logo-zaads.svg?v=2" alt="ZAA'DS" className="mx-auto h-11 w-11 rounded-xl" />
           <h1 className="mt-3 text-base font-extrabold tracking-tight">
             {!authReady ? "Memeriksa Sesi Akun ZAA'DS..." : "Masuk Terlebih Dahulu"}
           </h1>
@@ -547,7 +548,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Sidebar Desktop */}
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 self-start border-r border-[var(--border-subtle)] bg-[var(--bg-surface)] lg:flex lg:flex-col">
         <Link href="/" className="flex h-16 items-center gap-2.5 border-b border-[var(--border-subtle)] px-4 transition hover:bg-[var(--bg-subtle)]/50" title="Kembali ke Landing Page ZAA'DS">
-          <img src="/logo-zaads.svg" alt="ZAA'DS Logo" className="h-9 w-9 shrink-0 rounded-lg" />
+          <img src="/logo-zaads.svg?v=2" alt="ZAA'DS Logo" className="h-9 w-9 shrink-0 rounded-lg" />
           <div className="leading-tight">
             <p className="text-base font-extrabold tracking-tight">ZAA&apos;DS</p>
             <p className="text-[11px] text-[var(--text-secondary)]">From Beginner to Advanced</p>
@@ -634,7 +635,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <aside className="relative z-10 flex w-72 flex-col bg-[var(--bg-surface)]">
             <div className="flex h-14 items-center justify-between border-b border-[var(--border-subtle)] px-4">
               <Link href="/" onClick={() => setSidebarOpen(false)} className="flex items-center gap-2">
-                <img src="/logo-zaads.svg" alt="ZAA'DS Logo" className="h-7 w-7 rounded-md" />
+                <img src="/logo-zaads.svg?v=2" alt="ZAA'DS Logo" className="h-7 w-7 rounded-md" />
                 <span className="font-extrabold tracking-tight">ZAA&apos;DS</span>
               </Link>
               <button type="button" onClick={() => setSidebarOpen(false)} className="p-1">
@@ -735,36 +736,40 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={() => setBackendModal(true)}
               className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 text-xs hover:border-[var(--accent)] sm:h-10 sm:gap-2 sm:px-3 cursor-pointer"
-              title="Pengaturan koneksi Backend Docker lokal dan Server Cloud (Railway / Render)"
+              title="Prioritas Otomatis: 1. Railway Cloud -> 2. Docker Lokal -> 3. Browser WASM (selalu standby ON)"
             >
               <span
                 className={`h-2 w-2 shrink-0 rounded-full ${
-                  health?.mode === "fastapi-local"
+                  !health
+                    ? "animate-pulse bg-sky-400"
+                    : health.mode === "fastapi-cloud"
+                    ? "bg-emerald-500"
+                    : health.mode === "fastapi-local"
                     ? "bg-[var(--accent)]"
-                    : health?.mode === "fastapi-cloud"
-                    ? "bg-sky-500"
-                    : health?.mode === "waking-cloud"
+                    : health.mode === "waking-cloud"
                     ? "animate-pulse bg-sky-400"
                     : "bg-amber-500"
                 }`}
               />
-              {health?.mode === "waking-cloud" ? (
+              {!health || health.mode === "waking-cloud" ? (
                 <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin text-sky-500 sm:h-4 sm:w-4" />
-              ) : health?.mode === "fastapi-cloud" ? (
-                <Cloud className="h-3.5 w-3.5 shrink-0 text-sky-500 sm:h-4 sm:w-4" />
+              ) : health.mode === "fastapi-cloud" ? (
+                <Cloud className="h-3.5 w-3.5 shrink-0 text-emerald-500 sm:h-4 sm:w-4" />
               ) : (
                 <Cpu className="h-3.5 w-3.5 shrink-0 text-[var(--accent)] sm:h-4 sm:w-4" />
               )}
-              <span className="hidden max-w-[165px] truncate font-mono text-xs font-medium sm:inline md:max-w-none">
-                {health?.mode === "fastapi-local"
+              <span className="hidden max-w-[205px] truncate font-mono text-xs font-medium sm:inline md:max-w-none">
+                {!health
+                  ? "CLOUD · Menghubungkan..."
+                  : health.mode === "fastapi-cloud"
+                  ? `CLOUD · ${/railway\.app/i.test(health.backendUrl) ? "Railway" : /onrender\.com/i.test(health.backendUrl) ? "Render" : "Server"} (${health.latencyMs ?? 0} ms) · WASM On`
+                  : health.mode === "fastapi-local"
                   ? health.gpu?.available
                     ? `LOKAL · ${health.gpu.name.replace("NVIDIA GeForce ", "")} (${health.latencyMs ?? 1} ms)`
                     : `LOKAL · Docker Aktif (${health.latencyMs ?? 1} ms)`
-                  : health?.mode === "fastapi-cloud"
-                  ? `CLOUD · ${/railway\.app/i.test(health.backendUrl) ? "Railway" : /onrender\.com/i.test(health.backendUrl) ? "Render" : /hf\.space/i.test(health.backendUrl) ? "HF Spaces" : "Server"} (${health.latencyMs ?? 0} ms)`
-                  : health?.mode === "waking-cloud"
-                  ? "CLOUD · Bangun..."
-                  : "WASM · Browser (Vercel)"}
+                  : health.mode === "waking-cloud"
+                  ? "CLOUD · Bangun... (WASM On)"
+                  : "WASM · Browser Aktif"}
               </span>
             </button>
 
@@ -887,9 +892,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             className="w-full max-w-lg rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h3 className="text-base font-bold">Koneksi Backend Docker Lokal & Server Cloud</h3>
+            <h3 className="text-base font-bold">Koneksi Server Cloud Railway, Docker Lokal & Browser WASM</h3>
             <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">
-              Pada mode Otomatis, web langsung memakai Docker lokal (GPU RTX 4050) jika Docker Desktop sedang menyala. Jika Docker dimatikan, web otomatis terhubung ke Backend Cloud (Railway / Render), lalu Browser WASM sebagai cadangan instan.
+              Pada mode Otomatis, web mengutamakan Klaster Cloud Railway terlebih dahulu, lalu Docker Lokal (GPU RTX 4050) jika Railway sedang offline, dan baru beralih ke Browser WASM jika keduanya mati. Browser WASM tetap standby ON setiap saat sebagai cadangan instan.
             </p>
 
             <div className="mt-3 grid grid-cols-3 gap-1.5">
@@ -948,7 +953,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <span className="font-semibold text-[var(--text-primary)]">Trace Koneksi Real Time</span>
                   <span className="font-mono text-[10px] text-[var(--text-secondary)]">Cek: {traceInfo.checkedAt}</span>
                 </div>
-                {[traceInfo.local, traceInfo.cloud].map((item) => (
+                {[traceInfo.cloud, traceInfo.local, traceInfo.wasm].map((item) => (
                   <div key={item.label} className="flex items-start justify-between gap-2 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1.5">
                     <div className="min-w-0">
                       <p className="font-semibold text-[var(--text-primary)]">{item.label}</p>
@@ -959,6 +964,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       className={`shrink-0 rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
                         item.status === "online"
                           ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                          : item.status === "standby"
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
                           : item.status === "waking"
                           ? "bg-sky-500/15 text-sky-600 dark:text-sky-400"
                           : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
@@ -966,6 +973,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     >
                       {item.status === "online"
                         ? `ONLINE ${item.latencyMs} ms`
+                        : item.status === "standby"
+                        ? "SELALU ON"
                         : item.status === "waking"
                         ? "BANGUN..."
                         : item.status === "unconfigured"
@@ -1004,7 +1013,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   setBackendPreference(backendPref);
                   setLocalBackendUrl(localInput);
                   setCloudBackendUrl(cloudInput);
-                  const [tr, res] = await Promise.all([traceAllBackends(), probeBackendHealth(6000)]);
+                  const tr = await traceAllBackends();
+                  const res = await probeBackendHealth(6500);
                   setTraceInfo(tr);
                   setHealth(res);
                   setTestingBackend(false);

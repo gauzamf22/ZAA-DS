@@ -1,10 +1,10 @@
 "use client";
 
 /**
- * Klien pintar 3 lapis dengan fitur trace latensi untuk koneksi otomatis ke:
- * 1. Backend FastAPI Docker lokal (http://localhost:8000) saat Docker Desktop dinyalakan manual
- * 2. Backend Cloud (Hugging Face Spaces / Render / VPS) dengan bangun otomatis
- * 3. Fallback instan Browser WASM (Pyodide + sql.js) saat offline atau sambil menunggu cloud bangun
+ * Klien pintar 3 lapis dengan fitur trace latensi untuk koneksi otomatis:
+ * 1. Prioritas 1: Klaster Backend Cloud Railway (Node 1 & Node 2, probe paralel + failover otomatis)
+ * 2. Prioritas 2: Backend FastAPI Docker Lokal (http://localhost:8000) bila seluruh node Cloud sedang off
+ * 3. Prioritas 3: Browser WASM (Pyodide + sql.js) yang selalu standby ON di browser sebagai cadangan instan bila Railway dan Docker off semua
  */
 
 export type BackendMode = "fastapi-local" | "fastapi-cloud" | "waking-cloud" | "browser-wasm";
@@ -38,7 +38,7 @@ export interface BackendHealth {
 export interface EndpointTraceItem {
   label: string;
   url: string;
-  status: "online" | "waking" | "offline" | "unconfigured";
+  status: "online" | "waking" | "offline" | "unconfigured" | "standby";
   latencyMs: number;
   detail: string;
 }
@@ -47,8 +47,9 @@ export interface DualBackendTrace {
   checkedAt: string;
   activeMode: BackendMode;
   activeUrl: string;
-  local: EndpointTraceItem;
   cloud: EndpointTraceItem;
+  local: EndpointTraceItem;
+  wasm: EndpointTraceItem;
 }
 
 const STORAGE_LEGACY_KEY = "ds_custom_backend_url";
@@ -58,6 +59,8 @@ const STORAGE_PREF_KEY = "ds_backend_preference";
 
 let _activeBackendUrl: string | null = null;
 let _lastBackendOnline = false;
+let _lastHealthyHealth: BackendHealth | null = null;
+let _lastHealthyAt = 0;
 let _rrIndex = 0;
 const _nodeCooldownUntil = new Map<string, number>();
 
@@ -65,7 +68,7 @@ export function isBackendOnlineCached(): boolean {
   return _lastBackendOnline;
 }
 
-export function reportBackendFailure(url: string, cooldownMs = 30_000): void {
+export function reportBackendFailure(url: string, cooldownMs = 20_000): void {
   const clean = cleanUrl(url);
   if (!clean) return;
   _nodeCooldownUntil.set(clean, Date.now() + cooldownMs);
@@ -198,16 +201,15 @@ export function getBackendUrl(): string {
   const localUrl = getLocalBackendUrl();
   const pool = getCloudBackendPool();
   if (pref === "local") return localUrl;
-  // Pada mode cloud dengan banyak replika, lakukan Round Robin antar node sehat
-  if ((pref === "cloud" || (_activeBackendUrl && !isLocalhostUrl(_activeBackendUrl))) && pool.length > 1) {
-    return getNextCloudBackendUrl();
+  if (_activeBackendUrl && !isNodeCooling(_activeBackendUrl)) {
+    if (!isLocalhostUrl(_activeBackendUrl) && pool.length > 1) {
+      return getNextCloudBackendUrl();
+    }
+    return _activeBackendUrl;
   }
-  if (_activeBackendUrl && !isNodeCooling(_activeBackendUrl)) return _activeBackendUrl;
-  if (pref === "cloud" && pool.length > 0) return getNextCloudBackendUrl();
-  if (typeof window !== "undefined" && !isLocalhostUrl(window.location.origin) && pool.length > 0) {
-    return getNextCloudBackendUrl();
-  }
-  return localUrl || pool[0] || "http://localhost:8000";
+  // Prioritas utama: Railway Cloud Cluster -> fallback Docker Lokal
+  if (pool.length > 0) return getNextCloudBackendUrl();
+  return localUrl || "http://localhost:8000";
 }
 
 export function getWsUrl(path: string): string {
@@ -256,20 +258,89 @@ async function probeSingleEndpoint(url: string, timeoutMs: number, treatSlowAsWa
   }
 }
 
-export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealth> {
+async function probeCloudPoolParallel(
+  cloudPool: string[],
+  timeoutMs: number
+): Promise<{
+  ready?: { url: string; res: SingleProbeResult };
+  waking?: { url: string; res: SingleProbeResult };
+  all: Array<{ url: string; res: SingleProbeResult }>;
+}> {
+  if (cloudPool.length === 0) return { all: [] };
+  const results = await Promise.all(
+    cloudPool.map(async (u) => {
+      const wakeable = /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(u);
+      const res = await probeSingleEndpoint(u, Math.max(timeoutMs, 6500), wakeable);
+      if (res.status === "ready") {
+        _nodeCooldownUntil.delete(u);
+      } else if (res.status === "offline") {
+        reportBackendFailure(u, 20_000);
+      }
+      return { url: u, res };
+    })
+  );
+
+  const readyNodes = results
+    .filter((r) => r.res.status === "ready")
+    .sort((a, b) => a.res.latencyMs - b.res.latencyMs);
+  if (readyNodes.length > 0) {
+    return { ready: readyNodes[0], all: results };
+  }
+
+  const wakingNodes = results.filter((r) => r.res.status === "waking");
+  if (wakingNodes.length > 0) {
+    return { waking: wakingNodes[0], all: results };
+  }
+
+  return { all: results };
+}
+
+async function _probeOnce(timeoutMs: number): Promise<BackendHealth> {
   const pref = getBackendPreference();
   const localUrl = getLocalBackendUrl();
-  const cloudUrl = getCloudBackendUrl();
-  const isWakeableCloud = /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(cloudUrl);
+  const cloudPool = getCloudBackendPool();
+  const primaryCloudUrl = cloudPool[0] || "";
   const checkedAt = nowTimeLabel();
 
-  // 1. Coba Docker lokal terlebih dahulu bila mode auto atau local
-  if (pref === "auto" || pref === "local") {
-    const localProbe = await probeSingleEndpoint(localUrl, Math.min(timeoutMs, 1400), false);
+  const tryCloud = async (): Promise<BackendHealth | null> => {
+    if (cloudPool.length === 0) return null;
+    const cloudCheck = await probeCloudPoolParallel(cloudPool, timeoutMs);
+    if (cloudCheck.ready && cloudCheck.ready.res.data) {
+      _activeBackendUrl = cloudCheck.ready.url;
+      _lastBackendOnline = true;
+      const out: BackendHealth = {
+        ...(cloudCheck.ready.res.data as Partial<BackendHealth>),
+        ok: true,
+        mode: "fastapi-cloud",
+        backendUrl: cloudCheck.ready.url,
+        latencyMs: cloudCheck.ready.res.latencyMs,
+        checkedAt,
+      };
+      _lastHealthyHealth = out;
+      _lastHealthyAt = Date.now();
+      return out;
+    }
+    if (cloudCheck.waking) {
+      _activeBackendUrl = cloudCheck.waking.url;
+      return {
+        ok: false,
+        waking: true,
+        mode: "waking-cloud",
+        backendUrl: cloudCheck.waking.url,
+        latencyMs: cloudCheck.waking.res.latencyMs,
+        checkedAt,
+        gpu: { available: false, name: "Membangunkan Railway Cloud", vram_used_mb: 0, vram_total_mb: 0, utilization_pct: 0 },
+      };
+    }
+    return null;
+  };
+
+  const tryLocal = async (): Promise<BackendHealth | null> => {
+    const localProbe = await probeSingleEndpoint(localUrl, Math.min(Math.max(timeoutMs, 1600), 2200), false);
     if (localProbe.status === "ready" && localProbe.data) {
       _activeBackendUrl = localUrl;
       _lastBackendOnline = true;
-      return {
+      const out: BackendHealth = {
         ...(localProbe.data as Partial<BackendHealth>),
         ok: true,
         mode: "fastapi-local",
@@ -277,64 +348,59 @@ export async function probeBackendHealth(timeoutMs = 2000): Promise<BackendHealt
         latencyMs: localProbe.latencyMs,
         checkedAt,
       };
+      _lastHealthyHealth = out;
+      _lastHealthyAt = Date.now();
+      return out;
     }
+    return null;
+  };
+
+  if (pref === "local") {
+    const localHit = await tryLocal();
+    if (localHit) return localHit;
+  } else if (pref === "cloud") {
+    const cloudHit = await tryCloud();
+    if (cloudHit) return cloudHit;
+  } else {
+    // Mode Otomatis: Prioritas 1 Railway Cloud -> Prioritas 2 Docker Lokal -> Prioritas 3 Browser WASM (selalu standby)
+    const cloudHit = await tryCloud();
+    if (cloudHit && cloudHit.ok) return cloudHit;
+
+    // Jika Railway offline atau sedang bangun, coba Docker Lokal sebelum jatuh ke WASM
+    const localHit = await tryLocal();
+    if (localHit) return localHit;
+
+    // Jika Docker Lokal juga off sementara Railway sedang waking, tampilkan waking-cloud
+    if (cloudHit) return cloudHit;
   }
 
-  // 2. Jika Docker lokal tidak menyala, otomatis pakai Backend Cloud dengan Round Robin & Failover antar replika
-  const cloudPool = getCloudBackendPool();
-  if ((pref === "auto" || pref === "cloud") && cloudPool.length > 0) {
-    // Susun urutan dimulai dari indeks Round Robin agar beban terbagi rata lintas replika
-    const startIdx = _rrIndex % cloudPool.length;
-    _rrIndex = (_rrIndex + 1) % 100000;
-    const rotated = [...cloudPool.slice(startIdx), ...cloudPool.slice(0, startIdx)];
-    let wakingCandidate: { url: string; latencyMs: number } | null = null;
-
-    for (const candidateUrl of rotated) {
-      const wakeable = /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(candidateUrl);
-      const cloudProbe = await probeSingleEndpoint(candidateUrl, Math.max(timeoutMs, 5000), wakeable);
-      if (cloudProbe.status === "ready" && cloudProbe.data) {
-        _nodeCooldownUntil.delete(candidateUrl);
-        _activeBackendUrl = candidateUrl;
-        _lastBackendOnline = true;
-        return {
-          ...(cloudProbe.data as Partial<BackendHealth>),
-          ok: true,
-          mode: "fastapi-cloud",
-          backendUrl: candidateUrl,
-          latencyMs: cloudProbe.latencyMs,
-          checkedAt,
-        };
-      }
-      if (cloudProbe.status === "waking" && !wakingCandidate) {
-        wakingCandidate = { url: candidateUrl, latencyMs: cloudProbe.latencyMs };
-      } else {
-        reportBackendFailure(candidateUrl, 30_000);
-      }
-    }
-
-    if (wakingCandidate) {
-      _activeBackendUrl = wakingCandidate.url;
-      return {
-        ok: false,
-        waking: true,
-        mode: "waking-cloud",
-        backendUrl: wakingCandidate.url,
-        latencyMs: wakingCandidate.latencyMs,
-        checkedAt,
-        gpu: { available: false, name: "Membangunkan Cloud", vram_used_mb: 0, vram_total_mb: 0, utilization_pct: 0 },
-      };
-    }
-  }
-
-  // 3. Fallback instan ke Browser WASM (Pyodide + sql.js)
+  // Prioritas 3: Fallback instan ke Browser WASM (Pyodide + sql.js) yang selalu standby ON
   _lastBackendOnline = false;
   return {
     ok: false,
     mode: "browser-wasm",
-    backendUrl: cloudUrl || localUrl,
+    backendUrl: primaryCloudUrl || localUrl,
     checkedAt,
-    gpu: { available: false, name: "Browser WASM", vram_used_mb: 0, vram_total_mb: 0, utilization_pct: 0 },
+    gpu: { available: false, name: "Browser WASM (Standby Aktif)", vram_used_mb: 0, vram_total_mb: 0, utilization_pct: 0 },
   };
+}
+
+export async function probeBackendHealth(timeoutMs = 6500): Promise<BackendHealth> {
+  const first = await _probeOnce(timeoutMs);
+  if (first.ok || first.mode === "waking-cloud") {
+    return first;
+  }
+
+  // Anti flapping: jika baru saja sehat dalam 90 detik terakhir, lakukan 1 kali verifikasi cepat
+  // agar gangguan jaringan sesaat tidak langsung menurunkan jalur aktif ke Browser WASM
+  if (_lastHealthyHealth && Date.now() - _lastHealthyAt < 90_000) {
+    const retry = await _probeOnce(Math.max(timeoutMs, 7000));
+    if (retry.ok || retry.mode === "waking-cloud") {
+      return retry;
+    }
+  }
+
+  return first;
 }
 
 export async function traceAllBackends(): Promise<DualBackendTrace> {
@@ -342,20 +408,14 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
   const cloudPool = getCloudBackendPool();
   const checkedAt = nowTimeLabel();
 
-  const [localRes, ...cloudResults] = await Promise.all([
-    probeSingleEndpoint(localUrl, 1600, false),
-    ...cloudPool.map((u) =>
-      probeSingleEndpoint(
-        u,
-        6500,
-        /hf\.space|huggingface\.co|onrender\.com|up\.railway\.app|koyeb\.app/i.test(u)
-      ).then((res) => ({ url: u, res }))
-    ),
+  const [cloudCheck, localRes] = await Promise.all([
+    probeCloudPoolParallel(cloudPool, 6500),
+    probeSingleEndpoint(localUrl, 1800, false),
   ]);
 
   const localGpu = (localRes.data?.gpu as BackendHealth["gpu"]) || undefined;
   const localItem: EndpointTraceItem = {
-    label: "Docker Lokal",
+    label: "Docker Lokal (Prioritas 2)",
     url: localUrl,
     status: localRes.status === "ready" ? "online" : "offline",
     latencyMs: localRes.latencyMs,
@@ -364,25 +424,24 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
         ? localGpu?.available
           ? `${localGpu.name} (${localGpu.vram_used_mb}/${localGpu.vram_total_mb} MB) | ${localRes.data?.knowledge_chunks ?? 0} chunk RAG`
           : `Python ${localRes.data?.python ?? "3.13"} | ${localRes.data?.knowledge_chunks ?? 0} chunk RAG`
-        : "Docker Desktop mati atau kontainer belum menyala",
+        : "Docker Desktop mati atau kontainer lokal belum menyala",
   };
 
   let cloudItem: EndpointTraceItem;
   const primaryCloudUrl = cloudPool[0] || "";
+  const cloudResults = cloudCheck.all;
   const readyNodes = cloudResults.filter((c) => c.res.status === "ready");
   const wakingNodes = cloudResults.filter((c) => c.res.status === "waking");
-  const bestReady = readyNodes.sort((a, b) => a.res.latencyMs - b.res.latencyMs)[0];
+  const bestReady = cloudCheck.ready;
 
   const cloudLabel =
     cloudPool.length > 1
-      ? `Klaster Cloud (${readyNodes.length}/${cloudPool.length} Node Online)`
+      ? `Klaster Cloud Railway · Prioritas 1 (${readyNodes.length}/${cloudPool.length} Node Online)`
       : /railway\.app/i.test(primaryCloudUrl)
-      ? "Cloud Backend (Railway)"
+      ? "Cloud Backend Railway (Prioritas 1)"
       : /onrender\.com/i.test(primaryCloudUrl)
-      ? "Cloud Backend (Render.com)"
-      : /hf\.space/i.test(primaryCloudUrl)
-      ? "Cloud Backend (HF Spaces)"
-      : "Cloud Backend (Railway / Render)";
+      ? "Cloud Backend Render (Prioritas 1)"
+      : "Cloud Backend (Prioritas 1)";
 
   if (cloudPool.length === 0) {
     cloudItem = {
@@ -390,10 +449,9 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
       url: "Belum diset",
       status: "unconfigured",
       latencyMs: 0,
-      detail: "Isi URL Cloud Backend untuk mengaktifkan mode cloud otomatis",
+      detail: "Isi URL Cloud Backend untuk mengaktifkan klaster cloud utama",
     };
   } else if (bestReady) {
-    _nodeCooldownUntil.delete(bestReady.url);
     _lastBackendOnline = true;
     const nodeSummary = cloudResults
       .map((c, i) => `Node ${i + 1}: ${c.res.status === "ready" ? `${c.res.latencyMs}ms` : c.res.status}`)
@@ -411,7 +469,7 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
       url: wakingNodes[0].url,
       status: "waking",
       latencyMs: wakingNodes[0].res.latencyMs,
-      detail: "Server cloud sedang menyelesaikan deploy atau bangun otomatis (tunggu beberapa detik)",
+      detail: "Server cloud sedang menyelesaikan deploy atau bangun otomatis",
     };
   } else {
     cloudItem = {
@@ -419,28 +477,61 @@ export async function traceAllBackends(): Promise<DualBackendTrace> {
       url: primaryCloudUrl,
       status: "offline",
       latencyMs: cloudResults[0]?.res.latencyMs ?? 0,
-      detail: "Seluruh node cloud sedang memuat ulang; cadangan Browser WASM tetap aktif penuh",
+      detail: "Seluruh node cloud sedang offline; otomatis beralih ke Docker Lokal lalu Browser WASM",
     };
   }
 
   const pref = getBackendPreference();
   let activeMode: BackendMode = "browser-wasm";
   let activeUrl = bestReady?.url || primaryCloudUrl || localUrl;
-  if ((pref === "auto" || pref === "local") && localItem.status === "online") {
-    activeMode = "fastapi-local";
-    activeUrl = localUrl;
-    _activeBackendUrl = localUrl;
-    _lastBackendOnline = true;
-  } else if ((pref === "auto" || pref === "cloud") && cloudItem.status === "online") {
-    activeMode = "fastapi-cloud";
-    activeUrl = bestReady?.url || primaryCloudUrl;
-    _activeBackendUrl = activeUrl;
-    _lastBackendOnline = true;
-  } else if ((pref === "auto" || pref === "cloud") && cloudItem.status === "waking") {
-    activeMode = "waking-cloud";
-    activeUrl = wakingNodes[0]?.url || primaryCloudUrl;
-    _activeBackendUrl = activeUrl;
+
+  if (pref === "local") {
+    if (localItem.status === "online") {
+      activeMode = "fastapi-local";
+      activeUrl = localUrl;
+      _activeBackendUrl = localUrl;
+      _lastBackendOnline = true;
+    }
+  } else if (pref === "cloud") {
+    if (cloudItem.status === "online") {
+      activeMode = "fastapi-cloud";
+      activeUrl = bestReady?.url || primaryCloudUrl;
+      _activeBackendUrl = activeUrl;
+      _lastBackendOnline = true;
+    } else if (cloudItem.status === "waking") {
+      activeMode = "waking-cloud";
+      activeUrl = wakingNodes[0]?.url || primaryCloudUrl;
+      _activeBackendUrl = activeUrl;
+    }
+  } else {
+    // Mode Otomatis: 1. Railway Cloud -> 2. Docker Lokal -> 3. Browser WASM
+    if (cloudItem.status === "online") {
+      activeMode = "fastapi-cloud";
+      activeUrl = bestReady?.url || primaryCloudUrl;
+      _activeBackendUrl = activeUrl;
+      _lastBackendOnline = true;
+    } else if (localItem.status === "online") {
+      activeMode = "fastapi-local";
+      activeUrl = localUrl;
+      _activeBackendUrl = localUrl;
+      _lastBackendOnline = true;
+    } else if (cloudItem.status === "waking") {
+      activeMode = "waking-cloud";
+      activeUrl = wakingNodes[0]?.url || primaryCloudUrl;
+      _activeBackendUrl = activeUrl;
+    }
   }
 
-  return { checkedAt, activeMode, activeUrl, local: localItem, cloud: cloudItem };
+  const wasmItem: EndpointTraceItem = {
+    label: "Browser WASM · Pyodide & sql.js (Prioritas 3)",
+    url: "browser://pyodide-wasm+sql.js",
+    status: activeMode === "browser-wasm" ? "online" : "standby",
+    latencyMs: 1,
+    detail:
+      activeMode === "browser-wasm"
+        ? "Sedang aktif penuh karena Railway dan Docker Lokal sedang offline"
+        : "Selalu ON standby di browser sebagai cadangan instan bila Railway & Docker mati semua",
+  };
+
+  return { checkedAt, activeMode, activeUrl, cloud: cloudItem, local: localItem, wasm: wasmItem };
 }
