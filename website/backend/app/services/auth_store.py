@@ -162,6 +162,21 @@ def init_auth_db() -> None:
                 """
             )
         conn.commit()
+        # Migrasi kolom profil opsional (avatar_data, bio, institution) secara idempoten
+        if is_pg:
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_data TEXT NOT NULL DEFAULT ''")
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS bio TEXT NOT NULL DEFAULT ''")
+            cur.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS institution TEXT NOT NULL DEFAULT ''")
+        else:
+            cur.execute("PRAGMA table_info(users)")
+            existing_cols = {row[1] for row in cur.fetchall()}
+            if "avatar_data" not in existing_cols:
+                cur.execute("ALTER TABLE users ADD COLUMN avatar_data TEXT NOT NULL DEFAULT ''")
+            if "bio" not in existing_cols:
+                cur.execute("ALTER TABLE users ADD COLUMN bio TEXT NOT NULL DEFAULT ''")
+            if "institution" not in existing_cols:
+                cur.execute("ALTER TABLE users ADD COLUMN institution TEXT NOT NULL DEFAULT ''")
+        conn.commit()
         _SCHEMA_READY = True
     finally:
         conn.close()
@@ -282,7 +297,16 @@ def register_user(name: str, email: str, password: str, ip: str = "", device: st
     finally:
         conn.close()
 
-    user = {"id": uid, "email": clean_email, "name": clean_name, "role": role, "created_at": now_ms}
+    user = {
+        "id": uid,
+        "email": clean_email,
+        "name": clean_name,
+        "role": role,
+        "created_at": now_ms,
+        "avatar_data": "",
+        "bio": "",
+        "institution": "",
+    }
     record_telemetry(
         actor_key=uid,
         user=user,
@@ -302,7 +326,13 @@ def authenticate_user(email: str, password: str, ip: str = "", device: str = "")
     conn, is_pg = _open_db()
     try:
         cur = conn.cursor()
-        cur.execute(_q("SELECT id, email, name, password_hash, role, created_at FROM users WHERE email = ?", is_pg), (clean_email,))
+        cur.execute(
+            _q(
+                "SELECT id, email, name, password_hash, role, created_at, avatar_data, bio, institution FROM users WHERE email = ?",
+                is_pg,
+            ),
+            (clean_email,),
+        )
         row = _fetchone_dict(cur, is_pg)
         if not row or not _verify_password(password or "", row["password_hash"]):
             raise PermissionError("Username, email, atau kata sandi salah.")
@@ -314,7 +344,16 @@ def authenticate_user(email: str, password: str, ip: str = "", device: str = "")
     finally:
         conn.close()
 
-    user = {"id": row["id"], "email": row["email"], "name": row["name"], "role": role, "created_at": row["created_at"]}
+    user = {
+        "id": row["id"],
+        "email": row["email"],
+        "name": row["name"],
+        "role": role,
+        "created_at": row["created_at"],
+        "avatar_data": row.get("avatar_data") or "",
+        "bio": row.get("bio") or "",
+        "institution": row.get("institution") or "",
+    }
     record_telemetry(
         actor_key=user["id"],
         user=user,
@@ -332,15 +371,91 @@ def get_user_by_id(user_id: str) -> dict[str, Any] | None:
     conn, is_pg = _open_db()
     try:
         cur = conn.cursor()
-        cur.execute(_q("SELECT id, email, name, role, created_at, last_login_at FROM users WHERE id = ?", is_pg), (user_id,))
+        cur.execute(
+            _q(
+                "SELECT id, email, name, role, created_at, last_login_at, avatar_data, bio, institution FROM users WHERE id = ?",
+                is_pg,
+            ),
+            (user_id,),
+        )
         row = _fetchone_dict(cur, is_pg)
         if not row:
             return None
         if str(row.get("email", "")).lower() == OWNER_EMAIL:
             row["role"] = "owner"
+        row["avatar_data"] = row.get("avatar_data") or ""
+        row["bio"] = row.get("bio") or ""
+        row["institution"] = row.get("institution") or ""
         return row
     finally:
         conn.close()
+
+
+def update_user_profile(
+    user_id: str,
+    name: str | None = None,
+    avatar_data: str | None = None,
+    bio: str | None = None,
+    institution: str | None = None,
+) -> dict[str, Any]:
+    init_auth_db()
+    existing = get_user_by_id(user_id)
+    if not existing:
+        raise KeyError("Akun pengguna tidak ditemukan.")
+
+    new_name = existing["name"]
+    if name is not None:
+        cleaned = re.sub(r"\s+", " ", name.strip())[:80]
+        if len(cleaned) < 2:
+            raise ValueError("Nama lengkap minimal 2 karakter.")
+        new_name = cleaned
+
+    new_avatar = existing.get("avatar_data", "")
+    if avatar_data is not None:
+        av = avatar_data.strip()
+        if av:
+            if not re.match(r"^data:image/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$", av):
+                raise ValueError("Format foto profil harus berupa gambar WebP, JPEG, atau PNG.")
+            if len(av) > 480_000:
+                raise ValueError("Ukuran foto profil terlalu besar (maksimal ~350 KB setelah kompresi).")
+        new_avatar = av
+
+    new_bio = existing.get("bio", "")
+    if bio is not None:
+        new_bio = bio.strip()[:240]
+
+    new_inst = existing.get("institution", "")
+    if institution is not None:
+        new_inst = re.sub(r"\s+", " ", institution.strip())[:100]
+
+    conn, is_pg = _open_db()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            _q(
+                "UPDATE users SET name = ?, avatar_data = ?, bio = ?, institution = ? WHERE id = ?",
+                is_pg,
+            ),
+            (new_name, new_avatar, new_bio, new_inst, user_id),
+        )
+        cur.execute(
+            _q("UPDATE user_presence SET name = ? WHERE user_id = ? OR actor_key = ?", is_pg),
+            (new_name, user_id, user_id),
+        )
+        try:
+            cur.execute(
+                _q("UPDATE user_streaks SET display_name = ? WHERE user_id = ?", is_pg),
+                (new_name, user_id),
+            )
+        except Exception:
+            pass
+        conn.commit()
+    finally:
+        conn.close()
+
+    updated = get_user_by_id(user_id)
+    assert updated is not None
+    return updated
 
 
 def change_user_password(user_id: str, old_password: str, new_password: str) -> dict[str, Any]:

@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
-import { Award, Bell, Check, Flame, Sparkles, X } from "lucide-react";
+import { Award, Bell, Check, Flame, Sparkles, Trophy, X } from "lucide-react";
+import { getAuthToken } from "@/lib/auth-client";
 import { getBackendUrl, probeBackendHealth } from "@/lib/backend-client";
 
 interface StreakState {
@@ -141,6 +142,7 @@ export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
   const [celebrationDays, setCelebrationDays] = useState<number | null>(null);
   const [announcements, setAnnouncements] = useState<SiteAnnouncement[]>(BUILTIN_UPDATES);
   const [readIds, setReadIds] = useState<number[]>([]);
+  const [topStreaks, setTopStreaks] = useState<Array<{ display_name: string; streak_count: number; best_streak: number }>>([]);
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -207,6 +209,19 @@ export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
     window.localStorage.setItem(streakKey, JSON.stringify(state));
     setStreak(state);
 
+    // Sinkronkan streak ke backend agar muncul di Peringkat Pengguna global
+    const tok = getAuthToken();
+    if (tok) {
+      void probeBackendHealth(2000).then((h) => {
+        if (!h.ok) return;
+        fetch(`${getBackendUrl()}/api/competitions/streak-sync`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${tok}` },
+          body: JSON.stringify({ streak_count: state.count, best_streak: state.best }),
+        }).catch(() => {});
+      });
+    }
+
     try {
       const savedRead = window.localStorage.getItem(readKey);
       if (savedRead) setReadIds(JSON.parse(savedRead) as number[]);
@@ -233,11 +248,27 @@ export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
     }
   }, []);
 
+  const fetchLiveRanking = useCallback(async () => {
+    try {
+      const h = await probeBackendHealth(2000);
+      if (!h.ok) return;
+      const res = await fetch(`${getBackendUrl()}/api/competitions/global-ranking`, { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (Array.isArray(data.streak_ranking)) {
+        setTopStreaks(data.streak_ranking.slice(0, 5));
+      }
+    } catch {
+      // abaikan
+    }
+  }, []);
+
   useEffect(() => {
     void fetchLiveAnnouncements();
+    void fetchLiveRanking();
     const iv = setInterval(() => void fetchLiveAnnouncements(), 60000);
     return () => clearInterval(iv);
-  }, [fetchLiveAnnouncements]);
+  }, [fetchLiveAnnouncements, fetchLiveRanking]);
 
   // Tutup popover saat klik di luar atau tekan Escape
   useEffect(() => {
@@ -392,6 +423,40 @@ export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
                   })}
                 </div>
               </div>
+
+              {topStreaks.length > 0 && (
+                <div className="mt-3 border-t border-[var(--border-subtle)] pt-3">
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[var(--text-primary)]">
+                      <Trophy className="h-3.5 w-3.5 text-amber-500" />
+                      Peringkat Streak Pengguna
+                    </span>
+                    <Link
+                      href="/kasus"
+                      onClick={() => setOpenMenu("none")}
+                      className="text-[10px] font-semibold text-[var(--accent)] hover:underline"
+                    >
+                      Lihat Semua →
+                    </Link>
+                  </div>
+                  <div className="space-y-1">
+                    {topStreaks.slice(0, 4).map((u, idx) => (
+                      <div
+                        key={`${u.display_name}-${idx}`}
+                        className="flex items-center justify-between rounded-md bg-[var(--bg-canvas)] px-2.5 py-1.5 text-[11px]"
+                      >
+                        <span className="truncate font-medium">
+                          <span className="mr-1.5 font-mono font-bold text-[var(--accent)]">#{idx + 1}</span>
+                          {u.display_name}
+                        </span>
+                        <span className="shrink-0 font-mono font-bold text-orange-600 dark:text-orange-400">
+                          {u.streak_count} hr
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {isAdmin && (
                 <button
@@ -548,14 +613,14 @@ export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
       : null;
 
   return (
-    <div ref={barRef} className="relative flex items-center gap-1 sm:gap-1.5">
+    <div ref={barRef} className="relative flex items-center gap-1.5">
       <button
         type="button"
         onClick={() => setOpenMenu((m) => (m === "streak" ? "none" : "streak"))}
         title={`Streak Belajar: ${streak.count} Hari`}
-        className="inline-flex h-8 items-center gap-1 rounded-lg border border-orange-500/35 bg-orange-500/10 px-2 text-xs font-bold text-orange-600 transition hover:bg-orange-500/20 dark:text-orange-400 cursor-pointer"
+        className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-orange-500/35 bg-orange-500/10 px-2.5 text-xs font-bold text-orange-600 transition hover:bg-orange-500/20 dark:text-orange-400 sm:h-10 sm:px-3 sm:text-sm cursor-pointer"
       >
-        <Flame className="zaa-flame h-3.5 w-3.5 shrink-0 fill-orange-500 text-orange-500" />
+        <Flame className="zaa-flame h-4 w-4 shrink-0 fill-orange-500 text-orange-500" />
         <span className="font-mono">{streak.count}</span>
       </button>
 
@@ -566,7 +631,7 @@ export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
           void fetchLiveAnnouncements();
         }}
         title="Notifikasi & Update Terbaru ZAA'DS"
-        className="relative inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] transition hover:border-[var(--accent)] hover:text-[var(--accent)] sm:h-10 sm:w-10 cursor-pointer"
       >
         <Bell className="h-4 w-4" />
         {unreadCount > 0 && (

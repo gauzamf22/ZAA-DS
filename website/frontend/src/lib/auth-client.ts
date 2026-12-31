@@ -8,6 +8,9 @@ export interface AuthUser {
   name: string;
   role: "owner" | "member";
   created_at?: number;
+  avatar_data?: string;
+  bio?: string;
+  institution?: string;
 }
 
 export interface OwnerPresenceItem {
@@ -338,6 +341,33 @@ export async function deleteAdminUser(targetUserId: string): Promise<{ ok: boole
     throw new Error(typeof data.detail === "string" ? data.detail : `Gagal menghapus user (${res.status})`);
   }
   return data as { ok: boolean; deleted_email?: string };
+}
+
+export async function updateOwnProfile(payload: {
+  name?: string;
+  avatar_data?: string;
+  bio?: string;
+  institution?: string;
+}): Promise<AuthUser> {
+  const token = getAuthToken();
+  if (!token) throw new Error("Silakan login terlebih dahulu.");
+  const res = await fetchAuthBackend("/api/auth/profile", {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(typeof data.detail === "string" ? data.detail : `Gagal memperbarui profil (${res.status})`);
+  }
+  if (data?.user) {
+    saveAuthSession(data.user, typeof data.token === "string" && data.token ? data.token : token);
+    return data.user as AuthUser;
+  }
+  throw new Error("Respons profil tidak valid.");
 }
 
 export async function changeOwnPassword(oldPassword: string, newPassword: string): Promise<void> {

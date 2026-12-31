@@ -13,6 +13,7 @@ import {
   KeyRound,
   Lock,
   Monitor,
+  Plus,
   Radio,
   RefreshCw,
   Search,
@@ -23,6 +24,7 @@ import {
   Trophy,
   Upload,
   Users,
+  X,
 } from "lucide-react";
 import {
   AuthUser,
@@ -111,8 +113,9 @@ export default function OwnerAdminPage() {
   const [pwMsg, setPwMsg] = useState("");
   const [pwErr, setPwErr] = useState("");
 
-  // State Host Kompetisi Kaggle & Notifikasi Web (Live Fetch & Auto-Scoring)
+  // State Host Kompetisi Live & Notifikasi Web (Live Fetch & Auto-Scoring)
   const [hostedComps, setHostedComps] = useState<HostedCompSummary[]>([]);
+  const [showCreateCompForm, setShowCreateCompForm] = useState(false);
   const [compTitle, setCompTitle] = useState("");
   const [compSlug, setCompSlug] = useState("");
   const [compLevel, setCompLevel] = useState<"Pemula" | "Menengah" | "Lanjut">("Menengah");
@@ -123,10 +126,24 @@ export default function OwnerAdminPage() {
   const [compGauza, setCompGauza] = useState("0.85");
   const [compDesc, setCompDesc] = useState("");
   const [compRules, setCompRules] = useState("");
+  const [compStarterCode, setCompStarterCode] = useState("");
   const [trainFile, setTrainFile] = useState<File | null>(null);
   const [testFile, setTestFile] = useState<File | null>(null);
   const [solutionFile, setSolutionFile] = useState<File | null>(null);
   const [hostingBusy, setHostingBusy] = useState(false);
+
+  // Buka otomatis tab & form jika diarahkan dari kartu "+" di /kasus
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sp = new URLSearchParams(window.location.search);
+    const t = sp.get("tab") as AdminTab | null;
+    if (t && ["overview", "users", "competitions", "announcements", "activity", "security"].includes(t)) {
+      setActiveTab(t);
+    }
+    if (sp.get("create") === "1") {
+      setShowCreateCompForm(true);
+    }
+  }, []);
 
   const [siteAnns, setSiteAnns] = useState<AdminAnnouncementItem[]>([]);
   const [annTitle, setAnnTitle] = useState("");
@@ -256,6 +273,7 @@ export default function OwnerAdminPage() {
       fd.append("gauza_score", compGauza || "0.85");
       fd.append("problem_statement", compDesc.trim());
       fd.append("rules_text", compRules.trim());
+      fd.append("starter_code", compStarterCode.trim());
       if (trainFile) fd.append("train_file", trainFile);
       if (testFile) fd.append("test_file", testFile);
       fd.append("solution_file", solutionFile);
@@ -274,9 +292,11 @@ export default function OwnerAdminPage() {
       setCompSlug("");
       setCompDesc("");
       setCompRules("");
+      setCompStarterCode("");
       setTrainFile(null);
       setTestFile(null);
       setSolutionFile(null);
+      setShowCreateCompForm(false);
       await loadHostedAndAnnouncements();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Gagal mempublikasikan kompetisi.");
@@ -821,216 +841,43 @@ export default function OwnerAdminPage() {
         </section>
       )}
 
-      {/* TAB 4A: Host Kompetisi Live (Admin Upload Train/Test + Secret Solution Auto-Scoring) */}
+      {/* TAB 4A: Host Kompetisi Live (Kartu "+" untuk Tambah Kompetisi & Daftar Kartu Aktif) */}
       {activeTab === "competitions" && (
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 lg:col-span-7">
-            <div className="flex items-center gap-2">
-              <Trophy className="h-4 w-4 text-amber-600" />
-              <h2 className="text-sm font-bold">Publikasikan Kompetisi Live</h2>
-            </div>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Unggah dataset <code>train</code>, <code>test</code>, dan kunci jawaban rahasia <code>solution.csv</code> (maks. 20 MB per file; pakai Parquet ZSTD untuk setara ~200 MB CSV). Pengguna langsung melihat kompetisi di <code>/kasus</code>, hanya bisa mengunduh <code>train</code>/<code>test</code>, dan mengunggah <code>submission.csv</code> untuk dinilai otomatis.
-            </p>
-
-            <form onSubmit={handleHostCompetition} className="mt-4 space-y-3 text-xs">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <div>
-                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Judul Kompetisi *</label>
-                  <input
-                    type="text"
-                    required
-                    value={compTitle}
-                    onChange={(e) => setCompTitle(e.target.value)}
-                    placeholder="Contoh: ZAA'DS Churn Challenge 2026"
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Slug ID (opsional)</label>
-                  <input
-                    type="text"
-                    value={compSlug}
-                    onChange={(e) => setCompSlug(e.target.value)}
-                    placeholder="otomatis-dari-judul"
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
-                  />
-                </div>
+        <div className="space-y-5">
+          {/* Grid Kartu Kompetisi + Kartu "+" Tambah Baru */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <button
+              type="button"
+              onClick={() => setShowCreateCompForm((v) => !v)}
+              className={`group flex min-h-[168px] flex-col items-center justify-center gap-2.5 rounded-2xl border-2 border-dashed p-5 text-center transition cursor-pointer ${
+                showCreateCompForm
+                  ? "border-[var(--accent)] bg-[var(--accent)]/12"
+                  : "border-[var(--accent)]/45 bg-[var(--bg-surface)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/6"
+              }`}
+            >
+              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--bg-canvas)] text-[var(--accent)] transition-transform group-hover:scale-110">
+                {showCreateCompForm ? <X className="h-5 w-5" /> : <Plus className="h-6 w-6" />}
               </div>
-
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div>
-                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Level</label>
-                  <select
-                    value={compLevel}
-                    onChange={(e) => setCompLevel(e.target.value as "Pemula" | "Menengah" | "Lanjut")}
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 outline-none focus:border-[var(--accent)]"
-                  >
-                    <option value="Pemula">Pemula</option>
-                    <option value="Menengah">Menengah</option>
-                    <option value="Lanjut">Lanjut</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Metrik Auto-Score</label>
-                  <select
-                    value={compMetric}
-                    onChange={(e) => setCompMetric(e.target.value)}
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
-                  >
-                    <option value="macro_f1">macro_f1</option>
-                    <option value="roc_auc">roc_auc</option>
-                    <option value="accuracy">accuracy</option>
-                    <option value="rmse">rmse</option>
-                    <option value="rmsle">rmsle</option>
-                    <option value="mae">mae</option>
-                    <option value="log_loss">log_loss</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Kolom ID *</label>
-                  <input
-                    type="text"
-                    required
-                    value={compIdCol}
-                    onChange={(e) => setCompIdCol(e.target.value)}
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Kolom Target *</label>
-                  <input
-                    type="text"
-                    required
-                    value={compTargetCol}
-                    onChange={(e) => setCompTargetCol(e.target.value)}
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Skor Baseline Resmi</label>
-                  <input
-                    type="number"
-                    step="0.0001"
-                    value={compBaseline}
-                    onChange={(e) => setCompBaseline(e.target.value)}
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
-                  />
-                </div>
-                <div>
-                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Skor Submission Gauza (Rank 1)</label>
-                  <input
-                    type="number"
-                    step="0.0001"
-                    value={compGauza}
-                    onChange={(e) => setCompGauza(e.target.value)}
-                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
-                  />
-                </div>
-              </div>
-
               <div>
-                <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Deskripsi Masalah</label>
-                <textarea
-                  rows={2}
-                  value={compDesc}
-                  onChange={(e) => setCompDesc(e.target.value)}
-                  placeholder="Jelaskan konteks dataset, target prediksi, dan tantangan utamanya..."
-                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
-                />
-              </div>
-
-              <div>
-                <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Aturan (satu aturan per baris)</label>
-                <textarea
-                  rows={2}
-                  value={compRules}
-                  onChange={(e) => setCompRules(e.target.value)}
-                  placeholder="Unggah submission.csv dengan kolom id dan target tanpa NaN."
-                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-                <label className="flex flex-col gap-1 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 cursor-pointer hover:border-[var(--accent)]">
-                  <span className="font-semibold text-[var(--text-primary)]">Train (.csv / .parquet)</span>
-                  <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
-                    {trainFile ? trainFile.name : "Opsional (bisa diunduh user)"}
-                  </span>
-                  <input
-                    type="file"
-                    accept=".csv,.parquet"
-                    className="hidden"
-                    onChange={(e) => setTrainFile(e.target.files?.[0] || null)}
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 cursor-pointer hover:border-[var(--accent)]">
-                  <span className="font-semibold text-[var(--text-primary)]">Test (.csv / .parquet)</span>
-                  <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
-                    {testFile ? testFile.name : "Opsional (bisa diunduh user)"}
-                  </span>
-                  <input
-                    type="file"
-                    accept=".csv,.parquet"
-                    className="hidden"
-                    onChange={(e) => setTestFile(e.target.files?.[0] || null)}
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1 rounded-xl border border-dashed border-amber-500/50 bg-amber-500/8 p-3 cursor-pointer hover:border-amber-500">
-                  <span className="font-bold text-amber-700 dark:text-amber-300">Kunci Solution * (Rahasia)</span>
-                  <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
-                    {solutionFile ? solutionFile.name : "Wajib! Tertutup dari user"}
-                  </span>
-                  <input
-                    type="file"
-                    accept=".csv,.parquet"
-                    className="hidden"
-                    onChange={(e) => setSolutionFile(e.target.files?.[0] || null)}
-                  />
-                </label>
-              </div>
-
-              <button
-                type="submit"
-                disabled={hostingBusy}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-bold text-white hover:opacity-95 disabled:opacity-50 cursor-pointer"
-              >
-                <Upload className="h-3.5 w-3.5" />
-                <span>{hostingBusy ? "Mengunggah & Mempublikasikan..." : "Publikasikan Kompetisi Live"}</span>
-              </button>
-            </form>
-          </section>
-
-          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
-            <h2 className="text-sm font-bold">Daftar Kompetisi Live Hosted ({hostedComps.length})</h2>
-            <p className="mt-1 text-xs text-[var(--text-secondary)]">
-              Semua item di sini langsung ditarik otomatis oleh halaman <code>/kasus</code> secara live.
-            </p>
-            <div className="mt-3 space-y-2.5">
-              {hostedComps.length === 0 ? (
-                <p className="rounded-xl border border-dashed border-[var(--border-subtle)] p-6 text-center text-xs text-[var(--text-secondary)]">
-                  Belum ada kompetisi yang di-host dari Admin. Unggah dari form di kiri untuk langsung tayang.
+                <p className="text-sm font-extrabold text-[var(--accent)]">
+                  {showCreateCompForm ? "Tutup Form Tambah Kompetisi" : "Tambah Kompetisi Baru"}
                 </p>
-              ) : (
-                hostedComps.map((c) => (
-                  <div
-                    key={c.id}
-                    className="flex items-start justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs"
-                  >
-                    <div className="min-w-0">
-                      <p className="font-bold text-[var(--text-primary)]">{c.title}</p>
-                      <p className="mt-0.5 font-mono text-[10px] text-[var(--accent)]">
-                        /{c.id} · {c.metric_short || c.metric_key} · {c.level || "Menengah"}
-                      </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
-                        ID: {c.id_col || "id"} · Target: {c.target || "target"} · Solution: Terkunci
-                      </p>
-                    </div>
+                <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">
+                  Lengkapi dataset train/test, kunci jawaban solution, metrik, aturan, dan kode starter.
+                </p>
+              </div>
+            </button>
+
+            {hostedComps.map((c) => (
+              <div
+                key={c.id}
+                className="flex min-h-[168px] flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 text-xs"
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="rounded bg-emerald-600/15 px-2 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                      LIVE · {c.level || "Menengah"}
+                    </span>
                     <button
                       type="button"
                       onClick={() => void handleDeleteHostedComp(c.id, c.title)}
@@ -1040,10 +887,222 @@ export default function OwnerAdminPage() {
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </div>
-                ))
-              )}
-            </div>
-          </section>
+                  <p className="mt-2 text-sm font-bold text-[var(--text-primary)]">{c.title}</p>
+                  <p className="mt-1 font-mono text-[10px] text-[var(--accent)]">
+                    /{c.id} · Metrik: {c.metric_short || c.metric_key}
+                  </p>
+                </div>
+                <div className="mt-3 border-t border-[var(--border-subtle)] pt-2 font-mono text-[10px] text-[var(--text-secondary)]">
+                  ID: {c.id_col || "id"} · Target: {c.target || "target"} · Solution: Terkunci
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {showCreateCompForm && (
+            <section className="zaa-pop rounded-2xl border border-[var(--accent)]/45 bg-[var(--bg-surface)] p-4 sm:p-6">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Trophy className="h-4 w-4 text-amber-600" />
+                  <h2 className="text-sm font-bold">Form Requirement Lengkap Kompetisi Baru</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowCreateCompForm(false)}
+                  className="rounded-lg p-1 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                Unggah dataset <code>train</code>, <code>test</code>, dan kunci jawaban rahasia <code>solution.csv</code> (maks. 20 MB per file; pakai Parquet ZSTD untuk setara ~200 MB CSV). Kompetisi langsung muncul sebagai kartu baru di <code>/kasus</code>.
+              </p>
+
+              <form onSubmit={handleHostCompetition} className="mt-4 space-y-3 text-xs">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Judul Kompetisi *</label>
+                    <input
+                      type="text"
+                      required
+                      value={compTitle}
+                      onChange={(e) => setCompTitle(e.target.value)}
+                      placeholder="Contoh: ZAA'DS Churn Challenge 2026"
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Slug ID (opsional)</label>
+                    <input
+                      type="text"
+                      value={compSlug}
+                      onChange={(e) => setCompSlug(e.target.value)}
+                      placeholder="otomatis-dari-judul"
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Level</label>
+                    <select
+                      value={compLevel}
+                      onChange={(e) => setCompLevel(e.target.value as "Pemula" | "Menengah" | "Lanjut")}
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 outline-none focus:border-[var(--accent)]"
+                    >
+                      <option value="Pemula">Pemula</option>
+                      <option value="Menengah">Menengah</option>
+                      <option value="Lanjut">Lanjut</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Metrik Auto-Score</label>
+                    <select
+                      value={compMetric}
+                      onChange={(e) => setCompMetric(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                    >
+                      <option value="macro_f1">macro_f1</option>
+                      <option value="roc_auc">roc_auc</option>
+                      <option value="accuracy">accuracy</option>
+                      <option value="rmse">rmse</option>
+                      <option value="rmsle">rmsle</option>
+                      <option value="mae">mae</option>
+                      <option value="log_loss">log_loss</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Kolom ID *</label>
+                    <input
+                      type="text"
+                      required
+                      value={compIdCol}
+                      onChange={(e) => setCompIdCol(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Kolom Target *</label>
+                    <input
+                      type="text"
+                      required
+                      value={compTargetCol}
+                      onChange={(e) => setCompTargetCol(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Skor Baseline Resmi</label>
+                    <input
+                      type="number"
+                      step="0.0001"
+                      value={compBaseline}
+                      onChange={(e) => setCompBaseline(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Skor Submission Gauza (Rank 1)</label>
+                    <input
+                      type="number"
+                      step="0.0001"
+                      value={compGauza}
+                      onChange={(e) => setCompGauza(e.target.value)}
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Deskripsi Soal &amp; Konteks Dataset</label>
+                  <textarea
+                    rows={2}
+                    value={compDesc}
+                    onChange={(e) => setCompDesc(e.target.value)}
+                    placeholder="Jelaskan konteks dataset, target prediksi, dan tantangan utamanya..."
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Aturan &amp; Kriteria (satu per baris)</label>
+                    <textarea
+                      rows={3}
+                      value={compRules}
+                      onChange={(e) => setCompRules(e.target.value)}
+                      placeholder="Unggah submission.csv dengan kolom id dan target tanpa NaN."
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Starter Code Python (opsional)</label>
+                    <textarea
+                      rows={3}
+                      value={compStarterCode}
+                      onChange={(e) => setCompStarterCode(e.target.value)}
+                      placeholder="import pandas as pd&#10;# Kode baseline awal untuk peserta..."
+                      className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  <label className="flex flex-col gap-1 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 cursor-pointer hover:border-[var(--accent)]">
+                    <span className="font-semibold text-[var(--text-primary)]">Train (.csv / .parquet)</span>
+                    <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                      {trainFile ? trainFile.name : "Opsional (bisa diunduh user)"}
+                    </span>
+                    <input
+                      type="file"
+                      accept=".csv,.parquet"
+                      className="hidden"
+                      onChange={(e) => setTrainFile(e.target.files?.[0] || null)}
+                    />
+                  </label>
+
+                  <label className="flex flex-col gap-1 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 cursor-pointer hover:border-[var(--accent)]">
+                    <span className="font-semibold text-[var(--text-primary)]">Test (.csv / .parquet)</span>
+                    <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                      {testFile ? testFile.name : "Opsional (bisa diunduh user)"}
+                    </span>
+                    <input
+                      type="file"
+                      accept=".csv,.parquet"
+                      className="hidden"
+                      onChange={(e) => setTestFile(e.target.files?.[0] || null)}
+                    />
+                  </label>
+
+                  <label className="flex flex-col gap-1 rounded-xl border border-dashed border-amber-500/50 bg-amber-500/8 p-3 cursor-pointer hover:border-amber-500">
+                    <span className="font-bold text-amber-700 dark:text-amber-300">Kunci Solution * (Rahasia)</span>
+                    <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                      {solutionFile ? solutionFile.name : "Wajib! Tertutup dari user"}
+                    </span>
+                    <input
+                      type="file"
+                      accept=".csv,.parquet"
+                      className="hidden"
+                      onChange={(e) => setSolutionFile(e.target.files?.[0] || null)}
+                    />
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={hostingBusy}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-2.5 text-xs font-bold text-white hover:opacity-95 disabled:opacity-50 cursor-pointer"
+                >
+                  <Upload className="h-3.5 w-3.5" />
+                  <span>{hostingBusy ? "Mengunggah & Mempublikasikan..." : "Publikasikan Kompetisi Live"}</span>
+                </button>
+              </form>
+            </section>
+          )}
         </div>
       )}
 

@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowLeft,
   Award,
   BookOpen,
   Brain,
@@ -11,9 +12,14 @@ import {
   ExternalLink,
   Flame,
   Play,
+  Plus,
+  RefreshCw,
   Trophy,
   Upload,
+  Users,
 } from "lucide-react";
+import Link from "next/link";
+import { getAuthToken, getStoredUser } from "@/lib/auth-client";
 import { getBackendUrl, probeBackendHealth } from "@/lib/backend-client";
 import { isPyodideLoaded, readPyodideTextFile, runPyodideCell, type CellOutput } from "@/lib/pyodide-runner";
 import { CodeCellEditor } from "./CodeCellEditor";
@@ -162,15 +168,22 @@ interface CompetitionArenaProps {
 }
 
 export function CompetitionArena({ competitions, cases, interviewMarkdown }: CompetitionArenaProps) {
-  const [section, setSection] = useState<"ara" | "datasense" | "cases" | "interview">("ara");
+  const [section, setSection] = useState<"ara" | "ranking" | "datasense" | "cases" | "interview">("ara");
   const [levelFilter, setLevelFilter] = useState<string>("Semua");
   const [hostedComps, setHostedComps] = useState<CompetitionItem[]>([]);
+  const [globalStreaks, setGlobalStreaks] = useState<Array<{ display_name: string; streak_count: number; best_streak: number; updated_at: string }>>([]);
+  const [globalCompEntries, setGlobalCompEntries] = useState<Array<{ id: number; competition_id: string; label: string; notes: string; roc_auc: number; created_at: string }>>([]);
+  const [rankingCompFilter, setRankingCompFilter] = useState<string>("ALL");
+  const [loadingGlobalRank, setLoadingGlobalRank] = useState(false);
+  const currentUser = typeof window !== "undefined" ? getStoredUser() : null;
+  const currentUserName = currentUser?.name || "";
+  const isOwner = currentUser?.role === "owner";
   const allCompetitions = useMemo(() => {
     const liveIds = new Set(hostedComps.map((h) => h.id));
     return [...hostedComps, ...competitions.filter((c) => !liveIds.has(c.id))];
   }, [hostedComps, competitions]);
-  const [selectedCompId, setSelectedCompId] = useState<string>(competitions[0]?.id || "");
-  const comp = allCompetitions.find((c) => c.id === selectedCompId) || allCompetitions[0];
+  const [selectedCompId, setSelectedCompId] = useState<string | null>(null);
+  const comp = selectedCompId ? allCompetitions.find((c) => c.id === selectedCompId) || null : null;
 
   const [activeCase, setActiveCase] = useState<CaseItem>(cases[0]);
   const [code, setCode] = useState<string>(comp?.starter_code || "");
@@ -221,16 +234,41 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
     }
   };
 
+  const refreshGlobalRankings = async () => {
+    setLoadingGlobalRank(true);
+    try {
+      const h = await probeBackendHealth(2000);
+      if (h.ok) {
+        const res = await fetch(`${getBackendUrl()}/api/competitions/global-ranking`, { cache: "no-store" });
+        if (res.ok) {
+          const d = await res.json();
+          setGlobalStreaks(Array.isArray(d.streak_ranking) ? d.streak_ranking : []);
+          setGlobalCompEntries(Array.isArray(d.competition_entries) ? d.competition_entries : []);
+        }
+      }
+    } catch {
+      // abaikan
+    } finally {
+      setLoadingGlobalRank(false);
+    }
+  };
+
+  useEffect(() => {
+    if (section === "ranking") {
+      void refreshGlobalRankings();
+    }
+  }, [section]);
+
   useEffect(() => {
     if (!comp) return;
     setUserEntries(readLocalLeaderboard(`ds_local_leaderboard_${comp.id}`));
     void probeBackendHealth(1500).then((h) => {
       setHasFastApi(h.ok);
       if (h.ok) {
-        fetch(`${getBackendUrl()}/api/competitions/${comp.id}/leaderboard`)
+        fetch(`${getBackendUrl()}/api/competitions/${comp.id}/leaderboard`, { cache: "no-store" })
           .then((r) => (r.ok ? r.json() : { entries: [] }))
           .then((d) => {
-            if (Array.isArray(d.entries) && d.entries.length > 0) {
+            if (Array.isArray(d.entries)) {
               setUserEntries(d.entries);
             }
           })
@@ -317,9 +355,13 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
 
   const recordLocalScore = (score: number, label: string, notes: string) => {
     const clean = Number(score.toFixed(4));
+    const taggedLabel =
+      currentUserName && !label.toLowerCase().includes(currentUserName.toLowerCase())
+        ? `${currentUserName} · ${label}`
+        : label;
     const entry: LeaderboardEntry = {
       id: Date.now(),
-      label,
+      label: taggedLabel,
       notes,
       roc_auc: clean,
       pr_auc: clean,
@@ -340,9 +382,12 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
       const h = await probeBackendHealth(1000);
       setHasFastApi(h.ok);
       if (h.ok) {
+        const token = getAuthToken();
+        const headers: Record<string, string> = { "Content-Type": "application/json" };
+        if (token) headers.Authorization = `Bearer ${token}`;
         const res = await fetch(`${getBackendUrl()}/api/competitions/${comp.id}/submit`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers,
           body: JSON.stringify({
             competition_id: comp.id,
             label: `${subLabel || "Eksperimen"}${opts.sourceLabel ? ` (${opts.sourceLabel})` : ""}`,
@@ -415,6 +460,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
         {(
           [
             ["ara", `Kompetisi (${allCompetitions.length}) & Ranking`],
+            ["ranking", "Peringkat Pengguna Global"],
             ["datasense", "Data Sense, Rumus & Write Up Juara"],
             ["cases", `${cases.length} Studi Kasus Data Science`],
             ["interview", `Bank Soal Interview (${interviewLines.length})`],
@@ -438,66 +484,133 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
         ))}
       </div>
 
-      {section === "ara" && comp && (
-        <div className="space-y-4">
+      {section === "ara" && !comp && (
+        <div className="space-y-5">
           {/* Filter Level Pemula -> Menengah -> Lanjut */}
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-semibold text-[var(--text-secondary)]">Tingkat Kesulitan:</span>
-            {["Semua", "Pemula", "Menengah", "Lanjut"].map((lv) => (
-              <button
-                key={lv}
-                type="button"
-                onClick={() => setLevelFilter(lv)}
-                className={`rounded-lg border px-3 py-1 font-semibold cursor-pointer ${
-                  levelFilter === lv
-                    ? "border-amber-600 bg-amber-600 text-white"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-amber-600"
-                }`}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-semibold text-[var(--text-secondary)]">Tingkat Kesulitan:</span>
+              {["Semua", "Pemula", "Menengah", "Lanjut"].map((lv) => (
+                <button
+                  key={lv}
+                  type="button"
+                  onClick={() => setLevelFilter(lv)}
+                  className={`rounded-lg border px-3 py-1.5 font-semibold cursor-pointer transition ${
+                    levelFilter === lv
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] hover:border-[var(--accent)]"
+                  }`}
+                >
+                  {lv}
+                </button>
+              ))}
+            </div>
+            <span className="font-mono text-xs text-[var(--text-secondary)]">
+              {visibleCompetitions.length} arena siap diikuti
+            </span>
+          </div>
+
+          {/* Grid Kartu Kompetisi Bersih (Klik Kartu untuk Masuk ke Masing Masing Kompetisi) */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {isOwner && (
+              <Link
+                href="/admin?tab=competitions&create=1"
+                className="group flex min-h-[210px] flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-[var(--accent)]/45 bg-[var(--accent)]/5 p-6 text-center transition hover:border-[var(--accent)] hover:bg-[var(--accent)]/10"
               >
-                {lv}
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[var(--accent)]/40 bg-[var(--bg-surface)] text-[var(--accent)] transition-transform group-hover:scale-110">
+                  <Plus className="h-6 w-6" />
+                </div>
+                <div>
+                  <p className="text-sm font-extrabold text-[var(--accent)]">Tambah Kompetisi Baru</p>
+                  <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                    Unggah train, test, kunci jawaban solution, dan atur metrik penilaian otomatis di Panel Admin.
+                  </p>
+                </div>
+              </Link>
+            )}
+
+            {visibleCompetitions.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setSelectedCompId(item.id);
+                  setCode(item.starter_code);
+                  setOutputs([]);
+                  setSubMsg("");
+                  setManualScoreInput("");
+                }}
+                className="group flex min-h-[210px] flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 text-left transition hover:border-[var(--accent)] hover:shadow-md cursor-pointer"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate font-mono text-[11px] font-bold uppercase tracking-wide text-[var(--accent)]">
+                      {item.badge}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-1">
+                      {item.hosted_live && (
+                        <span className="rounded bg-emerald-600/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                          LIVE
+                        </span>
+                      )}
+                      {item.level && (
+                        <span className="rounded bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)]">
+                          {item.level}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <h2 className="line-clamp-2 text-base font-extrabold leading-snug tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent)]">
+                    {item.title}
+                  </h2>
+
+                  {item.problem_statement && (
+                    <p className="line-clamp-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                      {item.problem_statement}
+                    </p>
+                  )}
+                </div>
+
+                <div className="mt-4 space-y-2 border-t border-[var(--border-subtle)] pt-3">
+                  <div className="flex items-center justify-between font-mono text-[11px]">
+                    <span className="text-[var(--text-secondary)]">Metrik: {item.metric_short || "Score"}</span>
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400">
+                      Rank 1: {item.gauza_score ?? "-"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs font-semibold">
+                    <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+                      Baseline: {item.baseline_score ?? "-"}
+                    </span>
+                    <span className="text-[var(--accent)] group-hover:underline">Buka Arena →</span>
+                  </div>
+                </div>
               </button>
             ))}
           </div>
+        </div>
+      )}
 
-          {/* Selector Kompetisi */}
-          <div className="flex flex-wrap gap-2">
-            {visibleCompetitions.map((item) => {
-              const active = item.id === comp.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => {
-                    setSelectedCompId(item.id);
-                    setCode(item.starter_code);
-                    setOutputs([]);
-                    setSubMsg("");
-                    setManualScoreInput("");
-                  }}
-                  className={`rounded-xl border px-3.5 py-2 text-left text-xs transition cursor-pointer ${
-                    active
-                      ? "border-[var(--accent)] bg-[var(--accent)] text-white shadow-xs"
-                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)]"
-                  }`}
-                >
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-bold">{item.badge}</span>
-                    {item.level && (
-                      <span
-                        className={`rounded px-1.5 py-0.5 text-[9px] font-bold ${
-                          active ? "bg-white/20 text-white" : "bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
-                        }`}
-                      >
-                        {item.level}
-                      </span>
-                    )}
-                  </div>
-                  <span className={`block text-[10px] ${active ? "text-white/85" : "text-[var(--text-secondary)]"}`}>
-                    {item.metric_short || "Score"} · Baseline {item.baseline_score ?? "-"} · Gauza {item.gauza_score ?? "-"}
-                  </span>
-                </button>
-              );
-            })}
+      {section === "ara" && comp && (
+        <div className="space-y-4">
+          {/* Bar Navigasi Kembali ke Daftar Kartu Kompetisi */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedCompId(null);
+                setOutputs([]);
+                setSubMsg("");
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span>Kembali ke Daftar Kompetisi</span>
+            </button>
+            <span className="font-mono text-xs text-[var(--text-secondary)]">
+              {comp.badge} · {comp.level || "Menengah"}
+            </span>
           </div>
 
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
@@ -634,9 +747,27 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
                     <Award className="h-4 w-4 text-amber-600" />
                     <h3 className="text-sm font-bold">Papan Peringkat &amp; Submission</h3>
                   </div>
-                  <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
-                    {lowerBetter ? "↓ Makin Kecil Makin Baik" : "↑ Makin Besar Makin Baik"}
-                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      title="Segarkan peringkat semua peserta"
+                      onClick={() => {
+                        if (!comp) return;
+                        fetch(`${getBackendUrl()}/api/competitions/${comp.id}/leaderboard`, { cache: "no-store" })
+                          .then((r) => (r.ok ? r.json() : { entries: [] }))
+                          .then((d) => {
+                            if (Array.isArray(d.entries)) setUserEntries(d.entries);
+                          })
+                          .catch(() => {});
+                      }}
+                      className="rounded border border-[var(--border-subtle)] p-1 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                    >
+                      <RefreshCw className="h-3 w-3" />
+                    </button>
+                    <span className="rounded bg-[var(--bg-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
+                      {lowerBetter ? "↓ Makin Kecil Makin Baik" : "↑ Makin Besar Makin Baik"}
+                    </span>
+                  </div>
                 </div>
 
                 <input
@@ -762,6 +893,161 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
                 onInsertCode={(c) => setCode(c)}
               />
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* TAB PERINGKAT PENGGUNA GLOBAL (LIHAT RANKING SEMUA PESERTA & STREAK) */}
+      {section === "ranking" && (
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
+            <div>
+              <h2 className="flex items-center gap-2 text-lg font-bold">
+                <Users className="h-5 w-5 text-[var(--accent)]" />
+                <span>Peringkat Global Peserta ZAA&apos;DS</span>
+              </h2>
+              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                Pantau skor submission kompetisi dan konsistensi streak belajar seluruh peserta secara terbuka.
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={loadingGlobalRank}
+              onClick={() => void refreshGlobalRankings()}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-semibold hover:border-[var(--accent)] cursor-pointer disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${loadingGlobalRank ? "animate-spin" : ""}`} />
+              <span>Segarkan Ranking</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            {/* Peringkat Submission Kompetisi Lintas Peserta */}
+            <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-7">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+                <h3 className="flex items-center gap-2 text-sm font-bold">
+                  <Trophy className="h-4 w-4 text-amber-500" />
+                  <span>Ranking Submission Kompetisi</span>
+                </h3>
+                <select
+                  value={rankingCompFilter}
+                  onChange={(e) => setRankingCompFilter(e.target.value)}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs outline-none focus:border-[var(--accent)]"
+                >
+                  <option value="ALL">Semua Kompetisi</option>
+                  {allCompetitions.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.badge}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="mt-3 overflow-x-auto">
+                {(() => {
+                  const rows = globalCompEntries.filter(
+                    (r) => rankingCompFilter === "ALL" || r.competition_id === rankingCompFilter
+                  );
+                  if (rows.length === 0) {
+                    return (
+                      <p className="py-10 text-center text-xs text-[var(--text-secondary)]">
+                        Belum ada submission peserta pada filter ini. Jadilah yang pertama mengirim submission!
+                      </p>
+                    );
+                  }
+                  return (
+                    <table className="w-full min-w-[460px] text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[var(--border-subtle)] text-[11px] text-[var(--text-secondary)]">
+                          <th className="py-2 pr-3">Rank</th>
+                          <th className="py-2 pr-3">Peserta &amp; Model</th>
+                          <th className="py-2 pr-3">Kompetisi</th>
+                          <th className="py-2 text-right">Skor</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[var(--border-subtle)]">
+                        {rows.map((r, idx) => {
+                          const isMine =
+                            currentUserName &&
+                            r.label.toLowerCase().includes(currentUserName.toLowerCase());
+                          return (
+                            <tr key={r.id} className={isMine ? "bg-[var(--accent)]/8" : ""}>
+                              <td className="py-2.5 pr-3 font-mono font-bold text-[var(--accent)]">#{idx + 1}</td>
+                              <td className="py-2.5 pr-3">
+                                <p className="font-semibold text-[var(--text-primary)]">{r.label}</p>
+                                {r.notes && (
+                                  <p className="text-[10px] text-[var(--text-secondary)]">{r.notes}</p>
+                                )}
+                              </td>
+                              <td className="py-2.5 pr-3 font-mono text-[11px] text-[var(--text-secondary)]">
+                                {r.competition_id}
+                              </td>
+                              <td className="py-2.5 text-right font-mono font-bold text-emerald-700 dark:text-emerald-400">
+                                {r.roc_auc}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  );
+                })()}
+              </div>
+            </section>
+
+            {/* Peringkat Streak Harian Peserta */}
+            <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
+              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+                <h3 className="flex items-center gap-2 text-sm font-bold">
+                  <Flame className="h-4 w-4 text-orange-500" />
+                  <span>Ranking Streak Belajar</span>
+                </h3>
+                <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+                  {globalStreaks.length} peserta
+                </span>
+              </div>
+
+              <div className="mt-3 space-y-2">
+                {globalStreaks.length === 0 ? (
+                  <p className="py-10 text-center text-xs text-[var(--text-secondary)]">
+                    Peringkat streak akan muncul otomatis begitu peserta aktif belajar.
+                  </p>
+                ) : (
+                  globalStreaks.map((u, idx) => {
+                    const isMine =
+                      currentUserName &&
+                      u.display_name.toLowerCase() === currentUserName.toLowerCase();
+                    return (
+                      <div
+                        key={`${u.display_name}-${idx}`}
+                        className={`flex items-center justify-between rounded-lg border px-3 py-2.5 text-xs ${
+                          isMine
+                            ? "border-[var(--accent)]/50 bg-[var(--accent)]/8"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+                        }`}
+                      >
+                        <div className="flex min-w-0 items-center gap-2.5">
+                          <span className="w-6 font-mono font-bold text-[var(--accent)]">#{idx + 1}</span>
+                          <div className="min-w-0">
+                            <p className="truncate font-semibold text-[var(--text-primary)]">
+                              {u.display_name}
+                              {isMine ? " (Kamu)" : ""}
+                            </p>
+                            <p className="font-mono text-[10px] text-[var(--text-secondary)]">
+                              Terbaik: {u.best_streak} hari
+                            </p>
+                          </div>
+                        </div>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-orange-500/12 px-2 py-1 font-mono text-xs font-bold text-orange-600 dark:text-orange-400">
+                          <Flame className="h-3 w-3 fill-orange-500 text-orange-500" />
+                          {u.streak_count} hr
+                        </span>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            </section>
           </div>
         </div>
       )}

@@ -16,6 +16,7 @@ from app.services.auth_store import (
     issue_token,
     record_telemetry,
     register_user,
+    update_user_profile,
     verify_token,
 )
 
@@ -43,6 +44,13 @@ class SignInReq(BaseModel):
 class ChangePasswordReq(BaseModel):
     old_password: str = Field(..., min_length=1, max_length=128)
     new_password: str = Field(..., min_length=8, max_length=128)
+
+
+class UpdateProfileReq(BaseModel):
+    name: str | None = Field(default=None, max_length=80)
+    avatar_data: str | None = Field(default=None, max_length=500_000)
+    bio: str | None = Field(default=None, max_length=240)
+    institution: str | None = Field(default=None, max_length=100)
 
 
 class TelemetryReq(BaseModel):
@@ -120,6 +128,27 @@ def me(authorization: str | None = Header(default=None)) -> dict[str, Any]:
     # Sliding session 7 hari: perpanjang token otomatis selama user aktif
     fresh_token = issue_token(db_user)
     return {"ok": True, "user": db_user, "token": fresh_token}
+
+
+@router.put("/profile")
+def update_profile(req: UpdateProfileReq, authorization: str | None = Header(default=None)) -> dict[str, Any]:
+    user = _bearer_user(authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Silakan login terlebih dahulu.")
+    try:
+        updated = update_user_profile(
+            user["id"],
+            name=req.name,
+            avatar_data=req.avatar_data,
+            bio=req.bio,
+            institution=req.institution,
+        )
+        fresh_token = issue_token(updated)
+        return {"ok": True, "user": updated, "token": fresh_token}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @router.post("/change-password")

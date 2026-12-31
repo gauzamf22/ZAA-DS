@@ -97,6 +97,13 @@ def init_db() -> None:
                     cta_href TEXT DEFAULT '/kasus',
                     created_at TEXT NOT NULL
                 );
+                CREATE TABLE IF NOT EXISTS user_streaks (
+                    user_id TEXT PRIMARY KEY,
+                    display_name TEXT NOT NULL,
+                    streak_count INTEGER NOT NULL DEFAULT 1,
+                    best_streak INTEGER NOT NULL DEFAULT 1,
+                    updated_at TEXT NOT NULL
+                );
                 """
             )
         else:
@@ -146,6 +153,13 @@ def init_db() -> None:
                     badge_label TEXT DEFAULT 'Update Baru',
                     cta_href TEXT DEFAULT '/kasus',
                     created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS user_streaks (
+                    user_id TEXT PRIMARY KEY,
+                    display_name TEXT NOT NULL,
+                    streak_count INTEGER NOT NULL DEFAULT 1,
+                    best_streak INTEGER NOT NULL DEFAULT 1,
+                    updated_at TEXT NOT NULL
                 );
                 """
             )
@@ -543,5 +557,77 @@ def delete_site_announcement(ann_id: int) -> dict[str, Any]:
         cur.execute(_q("DELETE FROM site_announcements WHERE id = ?", is_pg), (ann_id,))
         conn.commit()
         return {"ok": True, "deleted": ann_id}
+    finally:
+        conn.close()
+
+
+def upsert_user_streak(user_id: str, display_name: str, streak_count: int, best_streak: int) -> dict[str, Any]:
+    init_db()
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    clean_uid = str(user_id).strip()[:120]
+    clean_name = str(display_name or "Pengguna").strip()[:80]
+    sc = max(1, min(int(streak_count), 3650))
+    bs = max(sc, min(int(best_streak), 3650))
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            _q(
+                """
+                INSERT INTO user_streaks (user_id, display_name, streak_count, best_streak, updated_at)
+                VALUES (?, ?, ?, ?, ?)
+                ON CONFLICT(user_id) DO UPDATE SET
+                    display_name = excluded.display_name,
+                    streak_count = excluded.streak_count,
+                    best_streak = CASE WHEN excluded.best_streak > user_streaks.best_streak THEN excluded.best_streak ELSE user_streaks.best_streak END,
+                    updated_at = excluded.updated_at
+                """,
+                is_pg,
+            ),
+            (clean_uid, clean_name, sc, bs, now),
+        )
+        conn.commit()
+        return {"ok": True, "user_id": clean_uid, "display_name": clean_name, "streak_count": sc, "best_streak": bs}
+    finally:
+        conn.close()
+
+
+def get_global_user_rankings(limit: int = 50) -> dict[str, Any]:
+    """Mengembalikan papan peringkat publik lintas pengguna (tanpa email/data sensitif)."""
+    init_db()
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            _q(
+                """
+                SELECT display_name, streak_count, best_streak, updated_at
+                FROM user_streaks
+                ORDER BY streak_count DESC, best_streak DESC, updated_at DESC
+                LIMIT ?
+                """,
+                is_pg,
+            ),
+            (limit,),
+        )
+        streak_rows = _fetchall(cur, is_pg)
+
+        cur.execute(
+            _q(
+                """
+                SELECT id, competition_id, label, notes, roc_auc, f1, log_loss, created_at
+                FROM leaderboard
+                ORDER BY roc_auc DESC, id DESC
+                LIMIT ?
+                """,
+                is_pg,
+            ),
+            (limit * 2,),
+        )
+        comp_rows = _fetchall(cur, is_pg)
+        return {
+            "streak_ranking": streak_rows,
+            "competition_entries": comp_rows,
+        }
     finally:
         conn.close()

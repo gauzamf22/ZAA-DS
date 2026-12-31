@@ -19,18 +19,20 @@ from sklearn.metrics import (
 )
 
 from app.config import SOURCE_ROOT
-from app.routers.auth import _require_owner
+from app.routers.auth import _bearer_user, _require_owner
 from app.services.progress_store import (
     add_leaderboard_entry,
     create_site_announcement,
     delete_hosted_competition,
     delete_site_announcement,
+    get_global_user_rankings,
     get_hosted_competition_for_grading,
     get_hosted_competition_public_file,
     list_hosted_competitions,
     list_leaderboard,
     list_site_announcements,
     upsert_hosted_competition,
+    upsert_user_streak,
 )
 
 router = APIRouter(prefix="/api/competitions", tags=["competitions"])
@@ -64,6 +66,11 @@ class AnnouncementReq(BaseModel):
     message: str = Field(..., min_length=5, max_length=500)
     badge_label: str = Field(default="Update Baru", max_length=40)
     cta_href: str = Field(default="/kasus", max_length=160)
+
+
+class StreakSyncReq(BaseModel):
+    streak_count: int = Field(default=1, ge=1, le=3650)
+    best_streak: int = Field(default=1, ge=1, le=3650)
 
 
 def _read_tabular_bytes(blob: bytes, filename: str) -> pd.DataFrame:
@@ -128,6 +135,24 @@ def get_live_hosted_catalog() -> dict[str, Any]:
 def get_live_announcements() -> dict[str, Any]:
     """Endpoint publik notifikasi update fitur & kompetisi terbaru untuk lonceng notifikasi pengguna."""
     return {"announcements": list_site_announcements(25)}
+
+
+@router.get("/global-ranking")
+def get_public_global_ranking() -> dict[str, Any]:
+    """Papan peringkat publik lintas pengguna (ranking kompetisi dan streak belajar)."""
+    return get_global_user_rankings(50)
+
+
+@router.post("/streak-sync")
+def sync_user_streak(
+    req: StreakSyncReq,
+    authorization: str | None = Header(default=None),
+) -> dict[str, Any]:
+    """Menyinkronkan streak harian pengguna login ke papan peringkat global."""
+    user = _bearer_user(authorization)
+    if not user:
+        raise HTTPException(status_code=401, detail="Login terlebih dahulu untuk menyinkronkan streak.")
+    return upsert_user_streak(user["id"], user["name"], req.streak_count, req.best_streak)
 
 
 @router.post("/admin/announcements")
@@ -292,8 +317,20 @@ def get_leaderboard(competition_id: str = "ara-its-8-churn") -> dict[str, Any]:
 
 
 @router.post("/{competition_id}/submit")
-def submit_prediction(competition_id: str, req: SubmitReq) -> dict[str, Any]:
-    # 0. Cek apakah ini kompetisi Live Hosted oleh Admin (Kaggle-Style Auto-Grading terhadap secret solution.csv!)
+def submit_prediction(
+    competition_id: str,
+    req: SubmitReq,
+    authorization: str | None = Header(default=None),
+) -> dict[str, Any]:
+    # Otomatis sertakan nama pengguna yang sedang login agar seluruh peserta bisa melihat pemilik ranking
+    user = _bearer_user(authorization)
+    display_label = (req.label or "Eksperimen Baseline").strip()
+    if user and user.get("name"):
+        uname = str(user["name"]).strip()
+        if uname and uname.lower() not in display_label.lower():
+            display_label = f"{uname} · {display_label}"[:120]
+
+    # 0. Cek apakah ini kompetisi Live Hosted oleh Admin (Auto-Grading terhadap secret solution.csv!)
     hosted = get_hosted_competition_for_grading(competition_id)
     if hosted and hosted.get("solution_blob"):
         if not req.csv_text or not req.csv_text.strip():
@@ -311,8 +348,8 @@ def submit_prediction(competition_id: str, req: SubmitReq) -> dict[str, Any]:
         metrics = {"roc_auc": score, "pr_auc": score, "f1": score, "log_loss": score}
         entry = add_leaderboard_entry(
             competition_id,
-            req.label,
-            req.notes or f"Auto-graded Kaggle ({meta.get('metric_short', mkey)} | {len(sub_df)} baris)",
+            display_label,
+            req.notes or f"Auto-graded ({meta.get('metric_short', mkey)} | {len(sub_df)} baris)",
             metrics,
         )
         return {
@@ -350,7 +387,7 @@ def submit_prediction(competition_id: str, req: SubmitReq) -> dict[str, Any]:
 
         labels_df = load_ara_labels()
         metrics = score_submission(sub, labels_df)
-        entry = add_leaderboard_entry(competition_id, req.label, req.notes, metrics)
+        entry = add_leaderboard_entry(competition_id, display_label, req.notes, metrics)
         return {
             "ok": True,
             "validation": validation,
@@ -399,7 +436,7 @@ def submit_prediction(competition_id: str, req: SubmitReq) -> dict[str, Any]:
         rmsle = round(float(np.sqrt(np.mean((np.log1p(y_pred) - np.log1p(y_true)) ** 2))), 4)
         rmse = round(float(np.sqrt(np.mean((y_pred - y_true) ** 2))), 4)
         metrics = {"roc_auc": rmsle, "pr_auc": rmse, "f1": rmsle, "log_loss": rmsle}
-        entry = add_leaderboard_entry(competition_id, req.label, req.notes or f"Big Scale 20k holdout | RMSE {rmse}", metrics)
+        entry = add_leaderboard_entry(competition_id, display_label, req.notes or f"Big Scale 20k holdout | RMSE {rmse}", metrics)
         return {
             "ok": True,
             "validation": {"valid": True, "rows": len(merged)},
@@ -433,7 +470,7 @@ def submit_prediction(competition_id: str, req: SubmitReq) -> dict[str, Any]:
 
     clean_score = round(float(score_val), 4)
     metrics = {"roc_auc": clean_score, "pr_auc": clean_score, "f1": clean_score, "log_loss": clean_score}
-    entry = add_leaderboard_entry(competition_id, req.label, note_extra or "Submission eksperimen", metrics)
+    entry = add_leaderboard_entry(competition_id, display_label, note_extra or "Submission eksperimen", metrics)
     return {
         "ok": True,
         "validation": {"valid": True},

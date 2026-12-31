@@ -79,7 +79,7 @@ Cakupan teknis repositori saat ini:
 | **Notebook Lab (45)** | `/notebook` | Editor dan runner notebook bergaya Kaggle dengan keluaran grafik langsung, Variable Inspector, pratinjau Markdown, dan 140 kuis |
 | **Dataset Hub (37)** | `/datasets` | Katalog 37 dataset lokal, Kaggle, citra PCD, dan Parquet Big Data lengkap dengan pratinjau tabel dan profil kolom |
 | **SQL Studio & Big Data** | `/sql` | Editor SQLite, DuckDB OLAP, DDL/DML Sandbox, migrasi MySQL, audit FD 1NF sampai BCNF, SQL Graph, 20 kueri referensi, dan 30 tantangan *auto grader* |
-| **Kompetisi & Kasus** | `/kasus` | 13+ arena kompetisi (termasuk kompetisi live dari Admin), penilaian otomatis `submission.csv`, 18 studi kasus, tab Data Sense KaTeX, dan bank soal wawancara |
+| **Kompetisi & Kasus** | `/kasus` | Katalog kartu 13+ arena kompetisi (termasuk kartu `+` khusus Admin), penilaian otomatis `submission.csv` atas nama peserta, tab **Peringkat Pengguna Global**, 18 studi kasus, tab Data Sense KaTeX, dan bank soal wawancara |
 | **Algoritma & Arsitektur** | `/algoritma` | 14 algoritma utama dan 8 rumus statistika dalam KaTeX lengkap dengan pemetaan simbol rumus ke Python |
 | **Big Data & GPU Lab** | `/bigdata` | Eksperimen kompresi Parquet ZSTD, perbandingan Polars dengan Pandas, DuckDB OLAP, serta panduan pemanfaatan GPU |
 | **MLOps & HF Spaces** | `/mlops` | Pengemasan model (`joblib`, ONNX), layanan FastAPI, Docker, pemantauan *data drift* PSI, dan panduan publikasi |
@@ -87,7 +87,7 @@ Cakupan teknis repositori saat ini:
 | **Dokumen & Diagram** | `/docs` | 15 dokumen teori inti, 15 bahasan mendalam, 15 diagram arsitektur, dan PDF Handbook |
 | **Cheatsheet & Glosarium** | `/cheatsheet`, `/glosarium` | Ringkasan sintaks terkelompok dan kamus istilah Data Science berbahasa Indonesia |
 | **151 Referensi** | `/referensi` | 105 repositori GitHub, 34 kompetisi Kaggle, dan 12 rujukan Hugging Face |
-| **AI Tutor & Admin** | `/ai-tutor`, `/admin` | Asisten AI dengan RAG lokal dan tombol mengambang di setiap halaman; panel Admin untuk pemantauan pengguna, hosting kompetisi Kaggle, dan siaran notifikasi |
+| **AI Tutor, Profil & Admin** | `/ai-tutor`, `/settings`, `/admin` | Asisten AI dengan RAG lokal dan tombol mengambang lintas halaman; halaman `/settings` untuk unggah foto profil WebP, ubah nama/bio/institusi, dan ganti kata sandi; panel `/admin` untuk pemantauan pengguna, kartu `+` host kompetisi live, dan siaran notifikasi |
 
 ---
 
@@ -237,10 +237,10 @@ flowchart TD
     User["Pengguna & Admin (Mobile / Tablet / Desktop)"] --> Vercel["Frontend Next.js 15 di Vercel (zaa-ds.vercel.app)"]
 
     subgraph FrontendLayer["Lapisan Frontend & Client"]
-        Vercel --> Landing["Landing Page 3D Interaktif + Pengalih Bahasa ID/EN"]
+        Vercel --> Landing["Landing Page 3D Interaktif + Navbar Morphing + ID/EN"]
         Vercel --> Workbench["Workbench (57 Minggu, 45 Notebook, Workspace, SQL, 13+ Kompetisi)"]
-        Vercel --> Engage["Streak Harian, Lencana, Maskot, & Lonceng Notifikasi Live"]
-        Vercel --> AuthUI["Autentikasi (/auth) & Panel Admin (/admin)"]
+        Vercel --> Engage["Streak Harian, Lencana, Peringkat Global Pengguna, & Notifikasi Live"]
+        Vercel --> AuthUI["Autentikasi (/auth), Pengaturan Profil & Foto (/settings), & Panel Admin (/admin)"]
         Vercel --> WASM["Cadangan Browser WASM (Pyodide Python + sql.js DDL/DML)"]
         Vercel --> LB["Client Round Robin Load Balancer + Circuit Breaker"]
     end
@@ -250,7 +250,7 @@ flowchart TD
     LB -->|"Prioritas 2: Round Robin Node 2"| Node2["Railway Node 2: ds-backend-2 (FastAPI + Kernel + DuckDB + Auto Grader)"]
     LB -->|"Prioritas 3: Offline / Padat"| WASM
 
-    Node1 --> PG[("Shared PostgreSQL Railway (Users, Events, Hosted Competitions, Solution Blobs, Leaderboard, Announcements)")]
+    Node1 --> PG[("Shared PostgreSQL Railway (Users + Avatar/Profile, Streaks, Hosted Competitions, Solution Blobs, Leaderboard, Announcements)")]
     Node2 --> PG
     LocalDocker --> SQLiteLocal[("SQLite Lokal (app_progress.db & belajar.db)")]
 

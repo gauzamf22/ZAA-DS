@@ -1,0 +1,62 @@
+name: Alert Owner untuk Pull Request Eksternal
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  owner-review-alert:
+    name: Cek Penulis PR & Kirim Notifikasi ke Pemilik
+    runs-on: ubuntu-latest
+    steps:
+      - name: Periksa apakah penulis adalah pemilik repositori
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const author = (pr?.user?.login || '').toLowerCase();
+            const owner = 'gauzamf22';
+            if (author === owner) {
+              core.info('PR dibuka oleh pemilik repositori (@gauzamf22) — aman tanpa peringatan tambahan.');
+              return;
+            }
+            const body = [
+              `> [!WARNING]`,
+              `> **Peringatan Kontributor Eksternal untuk @${owner}**`,
+              ``,
+              `Pull Request ini diajukan oleh **@${pr.user.login}** menuju branch \`main\`.`,
+              `- Pastikan seluruh validasi CI (\`validate-content.mjs\`, \`typecheck\`, dan \`pytest\`) lulus 100%.`,
+              `- Tinjau perubahan secara manual sebelum menyetujui merge ke \`main\`.`,
+            ].join('\n');
+
+            const comments = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: pr.number,
+            });
+            const alreadyAlerted = comments.data.some((c) =>
+              (c.body || '').includes('Peringatan Kontributor Eksternal untuk @gauzamf22')
+            );
+            if (!alreadyAlerted) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: pr.number,
+                body,
+              });
+            }
+            try {
+              await github.rest.pulls.requestReviewers({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                pull_number: pr.number,
+                reviewers: [owner],
+              });
+            } catch (e) {
+              core.info('Reviewer sudah ditetapkan atau tidak dapat ditambahkan otomatis.');
+            }
