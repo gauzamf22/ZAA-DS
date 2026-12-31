@@ -174,6 +174,10 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
   const [globalStreaks, setGlobalStreaks] = useState<Array<{ display_name: string; streak_count: number; best_streak: number; updated_at: string }>>([]);
   const [globalCompEntries, setGlobalCompEntries] = useState<Array<{ id: number; competition_id: string; label: string; notes: string; roc_auc: number; created_at: string }>>([]);
   const [rankingCompFilter, setRankingCompFilter] = useState<string>("ALL");
+  const [rankingSearch, setRankingSearch] = useState<string>("");
+  const [rankingSort, setRankingSort] = useState<"desc" | "asc" | "recent">("desc");
+  const [onlyMineRank, setOnlyMineRank] = useState<boolean>(false);
+  const [selectedRankEntryId, setSelectedRankEntryId] = useState<number | null>(null);
   const [loadingGlobalRank, setLoadingGlobalRank] = useState(false);
   const currentUser = typeof window !== "undefined" ? getStoredUser() : null;
   const currentUserName = currentUser?.name || "";
@@ -897,42 +901,78 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
         </div>
       )}
 
-      {/* TAB PERINGKAT PENGGUNA GLOBAL (LIHAT RANKING SEMUA PESERTA & STREAK) */}
-      {section === "ranking" && (
-        <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
-            <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold">
-                <Users className="h-5 w-5 text-[var(--accent)]" />
-                <span>Peringkat Global Peserta ZAA&apos;DS</span>
-              </h2>
-              <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
-                Pantau skor submission kompetisi dan konsistensi streak belajar seluruh peserta secara terbuka.
-              </p>
-            </div>
-            <button
-              type="button"
-              disabled={loadingGlobalRank}
-              onClick={() => void refreshGlobalRankings()}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2 text-xs font-semibold hover:border-[var(--accent)] cursor-pointer disabled:opacity-50"
-            >
-              <RefreshCw className={`h-3.5 w-3.5 ${loadingGlobalRank ? "animate-spin" : ""}`} />
-              <span>Segarkan Ranking</span>
-            </button>
-          </div>
+      {/* TAB PERINGKAT PENGGUNA GLOBAL INTERAKTIF (PODIUM TOP 3, CARI, SORT, & INSPEKSI PESERTA) */}
+      {section === "ranking" && (() => {
+        const q = rankingSearch.trim().toLowerCase();
+        const filteredEntries = globalCompEntries
+          .filter((r) => rankingCompFilter === "ALL" || r.competition_id === rankingCompFilter)
+          .filter((r) => !q || r.label.toLowerCase().includes(q) || r.competition_id.toLowerCase().includes(q) || (r.notes || "").toLowerCase().includes(q))
+          .filter((r) => !onlyMineRank || (currentUserName && r.label.toLowerCase().includes(currentUserName.toLowerCase())))
+          .sort((a, b) => {
+            if (rankingSort === "asc") return a.roc_auc - b.roc_auc;
+            if (rankingSort === "recent") return b.id - a.id;
+            return b.roc_auc - a.roc_auc;
+          });
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Peringkat Submission Kompetisi Lintas Peserta */}
-            <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-7">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
-                <h3 className="flex items-center gap-2 text-sm font-bold">
-                  <Trophy className="h-4 w-4 text-amber-500" />
-                  <span>Ranking Submission Kompetisi</span>
-                </h3>
+        const filteredStreaks = globalStreaks
+          .filter((u) => !q || u.display_name.toLowerCase().includes(q))
+          .filter((u) => !onlyMineRank || (currentUserName && u.display_name.toLowerCase() === currentUserName.toLowerCase()));
+
+        const myCompIdx = currentUserName
+          ? filteredEntries.findIndex((r) => r.label.toLowerCase().includes(currentUserName.toLowerCase()))
+          : -1;
+        const myStreakIdx = currentUserName
+          ? globalStreaks.findIndex((u) => u.display_name.toLowerCase() === currentUserName.toLowerCase())
+          : -1;
+        const topScore = filteredEntries.length > 0 ? Math.max(...filteredEntries.map((r) => Math.abs(r.roc_auc)), 0.0001) : 1;
+        const podium = filteredEntries.slice(0, 3);
+
+        return (
+          <div className="space-y-5">
+            {/* Header + Kontrol Interaktif */}
+            <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="flex items-center gap-2 text-lg font-bold">
+                    <Users className="h-5 w-5 text-[var(--accent)]" />
+                    <span>Peringkat Global Peserta ZAA&apos;DS</span>
+                  </h2>
+                  <p className="mt-0.5 text-xs text-[var(--text-secondary)]">
+                    Klik baris peserta untuk melihat detail skor, bandingkan jarak ke peringkat #1, atau langsung tantang di arenanya.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {currentUserName && (
+                    <span className="rounded-lg border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-2.5 py-1.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
+                      Posisimu: {myCompIdx >= 0 ? `Kompetisi #${myCompIdx + 1}` : "Belum submit"} ·{" "}
+                      {myStreakIdx >= 0 ? `Streak #${myStreakIdx + 1}` : "Streak aktif"}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    disabled={loadingGlobalRank}
+                    onClick={() => void refreshGlobalRankings()}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-semibold hover:border-[var(--accent)] cursor-pointer disabled:opacity-50"
+                  >
+                    <RefreshCw className={`h-3.5 w-3.5 ${loadingGlobalRank ? "animate-spin" : ""}`} />
+                    <span>Segarkan</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* Filter & Pencarian Real Time */}
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 text-xs">
+                <input
+                  type="text"
+                  value={rankingSearch}
+                  onChange={(e) => setRankingSearch(e.target.value)}
+                  placeholder="Cari nama peserta, model, atau kompetisi..."
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)] sm:col-span-5"
+                />
                 <select
                   value={rankingCompFilter}
                   onChange={(e) => setRankingCompFilter(e.target.value)}
-                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs outline-none focus:border-[var(--accent)]"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 outline-none focus:border-[var(--accent)] sm:col-span-3"
                 >
                   <option value="ALL">Semua Kompetisi</option>
                   {allCompetitions.map((c) => (
@@ -941,116 +981,223 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
                     </option>
                   ))}
                 </select>
+                <select
+                  value={rankingSort}
+                  onChange={(e) => setRankingSort(e.target.value as "desc" | "asc" | "recent")}
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 outline-none focus:border-[var(--accent)] sm:col-span-2"
+                >
+                  <option value="desc">Skor Tertinggi</option>
+                  <option value="asc">Skor Terendah</option>
+                  <option value="recent">Terbaru</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setOnlyMineRank((v) => !v)}
+                  className={`rounded-lg border px-3 py-2 font-semibold transition cursor-pointer sm:col-span-2 ${
+                    onlyMineRank
+                      ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:border-[var(--accent)]"
+                  }`}
+                >
+                  {onlyMineRank ? "Hanya Saya ✓" : "Hanya Saya"}
+                </button>
               </div>
+            </div>
 
-              <div className="mt-3 overflow-x-auto">
-                {(() => {
-                  const rows = globalCompEntries.filter(
-                    (r) => rankingCompFilter === "ALL" || r.competition_id === rankingCompFilter
-                  );
-                  if (rows.length === 0) {
-                    return (
-                      <p className="py-10 text-center text-xs text-[var(--text-secondary)]">
-                        Belum ada submission peserta pada filter ini. Jadilah yang pertama mengirim submission!
-                      </p>
-                    );
-                  }
+            {/* Podium Top 3 Interaktif */}
+            {podium.length > 0 && (
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {podium.map((p, idx) => {
+                  const medalColor =
+                    idx === 0
+                      ? "border-amber-500/50 bg-amber-500/10 text-amber-700 dark:text-amber-300"
+                      : idx === 1
+                      ? "border-zinc-400/50 bg-zinc-500/10 text-zinc-700 dark:text-zinc-300"
+                      : "border-orange-500/40 bg-orange-500/10 text-orange-700 dark:text-orange-300";
                   return (
-                    <table className="w-full min-w-[460px] text-left text-xs">
-                      <thead>
-                        <tr className="border-b border-[var(--border-subtle)] text-[11px] text-[var(--text-secondary)]">
-                          <th className="py-2 pr-3">Rank</th>
-                          <th className="py-2 pr-3">Peserta &amp; Model</th>
-                          <th className="py-2 pr-3">Kompetisi</th>
-                          <th className="py-2 text-right">Skor</th>
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[var(--border-subtle)]">
-                        {rows.map((r, idx) => {
-                          const isMine =
-                            currentUserName &&
-                            r.label.toLowerCase().includes(currentUserName.toLowerCase());
-                          return (
-                            <tr key={r.id} className={isMine ? "bg-[var(--accent)]/8" : ""}>
-                              <td className="py-2.5 pr-3 font-mono font-bold text-[var(--accent)]">#{idx + 1}</td>
-                              <td className="py-2.5 pr-3">
-                                <p className="font-semibold text-[var(--text-primary)]">{r.label}</p>
-                                {r.notes && (
-                                  <p className="text-[10px] text-[var(--text-secondary)]">{r.notes}</p>
-                                )}
-                              </td>
-                              <td className="py-2.5 pr-3 font-mono text-[11px] text-[var(--text-secondary)]">
-                                {r.competition_id}
-                              </td>
-                              <td className="py-2.5 text-right font-mono font-bold text-emerald-700 dark:text-emerald-400">
-                                {r.roc_auc}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setSelectedRankEntryId((cur) => (cur === p.id ? null : p.id))}
+                      className={`rounded-xl border p-4 text-left transition hover:shadow-md cursor-pointer ${medalColor}`}
+                    >
+                      <div className="flex items-center justify-between font-mono text-xs font-extrabold">
+                        <span>RANK #{idx + 1}</span>
+                        <span>{p.roc_auc}</span>
+                      </div>
+                      <p className="mt-1.5 truncate text-sm font-bold text-[var(--text-primary)]">{p.label}</p>
+                      <p className="mt-0.5 truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                        {p.competition_id}
+                      </p>
+                    </button>
                   );
-                })()}
+                })}
               </div>
-            </section>
+            )}
 
-            {/* Peringkat Streak Harian Peserta */}
-            <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
-              <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
-                <h3 className="flex items-center gap-2 text-sm font-bold">
-                  <Flame className="h-4 w-4 text-orange-500" />
-                  <span>Ranking Streak Belajar</span>
-                </h3>
-                <span className="font-mono text-[10px] text-[var(--text-secondary)]">
-                  {globalStreaks.length} peserta
-                </span>
-              </div>
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+              {/* Peringkat Submission Kompetisi Lintas Peserta */}
+              <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 lg:col-span-7">
+                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+                  <h3 className="flex items-center gap-2 text-sm font-bold">
+                    <Trophy className="h-4 w-4 text-amber-500" />
+                    <span>Ranking Submission Kompetisi ({filteredEntries.length})</span>
+                  </h3>
+                  <span className="text-[11px] text-[var(--text-secondary)]">Klik baris untuk detail</span>
+                </div>
 
-              <div className="mt-3 space-y-2">
-                {globalStreaks.length === 0 ? (
-                  <p className="py-10 text-center text-xs text-[var(--text-secondary)]">
-                    Peringkat streak akan muncul otomatis begitu peserta aktif belajar.
-                  </p>
-                ) : (
-                  globalStreaks.map((u, idx) => {
-                    const isMine =
-                      currentUserName &&
-                      u.display_name.toLowerCase() === currentUserName.toLowerCase();
-                    return (
-                      <div
-                        key={`${u.display_name}-${idx}`}
-                        className={`flex items-center justify-between rounded-lg border px-3 py-2.5 text-xs ${
-                          isMine
-                            ? "border-[var(--accent)]/50 bg-[var(--accent)]/8"
-                            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
-                        }`}
-                      >
-                        <div className="flex min-w-0 items-center gap-2.5">
-                          <span className="w-6 font-mono font-bold text-[var(--accent)]">#{idx + 1}</span>
-                          <div className="min-w-0">
-                            <p className="truncate font-semibold text-[var(--text-primary)]">
-                              {u.display_name}
-                              {isMine ? " (Kamu)" : ""}
-                            </p>
-                            <p className="font-mono text-[10px] text-[var(--text-secondary)]">
-                              Terbaik: {u.best_streak} hari
-                            </p>
+                <div className="mt-3 space-y-2">
+                  {filteredEntries.length === 0 ? (
+                    <p className="py-10 text-center text-xs text-[var(--text-secondary)]">
+                      Belum ada submission peserta yang cocok dengan filter ini.
+                    </p>
+                  ) : (
+                    filteredEntries.map((r, idx) => {
+                      const isMine =
+                        currentUserName &&
+                        r.label.toLowerCase().includes(currentUserName.toLowerCase());
+                      const expanded = selectedRankEntryId === r.id;
+                      const barPct = Math.max(8, Math.min(100, Math.round((Math.abs(r.roc_auc) / topScore) * 100)));
+                      const deltaToFirst = Math.abs(r.roc_auc - filteredEntries[0].roc_auc).toFixed(4);
+                      const matchedComp = allCompetitions.find((c) => c.id === r.competition_id);
+                      return (
+                        <div
+                          key={r.id}
+                          className={`rounded-xl border transition ${
+                            isMine
+                              ? "border-[var(--accent)]/50 bg-[var(--accent)]/8"
+                              : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--accent)]/50"
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setSelectedRankEntryId(expanded ? null : r.id)}
+                            className="w-full p-3 text-left text-xs cursor-pointer"
+                          >
+                            <div className="flex items-center justify-between gap-2">
+                              <div className="flex min-w-0 items-center gap-2.5">
+                                <span className="w-7 shrink-0 font-mono text-xs font-extrabold text-[var(--accent)]">
+                                  #{idx + 1}
+                                </span>
+                                <div className="min-w-0">
+                                  <p className="truncate font-bold text-[var(--text-primary)]">
+                                    {r.label}
+                                    {isMine ? " (Kamu)" : ""}
+                                  </p>
+                                  <p className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                                    {r.competition_id}
+                                  </p>
+                                </div>
+                              </div>
+                              <span className="shrink-0 font-mono text-sm font-extrabold text-emerald-700 dark:text-emerald-400">
+                                {r.roc_auc}
+                              </span>
+                            </div>
+                            {/* Bar Perbandingan Skor Visual */}
+                            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                              <div
+                                className="h-full rounded-full bg-[var(--accent)] transition-all duration-300"
+                                style={{ width: `${barPct}%` }}
+                              />
+                            </div>
+                          </button>
+
+                          {expanded && (
+                            <div className="border-t border-[var(--border-subtle)] px-3 py-2.5 text-[11px] space-y-2">
+                              <div className="flex flex-wrap items-center justify-between gap-2 text-[var(--text-secondary)]">
+                                <span>Catatan: <b className="text-[var(--text-primary)]">{r.notes || "Submission terverifikasi"}</b></span>
+                                <span className="font-mono">Selisih ke #1: {idx === 0 ? "Pemimpin" : `Δ ${deltaToFirst}`}</span>
+                              </div>
+                              {matchedComp && (
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setSection("ara");
+                                    setSelectedCompId(matchedComp.id);
+                                    setCode(matchedComp.starter_code);
+                                    setOutputs([]);
+                                  }}
+                                  className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-[11px] font-bold text-white hover:opacity-95 cursor-pointer"
+                                >
+                                  <span>Tantang di Arena {matchedComp.badge} →</span>
+                                </button>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+              </section>
+
+              {/* Peringkat Streak Harian Peserta */}
+              <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 lg:col-span-5">
+                <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+                  <h3 className="flex items-center gap-2 text-sm font-bold">
+                    <Flame className="h-4 w-4 text-orange-500" />
+                    <span>Ranking Streak Belajar</span>
+                  </h3>
+                  <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+                    {filteredStreaks.length} peserta
+                  </span>
+                </div>
+
+                <div className="mt-3 space-y-2">
+                  {filteredStreaks.length === 0 ? (
+                    <p className="py-10 text-center text-xs text-[var(--text-secondary)]">
+                      Peringkat streak akan muncul otomatis begitu peserta aktif belajar.
+                    </p>
+                  ) : (
+                    filteredStreaks.map((u, idx) => {
+                      const isMine =
+                        currentUserName &&
+                        u.display_name.toLowerCase() === currentUserName.toLowerCase();
+                      const maxStreak = Math.max(1, filteredStreaks[0]?.streak_count || 1);
+                      const streakPct = Math.max(10, Math.round((u.streak_count / maxStreak) * 100));
+                      return (
+                        <div
+                          key={`${u.display_name}-${idx}`}
+                          className={`rounded-xl border px-3 py-2.5 text-xs ${
+                            isMine
+                              ? "border-[var(--accent)]/50 bg-[var(--accent)]/8"
+                              : "border-[var(--border-subtle)] bg-[var(--bg-canvas)]"
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex min-w-0 items-center gap-2.5">
+                              <span className="w-6 font-mono font-bold text-[var(--accent)]">#{idx + 1}</span>
+                              <div className="min-w-0">
+                                <p className="truncate font-semibold text-[var(--text-primary)]">
+                                  {u.display_name}
+                                  {isMine ? " (Kamu)" : ""}
+                                </p>
+                                <p className="font-mono text-[10px] text-[var(--text-secondary)]">
+                                  Rekor terbaik: {u.best_streak} hari
+                                </p>
+                              </div>
+                            </div>
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-orange-500/12 px-2 py-1 font-mono text-xs font-bold text-orange-600 dark:text-orange-400">
+                              <Flame className="h-3 w-3 fill-orange-500 text-orange-500" />
+                              {u.streak_count} hr
+                            </span>
+                          </div>
+                          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                            <div
+                              className="h-full rounded-full bg-orange-500 transition-all duration-300"
+                              style={{ width: `${streakPct}%` }}
+                            />
                           </div>
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-orange-500/12 px-2 py-1 font-mono text-xs font-bold text-orange-600 dark:text-orange-400">
-                          <Flame className="h-3 w-3 fill-orange-500 text-orange-500" />
-                          {u.streak_count} hr
-                        </span>
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-            </section>
+                      );
+                    })
+                  )}
+                </div>
+              </section>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* TAB MASTERCLASS: DATA SENSE, BEDAH 16 TABEL, SUBMISSION GAUZA, RUMUS KATEX, WRITE UP & BIG SCALE CLOUD */}
       {section === "datasense" && (
