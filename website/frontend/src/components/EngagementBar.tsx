@@ -122,9 +122,10 @@ function ZaaSimpleMascot({ milestone }: { milestone: number }) {
 
 interface EngagementBarProps {
   userId?: string;
+  isAdmin?: boolean;
 }
 
-export function EngagementBar({ userId }: EngagementBarProps) {
+export function EngagementBar({ userId, isAdmin = false }: EngagementBarProps) {
   const streakKey = `zaads_streak_v1_${userId || "guest"}`;
   const readKey = `zaads_read_notif_v1_${userId || "guest"}`;
 
@@ -356,18 +357,23 @@ export function EngagementBar({ userId }: EngagementBarProps) {
                 <div className="grid grid-cols-2 gap-1.5">
                   {STREAK_BADGES.map((b) => {
                     const unlocked = streak.best >= b.days;
+                    const canOpen = unlocked || isAdmin;
                     return (
                       <button
                         key={b.days}
                         type="button"
+                        disabled={!canOpen}
                         onClick={() => {
+                          if (!canOpen) return;
                           setOpenMenu("none");
                           setCelebrationDays(b.days);
                         }}
-                        className={`flex items-center gap-2 rounded-lg border p-2 text-left transition cursor-pointer ${
+                        className={`flex items-center gap-2 rounded-lg border p-2 text-left transition ${
                           unlocked
-                            ? "border-orange-500/40 bg-orange-500/8 hover:border-orange-500"
-                            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] opacity-75 hover:opacity-100"
+                            ? "border-orange-500/40 bg-orange-500/8 hover:border-orange-500 cursor-pointer"
+                            : isAdmin
+                            ? "border-[var(--border-subtle)] bg-[var(--bg-canvas)] opacity-75 hover:opacity-100 cursor-pointer"
+                            : "border-[var(--border-subtle)] bg-[var(--bg-canvas)] opacity-60 cursor-default"
                         }`}
                       >
                         <Award
@@ -387,17 +393,19 @@ export function EngagementBar({ userId }: EngagementBarProps) {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setOpenMenu("none");
-                  setCelebrationDays(50);
-                }}
-                className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-orange-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-orange-600 cursor-pointer"
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Simulasi 50 Streak</span>
-              </button>
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpenMenu("none");
+                    setCelebrationDays(50);
+                  }}
+                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-orange-500 px-3 py-2 text-xs font-bold text-white transition hover:bg-orange-600 cursor-pointer"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  <span>Simulasi 50 Streak (Admin)</span>
+                </button>
+              )}
             </div>
           </div>,
           document.body

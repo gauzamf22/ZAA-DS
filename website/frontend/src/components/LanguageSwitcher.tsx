@@ -55,18 +55,22 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
         onClick={toggleLanguage}
         aria-label={lang === "id" ? "Switch language to English" : "Ubah bahasa ke Indonesia"}
         title={lang === "id" ? "Bahasa Indonesia — klik untuk English (EN)" : "English — click for Bahasa Indonesia (ID)"}
-        className={`group inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-bold tracking-wide text-[var(--text-primary)] shadow-2xs transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 cursor-pointer ${
-          compact ? "h-8" : "h-9"
+        className={`group inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-xs font-bold tracking-wide text-[var(--text-primary)] shadow-2xs transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 cursor-pointer ${
+          compact ? "h-8 px-2.5" : "h-9 px-3 sm:h-10 sm:px-3.5"
         }`}
       >
         <span
           key={lang}
-          className="zaa-lang-flip inline-block min-w-[18px] text-center font-mono text-[11px] font-extrabold uppercase"
+          className={`zaa-lang-flip inline-block min-w-[20px] text-center font-mono font-extrabold uppercase ${
+            compact ? "text-[11px]" : "text-xs sm:text-[13px]"
+          }`}
         >
           {lang.toUpperCase()}
         </span>
         <Languages
-          className={`h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] transition-all duration-300 group-hover:text-[var(--accent)] ${
+          className={`shrink-0 text-[var(--text-secondary)] transition-all duration-300 group-hover:text-[var(--accent)] ${
+            compact ? "h-3.5 w-3.5" : "h-4 w-4"
+          } ${
             animating ? "scale-110 -rotate-12 text-[var(--accent)]" : "scale-100 rotate-0"
           }`}
         />

@@ -302,23 +302,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               : "top-0 w-full rounded-none border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 shadow-none"
           }`}
         >
-          <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-2 px-3.5 sm:h-13 sm:px-5">
-            <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setLandingMenuOpen(false)}>
-              <img src="/logo-zaads.svg" alt="ZAA'DS Logo" width={28} height={28} className="h-7 w-7 shrink-0 rounded-md" />
-              <span className="text-sm font-extrabold tracking-tight">ZAA&apos;DS</span>
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:h-[74px] sm:px-6">
+            <Link href="/" className="flex shrink-0 items-center gap-2.5" onClick={() => setLandingMenuOpen(false)}>
+              <img src="/logo-zaads.svg" alt="ZAA'DS Logo" width={40} height={40} className="h-9 w-9 shrink-0 rounded-lg sm:h-10 sm:w-10" />
+              <div className="leading-tight">
+                <p className="text-base font-extrabold tracking-tight sm:text-lg">ZAA&apos;DS</p>
+                <p className="hidden text-[11px] font-medium text-[var(--text-secondary)] lg:block">From Beginner to Advanced</p>
+              </div>
             </Link>
 
-            <nav className="hidden items-center gap-6 text-xs font-semibold text-[var(--text-secondary)] md:flex">
+            <nav className="hidden items-center gap-7 text-sm font-semibold text-[var(--text-secondary)] md:flex lg:gap-9 lg:text-[15px]">
               {publicLinks.map((lnk) => (
                 <Link
                   key={lnk.href}
                   href={lnk.href}
-                  className="group relative py-1 transition-colors hover:text-[var(--text-primary)]"
+                  className="group relative py-1.5 transition-colors hover:text-[var(--text-primary)]"
                 >
                   <span>{lnk.label}</span>
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -bottom-0.5 left-0 h-[2px] w-full origin-center scale-x-0 rounded-full bg-[var(--accent)] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                    className="pointer-events-none absolute -bottom-0.5 left-0 h-[2.5px] w-full origin-center scale-x-0 rounded-full bg-[var(--accent)] transition-transform duration-300 ease-out group-hover:scale-x-100"
                   />
                 </Link>
               ))}
@@ -326,77 +329,77 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href="https://github.com/gauzamf22/ZAA-DS"
                 target="_blank"
                 rel="noreferrer"
-                className="group relative py-1 transition-colors hover:text-[var(--text-primary)]"
+                className="group relative py-1.5 transition-colors hover:text-[var(--text-primary)]"
               >
                 <span>GitHub</span>
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -bottom-0.5 left-0 h-[2px] w-full origin-center scale-x-0 rounded-full bg-[var(--accent)] transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
+                  className="pointer-events-none absolute -bottom-0.5 left-0 h-[2.5px] w-full origin-center scale-x-0 rounded-full bg-[var(--accent)] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  />
               </a>
             </nav>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2 sm:gap-2.5">
               {authUser ? (
                 <>
                   <Link
                     href="/workspace"
-                    className="zaa-sheen-btn inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-white transition hover:opacity-95"
+                    className="zaa-sheen-btn inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--accent)] px-3.5 text-xs font-semibold text-white transition hover:opacity-95 sm:h-10 sm:px-4 sm:text-sm"
                   >
-                    <FolderGit2 className="h-3.5 w-3.5 shrink-0" />
+                    <FolderGit2 className="h-4 w-4 shrink-0" />
                     <span>Workspace</span>
                   </Link>
                   {authUser.role === "owner" && (
                     <Link
                       href="/admin"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)]/20"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)]/20 sm:h-10 sm:w-10"
                       title="Pantauan Live Owner (/admin)"
                     >
-                      <ShieldCheck className="h-3.5 w-3.5" />
+                      <ShieldCheck className="h-4 w-4" />
                     </Link>
                   )}
                   <Link
                     href="/auth"
-                    className="hidden h-8 items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-medium hover:border-[var(--accent)] sm:inline-flex"
+                    className="hidden h-10 items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 text-sm font-semibold hover:border-[var(--accent)] sm:inline-flex"
                     title={`${authUser.name} (${authUser.email})`}
                   >
-                    <User className="h-3.5 w-3.5 text-[var(--accent)]" />
-                    <span className="max-w-[90px] truncate">{authUser.name.split(" ")[0]}</span>
+                    <User className="h-4 w-4 text-[var(--accent)]" />
+                    <span className="max-w-[110px] truncate">{authUser.name.split(" ")[0]}</span>
                   </Link>
                 </>
               ) : (
                 <>
                   <Link
                     href="/auth"
-                    className="inline-flex h-8 items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 text-xs font-semibold transition hover:border-[var(--accent)] sm:px-3"
+                    className="inline-flex h-9 items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 text-xs font-semibold transition hover:border-[var(--accent)] sm:h-10 sm:px-4 sm:text-sm"
                   >
                     <span>Masuk</span>
                   </Link>
                   <Link
                     href="/auth?mode=signup"
-                    className="zaa-sheen-btn hidden h-8 items-center rounded-lg bg-[var(--accent)] px-3 text-xs font-semibold text-white transition hover:opacity-95 sm:inline-flex"
+                    className="zaa-sheen-btn hidden h-10 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-semibold text-white transition hover:opacity-95 sm:inline-flex"
                   >
                     <span>Daftar</span>
                   </Link>
                 </>
               )}
 
-              <LanguageSwitcher compact />
+              <LanguageSwitcher />
 
               <button
                 type="button"
                 onClick={toggleTheme}
                 title="Ganti tema terang atau gelap"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--accent)] cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] hover:border-[var(--accent)] sm:h-10 sm:w-10 cursor-pointer"
               >
-                {dark ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-[var(--text-secondary)]" />}
+                {dark ? <Sun className="h-4 w-4 text-amber-400" /> : <Moon className="h-4 w-4 text-[var(--text-secondary)]" />}
               </button>
 
               <button
                 type="button"
                 onClick={() => setLandingMenuOpen((v) => !v)}
                 title="Menu navigasi landing"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:hidden cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] md:hidden cursor-pointer"
               >
                 {landingMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
@@ -432,7 +435,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
         </header>
 
-        <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 overflow-x-clip px-4 pb-6 pt-20 sm:px-6 sm:pb-10 sm:pt-24">
+        <main className="mx-auto w-full min-w-0 max-w-6xl flex-1 overflow-x-clip px-4 pb-6 pt-[76px] sm:px-6 sm:pb-10 sm:pt-[86px]">
           {children}
         </main>
 
@@ -751,7 +754,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             )}
 
-            <EngagementBar userId={authUser?.id} />
+            <EngagementBar userId={authUser?.id} isAdmin={authUser?.role === "owner"} />
             <LanguageSwitcher compact />
 
             <button
