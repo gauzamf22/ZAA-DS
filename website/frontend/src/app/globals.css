@@ -39,9 +39,27 @@ body {
   max-width: 100%;
 }
 
-/* Cegah kolom grid dan kartu meluber keluar pada seluruh halaman */
+/* Cegah kolom grid dan kartu meluber keluar pada seluruh halaman (khususnya mobile) */
 .grid > * {
   min-width: 0;
+}
+
+main img,
+main video,
+main canvas {
+  max-width: 100%;
+}
+
+.prose {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Animasi mulus GPU-accelerated untuk Landing Page ZAA'DS (terinspirasi interaksi halus modern) */

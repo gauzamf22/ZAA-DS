@@ -152,11 +152,11 @@ const EXACT_ID_TO_EN: Record<string, string> = {
   "↓ Makin Kecil Makin Baik": "↓ Lower is Better",
   "↑ Makin Besar Makin Baik": "↑ Higher is Better",
   "Catat Skor": "Record Score",
-  "Unggah Submission CSV (Auto-Scoring Kaggle)": "Upload Submission CSV (Kaggle Auto-Scoring)",
+  "Unggah Submission CSV (Penilaian Otomatis)": "Upload Submission CSV (Auto-Scoring)",
   "Unduh Train": "Download Train",
   "Unduh Test": "Download Test",
-  "Mode Kaggle Resmi: Unggah file submission.csv untuk dinilai otomatis terhadap kunci jawaban Admin.":
-    "Official Kaggle Mode: Upload submission.csv for instant automated scoring against the hidden solution key.",
+  "Mode Penilaian Otomatis: Unggah file submission.csv untuk langsung dihitung skornya terhadap kunci jawaban Admin.":
+    "Auto-Scoring Mode: Upload submission.csv to get instant automated grading against the hidden solution key.",
   "Diagram Alur Berpikir Data Sense (Dari Pemula Menuju Rank 1)":
     "Data Sense Workflow Diagram (From Beginner to Rank 1)",
   "Logika Case & Penjelasan Lengkap 16 Tabel Dataset (GDGoC UGM 2026)":
@@ -175,7 +175,7 @@ const EXACT_ID_TO_EN: Record<string, string> = {
   "Ringkasan & Online": "Overview & Online",
   "Section User": "Users",
   "Log Aktivitas": "Activity Log",
-  "Host Kompetisi (Kaggle)": "Host Competition (Kaggle)",
+  "Host Kompetisi Live": "Host Live Competition",
   "Notifikasi Web": "Web Notifications",
   "CORS & Keamanan": "CORS & Security",
   "Segarkan": "Refresh",

@@ -238,7 +238,7 @@ export default function OwnerAdminPage() {
   const handleHostCompetition = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!solutionFile) {
-      setError("File kunci jawaban (solution.csv / .parquet) wajib diunggah agar sistem bisa auto-scoring seperti Kaggle.");
+      setError("File kunci jawaban (solution.csv / .parquet) wajib diunggah agar sistem dapat menghitung skor submission secara otomatis.");
       return;
     }
     setHostingBusy(true);
@@ -407,7 +407,7 @@ export default function OwnerAdminPage() {
   const tabs: Array<{ id: AdminTab; label: string; count?: number }> = [
     { id: "overview", label: "Ringkasan & Online", count: sum?.online_now ?? 0 },
     { id: "users", label: "Section User", count: sum?.total_users ?? 0 },
-    { id: "competitions", label: "Host Kompetisi (Kaggle)", count: hostedComps.length },
+    { id: "competitions", label: "Host Kompetisi Live", count: hostedComps.length },
     { id: "announcements", label: "Notifikasi Web", count: siteAnns.length },
     { id: "activity", label: "Log Aktivitas", count: data?.recent_events.length ?? 0 },
     { id: "security", label: "CORS & Keamanan" },
@@ -821,13 +821,13 @@ export default function OwnerAdminPage() {
         </section>
       )}
 
-      {/* TAB 4A: Host Kompetisi Ala Kaggle (Admin Upload Train/Test + Secret Solution Auto-Scoring) */}
+      {/* TAB 4A: Host Kompetisi Live (Admin Upload Train/Test + Secret Solution Auto-Scoring) */}
       {activeTab === "competitions" && (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-7">
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 sm:p-5 lg:col-span-7">
             <div className="flex items-center gap-2">
               <Trophy className="h-4 w-4 text-amber-600" />
-              <h2 className="text-sm font-bold">Publikasikan Kompetisi Live Ala Kaggle</h2>
+              <h2 className="text-sm font-bold">Publikasikan Kompetisi Live</h2>
             </div>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">
               Unggah dataset <code>train</code>, <code>test</code>, dan kunci jawaban rahasia <code>solution.csv</code> (maks. 20 MB per file; pakai Parquet ZSTD untuk setara ~200 MB CSV). Pengguna langsung melihat kompetisi di <code>/kasus</code>, hanya bisa mengunduh <code>train</code>/<code>test</code>, dan mengunggah <code>submission.csv</code> untuk dinilai otomatis.

@@ -403,15 +403,15 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
   return (
     <div className="space-y-5">
       <div>
-        <h1 className="text-2xl font-bold">
+        <h1 className="text-xl font-bold sm:text-2xl">
           Arena {allCompetitions.length} Kompetisi Nasional &amp; Kaggle, Data Sense, serta {cases.length} Studi Kasus
         </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
           Semua arena dilengkapi target Baseline, referensi <b>Submission Gauza (Rank 1)</b>, papan peringkat ranking, dataset siap run (hingga 1,5 juta baris Parquet ZSTD), rumus statistika KaTeX, dan panduan Write Up juara.
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-2 text-sm">
+      <div className="flex flex-wrap gap-1.5 border-b border-[var(--border-subtle)] pb-2 text-xs sm:gap-2 sm:text-sm">
         {(
           [
             ["ara", `Kompetisi (${allCompetitions.length}) & Ranking`],
@@ -660,7 +660,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
                 {comp.hosted_live ? (
                   <div className="mt-2 space-y-2">
                     <p className="rounded-lg border border-emerald-600/30 bg-emerald-600/8 px-2.5 py-2 text-[11px] leading-relaxed text-[var(--text-primary)]">
-                      Mode Kaggle Resmi: Unggah file submission.csv untuk dinilai otomatis terhadap kunci jawaban Admin.
+                      Mode Penilaian Otomatis: Unggah file submission.csv untuk langsung dihitung skornya terhadap kunci jawaban Admin.
                     </p>
                     <button
                       type="button"
@@ -668,7 +668,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
                       className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] py-2.5 text-xs font-bold text-white hover:opacity-95 cursor-pointer"
                     >
                       <Upload className="h-3.5 w-3.5" />
-                      <span>Unggah Submission CSV (Auto-Scoring Kaggle)</span>
+                      <span>Unggah Submission CSV (Penilaian Otomatis)</span>
                     </button>
                   </div>
                 ) : (

@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | ZAA'DS",
   },
   description:
-    "ZAA'DS (ZAA DS): platform open source gratis setara Kaggle untuk belajar Data Science, Python, SQL, Big Data, Tabular ML, Pengolahan Citra Digital (PCD), Computer Vision, Deep Learning, LLM/RAG, dan MLOps dari pemula sampai tingkat lanjut.",
+    "ZAA'DS (ZAA DS): platform open source gratis dan terpadu untuk belajar Data Science, Python, SQL, Big Data, Tabular ML, Pengolahan Citra Digital (PCD), Computer Vision, Deep Learning, LLM/RAG, dan MLOps dari pemula sampai tingkat lanjut.",
   keywords: [
     "ZAA DS",
     "ZAA'DS",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ZAA'DS (ZAA DS) | From Beginner to Advanced",
     description:
-      "Platform open source setara Kaggle: 57 minggu kurikulum, 38 notebook interaktif, Workspace pribadi, 470 kuis instan, 21 dataset, SQL Studio, & Router AI Gratis 5 Lapis.",
+      "Platform open source Data Science terpadu: 57 minggu kurikulum, 45 notebook interaktif, Workspace pribadi, 470 kuis instan, 37 dataset, SQL Studio, & Router AI Gratis 5 Lapis.",
     url: "https://zaa-ds.vercel.app",
     siteName: "ZAA'DS",
     images: [
@@ -189,7 +189,7 @@ const jsonLdGraph = {
           name: "Apa itu ZAA'DS (ZAA DS)?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "ZAA'DS adalah platform open source gratis setara Kaggle untuk belajar Data Science, SQL, Big Data, Tabular ML, Pengolahan Citra Digital, Computer Vision, Deep Learning, LLM/RAG, dan MLOps dari pemula sampai tingkat lanjut.",
+            text: "ZAA'DS adalah platform open source gratis dan terpadu untuk belajar Data Science, SQL, Big Data, Tabular ML, Pengolahan Citra Digital, Computer Vision, Deep Learning, LLM/RAG, dan MLOps dari pemula sampai tingkat lanjut.",
           },
         },
         {

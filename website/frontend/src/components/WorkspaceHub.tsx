@@ -2029,7 +2029,7 @@ export function WorkspaceHub({
       {createMode && (
         <div className="rounded-xl border border-[var(--accent)] bg-[var(--bg-surface)] p-4">
           <div className="flex flex-wrap items-end gap-3">
-            <div className="min-w-[220px] flex-1">
+            <div className="w-full sm:min-w-[220px] sm:flex-1">
               <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">
                 {createMode === "folder"
                   ? "Nama Folder Baru"
@@ -2088,7 +2088,7 @@ export function WorkspaceHub({
             </div>
 
             {(createMode === "notebook" || (createMode === "file" && newName.trim().toLowerCase().endsWith(".ipynb"))) && (
-              <div className="min-w-[210px]">
+              <div className="w-full sm:w-auto sm:min-w-[210px]">
                 <label className="mb-1 block text-xs font-semibold text-[var(--text-secondary)]">Template Starter</label>
                 <select
                   value={nbTemplate}

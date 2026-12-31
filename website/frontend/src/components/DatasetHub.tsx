@@ -193,8 +193,8 @@ export function DatasetHub({ datasets }: { datasets: DatasetEntry[] }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Dataset Hub Ala Kaggle ({datasets.length} Dataset Pemula sampai Lanjut)</h1>
-          <p className="text-sm text-[var(--text-secondary)]">
+          <h1 className="text-xl font-bold sm:text-2xl">Dataset Hub ZAA&apos;DS ({datasets.length} Dataset Pemula sampai Lanjut)</h1>
+          <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)] sm:text-sm">
             Koleksi lengkap dataset Pemula, Menengah, Lanjut, kompetisi nasional (Satria Data, Arkavidia, JOINTS, GEMASTIK), 106 gambar PCD, Kaggle API, dan Big Data Parquet 1,74 juta baris.
           </p>
         </div>
