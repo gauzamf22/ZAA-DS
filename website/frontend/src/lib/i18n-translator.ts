@@ -35,7 +35,7 @@ const EXACT_ID_TO_EN: Record<string, string> = {
   "Cheatsheet Warna": "Visual Cheatsheet",
   "Glosarium Analogi": "Analogy Glossary",
   "100+++ Repo GitHub": "100+ GitHub Repos",
-  "AI Tutor OVHcloud": "OVHcloud AI Tutor",
+  "AI Tutor": "AI Tutor",
   "Pengaturan & Profil": "Settings & Profile",
   "Panel Admin & User": "Admin & User Panel",
   "Pengaturan Akun & Profil": "Account & Profile Settings",

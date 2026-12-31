@@ -236,7 +236,7 @@ function createBlankSession(contextKey: string, defaultMode: "guide" | "code" | 
 }
 
 export function AiAssistantPanel({
-  title = "AI Tutor OVHcloud",
+  title = "AI Tutor",
   activeContext,
   externalPrompt,
   onInsertCode,
@@ -572,7 +572,7 @@ export function AiAssistantPanel({
       }
     } catch (err) {
       updateAssistantMessage({
-        content: `Terjadi kendala saat menghubungi OVHcloud AI Endpoints: ${err instanceof Error ? err.message : String(err)}. Silakan coba kirim ulang beberapa detik lagi.`,
+        content: `Terjadi kendala saat menghubungi layanan AI Tutor: ${err instanceof Error ? err.message : String(err)}. Silakan coba kirim ulang beberapa detik lagi.`,
       });
     } finally {
       setLoading(false);
@@ -749,7 +749,7 @@ export function AiAssistantPanel({
                 {activeSession?.title && activeSession.title !== "Chat Baru" ? activeSession.title : title}
               </p>
               <p className="truncate text-[11px] text-[var(--text-secondary)]">
-                OVHcloud AI Gratis · Riwayat tersimpan otomatis
+                AI Tutor · Riwayat tersimpan otomatis
               </p>
             </div>
           </div>
@@ -758,7 +758,7 @@ export function AiAssistantPanel({
             <select
               value={model}
               onChange={(e) => setModel(e.target.value)}
-              title="Pilih model AI gratis OVHcloud"
+              title="Pilih model AI Tutor"
               className="max-w-[165px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 font-mono text-[11px] outline-none focus:border-[var(--accent)]"
             >
               {MODELS.map((m) => (

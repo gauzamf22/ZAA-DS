@@ -90,7 +90,7 @@ const NAV_GROUPS = [
       { href: "/cheatsheet", label: "Cheatsheet Warna", icon: BookOpen },
       { href: "/glosarium", label: "Glosarium Analogi", icon: BookOpen },
       { href: "/referensi", label: "100+++ Repo GitHub", icon: FolderGit2 },
-      { href: "/ai-tutor", label: "AI Tutor OVHcloud", icon: Bot },
+      { href: "/ai-tutor", label: "AI Tutor", icon: Bot },
       { href: "/settings", label: "Pengaturan & Profil", icon: Settings },
     ],
   },

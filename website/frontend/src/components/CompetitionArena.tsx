@@ -1461,7 +1461,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
           </div>
           <div className="lg:col-span-5">
             <AiAssistantPanel
-              title="Mock Interview Evaluator (OVHcloud AI)"
+              title="Mock Interview Evaluator (AI Tutor)"
               activeContext={{ page: "Persiapan Interview Data Science (docs/14-interview-prep.md)" }}
               quickPrompts={[
                 {
