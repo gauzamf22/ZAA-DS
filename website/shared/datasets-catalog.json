@@ -1,5 +1,5 @@
 {
-  "total": 36,
+  "total": 37,
   "datasets": [
     {
       "id": "titanic",
@@ -518,6 +518,19 @@
       "sql_db": null,
       "sql_table": null,
       "description": "3.600 encounter pasien asli GDGoC UGM 2026 hasil cleaning 16 tabel medis (unit kPa/mmHg, SpO2, 8 kelompok gejala klinis, kriteria Centor/McIsaac, dan riwayat EHR bebas temporal leakage)."
+    },
+    {
+      "id": "zaads_bigscale_180mb",
+      "group": "Big Data Parquet (Railway)",
+      "title": "ZAA'DS Big Scale 1,5 Juta Baris (~175 MB CSV -> Parquet ZSTD)",
+      "path": "data/competitions/zaads_bigscale_180mb/train.parquet",
+      "format": "parquet",
+      "level": "Pemula",
+      "domain": "Big Data DuckDB/Polars & Regresi RMSLE",
+      "target": "sales_units",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "1.500.000 transaksi ritel (setara ~175 MB CSV mentah) terkompresi Parquet ZSTD hemat RAM (< 15 MB di disk) untuk kompetisi Big Scale langsung di Railway Free Tier."
     }
   ]
 }
