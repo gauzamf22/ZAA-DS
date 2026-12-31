@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Dataset Hub (21 Dataset Nyata & Ringan)',
-  description: 'Katalog 21 dataset Kaggle, lokal, Lomba DS, 106 gambar ringan PCD/Digit, dan Big Data Parquet lengkap preview tabel serta profil kolom.',
+  title: 'Dataset Hub (35+ Dataset Pemula sampai Lanjut)',
+  description: 'Katalog 35+ dataset Kaggle, lokal, kompetisi nasional, latihan Pemula hingga Lanjut, 106 gambar PCD, dan Big Data Parquet lengkap preview tabel.',
   alternates: { canonical: 'https://zaa-ds.vercel.app/datasets' },
-  openGraph: { title: 'Dataset Hub (21 Dataset Nyata & Ringan) | ZAA\'DS', description: 'Katalog 21 dataset Kaggle, lokal, Lomba DS, 106 gambar ringan PCD/Digit, dan Big Data Parquet lengkap preview tabel serta profil kolom.', url: 'https://zaa-ds.vercel.app/datasets' },
+  openGraph: { title: 'Dataset Hub (35+ Dataset Pemula sampai Lanjut) | ZAA\'DS', description: 'Katalog 35+ dataset Kaggle, lokal, kompetisi nasional, latihan Pemula hingga Lanjut, 106 gambar PCD, dan Big Data Parquet lengkap preview tabel.', url: 'https://zaa-ds.vercel.app/datasets' },
 };
 
 import { getSharedJson } from "@/lib/content";

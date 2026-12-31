@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: '92 Referensi Open Source GitHub, Hugging Face & Kaggle',
-  description: 'Kurasi 92 sumber belajar open source Data Science, AI, CV, LLM, serta arsip kompetisi Satria Data, GEMASTIK, Arkavidia, dan JOINTS UGM.',
+  title: '100+++ Referensi Open Source GitHub, Scraping, Hugging Face & Kaggle',
+  description: 'Kurasi 125+ sumber open source termasuk 100+ repositori GitHub (Data Science, Web & GitHub Scraping, CV, LLM), Hugging Face, dan kompetisi Kaggle Indonesia.',
   alternates: { canonical: 'https://zaa-ds.vercel.app/referensi' },
-  openGraph: { title: '92 Referensi Open Source GitHub, Hugging Face & Kaggle | ZAA\'DS', description: 'Kurasi 92 sumber belajar open source Data Science, AI, CV, LLM, serta arsip kompetisi Satria Data, GEMASTIK, Arkavidia, dan JOINTS UGM.', url: 'https://zaa-ds.vercel.app/referensi' },
+  openGraph: { title: '100+++ Referensi Open Source GitHub, Scraping, Hugging Face & Kaggle | ZAA\'DS', description: 'Kurasi 125+ sumber open source termasuk 100+ repositori GitHub (Data Science, Web & GitHub Scraping, CV, LLM), Hugging Face, dan kompetisi Kaggle Indonesia.', url: 'https://zaa-ds.vercel.app/referensi' },
 };
 
 import { getSharedJson } from "@/lib/content";

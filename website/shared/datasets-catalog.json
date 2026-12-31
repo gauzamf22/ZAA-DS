@@ -1,5 +1,5 @@
 {
-  "total": 25,
+  "total": 35,
   "datasets": [
     {
       "id": "titanic",
@@ -375,6 +375,136 @@
       "sql_db": null,
       "sql_table": null,
       "description": "Ulasan masyarakat Bahasa Indonesia terhadap fasilitas layanan publik untuk latihan TF-IDF word/char n-gram, 10-fold CV, dan fine-tuning IndoBERT."
+    },
+    {
+      "id": "iris_pemula",
+      "group": "Latihan Pemula",
+      "title": "Iris Klasifikasi Bunga (Pemula)",
+      "path": "data/competitions/extra_hub/iris_bunga_pemula.csv",
+      "format": "csv",
+      "level": "Pemula",
+      "domain": "Klasifikasi Multikelas",
+      "target": "species",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "150 sampel 4 fitur morfologi bunga Iris untuk latihan pertama Scikit Learn dan visualisasi scatter."
+    },
+    {
+      "id": "nilai_ujian_pemula",
+      "group": "Latihan Pemula",
+      "title": "Prediksi Nilai Ujian Mahasiswa",
+      "path": "data/competitions/extra_hub/nilai_ujian_mahasiswa.csv",
+      "format": "csv",
+      "level": "Pemula",
+      "domain": "Regresi Linear & Korelasi",
+      "target": "nilai_ujian",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "300 catatan jam belajar, kehadiran, durasi tidur, dan jumlah latihan soal untuk praktik regresi."
+    },
+    {
+      "id": "kedai_kopi_pemula",
+      "group": "Latihan Pemula",
+      "title": "Transaksi Harian Kedai Kopi",
+      "path": "data/competitions/extra_hub/penjualan_kedai_kopi.csv",
+      "format": "csv",
+      "level": "Pemula",
+      "domain": "EDA Bisnis & GroupBy",
+      "target": "total_rupiah",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "Catatan penjualan harian menu kopi, jam sibuk, dan metode bayar QRIS untuk latihan Pandas."
+    },
+    {
+      "id": "bmi_kesehatan_pemula",
+      "group": "Latihan Pemula",
+      "title": "BMI dan Aktivitas Kesehatan Harian",
+      "path": "data/competitions/extra_hub/bmi_kesehatan_harian.csv",
+      "format": "csv",
+      "level": "Pemula",
+      "domain": "Cleaning & Klasifikasi",
+      "target": "kategori_bmi",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "320 data tinggi, berat, langkah harian, dan durasi tidur untuk latihan fitur turunan BMI."
+    },
+    {
+      "id": "harga_rumah_menengah",
+      "group": "Latihan Menengah",
+      "title": "Harga Rumah Jabodetabek (Regresi)",
+      "path": "data/competitions/extra_hub/harga_rumah_jabodetabek.csv",
+      "format": "csv",
+      "level": "Menengah",
+      "domain": "Regresi & Feature Engineering",
+      "target": "harga_miliar_rp",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "400 listing properti lintas 6 kota Jabodetabek lengkap luas tanah, bangunan, dan jarak stasiun KRL."
+    },
+    {
+      "id": "rfm_ecommerce_menengah",
+      "group": "Latihan Menengah",
+      "title": "Segmentasi Pelanggan RFM E-Commerce",
+      "path": "data/competitions/extra_hub/segmentasi_rfm_ecommerce.csv",
+      "format": "csv",
+      "level": "Menengah",
+      "domain": "Unsupervised Clustering",
+      "target": "segmen_acuan",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "360 profil Recency, Frequency, dan Monetary untuk latihan K Means, scaling, dan Silhouette Score."
+    },
+    {
+      "id": "fraud_anomali_menengah",
+      "group": "Latihan Menengah",
+      "title": "Deteksi Transaksi Anomali & Fraud",
+      "path": "data/competitions/extra_hub/deteksi_transaksi_anomali.csv",
+      "format": "csv",
+      "level": "Menengah",
+      "domain": "Imbalanced Classification",
+      "target": "is_fraud",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "500 transaksi dengan rasio fraud 6,5 persen untuk latihan PR AUC, threshold tuning, dan Isolation Forest."
+    },
+    {
+      "id": "churn_saas_lanjut",
+      "group": "Latihan Lanjut",
+      "title": "Panel Time-Series Churn SaaS B2B",
+      "path": "data/competitions/extra_hub/churn_saas_timeseries.csv",
+      "format": "csv",
+      "level": "Lanjut",
+      "domain": "Tabular ML & Cohort",
+      "target": "churn_30d",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "400 tenant SaaS dengan tren penurunan login mingguan, API calls, dan tiket support untuk GBDT."
+    },
+    {
+      "id": "rag_eval_lanjut",
+      "group": "Latihan Lanjut",
+      "title": "Evaluasi Retrieval RAG (BM25 vs Dense)",
+      "path": "data/competitions/extra_hub/embedding_dokumen_rag_eval.csv",
+      "format": "csv",
+      "level": "Lanjut",
+      "domain": "LLM & RAG Evaluation",
+      "target": "relevance_label",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "Pasangan pertanyaan dan kandidat dokumen lengkap skor BM25 serta Dense Cosine untuk hitung MRR dan NDCG."
+    },
+    {
+      "id": "iot_maintenance_lanjut",
+      "group": "Latihan Lanjut",
+      "title": "Sensor IoT Predictive Maintenance",
+      "path": "data/competitions/extra_hub/sensor_iot_predictive_maintenance.csv",
+      "format": "csv",
+      "level": "Lanjut",
+      "domain": "Time-Series & Anomaly",
+      "target": "gagal_24_jam",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "450 pembacaan RPM, suhu, getaran, dan torsi mesin industri untuk prediksi kegagalan 24 jam ke depan."
     }
   ]
 }

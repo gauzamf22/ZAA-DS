@@ -46,23 +46,25 @@ interface ProfileResponse {
 
 export function DatasetHub({ datasets }: { datasets: DatasetEntry[] }) {
   const [group, setGroup] = useState<string>("Semua");
+  const [level, setLevel] = useState<string>("Semua");
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<DatasetEntry | null>(datasets[0] || null);
   const [profile, setProfile] = useState<ProfileResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [errMsg, setErrMsg] = useState("");
 
-  const groups = ["Semua", "Asli Repo", "Kaggle API", "Citra PCD dan CV Ringan", "Big Data Parquet (Kaggle)"];
+  const groups = ["Semua", ...Array.from(new Set(datasets.map((d) => d.group)))];
 
   const filtered = datasets.filter((d) => {
     const okGroup = group === "Semua" || d.group === group;
+    const okLevel = level === "Semua" || d.level === level;
     const q = query.trim().toLowerCase();
     const okQ =
       !q ||
       d.title.toLowerCase().includes(q) ||
       d.domain.toLowerCase().includes(q) ||
       d.description.toLowerCase().includes(q);
-    return okGroup && okQ;
+    return okGroup && okLevel && okQ;
   });
 
   const parseCsvInBrowser = (csvText: string, ds: DatasetEntry): ProfileResponse => {
@@ -191,9 +193,9 @@ export function DatasetHub({ datasets }: { datasets: DatasetEntry[] }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Dataset Hub Ala Kaggle ({datasets.length} Dataset)</h1>
+          <h1 className="text-2xl font-bold">Dataset Hub Ala Kaggle ({datasets.length} Dataset Pemula sampai Lanjut)</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Gabungan 8 dataset asli repositori, 9 dataset nyata dari Kaggle API, dan 2 dataset Big Data Parquet (1,74 juta baris).
+            Koleksi lengkap dataset Pemula, Menengah, Lanjut, kompetisi nasional (Satria Data, Arkavidia, JOINTS, GEMASTIK), 106 gambar PCD, Kaggle API, dan Big Data Parquet 1,74 juta baris.
           </p>
         </div>
         <div className="relative w-full sm:w-72">
@@ -209,6 +211,21 @@ export function DatasetHub({ datasets }: { datasets: DatasetEntry[] }) {
       </div>
 
       <div className="flex flex-wrap gap-2 text-xs">
+        {["Semua", "Pemula", "Menengah", "Lanjut"].map((lv) => (
+          <button
+            key={lv}
+            type="button"
+            onClick={() => setLevel(lv)}
+            className={`rounded-lg border px-3 py-1 font-semibold cursor-pointer ${
+              level === lv
+                ? "border-amber-600 bg-amber-600 text-white"
+                : "border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-amber-600"
+            }`}
+          >
+            Level: {lv}
+          </button>
+        ))}
+        <span className="mx-1 self-center text-[var(--border-subtle)]">|</span>
         {groups.map((g) => (
           <button
             key={g}

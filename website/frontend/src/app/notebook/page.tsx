@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: 'Notebook Lab Interaktif (38 Notebook)',
-  description: 'Jalankan 38 notebook Data Science, Tabular ML, GBDT, PCD, Computer Vision, Deep Learning, dan RAG langsung di browser atau GPU lokal.',
+  title: 'Notebook Lab Interaktif (44+ Notebook Pemula sampai Lanjut)',
+  description: 'Jalankan 44+ notebook Data Science, EDA Pemula, RFM Menengah, Web Scraping Colab, SQL Migrasi MySQL & Graph, Satria Data BDC 2026, GBDT, PCD, CV, DL, dan RAG.',
   alternates: { canonical: 'https://zaa-ds.vercel.app/notebook' },
-  openGraph: { title: 'Notebook Lab Interaktif (38 Notebook) | ZAA\'DS', description: 'Jalankan 38 notebook Data Science, Tabular ML, GBDT, PCD, Computer Vision, Deep Learning, dan RAG langsung di browser atau GPU lokal.', url: 'https://zaa-ds.vercel.app/notebook' },
+  openGraph: { title: 'Notebook Lab Interaktif (44+ Notebook) | ZAA\'DS', description: 'Jalankan 44+ notebook Data Science, EDA Pemula, RFM Menengah, Web Scraping Colab, SQL Migrasi MySQL & Graph, Satria Data BDC 2026, GBDT, PCD, CV, DL, dan RAG.', url: 'https://zaa-ds.vercel.app/notebook' },
 };
 
 import Link from "next/link";
@@ -61,9 +61,9 @@ export default function NotebookIndexPage() {
     <div className="space-y-8">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Notebook Workbench Ala Kaggle ({all.length} Notebook)</h1>
+          <h1 className="text-2xl font-bold">Notebook Lab Interaktif ({all.length} Notebook: Pemula, Menengah & Lanjut)</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Seluruh 28 notebook asli diurutkan persis mengikuti urutan belajar resmi di README ditambah 9 notebook praktik tingkat lanjut (XGBoost, SHAP, Optuna, ONNX, Transformer, RAG, Big Data DuckDB & GPU, Pengolahan Citra Digital, serta CV Klasik + CNN).
+            Seluruh 28 notebook inti (22 wajib + 6 opsional) ditambah {advanced.length} notebook praktik Pemula, Menengah, dan Lanjut (EDA Kedai Kopi, Regresi Nilai, RFM Clustering, Web Scraping Colab, SQL Migrasi MySQL/FD/Graph, Satria Data BDC 2026 E-Waste, XGBoost/SHAP/Optuna, PCD, CV, DL, dan RAG).
           </p>
         </div>
         <Link

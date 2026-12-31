@@ -53,11 +53,33 @@ function MermaidDiagram({ chart }: { chart: string }) {
   );
 }
 
-function resolveImgSrc(src?: string | Blob): string {
+function normalizeMarkdownHeadings(raw: string): string {
+  // Normalisasi ###Judul -> ### Judul di luar blok kode ``` agar heading hashtag selalu terender rapi seperti Colab/Kaggle
+  const lines = raw.split(/\r?\n/);
+  let inFence = false;
+  return lines
+    .map((line) => {
+      if (/^\s*(```|~~~)/.test(line)) {
+        inFence = !inFence;
+        return line;
+      }
+      if (inFence) return line;
+      return line.replace(/^(\s{0,3}#{1,6})([^\s#])/, "$1 $2");
+    })
+    .join("\n");
+}
+
+function resolveImgSrc(src?: string | Blob, workspaceImages?: Record<string, string>): string {
   if (!src || typeof src !== "string") return "";
   if (src.startsWith("http") || src.startsWith("/") || src.startsWith("data:")) return src;
   const clean = src.replace(/^\.\.?\//, "").replace(/^docs\/assets\//, "").replace(/^assets\//, "");
-  if (clean.endsWith(".png") || clean.endsWith(".svg")) {
+  if (workspaceImages) {
+    if (workspaceImages[src]) return workspaceImages[src];
+    if (workspaceImages[clean]) return workspaceImages[clean];
+    const base = clean.split("/").pop() || clean;
+    if (workspaceImages[base]) return workspaceImages[base];
+  }
+  if (clean.endsWith(".png") || clean.endsWith(".svg") || clean.endsWith(".webp") || clean.endsWith(".jpg") || clean.endsWith(".jpeg")) {
     return `/ds-runtime/docs/assets/${clean}`;
   }
   return src;
@@ -66,10 +88,13 @@ function resolveImgSrc(src?: string | Blob): string {
 export function MarkdownViewer({
   content,
   onInsertCode,
+  workspaceImages,
 }: {
   content: string;
   onInsertCode?: (code: string, lang: string) => void;
+  workspaceImages?: Record<string, string>;
 }) {
+  const normalized = normalizeMarkdownHeadings(content || "");
   return (
     <div className="ds-prose min-w-0 max-w-full">
       <ReactMarkdown
@@ -94,18 +119,18 @@ export function MarkdownViewer({
             return <CodeBlock code={raw} language={lang} onInsert={onInsertCode} />;
           },
           img({ src, alt }) {
-            const resolved = resolveImgSrc(src);
+            const resolved = resolveImgSrc(src, workspaceImages);
             if (!resolved) return null;
             return (
               <figure className="my-4">
-                <img src={resolved} alt={alt || "Diagram materi"} loading="lazy" />
+                <img src={resolved} alt={alt || "Gambar materi"} loading="lazy" />
                 {alt && <figcaption className="mt-1 text-xs text-[var(--text-secondary)]">{alt}</figcaption>}
               </figure>
             );
           },
         }}
       >
-        {content}
+        {normalized}
       </ReactMarkdown>
     </div>
   );

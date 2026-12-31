@@ -10,7 +10,6 @@ import {
   Code2,
   Copy,
   Download,
-  Eye,
   FileCode2,
   FilePlus2,
   FileText,
@@ -24,6 +23,7 @@ import {
   Play,
   Redo2,
   Save,
+  Table2,
   Trash2,
   Undo2,
   Upload,
@@ -32,6 +32,7 @@ import {
 import { AUTH_CHANGE_EVENT, getEffectiveClientId } from "@/lib/auth-client";
 import { getBackendUrl, probeBackendHealth } from "@/lib/backend-client";
 import {
+  buildPythonImageLoaderSnippet,
   importDatasetFromGoogleDrive,
   isImageExt,
   MAX_GDRIVE_DATASET_MB,
@@ -39,6 +40,7 @@ import {
   MAX_IMAGES_PER_WORKSPACE,
   parseImageRecord,
   uploadAndCompressWorkspaceImage,
+  type CompressedImageRecord,
 } from "@/lib/image-upload";
 import { buildZipBlob, dataUrlToBytes, type ZipInputEntry } from "@/lib/zip-export";
 import { runPyodideCell, type CellOutput } from "@/lib/pyodide-runner";
@@ -95,9 +97,9 @@ const ALLOWED_EXTS = new Set([
   "",
 ]);
 
-const QUICK_EXT_CHIPS = [".py", ".ipynb", ".sql", ".md", ".json", ".csv", ".txt"];
+const QUICK_EXT_CHIPS = [".py", ".ipynb", ".md", ".sql", ".csv", ".json", ".yaml", ".html", ".txt"];
 
-type NbTemplateId = "blank" | "eda" | "ml" | "pcd" | "dl";
+type NbTemplateId = "blank" | "eda" | "ml" | "pcd" | "dl" | "scraping" | "sql" | "nlp";
 
 function getWorkspaceStorageKey(): string {
   const uid = getEffectiveClientId();
@@ -212,6 +214,24 @@ function buildNotebookTemplate(title: string, tpl: NbTemplateId): Record<string,
       mkMd(`# ${title} (Template Deep Learning & PyTorch)`),
       mkCode(
         `import numpy as np\ntry:\n    import torch, torch.nn as nn\n    print("PyTorch:", torch.__version__, "| CUDA:", torch.cuda.is_available())\n    net = nn.Sequential(nn.Linear(16, 32), nn.ReLU(), nn.Linear(32, 2))\n    x = torch.randn(8, 16)\n    print("Output shape:", tuple(net(x).shape))\nexcept ImportError:\n    print("Mode Browser WASM: nyalakan Docker lokal untuk melatih model PyTorch penuh.")`
+      ),
+    ],
+    scraping: [
+      mkMd(`# ${title} (Template Web Scraping & Berita Colab)\n\n### Langkah 1: Scraping HTML & Google News RSS`),
+      mkCode(
+        `import requests\nfrom bs4 import BeautifulSoup\nimport feedparser, pandas as pd\nfrom urllib.parse import quote\n\nr = requests.get("https://quotes.toscrape.com/", headers={"User-Agent": "Mozilla/5.0"}, timeout=15)\nsoup = BeautifulSoup(r.text, "lxml")\ndf_q = pd.DataFrame([{"kutipan": q.select_one(".text").get_text(strip=True), "penulis": q.select_one(".author").get_text(strip=True)} for q in soup.select(".quote")[:5]])\nprint(df_q)\n\nfeed = feedparser.parse(f"https://news.google.com/rss/search?q={quote('Data Science Indonesia')}&hl=id&gl=ID&ceid=ID:id")\nprint("\\nBerita terbaru:", [e.title for e in feed.entries[:3]])`
+      ),
+    ],
+    sql: [
+      mkMd(`# ${title} (Template SQL & Big Data DuckDB + Polars)\n\n### Analisis Cepat Dataset Parquet / CSV`),
+      mkCode(
+        `import duckdb\nfrom pathlib import Path\n\nROOT = Path.cwd()\nres = duckdb.sql(f"SELECT Pclass, Sex, COUNT(*) AS n, ROUND(AVG(Survived), 3) AS survival_rate FROM read_csv_auto('{ROOT / 'data/raw/titanic.csv'}') GROUP BY 1, 2 ORDER BY 1, 2").df()\nres`
+      ),
+    ],
+    nlp: [
+      mkMd(`# ${title} (Template NLP & Analisis Sentimen Indonesia)\n\n### TF-IDF + Evaluasi Klasifikasi Teks`),
+      mkCode(
+        `import pandas as pd\nfrom textblob import TextBlob\n\nsamples = [\n    "Platform ZAA'DS membuat belajar data science jauh lebih cepat dan menyenangkan!",\n    "Dataset mentah yang penuh missing value cukup merepotkan saat cleaning.",\n    "Eksperimen model LightGBM dan OpenCV berjalan stabil di cloud."\n]\ndf_nlp = pd.DataFrame([{"teks": t, "polaritas": round(TextBlob(t).sentiment.polarity, 3)} for t in samples])\ndf_nlp`
       ),
     ],
   };
@@ -342,6 +362,7 @@ export function WorkspaceHub({
   datasets: Array<{ id: string; title: string; path: string; format: string; rows?: number }>;
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const imageInputRef = useRef<HTMLInputElement>(null);
   const storeRef = useRef<PersonalWorkspaceStore>(emptyWorkspaceStore());
   const currentUidRef = useRef<string>("");
   const activeFilePathRef = useRef<string>("");
@@ -361,7 +382,8 @@ export function WorkspaceHub({
   const [activeTextContent, setActiveTextContent] = useState<string>("");
   const [activeNotebookObj, setActiveNotebookObj] = useState<Record<string, unknown> | null>(null);
   const [notebookRevision, setNotebookRevision] = useState<number>(0);
-  const [previewMarkdown, setPreviewMarkdown] = useState<boolean>(false);
+  const [mdViewMode, setMdViewMode] = useState<"split" | "edit" | "preview">("split");
+  const [csvTableView, setCsvTableView] = useState<boolean>(true);
 
   const [scriptOutputs, setScriptOutputs] = useState<CellOutput[]>([]);
   const [runningScript, setRunningScript] = useState(false);
@@ -416,7 +438,7 @@ export function WorkspaceHub({
         setActiveFileExt("");
         setActiveTextContent("");
         setActiveNotebookObj(null);
-        setPreviewMarkdown(false);
+        setMdViewMode("split");
         return;
       }
       const content = nextStore.files[target];
@@ -424,7 +446,8 @@ export function WorkspaceHub({
       setActiveFilePath(target);
       setActiveFileExt(ext);
       setActiveTextContent(content);
-      setPreviewMarkdown(false);
+      setMdViewMode("split");
+      setCsvTableView(true);
       if (ext === ".ipynb") {
         setActiveNotebookObj(parseNotebookSafe(content, target));
         setNotebookRevision((r) => r + 1);
@@ -561,7 +584,8 @@ export function WorkspaceHub({
         setActiveFilePath(ui.activeFilePath);
         setActiveFileExt(ext);
         setActiveTextContent(content);
-        setPreviewMarkdown(false);
+        setMdViewMode("split");
+        setCsvTableView(true);
         if (ext === ".ipynb") {
           setActiveNotebookObj(parseNotebookSafe(content, ui.activeFilePath));
           setNotebookRevision((r) => r + 1);
@@ -751,7 +775,9 @@ export function WorkspaceHub({
         : ext === ".yaml" || ext === ".yml"
         ? `name: ${fname}\nversion: 1.0\n`
         : ext === ".md"
-        ? `# ${fname}\n\nCatatan eksperimen...\n`
+        ? `# ${fname.replace(/\.md$/i, "")}\n\n## Ringkasan Eksperimen\n\n### Tujuan Utama\n* Tulis hipotesis dan metrik evaluasi di sini.\n* Sisipkan rumus LaTeX seperti $F_1 = \\frac{2PR}{P + R}$.\n\n- [x] Persiapan dataset\n- [ ] Pelatihan model baseline\n`
+        : ext === ".html"
+        ? `<!doctype html>\n<html lang="id">\n<head><meta charset="utf-8" /><title>${fname}</title></head>\n<body style="font-family:sans-serif;padding:24px">\n  <h1>Halo dari ${fname}</h1>\n  <p>Pratinjau HTML langsung di Workspace ZAA'DS.</p>\n</body>\n</html>\n`
         : "";
 
       commitStoreMutation((draft) => {
@@ -768,6 +794,60 @@ export function WorkspaceHub({
     setCreateMode(null);
     setNewName("");
     setFormError("");
+  };
+
+  const uploadImagesIntoWorkspaceOnly = async (
+    fileList: FileList | File[]
+  ): Promise<Array<{ path: string; record: CompressedImageRecord }>> => {
+    const incoming = Array.from(fileList).filter((f) => isImageExt(getExt(f.name)));
+    if (incoming.length === 0) return [];
+    const prefix = selectedFolder ? `${selectedFolder}/` : "";
+    const workingFiles = { ...storeRef.current.files };
+    let currentImageCount = Object.keys(workingFiles).filter((k) => isImageExt(getExt(k))).length;
+    const uploaded: Array<{ path: string; record: CompressedImageRecord }> = [];
+    setUploadingImage(true);
+    try {
+      for (const file of incoming) {
+        if (currentImageCount >= MAX_IMAGES_PER_WORKSPACE) {
+          flash(`Batas maksimal ${MAX_IMAGES_PER_WORKSPACE} gambar tercapai.`);
+          break;
+        }
+        if (file.size > MAX_IMAGE_RAW_BYTES) {
+          flash(`'${file.name}' melebihi batas maksimal 5 MB.`);
+          continue;
+        }
+        try {
+          const safeName = file.name.replace(/[\\/:*?"<>|]+/g, "_");
+          const desiredWebp = `${prefix}${safeName.replace(/\.[^/.]+$/, "")}.webp`;
+          const finalPath = uniqueUploadPath(workingFiles, desiredWebp);
+          const { record } = await uploadAndCompressWorkspaceImage(file, finalPath);
+          const serialized = JSON.stringify(record);
+          workingFiles[finalPath] = serialized;
+          uploaded.push({ path: finalPath, record });
+          currentImageCount += 1;
+        } catch (err) {
+          flash(err instanceof Error ? err.message : `Gagal mengunggah ${file.name}`);
+        }
+      }
+    } finally {
+      setUploadingImage(false);
+    }
+    if (uploaded.length > 0) {
+      const ok = commitStoreMutation((draft) => {
+        for (const u of uploaded) {
+          for (const anc of ancestorFolders(u.path)) {
+            if (!draft.folders.includes(anc)) draft.folders.push(anc);
+          }
+          draft.files[u.path] = JSON.stringify(u.record);
+        }
+        return draft;
+      });
+      if (ok) {
+        expandAncestors(uploaded.map((u) => u.path));
+        flash(`${uploaded.length} gambar diimpor & dikompres WebP.`);
+      }
+    }
+    return uploaded;
   };
 
   // Drag & Drop atau Upload File & Gambar dari Komputer Lokal
@@ -1392,6 +1472,80 @@ export function WorkspaceHub({
   const totalFilesCount = Object.keys(store.files).length;
   const totalFoldersCount = store.folders.length;
 
+  const workspaceImageItems: Array<{ path: string; record: CompressedImageRecord }> = [];
+  const workspaceImageMap: Record<string, string> = {};
+  for (const [fpath, rawContent] of Object.entries(store.files)) {
+    if (!isImageExt(getExt(fpath))) continue;
+    const rec = parseImageRecord(rawContent);
+    if (!rec) continue;
+    workspaceImageItems.push({ path: fpath, record: rec });
+    workspaceImageMap[fpath] = rec.data_url;
+    const base = fpath.split("/").pop() || fpath;
+    if (!workspaceImageMap[base]) workspaceImageMap[base] = rec.data_url;
+  }
+
+  const handleOpenImageInNewPcdNotebook = (imgPath: string, imgRec: CompressedImageRecord) => {
+    const stem = (imgPath.split("/").pop() || "gambar").replace(/\.[^/.]+$/, "");
+    const prefix = selectedFolder ? `${selectedFolder}/` : "";
+    const nbPath = uniqueUploadPath(storeRef.current.files, `${prefix}analisis_${stem}.ipynb`);
+    const nbObj = {
+      cells: [
+        {
+          cell_type: "markdown",
+          metadata: {},
+          source: [
+            `# Analisis Citra Digital: ${imgPath}\n`,
+            "\n",
+            `### Pratinjau Citra Asli\n`,
+            `![${imgPath}](${imgPath})`,
+          ],
+        },
+        {
+          cell_type: "code",
+          execution_count: null,
+          metadata: {},
+          outputs: [],
+          source: buildPythonImageLoaderSnippet(imgPath, imgRec)
+            .split("\n")
+            .map((l, i, arr) => (i < arr.length - 1 ? `${l}\n` : l)),
+        },
+        {
+          cell_type: "code",
+          execution_count: null,
+          metadata: {},
+          outputs: [],
+          source: [
+            "# Pengolahan Citra Digital (Grayscale, CLAHE / Sobel / Canny)\n",
+            "import cv2\n",
+            "gray = cv2.cvtColor(arr, cv2.COLOR_RGB2GRAY)\n",
+            "clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(gray)\n",
+            "edges = cv2.Canny(clahe, 60, 150)\n\n",
+            "fig, ax = plt.subplots(1, 3, figsize=(10, 3.2))\n",
+            "ax[0].imshow(gray, cmap='gray'); ax[0].set_title('Grayscale'); ax[0].axis('off')\n",
+            "ax[1].imshow(clahe, cmap='gray'); ax[1].set_title('CLAHE'); ax[1].axis('off')\n",
+            "ax[2].imshow(edges, cmap='gray'); ax[2].set_title('Tepi Canny'); ax[2].axis('off')\n",
+            "plt.tight_layout(); plt.show()\n",
+          ],
+        },
+      ],
+      metadata: {
+        kernelspec: { display_name: "Python 3", language: "python", name: "python3" },
+        language_info: { name: "python", version: "3.13" },
+      },
+      nbformat: 4,
+      nbformat_minor: 5,
+    };
+    commitStoreMutation((draft) => {
+      for (const anc of ancestorFolders(nbPath)) {
+        if (!draft.folders.includes(anc)) draft.folders.push(anc);
+      }
+      draft.files[nbPath] = JSON.stringify(nbObj, null, 2);
+      return draft;
+    }, nbPath);
+    expandAncestors([nbPath]);
+    flash(`Notebook PCD '${nbPath}' dibuat dengan gambar '${imgPath}'.`);
+  };
+
   const countFilesInFolder = (folderPath: string) =>
     Object.keys(store.files).filter((k) => k.startsWith(`${folderPath}/`)).length;
 
@@ -1560,6 +1714,20 @@ export function WorkspaceHub({
         type="file"
         multiple
         accept=".ipynb,.py,.sql,.md,.txt,.json,.csv,.yaml,.yml,.toml,.sh,.ts,.tsx,.js,.jsx,.html,.css,.png,.jpg,.jpeg,.webp,.gif,.bmp"
+        className="hidden"
+        onChange={(e) => {
+          if (e.target.files?.length) {
+            void ingestUploadedFiles(e.target.files);
+            e.target.value = "";
+          }
+        }}
+      />
+      {/* Hidden input khusus Impor Gambar (PNG, JPG, WebP, GIF, BMP -> kompres WebP) */}
+      <input
+        ref={imageInputRef}
+        type="file"
+        multiple
+        accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp"
         className="hidden"
         onChange={(e) => {
           if (e.target.files?.length) {
@@ -1792,6 +1960,15 @@ export function WorkspaceHub({
           </button>
           <button
             type="button"
+            onClick={() => imageInputRef.current?.click()}
+            title="Impor gambar (.png, .jpg, .webp, .gif, .bmp maks 5 MB) dengan kompresi WebP otomatis"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
+          >
+            <ImageIcon className="h-3.5 w-3.5 text-sky-500" />
+            <span>Impor Gambar</span>
+          </button>
+          <button
+            type="button"
             onClick={() => fileInputRef.current?.click()}
             title="Unggah file kode, notebook, atau gambar (kompres WebP Cloudflare maks 5 MB)"
             className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
@@ -1919,10 +2096,13 @@ export function WorkspaceHub({
                   className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs outline-none focus:border-[var(--accent)]"
                 >
                   <option value="blank">Notebook Kosong (Mulai Bersih)</option>
-                  <option value="ml">ML Klasifikasi (CV 5 Fold)</option>
+                  <option value="ml">Tabular ML & OOF CV (5 Fold)</option>
                   <option value="eda">EDA & Pandas (Titanic)</option>
-                  <option value="pcd">Pengolahan Citra Digital (PCD)</option>
+                  <option value="pcd">Pengolahan Citra Digital (PCD & OpenCV)</option>
                   <option value="dl">Deep Learning & PyTorch</option>
+                  <option value="scraping">Web Scraping & Google News (Colab)</option>
+                  <option value="sql">Big Data SQL (DuckDB & Polars)</option>
+                  <option value="nlp">NLP & Analisis Sentimen Indonesia</option>
                 </select>
               </div>
             )}
@@ -2120,6 +2300,14 @@ export function WorkspaceHub({
                 </button>
                 <button
                   type="button"
+                  onClick={() => imageInputRef.current?.click()}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 font-semibold hover:border-[var(--accent)] cursor-pointer"
+                >
+                  <ImageIcon className="h-3.5 w-3.5 text-sky-500" />
+                  <span>Impor Gambar</span>
+                </button>
+                <button
+                  type="button"
                   onClick={() => fileInputRef.current?.click()}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 font-semibold hover:border-[var(--accent)] cursor-pointer"
                 >
@@ -2140,12 +2328,15 @@ export function WorkspaceHub({
               datasets={datasets}
               workspaceMode
               workspaceFilePath={activeFilePath}
+              workspaceImages={workspaceImageItems}
+              onUploadImageToWorkspace={uploadImagesIntoWorkspaceOnly}
               onSaveNotebook={handleSaveNotebookFromWorkbench}
             />
           ) : activeFileExt && isImageExt(activeFileExt) && parseImageRecord(activeTextContent) ? (
             (() => {
               const imgRec = parseImageRecord(activeTextContent)!;
-              const pySnippet = `import base64, io\nimport numpy as np\nfrom PIL import Image\n\n# Muat gambar terkompresi dari Workspace (${activeFilePath})\n# Path server backend (jika aktif): my-workspace/uploads/<uid>/${imgRec.backend_path || activeFilePath}\nprint("Dimensi:", (${imgRec.width}, ${imgRec.height}), "| Format:", "${imgRec.mime}")`;
+              const pySnippet = buildPythonImageLoaderSnippet(activeFilePath, imgRec);
+              const mdSnippet = `![${activeFilePath}](${activeFilePath})`;
               return (
                 <div className="space-y-4 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
@@ -2164,9 +2355,17 @@ export function WorkspaceHub({
                     <div className="flex flex-wrap gap-2 text-xs">
                       <button
                         type="button"
+                        onClick={() => handleOpenImageInNewPcdNotebook(activeFilePath, imgRec)}
+                        className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-white hover:opacity-95 cursor-pointer"
+                      >
+                        <Code2 className="h-3.5 w-3.5" />
+                        <span>Buka di Notebook PCD</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => {
                           void navigator.clipboard.writeText(pySnippet);
-                          flash("Cuplikan Python PIL disalin.");
+                          flash("Kode Python PIL siap jalan disalin.");
                         }}
                         className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
                       >
@@ -2175,8 +2374,19 @@ export function WorkspaceHub({
                       </button>
                       <button
                         type="button"
+                        onClick={() => {
+                          void navigator.clipboard.writeText(mdSnippet);
+                          flash("Sintaks gambar Markdown disalin.");
+                        }}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
+                      >
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>Salin Markdown</span>
+                      </button>
+                      <button
+                        type="button"
                         onClick={handleDownloadActive}
-                        className="inline-flex items-center gap-1 rounded-lg bg-[var(--accent)] px-3 py-1.5 font-semibold text-white hover:opacity-95 cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
                       >
                         <Download className="h-3.5 w-3.5" />
                         <span>Unduh WebP</span>
@@ -2218,13 +2428,31 @@ export function WorkspaceHub({
                     </button>
                   )}
                   {activeFileExt === ".md" && (
+                    <div className="inline-flex overflow-hidden rounded-lg border border-[var(--border-subtle)]">
+                      {(["split", "edit", "preview"] as const).map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => setMdViewMode(m)}
+                          className={`px-2.5 py-1.5 font-semibold capitalize cursor-pointer ${
+                            mdViewMode === m
+                              ? "bg-[var(--accent)] text-white"
+                              : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                          }`}
+                        >
+                          {m === "split" ? "Split Live" : m === "edit" ? "Edit" : "Pratinjau"}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {activeFileExt === ".csv" && (
                     <button
                       type="button"
-                      onClick={() => setPreviewMarkdown((v) => !v)}
+                      onClick={() => setCsvTableView((v) => !v)}
                       className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-3 py-1.5 font-semibold hover:border-[var(--accent)] cursor-pointer"
                     >
-                      <Eye className="h-3.5 w-3.5" />
-                      <span>{previewMarkdown ? "Mode Edit" : "Pratinjau"}</span>
+                      <Table2 className="h-3.5 w-3.5 text-[var(--accent)]" />
+                      <span>{csvTableView ? "Edit CSV Mentah" : "Pratinjau Tabel"}</span>
                     </button>
                   )}
                   <button
@@ -2246,10 +2474,96 @@ export function WorkspaceHub({
                 </div>
               </div>
 
-              {activeFileExt === ".md" && previewMarkdown ? (
-                <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
-                  <MarkdownViewer content={activeTextContent} />
+              {activeFileExt === ".md" ? (
+                <div className="space-y-2.5">
+                  {mdViewMode !== "preview" && (
+                    <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px]">
+                      {[
+                        { label: "H1 #", tok: "\n# Judul Utama\n" },
+                        { label: "H2 ##", tok: "\n## Subjudul\n" },
+                        { label: "H3 ###", tok: "\n### Bagian\n" },
+                        { label: "B", tok: "**teks tebal**" },
+                        { label: "I", tok: "*teks miring*" },
+                        { label: "</>", tok: "\n```python\nprint('halo')\n```\n" },
+                        { label: "LaTeX", tok: "\n$$y = w_0 + \\sum w_i x_i$$\n" },
+                        { label: "• List", tok: "\n* Poin 1\n* Poin 2\n" },
+                        { label: "☑ Task", tok: "\n- [x] Selesai\n- [ ] Berikutnya\n" },
+                      ].map((b) => (
+                        <button
+                          key={b.label}
+                          type="button"
+                          onClick={() => setActiveTextContent((prev) => `${prev}${b.tok}`)}
+                          className="rounded px-2 py-0.5 font-mono font-semibold hover:bg-[var(--bg-surface)] hover:text-[var(--accent)] cursor-pointer"
+                        >
+                          {b.label}
+                        </button>
+                      ))}
+                      {workspaceImageItems.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const firstImg = workspaceImageItems[0];
+                            setActiveTextContent((prev) => `${prev}\n![${firstImg.path}](${firstImg.path})\n`);
+                          }}
+                          className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                        >
+                          <ImageIcon className="h-3 w-3" />
+                          <span>+ Sisip Gambar</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  <div className={`grid gap-3 ${mdViewMode === "split" ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"}`}>
+                    {mdViewMode !== "preview" && (
+                      <textarea
+                        value={activeTextContent}
+                        onChange={(e) => setActiveTextContent(e.target.value)}
+                        rows={16}
+                        placeholder="# Judul Utama\n## Subjudul\n### Bagian Detail\nTulis catatan Markdown, rumus $$LaTeX$$, dan ![gambar](nama.webp)..."
+                        className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 font-mono text-xs leading-relaxed outline-none focus:border-[var(--accent)]"
+                      />
+                    )}
+                    {mdViewMode !== "edit" && (
+                      <div className="min-h-[320px] rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-4">
+                        <MarkdownViewer content={activeTextContent} workspaceImages={workspaceImageMap} />
+                      </div>
+                    )}
+                  </div>
                 </div>
+              ) : activeFileExt === ".csv" && csvTableView ? (
+                (() => {
+                  const lines = activeTextContent.split(/\r?\n/).filter((l) => l.trim().length > 0);
+                  const rows = lines.slice(0, 101).map((l) => l.split(","));
+                  const header = rows[0] || [];
+                  const body = rows.slice(1);
+                  return (
+                    <div className="space-y-2">
+                      <p className="font-mono text-[11px] text-[var(--text-secondary)]">
+                        Pratinjau CSV: {Math.max(0, lines.length - 1)} baris × {header.length} kolom (menampilkan maks 100 baris pertama).
+                      </p>
+                      <div className="df-output max-h-[420px] overflow-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)]">
+                        <table>
+                          <thead>
+                            <tr>
+                              {header.map((h, i) => (
+                                <th key={i}>{h}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {body.map((r, ri) => (
+                              <tr key={ri}>
+                                {header.map((_, ci) => (
+                                  <td key={ci}>{r[ci] ?? ""}</td>
+                                ))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  );
+                })()
               ) : (
                 <CodeCellEditor
                   value={activeTextContent}

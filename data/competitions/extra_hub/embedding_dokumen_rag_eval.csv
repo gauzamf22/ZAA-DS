@@ -1,0 +1,31 @@
+query_id,pertanyaan,rank_k,bm25_score,dense_cosine,relevance_label
+Q01,Perbedaan Ridge L2 dan Lasso L1,1,4.127,0.807,2
+Q01,Perbedaan Ridge L2 dan Lasso L1,2,3.454,0.729,1
+Q01,Perbedaan Ridge L2 dan Lasso L1,3,2.706,0.567,1
+Q01,Perbedaan Ridge L2 dan Lasso L1,4,2.426,0.519,0
+Q01,Perbedaan Ridge L2 dan Lasso L1,5,1.21,0.353,0
+Q02,Cara mencegah data leakage pada Pipeline CV,1,4.689,0.858,2
+Q02,Cara mencegah data leakage pada Pipeline CV,2,3.033,0.734,1
+Q02,Cara mencegah data leakage pada Pipeline CV,3,2.667,0.612,1
+Q02,Cara mencegah data leakage pada Pipeline CV,4,2.067,0.423,0
+Q02,Cara mencegah data leakage pada Pipeline CV,5,1.232,0.439,0
+Q03,Migrasi AUTO_INCREMENT MySQL ke SQLite,1,3.709,0.783,2
+Q03,Migrasi AUTO_INCREMENT MySQL ke SQLite,2,3.053,0.678,1
+Q03,Migrasi AUTO_INCREMENT MySQL ke SQLite,3,2.716,0.596,1
+Q03,Migrasi AUTO_INCREMENT MySQL ke SQLite,4,1.84,0.568,0
+Q03,Migrasi AUTO_INCREMENT MySQL ke SQLite,5,1.431,0.446,0
+Q04,Ekstraksi tepi Canny dan CLAHE pada OpenCV,1,4.166,0.771,2
+Q04,Ekstraksi tepi Canny dan CLAHE pada OpenCV,2,3.395,0.647,1
+Q04,Ekstraksi tepi Canny dan CLAHE pada OpenCV,3,2.662,0.67,1
+Q04,Ekstraksi tepi Canny dan CLAHE pada OpenCV,4,2.087,0.496,0
+Q04,Ekstraksi tepi Canny dan CLAHE pada OpenCV,5,0.941,0.387,0
+Q05,Fine tuning LoRA rank dan alpha pada LLM,1,4.328,0.863,2
+Q05,Fine tuning LoRA rank dan alpha pada LLM,2,3.578,0.766,1
+Q05,Fine tuning LoRA rank dan alpha pada LLM,3,3.198,0.614,1
+Q05,Fine tuning LoRA rank dan alpha pada LLM,4,1.546,0.475,0
+Q05,Fine tuning LoRA rank dan alpha pada LLM,5,1.784,0.343,0
+Q06,Optimasi threshold PR AUC data imbalanced,1,4.463,0.828,2
+Q06,Optimasi threshold PR AUC data imbalanced,2,3.21,0.76,1
+Q06,Optimasi threshold PR AUC data imbalanced,3,2.575,0.547,1
+Q06,Optimasi threshold PR AUC data imbalanced,4,2.032,0.518,0
+Q06,Optimasi threshold PR AUC data imbalanced,5,1.545,0.319,0

@@ -50,9 +50,9 @@ export function ReferensiClient({ repos }: { repos: GitHubRepoEntry[] }) {
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">Katalog {repos.length} Referensi Open Source (GitHub, Hugging Face & Kaggle)</h1>
+          <h1 className="text-2xl font-bold">100+++ Referensi Open Source ({repos.length} Item: GitHub, Scraping, HF & Kaggle)</h1>
           <p className="text-sm text-[var(--text-secondary)]">
-            Koleksi terlengkap repositori GitHub dunia & lomba Indonesia (Satria Data, GEMASTIK, Arkavidia, JOINTS), model & dataset gratis Hugging Face, serta kompetisi Kaggle.
+            Koleksi 100+++ repositori GitHub dunia, pustaka scraping web &amp; GitHub (Scrapy, Playwright, Crawl4AI, Firecrawl, PyGithub, Gitingest), lomba Indonesia, Hugging Face, dan Kaggle.
           </p>
         </div>
         <div className="relative w-full sm:w-72">

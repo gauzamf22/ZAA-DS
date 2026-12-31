@@ -142,17 +142,17 @@ masteryGuide.phases.forEach((p) => {
 });
 
 const ghData = readJson(path.join(SHARED_DIR, "github-ai-ml-catalog.json"));
-if (ghData.repos.length < 92) errors.push(`Katalog Referensi (GitHub/HF/Kaggle) minimal 92 item, ditemukan ${ghData.repos.length}`);
+if (ghData.repos.length < 100) errors.push(`Katalog Referensi (GitHub/HF/Kaggle) minimal 100 item, ditemukan ${ghData.repos.length}`);
 
 const dsData = readJson(path.join(SHARED_DIR, "datasets-catalog.json"));
-if (dsData.datasets.length < 25) errors.push(`Katalog dataset minimal 25, ditemukan ${dsData.datasets.length}`);
+if (dsData.datasets.length < 35) errors.push(`Katalog dataset minimal 35, ditemukan ${dsData.datasets.length}`);
 
 if (!Array.isArray(caseData.competitions) || caseData.competitions.length < 5) {
   errors.push(`Kompetisi nasional minimal 5, ditemukan ${(caseData.competitions || []).length}`);
 }
 
 const advNbs = fs.readdirSync(path.join(SHARED_DIR, "advanced-notebooks")).filter((f) => f.endsWith(".ipynb"));
-if (advNbs.length !== 10) errors.push(`Notebook advanced harus 10, ditemukan ${advNbs.length}`);
+if (advNbs.length < 16) errors.push(`Notebook lanjutan & praktik minimal 16, ditemukan ${advNbs.length}`);
 
 if (errors.length > 0) {
   console.error(`VALIDASI GAGAL (${errors.length} temuan):`);

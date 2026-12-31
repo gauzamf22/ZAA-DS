@@ -31,7 +31,36 @@ export interface CompressedImageRecord {
   saved_pct: number;
   compressed_by: string;
   backend_path?: string;
+  backend_disk_path?: string;
   data_url: string;
+}
+
+export function buildPythonImageLoaderSnippet(relPath: string, rec: CompressedImageRecord): string {
+  const diskLine = rec.backend_disk_path
+    ? `IMG_PATH = Path(r"${rec.backend_disk_path}")`
+    : `IMG_PATH = Path(r"${rec.backend_path || relPath}")`;
+  return (
+    `import base64, io\n` +
+    `from pathlib import Path\n` +
+    `import numpy as np\n` +
+    `import matplotlib.pyplot as plt\n` +
+    `from PIL import Image\n\n` +
+    `# Gambar Workspace: ${relPath} (${rec.width}x${rec.height} px, ${rec.mime})\n` +
+    `${diskLine}\n` +
+    `if IMG_PATH.exists():\n` +
+    `    img = Image.open(IMG_PATH).convert("RGB")\n` +
+    `else:\n` +
+    `    # Fallback portabel jika dijalankan di mode Browser WASM / offline\n` +
+    `    _b64 = "${rec.data_url.includes(",") ? rec.data_url.split(",")[1] : ""}"\n` +
+    `    img = Image.open(io.BytesIO(base64.b64decode(_b64))).convert("RGB")\n\n` +
+    `arr = np.array(img)\n` +
+    `print("Berhasil memuat gambar:", arr.shape, "| dtype:", arr.dtype)\n` +
+    `plt.figure(figsize=(5, 4))\n` +
+    `plt.imshow(arr)\n` +
+    `plt.title("${relPath}")\n` +
+    `plt.axis("off")\n` +
+    `plt.show()`
+  );
 }
 
 export function isImageExt(ext: string): boolean {
@@ -61,32 +90,71 @@ export function getCloudflareWorkerUrl(): string {
   return "";
 }
 
+async function decodeImageDrawable(
+  file: File
+): Promise<{ source: CanvasImageSource; width: number; height: number; cleanup: () => void }> {
+  if (typeof createImageBitmap === "function") {
+    try {
+      const bmp = await createImageBitmap(file);
+      return { source: bmp, width: bmp.width, height: bmp.height, cleanup: () => bmp.close() };
+    } catch {
+      // Fallback ke HTMLImageElement (misal format BMP / EXIF khusus di sebagian browser)
+    }
+  }
+  const objUrl = URL.createObjectURL(file);
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () =>
+      resolve({
+        source: img,
+        width: img.naturalWidth || img.width || 1,
+        height: img.naturalHeight || img.height || 1,
+        cleanup: () => URL.revokeObjectURL(objUrl),
+      });
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      reject(new Error(`Browser gagal membaca format gambar '${file.name}'.`));
+    };
+    img.src = objUrl;
+  });
+}
+
 async function compressInBrowserToWebp(
   file: File,
   maxDim = MAX_IMAGE_DIMENSION,
   quality = 0.78
 ): Promise<{ blob: Blob; width: number; height: number; dataUrl: string }> {
-  const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
-  const w = Math.max(1, Math.round(bitmap.width * scale));
-  const h = Math.max(1, Math.round(bitmap.height * scale));
+  const decoded = await decodeImageDrawable(file);
+  const scale = Math.min(1, maxDim / Math.max(decoded.width, decoded.height));
+  const w = Math.max(1, Math.round(decoded.width * scale));
+  const h = Math.max(1, Math.round(decoded.height * scale));
 
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext("2d");
   if (!ctx) {
-    bitmap.close();
+    decoded.cleanup();
     throw new Error("Canvas 2D tidak tersedia untuk kompresi gambar.");
   }
-  ctx.drawImage(bitmap, 0, 0, w, h);
-  bitmap.close();
+  ctx.drawImage(decoded.source, 0, 0, w, h);
+  decoded.cleanup();
 
   const blob: Blob = await new Promise((resolve, reject) => {
     canvas.toBlob(
       (b) => {
-        if (b) resolve(b);
-        else reject(new Error("Gagal mengonversi gambar ke WebP."));
+        if (b) {
+          resolve(b);
+        } else {
+          canvas.toBlob(
+            (fallbackBlob) => {
+              if (fallbackBlob) resolve(fallbackBlob);
+              else reject(new Error("Gagal mengonversi gambar ke WebP/JPEG."));
+            },
+            "image/jpeg",
+            0.84
+          );
+        }
       },
       "image/webp",
       quality
@@ -158,6 +226,7 @@ export async function uploadAndCompressWorkspaceImage(
             saved_pct: Number(data.saved_pct) || 0,
             compressed_by: data.compressed_by || "cloudflare-edge -> backend",
             backend_path: data.path || webpRelPath,
+            backend_disk_path: typeof data.backend_disk_path === "string" ? data.backend_disk_path : undefined,
             data_url: data.data_url,
           },
         };
@@ -217,6 +286,7 @@ export async function uploadAndCompressWorkspaceImage(
               Math.max(0, Math.round((1 - localComp.blob.size / Math.max(1, file.size)) * 100)),
             compressed_by: data.compressed_by || "webp-compress -> backend",
             backend_path: data.path || webpRelPath,
+            backend_disk_path: typeof data.backend_disk_path === "string" ? data.backend_disk_path : undefined,
             data_url: data.data_url,
           },
         };

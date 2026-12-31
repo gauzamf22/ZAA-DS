@@ -5,10 +5,16 @@ import {
   ArrowDown,
   ArrowUp,
   Bot,
+  ChevronDown,
+  ChevronRight,
   Copy,
+  CopyPlus,
   Database,
   Download,
+  Eraser,
   Eye,
+  Image as ImageIcon,
+  ListTree,
   Play,
   PlayCircle,
   Plus,
@@ -19,10 +25,12 @@ import {
   Square,
   Trash2,
   Undo2,
+  Upload,
   Variable,
 } from "lucide-react";
 import type { QuizQuestion } from "@/lib/content";
 import { getBackendUrl, getWsUrl, probeBackendHealth } from "@/lib/backend-client";
+import { buildPythonImageLoaderSnippet, type CompressedImageRecord } from "@/lib/image-upload";
 import { runPyodideCell, type CellOutput } from "@/lib/pyodide-runner";
 import { CodeCellEditor } from "./CodeCellEditor";
 import { CellOutputRenderer } from "./CellOutputRenderer";
@@ -40,6 +48,7 @@ interface NbCell {
   elapsed_ms?: number;
   running?: boolean;
   editingMd?: boolean;
+  outputCollapsed?: boolean;
 }
 
 interface RawNotebook {
@@ -60,6 +69,11 @@ interface DatasetQuickItem {
   format: string;
 }
 
+interface WorkspaceImageItem {
+  path: string;
+  record: CompressedImageRecord;
+}
+
 interface KaggleNotebookWorkbenchProps {
   relPath: string;
   title: string;
@@ -68,6 +82,8 @@ interface KaggleNotebookWorkbenchProps {
   datasets: DatasetQuickItem[];
   workspaceMode?: boolean;
   workspaceFilePath?: string;
+  workspaceImages?: WorkspaceImageItem[];
+  onUploadImageToWorkspace?: (files: FileList | File[]) => Promise<WorkspaceImageItem[]>;
   onSaveNotebook?: (nbJson: string, opts?: { silent?: boolean; filePath?: string }) => void;
 }
 
@@ -90,6 +106,8 @@ export function KaggleNotebookWorkbench({
   datasets,
   workspaceMode = false,
   workspaceFilePath,
+  workspaceImages = [],
+  onUploadImageToWorkspace,
   onSaveNotebook,
 }: KaggleNotebookWorkbenchProps) {
   const [cells, setCells] = useState<NbCell[]>(() => normalizeCells(initialNotebook));
@@ -100,17 +118,40 @@ export function KaggleNotebookWorkbench({
   const [statusBanner, setStatusBanner] = useState<string>("Mengecek kernel...");
   const [isModified, setIsModified] = useState(false);
   const [rightTab, setRightTab] = useState<"ai" | "vars" | "data">("ai");
-  const [wsDrawer, setWsDrawer] = useState<null | "vars" | "data">(null);
+  const [wsDrawer, setWsDrawer] = useState<null | "vars" | "data" | "images" | "outline">(null);
   const [showRightPanel, setShowRightPanel] = useState<boolean>(!workspaceMode);
   const [variables, setVariables] = useState<Array<{ name: string; type: string; shape: string; preview: string }>>([]);
   const [aiTrigger, setAiTrigger] = useState<{ text: string; mode?: "guide" | "code" | "debug"; nonce: number } | null>(null);
   const [saveFeedback, setSaveFeedback] = useState("");
+  const [mdSplitPreview, setMdSplitPreview] = useState(true);
+  const mdImageInputRef = useRef<HTMLInputElement>(null);
+  const mdUploadTargetCellRef = useRef<string>("");
   const wsRef = useRef<WebSocket | null>(null);
   const cellsRef = useRef<NbCell[]>(cells);
   const onSaveRef = useRef(onSaveNotebook);
   const didMountRef = useRef(false);
   const dirtyRef = useRef(false);
   const lsKey = `nb_copy_${relPath}`;
+
+  const workspaceImageLookup: Record<string, string> = {};
+  for (const img of workspaceImages) {
+    workspaceImageLookup[img.path] = img.record.data_url;
+    const base = img.path.split("/").pop() || img.path;
+    if (!workspaceImageLookup[base]) workspaceImageLookup[base] = img.record.data_url;
+  }
+
+  const outlineItems = cells.flatMap((c) => {
+    if (c.cell_type !== "markdown") return [];
+    const lines = c.source.split(/\r?\n/);
+    const found: Array<{ cellId: string; level: number; text: string }> = [];
+    for (const ln of lines) {
+      const m = ln.match(/^\s{0,3}(#{1,4})\s*(.+?)\s*$/);
+      if (m && m[2]) {
+        found.push({ cellId: c.id, level: m[1].length, text: m[2].replace(/#+$/, "").trim() });
+      }
+    }
+    return found;
+  });
 
   useEffect(() => {
     cellsRef.current = cells;
@@ -566,12 +607,92 @@ export function KaggleNotebookWorkbench({
     setTimeout(() => setSaveFeedback(""), 2400);
   };
 
+  const duplicateCell = (idx: number) => {
+    const src = cells[idx];
+    if (!src) return;
+    const copyCell: NbCell = {
+      ...src,
+      id: `cell-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      outputs: [],
+      execution_count: null,
+      running: false,
+    };
+    commitCellsChange((prev) => {
+      const next = [...prev];
+      next.splice(idx + 1, 0, copyCell);
+      return next;
+    });
+    setActiveCellId(copyCell.id);
+    setSaveFeedback("Sel diduplikasi");
+    setTimeout(() => setSaveFeedback(""), 1600);
+  };
+
+  const clearAllOutputs = () => {
+    commitCellsChange((prev) =>
+      prev.map((c) => (c.cell_type === "code" ? { ...c, outputs: [], execution_count: null, elapsed_ms: undefined } : c))
+    );
+    setSaveFeedback("Semua output dibersihkan");
+    setTimeout(() => setSaveFeedback(""), 1800);
+  };
+
+  const appendMarkdownToken = (cellId: string, snippet: string) => {
+    setCells((prev) =>
+      prev.map((c) => {
+        if (c.id !== cellId) return c;
+        const sep = c.source && !c.source.endsWith("\n") && snippet.startsWith("\n") ? "" : c.source && !c.source.endsWith("\n") && /^(#|[-*>]|\d+\.|```|\$\$)/.test(snippet) ? "\n" : "";
+        return { ...c, source: `${c.source}${sep}${snippet}` };
+      })
+    );
+    setIsModified(true);
+  };
+
+  const handleMdImageUpload = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const targetCellId = mdUploadTargetCellRef.current;
+    if (onUploadImageToWorkspace) {
+      const uploaded = await onUploadImageToWorkspace(files);
+      if (uploaded.length > 0) {
+        const mdLines = uploaded.map((u) => `\n![${u.path}](${u.path})`).join("\n");
+        if (targetCellId) {
+          appendMarkdownToken(targetCellId, mdLines);
+        } else {
+          addCell("markdown", `### Gambar Eksperimen\n${mdLines.trim()}`, activeCellId);
+        }
+        setSaveFeedback(`${uploaded.length} gambar disisipkan`);
+        setTimeout(() => setSaveFeedback(""), 2200);
+      }
+      return;
+    }
+    // Fallback lokal jika tidak dalam workspaceMode
+    const file = files[0];
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = String(reader.result || "");
+      if (!dataUrl) return;
+      if (targetCellId) {
+        appendMarkdownToken(targetCellId, `\n![${file.name}](${dataUrl})`);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
   const activeCell = cells.find((c) => c.id === activeCellId) || cells.find((c) => c.cell_type === "code");
   const lastErrorObj = activeCell?.outputs.find((o) => o.output_type === "error");
 
   return (
     <div className="space-y-4">
-      {/* Sticky Toolbar Ala Kaggle Notebook */}
+      <input
+        ref={mdImageInputRef}
+        type="file"
+        multiple
+        accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp"
+        className="hidden"
+        onChange={(e) => {
+          void handleMdImageUpload(e.target.files);
+          e.target.value = "";
+        }}
+      />
+      {/* Sticky Toolbar Ala Kaggle & Google Colab */}
       <div className="sticky top-14 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-4 py-2.5 backdrop-blur">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -664,6 +785,14 @@ export function KaggleNotebookWorkbench({
           </button>
           <button
             type="button"
+            onClick={clearAllOutputs}
+            className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 hover:bg-[var(--bg-subtle)] cursor-pointer"
+            title="Bersihkan seluruh output sel kode"
+          >
+            <Eraser className="h-3.5 w-3.5" />
+          </button>
+          <button
+            type="button"
             onClick={handleDownload}
             className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-subtle)] px-2.5 py-1.5 hover:bg-[var(--bg-subtle)] cursor-pointer"
             title="Unduh file .ipynb"
@@ -672,6 +801,32 @@ export function KaggleNotebookWorkbench({
           </button>
           {workspaceMode ? (
             <>
+              <button
+                type="button"
+                onClick={() => setWsDrawer((prev) => (prev === "outline" ? null : "outline"))}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-semibold cursor-pointer ${
+                  wsDrawer === "outline"
+                    ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
+                    : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
+                }`}
+                title="Daftar Isi otomatis dari heading #, ##, ### di Markdown (ala Google Colab)"
+              >
+                <ListTree className="h-3.5 w-3.5" />
+                <span>Outline ({outlineItems.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setWsDrawer((prev) => (prev === "images" ? null : "images"))}
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-semibold cursor-pointer ${
+                  wsDrawer === "images"
+                    ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
+                    : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
+                }`}
+                title="Impor gambar & sisip langsung ke sel Python PIL/OpenCV atau Markdown"
+              >
+                <ImageIcon className="h-3.5 w-3.5" />
+                <span>Gambar ({workspaceImages.length})</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
@@ -714,6 +869,111 @@ export function KaggleNotebookWorkbench({
           )}
         </div>
       </div>
+
+      {/* Laci Outline (Daftar Isi # / ## / ### ala Google Colab) */}
+      {workspaceMode && wsDrawer === "outline" && (
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <div className="mb-2.5 flex items-center justify-between">
+            <h3 className="text-sm font-bold">Daftar Isi Notebook (Heading #, ##, ###)</h3>
+            <span className="font-mono text-[11px] text-[var(--text-secondary)]">{outlineItems.length} bagian</span>
+          </div>
+          {outlineItems.length === 0 ? (
+            <p className="text-xs text-[var(--text-secondary)]">
+              Tambahkan sel Markdown dengan heading seperti <code># Judul</code>, <code>## Subbab</code>, atau <code>### Langkah 1</code> untuk memunculkan navigasi otomatis ala Google Colab.
+            </p>
+          ) : (
+            <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
+              {outlineItems.map((item, i) => (
+                <button
+                  key={`${item.cellId}-${i}`}
+                  type="button"
+                  onClick={() => {
+                    setActiveCellId(item.cellId);
+                    document.getElementById(`nb-cell-${item.cellId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }}
+                  style={{ paddingLeft: `${(item.level - 1) * 10 + 10}px` }}
+                  className="truncate rounded-lg border border-transparent bg-[var(--bg-canvas)] py-1.5 pr-2.5 text-left text-xs hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                >
+                  <span className="mr-1.5 font-mono text-[10px] text-[var(--accent)]">{"#".repeat(item.level)}</span>
+                  <span className={item.level === 1 ? "font-bold" : "font-medium"}>{item.text}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Laci Gambar Workspace (Impor Gambar & Sisip ke Sel Python PIL/OpenCV atau Markdown) */}
+      {workspaceMode && wsDrawer === "images" && (
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="text-sm font-bold">Galeri Gambar Workspace ({workspaceImages.length})</h3>
+              <p className="text-xs text-[var(--text-secondary)]">
+                Impor gambar baru (kompres WebP otomatis) lalu sisipkan langsung sebagai kode Python PIL/OpenCV atau gambar Markdown.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                mdUploadTargetCellRef.current = "";
+                mdImageInputRef.current?.click();
+              }}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95 cursor-pointer"
+            >
+              <Upload className="h-3.5 w-3.5" />
+              <span>Impor Gambar Baru</span>
+            </button>
+          </div>
+          {workspaceImages.length === 0 ? (
+            <p className="text-xs text-[var(--text-secondary)]">
+              Belum ada gambar di Workspace. Klik <b>Impor Gambar Baru</b> di atas (mendukung PNG, JPG, WebP, GIF, BMP maks 5 MB).
+            </p>
+          ) : (
+            <div className="grid max-h-72 grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+              {workspaceImages.map((img) => (
+                <div key={img.path} className="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5">
+                  <div className="flex items-center gap-2.5">
+                    <img
+                      src={img.record.data_url}
+                      alt={img.path}
+                      className="h-12 w-12 shrink-0 rounded border border-[var(--border-subtle)] object-cover bg-white"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate font-mono text-xs font-semibold">{img.path}</p>
+                      <p className="font-mono text-[10px] text-[var(--text-secondary)]">
+                        {img.record.width}x{img.record.height} · {(img.record.compressed_bytes / 1024).toFixed(1)} KB
+                      </p>
+                    </div>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addCell("code", buildPythonImageLoaderSnippet(img.path, img.record), activeCellId);
+                        setWsDrawer(null);
+                      }}
+                      className="rounded bg-[var(--accent)] px-2 py-0.5 text-[11px] font-semibold text-white cursor-pointer"
+                    >
+                      + Sel Kode PIL
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addCell("markdown", `### ${img.path}\n\n![${img.path}](${img.path})`, activeCellId);
+                        setWsDrawer(null);
+                      }}
+                      className="rounded border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] font-semibold hover:border-[var(--accent)] cursor-pointer"
+                    >
+                      + Sel Markdown
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Laci Variabel / Data Lebar Penuh Khusus Mode Workspace (Anti Sempit) */}
       {workspaceMode && wsDrawer === "vars" && (
@@ -801,127 +1061,245 @@ export function KaggleNotebookWorkbench({
 
       {/* Main Split: Penuh 100% di Workspace (AI lewat tombol chat melayang), atau 7/5 lega di Notebook Lab */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-        <div className={`space-y-3 ${!workspaceMode && showRightPanel ? "xl:col-span-7" : "xl:col-span-12"}`}>
+        <div className={`space-y-2 ${!workspaceMode && showRightPanel ? "xl:col-span-7" : "xl:col-span-12"}`}>
           {cells.map((cell, idx) => {
             const isActive = cell.id === activeCellId;
             return (
-              <div
-                key={cell.id}
-                onClick={() => setActiveCellId(cell.id)}
-                className={`rounded-xl border p-3.5 transition ${
-                  isActive
-                    ? "border-[var(--accent)] bg-[var(--bg-surface)]"
-                    : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
-                }`}
-              >
-                <div className="mb-2 flex items-center justify-between gap-2 text-xs">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono font-semibold text-[var(--text-secondary)]">
-                      {cell.cell_type === "code" ? `[${cell.execution_count ?? " "}]` : "MD"}
-                    </span>
-                    {cell.cell_type === "code" && (
-                      <button
-                        type="button"
-                        disabled={cell.running}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void executeCell(cell.id);
-                        }}
-                        className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2.5 py-1 font-semibold text-white hover:opacity-90 disabled:opacity-50 cursor-pointer"
-                      >
-                        <Play className="h-3 w-3" />
-                        <span>{cell.running ? "Menjalankan..." : "Run (Shift+Enter)"}</span>
-                      </button>
-                    )}
-                    {cell.elapsed_ms !== undefined && (
-                      <span className="font-mono text-[11px] text-[var(--text-secondary)]">
-                        {cell.elapsed_ms < 1000 ? `${cell.elapsed_ms} ms` : `${(cell.elapsed_ms / 1000).toFixed(2)} dtk`}
+              <div key={cell.id} id={`nb-cell-${cell.id}`} className="group/cell">
+                <div
+                  onClick={() => setActiveCellId(cell.id)}
+                  className={`rounded-xl border p-3.5 transition ${
+                    isActive
+                      ? "border-[var(--accent)] bg-[var(--bg-surface)]"
+                      : "border-[var(--border-subtle)] bg-[var(--bg-surface)]"
+                  }`}
+                >
+                  <div className="mb-2 flex items-center justify-between gap-2 text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-semibold text-[var(--text-secondary)]">
+                        {cell.cell_type === "code" ? `[${cell.execution_count ?? " "}]` : "MD"}
                       </span>
-                    )}
-                    {cell.cell_type === "markdown" && (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setCells((prev) =>
-                            prev.map((c) => (c.id === cell.id ? { ...c, editingMd: !c.editingMd } : c))
-                          )
-                        }
-                        className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] hover:bg-[var(--bg-subtle)] cursor-pointer"
-                      >
-                        <Eye className="h-3 w-3" />
-                        <span>{cell.editingMd ? "Selesai Edit" : "Edit Teks"}</span>
+                      {cell.cell_type === "code" && (
+                        <button
+                          type="button"
+                          disabled={cell.running}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            void executeCell(cell.id);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-md bg-[var(--accent)] px-2.5 py-1 font-semibold text-white hover:opacity-90 disabled:opacity-50 cursor-pointer"
+                        >
+                          <Play className="h-3 w-3" />
+                          <span>{cell.running ? "Menjalankan..." : "Run (Shift+Enter)"}</span>
+                        </button>
+                      )}
+                      {cell.elapsed_ms !== undefined && (
+                        <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                          {cell.elapsed_ms < 1000 ? `${cell.elapsed_ms} ms` : `${(cell.elapsed_ms / 1000).toFixed(2)} dtk`}
+                        </span>
+                      )}
+                      {cell.cell_type === "code" && cell.outputs.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setCells((prev) =>
+                              prev.map((c) => (c.id === cell.id ? { ...c, outputCollapsed: !c.outputCollapsed } : c))
+                            );
+                          }}
+                          className="inline-flex items-center gap-0.5 rounded border border-[var(--border-subtle)] px-1.5 py-0.5 text-[10px] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                          title="Lipat atau tampilkan output sel"
+                        >
+                          {cell.outputCollapsed ? <ChevronRight className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                          <span>{cell.outputCollapsed ? "Output" : "Lipat"}</span>
+                        </button>
+                      )}
+                      {cell.cell_type === "markdown" && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCells((prev) =>
+                              prev.map((c) => (c.id === cell.id ? { ...c, editingMd: !c.editingMd } : c))
+                            )
+                          }
+                          className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                        >
+                          <Eye className="h-3 w-3" />
+                          <span>{cell.editingMd ? "Render (Shift+Enter)" : "Edit Teks"}</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-1 text-[var(--text-secondary)]">
+                      {cell.cell_type === "code" && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const prompt = `Jelaskan kode cell berikut baris per baris (definisi, analogi, fungsi, dan potensi kesalahannya):\n\n\`\`\`python\n${cell.source}\n\`\`\``;
+                            if (workspaceMode || !showRightPanel) {
+                              openFloatingAiWithPrompt({ text: prompt, mode: "guide" });
+                            } else {
+                              setRightTab("ai");
+                              setAiTrigger({ text: prompt, mode: "guide", nonce: Date.now() });
+                            }
+                          }}
+                          className="rounded border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                        >
+                          Jelaskan AI
+                        </button>
+                      )}
+                      <button type="button" onClick={() => duplicateCell(idx)} className="rounded p-1 hover:bg-[var(--bg-subtle)] cursor-pointer" title="Duplikasi sel">
+                        <CopyPlus className="h-3.5 w-3.5" />
                       </button>
-                    )}
+                      <button type="button" onClick={() => moveCell(idx, -1)} className="rounded p-1 hover:bg-[var(--bg-subtle)] cursor-pointer" title="Geser atas">
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button type="button" onClick={() => moveCell(idx, 1)} className="rounded p-1 hover:bg-[var(--bg-subtle)] cursor-pointer" title="Geser bawah">
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                      <button type="button" onClick={() => deleteCell(cell.id)} className="rounded p-1 hover:text-rose-500 cursor-pointer" title="Hapus cell">
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
                   </div>
 
-                  <div className="flex items-center gap-1 text-[var(--text-secondary)]">
-                    {cell.cell_type === "code" && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setRightTab("ai");
-                          setAiTrigger({
-                            text: `Jelaskan kode cell berikut baris per baris (definisi, analogi, fungsi, dan potensi kesalahannya):\n\n\`\`\`python\n${cell.source}\n\`\`\``,
-                            mode: "guide",
-                            nonce: Date.now(),
-                          });
-                        }}
-                        className="rounded border border-[var(--border-subtle)] px-2 py-0.5 text-[11px] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                  {cell.cell_type === "markdown" ? (
+                    cell.editingMd ? (
+                      <div className="space-y-2">
+                        {/* Toolbar Markdown Lengkap ala Colab/Kaggle */}
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px]">
+                          <div className="flex flex-wrap items-center gap-1">
+                            {[
+                              { label: "H1", title: "Heading 1 (#)", tok: "# Judul Utama" },
+                              { label: "H2", title: "Heading 2 (##)", tok: "## Subjudul" },
+                              { label: "H3", title: "Heading 3 (###)", tok: "### Bagian" },
+                              { label: "B", title: "Tebal", tok: "**teks tebal**" },
+                              { label: "I", title: "Miring", tok: "*teks miring*" },
+                              { label: "</>", title: "Blok Kode", tok: "\n```python\nprint('halo')\n```" },
+                              { label: "LaTeX", title: "Rumus Matematika", tok: "$$y = mx + b$$" },
+                              { label: "• List", title: "Daftar Poin", tok: "* Poin pertama\n* Poin kedua" },
+                              { label: "☑ Task", title: "Checklist", tok: "- [x] Selesai\n- [ ] Berikutnya" },
+                            ].map((btn) => (
+                              <button
+                                key={btn.label}
+                                type="button"
+                                title={btn.title}
+                                onClick={() => appendMarkdownToken(cell.id, btn.tok)}
+                                className="rounded border border-transparent px-1.5 py-0.5 font-mono font-semibold hover:border-[var(--accent)] hover:bg-[var(--bg-surface)] hover:text-[var(--accent)] cursor-pointer"
+                              >
+                                {btn.label}
+                              </button>
+                            ))}
+                            <button
+                              type="button"
+                              title="Unggah & sisipkan gambar ke sel Markdown"
+                              onClick={() => {
+                                mdUploadTargetCellRef.current = cell.id;
+                                mdImageInputRef.current?.click();
+                              }}
+                              className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2 py-0.5 font-semibold hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                            >
+                              <ImageIcon className="h-3 w-3" />
+                              <span>+ Gambar</span>
+                            </button>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setMdSplitPreview((v) => !v)}
+                            className="rounded border border-[var(--border-subtle)] px-2 py-0.5 text-[10px] font-semibold hover:border-[var(--accent)] cursor-pointer"
+                          >
+                            {mdSplitPreview ? "Tutup Live Preview" : "Live Preview"}
+                          </button>
+                        </div>
+
+                        <div className={`grid gap-3 ${mdSplitPreview ? "grid-cols-1 lg:grid-cols-2" : "grid-cols-1"}`}>
+                          <textarea
+                            autoFocus
+                            value={cell.source}
+                            onChange={(e) => {
+                              setCells((prev) => prev.map((c) => (c.id === cell.id ? { ...c, source: e.target.value } : c)));
+                              setIsModified(true);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.shiftKey && e.key === "Enter") {
+                                e.preventDefault();
+                                setCells((prev) => prev.map((c) => (c.id === cell.id ? { ...c, editingMd: false } : c)));
+                                const nextCell = cells[idx + 1];
+                                if (nextCell) setActiveCellId(nextCell.id);
+                              }
+                            }}
+                            placeholder="Tulis Markdown di sini (#, ##, ###, **tebal**, $$rumus$$, ![gambar](nama.webp))... Tekan Shift+Enter untuk render."
+                            rows={Math.max(4, cell.source.split("\n").length + 1)}
+                            className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 font-mono text-xs leading-relaxed outline-none focus:border-[var(--accent)]"
+                          />
+                          {mdSplitPreview && (
+                            <div className="min-h-[104px] rounded-md border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-3">
+                              <MarkdownViewer content={cell.source} workspaceImages={workspaceImageLookup} />
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    ) : (
+                      <div
+                        onDoubleClick={() =>
+                          setCells((prev) => prev.map((c) => (c.id === cell.id ? { ...c, editingMd: true } : c)))
+                        }
+                        title="Klik dua kali untuk mengedit teks Markdown"
+                        className="cursor-text rounded-md transition hover:bg-[var(--bg-subtle)]/35 px-1 py-0.5"
                       >
-                        Jelaskan AI
-                      </button>
-                    )}
-                    <button type="button" onClick={() => moveCell(idx, -1)} className="rounded p-1 hover:bg-[var(--bg-subtle)] cursor-pointer" title="Geser atas">
-                      <ArrowUp className="h-3.5 w-3.5" />
-                    </button>
-                    <button type="button" onClick={() => moveCell(idx, 1)} className="rounded p-1 hover:bg-[var(--bg-subtle)] cursor-pointer" title="Geser bawah">
-                      <ArrowDown className="h-3.5 w-3.5" />
-                    </button>
-                    <button type="button" onClick={() => deleteCell(cell.id)} className="rounded p-1 hover:text-rose-500 cursor-pointer" title="Hapus cell">
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
+                        <MarkdownViewer content={cell.source} workspaceImages={workspaceImageLookup} />
+                      </div>
+                    )
+                  ) : (
+                    <>
+                      <CodeCellEditor
+                        value={cell.source}
+                        onChange={(val) => {
+                          setCells((prev) => prev.map((c) => (c.id === cell.id ? { ...c, source: val } : c)));
+                          setIsModified(true);
+                        }}
+                        language="python"
+                        onRunShortcut={() => void executeCell(cell.id)}
+                      />
+                      {!cell.outputCollapsed && (
+                        <CellOutputRenderer
+                          outputs={cell.outputs}
+                          onDebugError={(errTxt) => {
+                            const prompt = `Cell ini mengalami error. Jelaskan akar penyebabnya dan tuliskan kode perbaikan yang benar.\n\nKode:\n\`\`\`python\n${cell.source}\n\`\`\`\n\nError:\n\`\`\`text\n${errTxt}\n\`\`\``;
+                            if (workspaceMode || !showRightPanel) {
+                              openFloatingAiWithPrompt({ text: prompt, mode: "debug" });
+                            } else {
+                              setRightTab("ai");
+                              setAiTrigger({ text: prompt, mode: "debug", nonce: Date.now() });
+                            }
+                          }}
+                        />
+                      )}
+                    </>
+                  )}
                 </div>
 
-                {cell.cell_type === "markdown" ? (
-                  cell.editingMd ? (
-                    <textarea
-                      value={cell.source}
-                      onChange={(e) => {
-                        setCells((prev) => prev.map((c) => (c.id === cell.id ? { ...c, source: e.target.value } : c)));
-                        setIsModified(true);
-                      }}
-                      rows={Math.max(4, cell.source.split("\n").length + 1)}
-                      className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 font-mono text-xs outline-none focus:border-[var(--accent)]"
-                    />
-                  ) : (
-                    <MarkdownViewer content={cell.source} />
-                  )
-                ) : (
-                  <>
-                    <CodeCellEditor
-                      value={cell.source}
-                      onChange={(val) => {
-                        setCells((prev) => prev.map((c) => (c.id === cell.id ? { ...c, source: val } : c)));
-                        setIsModified(true);
-                      }}
-                      language="python"
-                      onRunShortcut={() => void executeCell(cell.id)}
-                    />
-                    <CellOutputRenderer
-                      outputs={cell.outputs}
-                      onDebugError={(errTxt) => {
-                        const prompt = `Cell ini mengalami error. Jelaskan akar penyebabnya dan tuliskan kode perbaikan yang benar.\n\nKode:\n\`\`\`python\n${cell.source}\n\`\`\`\n\nError:\n\`\`\`text\n${errTxt}\n\`\`\``;
-                        if (workspaceMode || !showRightPanel) {
-                          openFloatingAiWithPrompt({ text: prompt, mode: "debug" });
-                        } else {
-                          setRightTab("ai");
-                          setAiTrigger({ text: prompt, mode: "debug", nonce: Date.now() });
-                        }
-                      }}
-                    />
-                  </>
-                )}
+                {/* Tombol Sisip Cepat + Code / + Markdown di antara sel (ala Google Colab) */}
+                <div className="my-1 flex items-center justify-center gap-2 opacity-60 transition hover:opacity-100 group-hover/cell:opacity-100">
+                  <div className="h-px flex-1 bg-[var(--border-subtle)]/60" />
+                  <button
+                    type="button"
+                    onClick={() => addCell("code", "", cell.id)}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                  >
+                    <Plus className="h-2.5 w-2.5" />
+                    <span>Code</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => addCell("markdown", "### Subjudul Baru\nTulis penjelasan di sini.", cell.id)}
+                    className="inline-flex items-center gap-1 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[10px] font-semibold text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+                  >
+                    <Plus className="h-2.5 w-2.5" />
+                    <span>Text (Markdown)</span>
+                  </button>
+                  <div className="h-px flex-1 bg-[var(--border-subtle)]/60" />
+                </div>
               </div>
             );
           })}
