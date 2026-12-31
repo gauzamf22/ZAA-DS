@@ -5,6 +5,7 @@ import { Languages } from "lucide-react";
 import {
   applySiteLanguage,
   getStoredLang,
+  LANG_BUSY_EVENT,
   LANG_CHANGE_EVENT,
   SiteLang,
 } from "@/lib/i18n-translator";
@@ -14,10 +15,11 @@ interface LanguageSwitcherProps {
   onAccent?: boolean;
 }
 
-/** Tombol pengalih bahasa ringkas (ID / EN + ikon terjemahan 文A) dengan animasi halus */
+/** Tombol pengalih bahasa ringkas (ID / EN + ikon terjemahan 文A) dengan animasi halus & terjemahan penuh */
 export function LanguageSwitcher({ compact = false, onAccent = false }: LanguageSwitcherProps) {
   const [lang, setLang] = useState<SiteLang>("id");
   const [animating, setAnimating] = useState(false);
+  const [translating, setTranslating] = useState(false);
 
   useEffect(() => {
     const initial = getStoredLang();
@@ -27,8 +29,16 @@ export function LanguageSwitcher({ compact = false, onAccent = false }: Language
     }
 
     const onChange = () => setLang(getStoredLang());
+    const onBusy = (e: Event) => {
+      const detail = (e as CustomEvent<{ busy?: boolean }>).detail;
+      setTranslating(Boolean(detail?.busy));
+    };
     window.addEventListener(LANG_CHANGE_EVENT, onChange);
-    return () => window.removeEventListener(LANG_CHANGE_EVENT, onChange);
+    window.addEventListener(LANG_BUSY_EVENT, onBusy);
+    return () => {
+      window.removeEventListener(LANG_CHANGE_EVENT, onChange);
+      window.removeEventListener(LANG_BUSY_EVENT, onBusy);
+    };
   }, []);
 
   const toggleLanguage = () => {
@@ -39,9 +49,11 @@ export function LanguageSwitcher({ compact = false, onAccent = false }: Language
     window.setTimeout(() => setAnimating(false), 450);
   };
 
+  const showSweep = animating || translating;
+
   return (
     <>
-      {animating && (
+      {showSweep && (
         <div
           aria-hidden="true"
           className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-0.5 overflow-hidden bg-transparent"
@@ -54,7 +66,7 @@ export function LanguageSwitcher({ compact = false, onAccent = false }: Language
         type="button"
         data-no-translate="true"
         onClick={toggleLanguage}
-        aria-label={lang === "id" ? "Switch language to English" : "Ubah bahasa ke Indonesia"}
+        aria-label={lang === "id" ? "Switch website language to English" : "Ubah bahasa website ke Indonesia"}
         title={lang === "id" ? "Bahasa Indonesia — klik untuk English (EN)" : "English — click for Bahasa Indonesia (ID)"}
         className={`group inline-flex items-center gap-1.5 rounded-lg border text-xs font-bold tracking-wide shadow-2xs transition-all duration-200 active:scale-95 cursor-pointer ${
           onAccent
@@ -76,7 +88,7 @@ export function LanguageSwitcher({ compact = false, onAccent = false }: Language
               ? "text-white/85 group-hover:text-white"
               : "text-[var(--text-secondary)] group-hover:text-[var(--accent)]"
           } ${compact ? "h-3.5 w-3.5" : "h-4 w-4"} ${
-            animating ? "scale-110 -rotate-12" : "scale-100 rotate-0"
+            showSweep ? "scale-110 -rotate-12 text-[var(--accent)]" : "scale-100 rotate-0"
           }`}
         />
       </button>
