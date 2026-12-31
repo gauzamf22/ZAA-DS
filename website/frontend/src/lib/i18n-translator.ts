@@ -163,8 +163,13 @@ const EXACT_ID_TO_EN: Record<string, string> = {
     "Case Logic & Complete Guide to the 16 Dataset Tables (GDGoC UGM 2026)",
   "Arsitektur 6 Langkah & Hasil Validasi Submission Gauza (Rank 1 Reference)":
     "6-Step Architecture & Validation Results — Submission Gauza (Rank 1 Reference)",
-  "Template 7 Bab Membuat Write Up Kompetisi Berkelas Juara (Ala Submission Gauza)":
-    "7-Chapter Winning Competition Write-Up Template (Submission Gauza Style)",
+  "Template 7 Bab Membuat Write Up Kompetisi Berkelas Juara (Submission Gauza)":
+    "7-Chapter Winning Competition Write-Up Template (Submission Gauza)",
+  "100% Open Source": "100% Open Source",
+  "Lisensi MIT": "MIT License",
+  "Arena Kompetisi": "Competition Arena",
+  "Dwibahasa": "Bilingual",
+  "ID & EN Instan": "Instant ID & EN",
   "Workspace Solusi Python": "Python Solution Workspace",
   "Jalankan & Verifikasi": "Run & Verify",
   "Rubrik Penilaian:": "Evaluation Rubric:",

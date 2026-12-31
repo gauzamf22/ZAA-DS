@@ -261,7 +261,7 @@ flowchart TD
     WABot --> WAUser["WhatsApp Pengguna"]
 ```
 
-### 2. Alur Hosting Kompetisi Ala Kaggle dan Siaran Notifikasi Admin
+### 2. Alur Hosting Kompetisi Live dan Siaran Notifikasi Admin
 
 ```mermaid
 sequenceDiagram

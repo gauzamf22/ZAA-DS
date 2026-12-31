@@ -692,7 +692,7 @@ export function KaggleNotebookWorkbench({
           e.target.value = "";
         }}
       />
-      {/* Sticky Toolbar Ala Kaggle & Google Colab */}
+      {/* Sticky Toolbar Notebook */}
       <div className="sticky top-14 z-20 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/95 px-4 py-2.5 backdrop-blur">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
@@ -809,7 +809,7 @@ export function KaggleNotebookWorkbench({
                     ? "border-[var(--accent)] bg-[var(--accent)]/12 text-[var(--accent)]"
                     : "border-[var(--border-subtle)] hover:bg-[var(--bg-subtle)]"
                 }`}
-                title="Daftar Isi otomatis dari heading #, ##, ### di Markdown (ala Google Colab)"
+                title="Daftar Isi otomatis dari heading #, ##, ### di Markdown"
               >
                 <ListTree className="h-3.5 w-3.5" />
                 <span>Outline ({outlineItems.length})</span>
@@ -870,7 +870,7 @@ export function KaggleNotebookWorkbench({
         </div>
       </div>
 
-      {/* Laci Outline (Daftar Isi # / ## / ### ala Google Colab) */}
+      {/* Laci Outline (Daftar Isi # / ## / ###) */}
       {workspaceMode && wsDrawer === "outline" && (
         <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4">
           <div className="mb-2.5 flex items-center justify-between">
@@ -879,7 +879,7 @@ export function KaggleNotebookWorkbench({
           </div>
           {outlineItems.length === 0 ? (
             <p className="text-xs text-[var(--text-secondary)]">
-              Tambahkan sel Markdown dengan heading seperti <code># Judul</code>, <code>## Subbab</code>, atau <code>### Langkah 1</code> untuk memunculkan navigasi otomatis ala Google Colab.
+              Tambahkan sel Markdown dengan heading seperti <code># Judul</code>, <code>## Subbab</code>, atau <code>### Langkah 1</code> untuk memunculkan navigasi otomatis.
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-1 sm:grid-cols-2 lg:grid-cols-3">
@@ -1166,7 +1166,7 @@ export function KaggleNotebookWorkbench({
                   {cell.cell_type === "markdown" ? (
                     cell.editingMd ? (
                       <div className="space-y-2">
-                        {/* Toolbar Markdown Lengkap ala Colab/Kaggle */}
+                        {/* Toolbar Markdown Lengkap */}
                         <div className="flex flex-wrap items-center justify-between gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px]">
                           <div className="flex flex-wrap items-center gap-1">
                             {[
@@ -1279,7 +1279,7 @@ export function KaggleNotebookWorkbench({
                   )}
                 </div>
 
-                {/* Tombol Sisip Cepat + Code / + Markdown di antara sel (ala Google Colab) */}
+                {/* Tombol Sisip Cepat + Code / + Markdown di antara sel */}
                 <div className="my-1 flex items-center justify-center gap-2 opacity-60 transition hover:opacity-100 group-hover/cell:opacity-100">
                   <div className="h-px flex-1 bg-[var(--border-subtle)]/60" />
                   <button

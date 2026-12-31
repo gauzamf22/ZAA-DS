@@ -186,7 +186,7 @@ export function predictNextLineSuggestion(code: string, language: "python" | "sq
 }
 
 /**
- * Linter real time ala VS Code:
+ * Linter real time interaktif:
  * - Merah (error): tanda kurung/kutip belum tutup, missing colon ':', klausa SQL terbalik, dsb.
  * - Kuning (warning): hampir benar / ada yang kurang, typo umum, atau sintaks MySQL yang perlu diubah ke SQLite.
  */

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Globe } from "lucide-react";
+import { Languages } from "lucide-react";
 import {
   applySiteLanguage,
   getStoredLang,
@@ -13,6 +13,7 @@ interface LanguageSwitcherProps {
   compact?: boolean;
 }
 
+/** Tombol pengalih bahasa ringkas (ID / EN + ikon terjemahan 文A) dengan animasi halus */
 export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
   const [lang, setLang] = useState<SiteLang>("id");
   const [animating, setAnimating] = useState(false);
@@ -29,8 +30,8 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
     return () => window.removeEventListener(LANG_CHANGE_EVENT, onChange);
   }, []);
 
-  const toggleLanguage = (next: SiteLang) => {
-    if (next === lang) return;
+  const toggleLanguage = () => {
+    const next: SiteLang = lang === "id" ? "en" : "id";
     setAnimating(true);
     setLang(next);
     applySiteLanguage(next);
@@ -39,59 +40,37 @@ export function LanguageSwitcher({ compact = false }: LanguageSwitcherProps) {
 
   return (
     <>
-      {/* Animasi garis transisi halus saat mengganti bahasa ID <-> EN */}
       {animating && (
         <div
           aria-hidden="true"
-          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden bg-transparent"
+          className="pointer-events-none fixed inset-x-0 top-0 z-[110] h-0.5 overflow-hidden bg-transparent"
         >
           <div className="zaa-lang-bar h-full w-1/2 bg-[var(--accent)]" />
         </div>
       )}
 
-      <div
+      <button
+        type="button"
         data-no-translate="true"
-        role="group"
-        aria-label="Language switcher Indonesia / English"
-        title={lang === "id" ? "Switch website language to English" : "Ubah bahasa website ke Indonesia"}
-        className={`relative inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 transition-colors hover:border-[var(--accent)] ${
+        onClick={toggleLanguage}
+        aria-label={lang === "id" ? "Switch language to English" : "Ubah bahasa ke Indonesia"}
+        title={lang === "id" ? "Bahasa Indonesia — klik untuk English (EN)" : "English — click for Bahasa Indonesia (ID)"}
+        className={`group inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 text-xs font-bold tracking-wide text-[var(--text-primary)] shadow-2xs transition-all duration-200 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 cursor-pointer ${
           compact ? "h-8" : "h-9"
         }`}
       >
-        <Globe
-          className={`mx-1.5 hidden h-3.5 w-3.5 shrink-0 text-[var(--accent)] transition-transform duration-300 sm:block ${
-            animating ? "rotate-180 scale-110" : "rotate-0"
+        <span
+          key={lang}
+          className="zaa-lang-flip inline-block min-w-[18px] text-center font-mono text-[11px] font-extrabold uppercase"
+        >
+          {lang.toUpperCase()}
+        </span>
+        <Languages
+          className={`h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] transition-all duration-300 group-hover:text-[var(--accent)] ${
+            animating ? "scale-110 -rotate-12 text-[var(--accent)]" : "scale-100 rotate-0"
           }`}
         />
-
-        <div className="relative grid grid-cols-2 items-center">
-          {/* Sliding active capsule */}
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-md bg-[var(--accent)] shadow-xs transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-              lang === "en" ? "translate-x-full" : "translate-x-0"
-            }`}
-          />
-          <button
-            type="button"
-            onClick={() => toggleLanguage("id")}
-            className={`relative z-10 px-2 py-1 text-[11px] font-bold tracking-wide transition-colors duration-200 cursor-pointer ${
-              lang === "id" ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            ID
-          </button>
-          <button
-            type="button"
-            onClick={() => toggleLanguage("en")}
-            className={`relative z-10 px-2 py-1 text-[11px] font-bold tracking-wide transition-colors duration-200 cursor-pointer ${
-              lang === "en" ? "text-white" : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-            }`}
-          >
-            EN
-          </button>
-        </div>
-      </div>
+      </button>
     </>
   );
 }

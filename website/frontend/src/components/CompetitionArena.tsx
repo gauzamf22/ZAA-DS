@@ -922,7 +922,7 @@ export function CompetitionArena({ competitions, cases, interviewMarkdown }: Com
           <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5">
             <div className="flex items-center gap-2">
               <BookOpen className="h-5 w-5 text-[var(--accent)]" />
-              <h2 className="text-lg font-bold">Template 7 Bab Membuat Write Up Kompetisi Berkelas Juara (Ala Submission Gauza)</h2>
+              <h2 className="text-lg font-bold">Template 7 Bab Membuat Write Up Kompetisi Berkelas Juara (Submission Gauza)</h2>
             </div>
             <div className="mt-3 grid grid-cols-1 gap-3 md:grid-cols-2">
               {WRITEUP_BLUEPRINT.map((item) => (

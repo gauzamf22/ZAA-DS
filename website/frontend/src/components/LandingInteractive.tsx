@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
+  ArrowUpRight,
   Bot,
   Code2,
   Database,
@@ -53,10 +53,10 @@ const MARQUEE_ROW_2: Array<{ label: string; icon: TechIconKey }> = [
 ];
 
 const KURIKULUM_SINGKAT = [
-  { num: "01", title: "Python & SQL", weeks: "Minggu 01 s.d. 14" },
-  { num: "02", title: "ML & Tabular", weeks: "Minggu 15 s.d. 30" },
-  { num: "03", title: "Big Data & MLOps", weeks: "Minggu 31 s.d. 44" },
-  { num: "04", title: "CV, DL & LLM", weeks: "Minggu 45 s.d. 57" },
+  { num: "01", title: "Python & SQL", weeks: "Minggu 01 s.d. 14", pct: 25 },
+  { num: "02", title: "ML & Tabular", weeks: "Minggu 15 s.d. 30", pct: 50 },
+  { num: "03", title: "Big Data & MLOps", weeks: "Minggu 31 s.d. 44", pct: 75 },
+  { num: "04", title: "CV, DL & LLM", weeks: "Minggu 45 s.d. 57", pct: 100 },
 ];
 
 function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: string }) {
@@ -64,7 +64,7 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 
   useEffect(() => {
     let raf = 0;
-    const duration = 750;
+    const duration = 650;
     const start = performance.now();
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / duration);
@@ -96,7 +96,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
     return () => window.removeEventListener(AUTH_CHANGE_EVENT, sync);
   }, []);
 
-  // Update otomatis jumlah dataset di Landing Page langsung dari live API backend (termasuk dataset kompetisi baru dari Admin)
+  // Update otomatis jumlah dataset dari live API backend
   useEffect(() => {
     let alive = true;
     const base = getCloudBackendPool()[0];
@@ -117,7 +117,9 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         if (compRes.status === "fulfilled" && compRes.value.ok) {
           const c = await compRes.value.json();
           if (Array.isArray(c?.competitions)) {
-            hostedCount = c.competitions.filter((x: { has_train?: boolean; has_test?: boolean }) => x.has_train || x.has_test).length;
+            hostedCount = c.competitions.filter(
+              (x: { has_train?: boolean; has_test?: boolean }) => x.has_train || x.has_test
+            ).length;
           }
         }
         if (alive) {
@@ -170,28 +172,32 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
     return `/auth?next=${encodeURIComponent(targetPath)}`;
   };
 
-  const focusCards = [
+  const focusModules = [
     {
+      code: "MOD.01",
       title: "Kurikulum 57 Minggu",
-      tag: `${stats.meetings} Pertemuan`,
+      meta: `${stats.meetings} Pertemuan`,
       href: "/kurikulum",
       icon: GraduationCap,
     },
     {
+      code: "MOD.02",
       title: "Workspace & Notebook",
-      tag: `${stats.notebooks} Modul`,
+      meta: `${stats.notebooks} Modul`,
       href: "/workspace",
       icon: Code2,
     },
     {
+      code: "MOD.03",
       title: "SQL & Big Data",
-      tag: `${stats.sqlChallenges} Tantangan`,
+      meta: `${stats.sqlChallenges} Tantangan`,
       href: "/sql",
       icon: Database,
     },
     {
+      code: "MOD.04",
       title: "AI Tutor Gratis",
-      tag: "5 Lapis",
+      meta: "5 Lapis",
       href: "/ai-tutor",
       icon: Bot,
     },
@@ -207,21 +213,15 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         />
       </div>
 
-      {/* 1. Hero Section: Clean, Focused, Proportional di Mobile, Tablet, & Desktop */}
-      <section className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:rounded-3xl sm:p-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
-        <div
-          aria-hidden="true"
-          className="zaa-drift-slow pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[var(--accent)]/12 blur-3xl"
-        />
-
+      {/* 1. Hero Section */}
+      <section className="relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:p-10">
         <div className="relative z-10 space-y-5 sm:space-y-6 lg:col-span-6">
-          <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-1 text-[11px] font-semibold text-[var(--accent)] sm:px-3.5 sm:text-xs">
-            <span className="zaa-halo h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
-            <Terminal className="h-3.5 w-3.5 shrink-0" />
+          <div className="inline-flex max-w-full items-center gap-2 border-l-2 border-[var(--accent)] pl-2.5 font-mono text-[11px] font-semibold tracking-wide text-[var(--text-secondary)] sm:text-xs">
+            <Terminal className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
             <span className="truncate">ZAA&apos;DS · From Beginner to Advanced</span>
-          </span>
+          </div>
 
-          <h1 className="text-[2.45rem] font-extrabold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="text-[2.45rem] font-extrabold leading-[1.04] tracking-tight sm:text-6xl lg:text-[4.25rem]">
             Belajar
             <br />
             <span className="text-[var(--accent)]">Data Science.</span>
@@ -229,7 +229,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
 
           <p
             data-no-translate="true"
-            className="font-mono text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl"
+            className="font-mono text-base font-bold tracking-tight text-[var(--text-primary)] sm:text-xl"
           >
             <span className="text-[var(--accent)]">&gt;</span> Larp It Till You Learn It
           </p>
@@ -238,25 +238,25 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
             {authUser ? (
               <Link
                 href="/workspace"
-                className="zaa-sheen-btn col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:col-span-1"
+                className="zaa-sheen-btn col-span-2 inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95 sm:col-span-1"
               >
                 <FolderGit2 className="h-4 w-4" />
                 <span>Masuk ke Workspace</span>
-                <ArrowRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4" />
               </Link>
             ) : (
               <>
                 <Link
                   href="/auth?mode=signup"
-                  className="zaa-sheen-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:px-6"
+                  className="zaa-sheen-btn inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white transition hover:opacity-95 sm:px-6"
                 >
                   <UserPlus className="h-4 w-4 shrink-0" />
                   <span>Daftar Akun</span>
-                  <ArrowRight className="hidden h-4 w-4 sm:inline" />
+                  <ArrowUpRight className="hidden h-4 w-4 sm:inline" />
                 </Link>
                 <Link
                   href="/auth"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-sm font-semibold transition hover:-translate-y-0.5 hover:border-[var(--accent)] sm:px-5"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-sm font-semibold transition hover:border-[var(--accent)] sm:px-5"
                 >
                   <LogIn className="h-4 w-4 shrink-0 text-[var(--accent)]" />
                   <span>Masuk</span>
@@ -265,21 +265,21 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5 pt-1 sm:grid-cols-4 sm:gap-3 sm:pt-2">
+          {/* Hairline 4-column Telemetry Stat Strip (Non-bubbly, Data Science Aesthetic) */}
+          <div className="grid grid-cols-2 divide-x divide-y divide-[var(--border-subtle)] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] sm:grid-cols-4 sm:divide-y-0">
             {[
               { v: stats.meetings, s: "", l: "Minggu" },
               { v: stats.notebooks, s: "", l: "Notebook" },
               { v: stats.quizzes, s: "+", l: "Kuis" },
               { v: liveDatasetCount, s: "", l: "Dataset" },
             ].map((m) => (
-              <div
-                key={m.l}
-                className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2.5 text-center transition hover:border-[var(--accent)]/60 sm:px-4 sm:py-3"
-              >
-                <p className="font-mono text-xl font-extrabold text-[var(--accent)] sm:text-2xl">
+              <div key={m.l} className="px-3 py-2.5 text-left sm:px-3.5 sm:py-3">
+                <p className="font-mono text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl">
                   <AnimatedCounter target={m.v} suffix={m.s} />
                 </p>
-                <p className="mt-0.5 text-[11px] font-medium text-[var(--text-secondary)] sm:text-xs">{m.l}</p>
+                <p className="mt-0.5 font-mono text-[10px] uppercase tracking-wider text-[var(--text-secondary)]">
+                  {m.l}
+                </p>
               </div>
             ))}
           </div>
@@ -290,14 +290,14 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         </div>
       </section>
 
-      {/* 2. Smooth Brand Logo Marquee */}
+      {/* 2. Tech Stack Marquee */}
       <section aria-label="Teknologi ZAA'DS" className="zaa-reveal zaa-marquee-wrap space-y-2.5 overflow-hidden">
         <div className="relative overflow-hidden">
-          <div className="zaa-marquee-track gap-2.5">
+          <div className="zaa-marquee-track gap-2">
             {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((tag, idx) => (
               <span
                 key={`r1-${idx}`}
-                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs font-medium text-[var(--text-primary)]"
               >
                 <TechBrandIcon icon={tag.icon} />
                 <span>{tag.label}</span>
@@ -306,11 +306,11 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
           </div>
         </div>
         <div className="relative overflow-hidden">
-          <div className="zaa-marquee-track-reverse gap-2.5">
+          <div className="zaa-marquee-track-reverse gap-2">
             {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((tag, idx) => (
               <span
                 key={`r2-${idx}`}
-                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-secondary)]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono text-xs text-[var(--text-secondary)]"
               >
                 <TechBrandIcon icon={tag.icon} />
                 <span>{tag.label}</span>
@@ -320,20 +320,20 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
         </div>
       </section>
 
-      {/* 3. Cara Pakai 3 Langkah (Kartu Besar, Angka Besar, Teks Singkat) */}
-      <section id="cara-pakai" className="zaa-reveal scroll-mt-24 space-y-6 sm:space-y-8">
-        <div className="text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-            Cara Pakai
-          </p>
-          <h2 className="mt-2 text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-            Mulai dalam
-            <br />
-            <span className="text-[var(--accent)]">tiga langkah.</span>
-          </h2>
+      {/* 3. Cara Pakai: Architectural Hairline 3-Column Strip (Clean, Zero Card Bloat) */}
+      <section id="cara-pakai" className="zaa-reveal scroll-mt-24 space-y-5">
+        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+              Cara Pakai
+            </p>
+            <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">
+              Mulai dalam <span className="text-[var(--accent)]">tiga langkah.</span>
+            </h2>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-3">
+        <div className="grid grid-cols-1 divide-y divide-[var(--border-subtle)] overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
             { num: "01", title: "Daftar Akun", href: "/auth?mode=signup" },
             { num: "02", title: "Ikuti Panduan", href: "/onboarding" },
@@ -342,118 +342,130 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
             <Link
               key={s.num}
               href={s.href.startsWith("/auth") ? s.href : resolveHref(s.href)}
-              style={{ transitionDelay: `${idx * 80}ms` }}
-              className="zaa-reveal-item group flex min-h-[144px] flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg sm:min-h-[200px] sm:rounded-3xl sm:p-8 lg:min-h-[230px]"
+              style={{ transitionDelay: `${idx * 70}ms` }}
+              className="zaa-reveal-item group flex min-h-[124px] flex-col justify-between p-6 transition-colors duration-200 hover:bg-[var(--bg-subtle)]/60 sm:min-h-[152px] sm:p-7"
             >
-              <span className="font-mono text-4xl font-extrabold text-[var(--accent)]/80 transition group-hover:text-[var(--accent)] sm:text-5xl lg:text-6xl">
-                {s.num}
-              </span>
-              <div className="mt-4 flex items-end justify-between gap-3">
-                <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{s.title}</h3>
-                <ArrowRight className="h-5 w-5 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-1 sm:h-6 sm:w-6" />
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-bold tracking-widest text-[var(--accent)]">
+                  STEP {s.num}
+                </span>
+                <ArrowUpRight className="h-4 w-4 text-[var(--text-secondary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
               </div>
+              <h3 className="mt-6 text-xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-2xl">
+                {s.title}
+              </h3>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* 4. 4 Kartu Besar Fokus (Hanya 1 sampai 4 Kata Per Kartu, Lega & Jelas) */}
-      <section id="fitur" className="zaa-reveal zaa-section-lazy scroll-mt-24 space-y-6">
-        <div className="text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+      {/* 4. Fitur Utama: Architectural 2x2 Hairline Matrix (Clean Technical Aesthetic) */}
+      <section id="fitur" className="zaa-reveal zaa-section-lazy scroll-mt-24 space-y-5">
+        <div>
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
             Fitur Utama
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">
             Semua dalam satu ruang.
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-5">
-          {focusCards.map((c, idx) => {
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--border-subtle)] sm:grid-cols-2">
+          {focusModules.map((c, idx) => {
             const Icon = c.icon;
             return (
               <Link
                 key={c.href}
                 href={resolveHref(c.href)}
-                style={{ transitionDelay: `${idx * 70}ms` }}
-                className="zaa-reveal-item group flex min-h-[148px] flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)] hover:shadow-lg sm:min-h-[184px] sm:rounded-3xl sm:p-8"
+                style={{ transitionDelay: `${idx * 60}ms` }}
+                className="zaa-reveal-item group flex min-h-[144px] flex-col justify-between bg-[var(--bg-surface)] p-6 transition-colors duration-200 hover:bg-[var(--bg-subtle)]/55 sm:min-h-[168px] sm:p-8"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--accent)]/12 text-[var(--accent)] transition-transform duration-300 group-hover:scale-110 sm:h-12 sm:w-12">
-                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
+                  <div className="flex items-center gap-2.5 text-[var(--text-secondary)]">
+                    <Icon className="h-4 w-4 text-[var(--accent)]" />
+                    <span className="font-mono text-[11px] font-semibold tracking-wider">
+                      {c.code} · {c.meta}
+                    </span>
                   </div>
-                  <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1 font-mono text-[11px] font-semibold text-[var(--text-secondary)] sm:text-xs">
-                    {c.tag}
-                  </span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--text-secondary)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
                 </div>
-                <div className="mt-6 flex items-end justify-between gap-3 sm:mt-8">
-                  <h3 className="text-xl font-extrabold tracking-tight transition group-hover:text-[var(--accent)] sm:text-3xl">
-                    {c.title}
-                  </h3>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-[var(--accent)] transition-transform group-hover:translate-x-1" />
-                </div>
+                <h3 className="mt-8 text-xl font-extrabold tracking-tight transition-colors group-hover:text-[var(--accent)] sm:text-2xl">
+                  {c.title}
+                </h3>
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* 5. Kurikulum Singkat (Grid 2x2 Mobile/Tablet, 4x1 Desktop) */}
-      <section id="kurikulum-singkat" className="zaa-reveal zaa-section-lazy scroll-mt-24 space-y-6">
-        <div className="text-center">
-          <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+      {/* 5. Kurikulum Singkat: Hairline 4-Stage Roadmap Strip */}
+      <section id="kurikulum-singkat" className="zaa-reveal zaa-section-lazy scroll-mt-24 space-y-5">
+        <div>
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
             Kurikulum Singkat
           </p>
-          <h2 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">
             4 tahap, 1 tahun.
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--border-subtle)] lg:grid-cols-4">
           {KURIKULUM_SINGKAT.map((k, idx) => (
             <div
               key={k.num}
-              style={{ transitionDelay: `${idx * 75}ms` }}
-              className="zaa-reveal-item flex min-h-[136px] flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-4 transition hover:-translate-y-1 hover:border-[var(--accent)]/70 sm:min-h-[168px] sm:rounded-3xl sm:p-6"
+              style={{ transitionDelay: `${idx * 65}ms` }}
+              className="zaa-reveal-item flex min-h-[132px] flex-col justify-between bg-[var(--bg-surface)] p-4 sm:min-h-[154px] sm:p-6"
             >
-              <div className="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
-                <span className="font-mono text-xs font-bold text-[var(--accent)] sm:text-sm">Fase {k.num}</span>
-                <span className="font-mono text-[10px] text-[var(--text-secondary)] sm:text-[11px]">{k.weeks}</span>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                  <span className="font-bold text-[var(--accent)]">Fase {k.num}</span>
+                  <span className="text-[10px] text-[var(--text-secondary)]">{k.weeks}</span>
+                </div>
+                <div className="h-0.5 w-full bg-[var(--border-subtle)]">
+                  <div className="h-full bg-[var(--accent)]" style={{ width: `${k.pct}%` }} />
+                </div>
               </div>
-              <h3 className="mt-5 text-lg font-extrabold leading-tight tracking-tight sm:mt-8 sm:text-2xl">{k.title}</h3>
+              <h3 className="mt-6 text-lg font-extrabold leading-tight tracking-tight sm:text-xl">
+                {k.title}
+              </h3>
             </div>
           ))}
         </div>
       </section>
 
       {/* 6. Clean Bottom CTA */}
-      <section className="zaa-reveal rounded-2xl border border-[var(--accent)]/35 bg-[var(--bg-surface)] px-5 py-10 text-center sm:rounded-3xl sm:px-10 sm:py-14">
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-          Siap mulai?
-        </h2>
-        <div className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-2.5 sm:flex sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
+      <section className="zaa-reveal flex flex-col items-start justify-between gap-5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:flex-row sm:items-center sm:p-10">
+        <div>
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+            ZAA&apos;DS · Open Source MIT
+          </p>
+          <h2 className="mt-1 text-2xl font-extrabold tracking-tight sm:text-4xl">
+            Siap mulai?
+          </h2>
+        </div>
+
+        <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
           {authUser ? (
             <Link
               href="/workspace"
-              className="zaa-sheen-btn col-span-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className="zaa-sheen-btn inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95 sm:flex-none"
             >
               <FolderGit2 className="h-4 w-4" />
               <span>Masuk ke Workspace</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowUpRight className="h-4 w-4" />
             </Link>
           ) : (
             <>
               <Link
                 href="/auth?mode=signup"
-                className="zaa-sheen-btn inline-flex items-center justify-center gap-1.5 rounded-xl bg-[var(--accent)] px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md sm:px-6"
+                className="zaa-sheen-btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95 sm:flex-none"
               >
                 <UserPlus className="h-4 w-4 shrink-0" />
                 <span>Daftar Akun</span>
-                <ArrowRight className="hidden h-4 w-4 sm:inline" />
               </Link>
               <Link
                 href="/auth"
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 text-sm font-semibold transition hover:border-[var(--accent)] sm:px-5"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-3 text-sm font-semibold transition hover:border-[var(--accent)] sm:flex-none"
               >
                 <LogIn className="h-4 w-4 shrink-0 text-[var(--accent)]" />
                 <span>Masuk</span>

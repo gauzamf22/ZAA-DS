@@ -2035,7 +2035,7 @@ export function WorkspaceHub({
                   ? "Nama Folder Baru"
                   : createMode === "notebook"
                   ? "Nama Notebook Baru (.ipynb)"
-                  : "Nama File Bebas ala VS Code (ketik ekstensi sendiri: .py, .ipynb, .sql, .md, dll)"}{" "}
+                  : "Nama File Kustom (ketik ekstensi sendiri: .py, .ipynb, .sql, .md, dll)"}{" "}
                 {selectedFolder ? `(di dalam ${selectedFolder}/)` : "(di root workspace)"}
               </label>
               <input
@@ -2139,7 +2139,7 @@ export function WorkspaceHub({
             <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
-                title="File Baru ala VS Code (.py, .ipynb, .sql, dll)"
+                title="File Baru Kustom (.py, .ipynb, .sql, dll)"
                 onClick={() => {
                   setCreateMode("file");
                   setNewName("");
@@ -2258,7 +2258,7 @@ export function WorkspaceHub({
           </p>
         </div>
 
-        {/* Area Editor & Runner Ala Colab / Kaggle */}
+        {/* Area Editor & Runner Terpadu */}
         <div className="xl:col-span-9">
           {!activeFilePath ? (
             <div className="flex min-h-[380px] flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--border-subtle)] bg-[var(--bg-surface)] p-8 text-center">
