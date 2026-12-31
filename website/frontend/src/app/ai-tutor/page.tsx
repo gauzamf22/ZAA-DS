@@ -13,7 +13,7 @@ export default function AiTutorPage() {
   return (
     <div className="space-y-3">
       <AiAssistantPanel
-        title="AI Tutor OVHcloud"
+        title="AI Tutor"
         fullPage
         activeContext={{ page: "global-ai-tutor" }}
         quickPrompts={[
