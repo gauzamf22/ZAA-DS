@@ -1,9 +1,3 @@
-<div align="center">
-
-<img src="docs/assets/zaads-banner.png" alt="ZAA'DS From Beginner to Advanced" width="100%" />
-
-<br />
-
 # ZAA'DS (ZAA DS)
 
 ### **From Beginner to Advanced**
