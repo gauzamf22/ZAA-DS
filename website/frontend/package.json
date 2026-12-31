@@ -22,7 +22,7 @@
     "@codemirror/theme-one-dark": "^6.1.2",
     "@codemirror/view": "^6.44.5",
     "@uiw/react-codemirror": "^4.23.13",
-    "katex": "^0.16.21",
+    "katex": "^0.18.2",
     "lucide-react": "^0.475.0",
     "mermaid": "^11.4.1",
     "next": "^15.2.4",
