@@ -1,5 +1,5 @@
 {
-  "total": 35,
+  "total": 36,
   "datasets": [
     {
       "id": "titanic",
@@ -505,6 +505,19 @@
       "sql_db": null,
       "sql_table": null,
       "description": "450 pembacaan RPM, suhu, getaran, dan torsi mesin industri untuk prediksi kegagalan 24 jam ke depan."
+    },
+    {
+      "id": "gdgoc_ugm_2026_triage",
+      "group": "Kompetisi Nasional (Railway)",
+      "title": "GDGoC UGM Academic Hacker 2026: Clinical Triage (16 Tabel -> Fitur Bersih)",
+      "path": "data/competitions/gdgoc_ugm_academic_hacker_2026/triage_features_train.csv",
+      "format": "csv",
+      "level": "Lanjut",
+      "domain": "Clinical Multi-Table ML & Macro F1",
+      "target": "target_class",
+      "sql_db": null,
+      "sql_table": null,
+      "description": "3.600 encounter pasien asli GDGoC UGM 2026 hasil cleaning 16 tabel medis (unit kPa/mmHg, SpO2, 8 kelompok gejala klinis, kriteria Centor/McIsaac, dan riwayat EHR bebas temporal leakage)."
     }
   ]
 }
