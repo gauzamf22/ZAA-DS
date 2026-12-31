@@ -56,6 +56,8 @@ import {
   traceAllBackends,
 } from "@/lib/backend-client";
 import { FloatingAiTutor } from "./FloatingAiTutor";
+import { EngagementBar } from "./EngagementBar";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const NAV_GROUPS = [
   {
@@ -354,6 +356,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </Link>
                 </>
               )}
+
+              <LanguageSwitcher compact />
 
               <button
                 type="button"
@@ -720,6 +724,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span>Masuk</span>
               </Link>
             )}
+
+            <EngagementBar userId={authUser?.id} />
+            <LanguageSwitcher compact />
 
             <button
               type="button"

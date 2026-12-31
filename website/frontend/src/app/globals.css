@@ -114,6 +114,47 @@ body {
   }
 }
 
+@keyframes zaaLangSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@keyframes zaaFlamePulse {
+  0%,
+  100% {
+    transform: scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.12) rotate(3deg);
+  }
+}
+
+@keyframes zaaMascotBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.zaa-lang-bar {
+  animation: zaaLangSweep 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.zaa-flame {
+  animation: zaaFlamePulse 2.2s ease-in-out infinite;
+}
+
+.zaa-mascot-bounce {
+  animation: zaaMascotBounce 2.4s ease-in-out infinite;
+}
+
 .zaa-rise {
   animation: zaaRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

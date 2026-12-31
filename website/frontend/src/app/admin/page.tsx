@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Activity,
+  Bell,
   CheckCircle2,
   Clock,
   Database,
@@ -15,9 +16,12 @@ import {
   Radio,
   RefreshCw,
   Search,
+  Send,
   ShieldAlert,
   ShieldCheck,
   Trash2,
+  Trophy,
+  Upload,
   Users,
 } from "lucide-react";
 import {
@@ -25,12 +29,38 @@ import {
   changeOwnPassword,
   deleteAdminUser,
   fetchOwnerOverview,
+  getAuthToken,
   getStoredUser,
   OwnerOverviewData,
   refreshAuthMe,
 } from "@/lib/auth-client";
+import { getBackendUrl } from "@/lib/backend-client";
 
-type AdminTab = "overview" | "users" | "activity" | "security";
+type AdminTab = "overview" | "users" | "activity" | "competitions" | "announcements" | "security";
+
+interface HostedCompSummary {
+  id: string;
+  title: string;
+  level?: string;
+  metric_short?: string;
+  metric_key?: string;
+  id_col?: string;
+  target?: string;
+  baseline_score?: number;
+  gauza_score?: number;
+  has_train?: boolean;
+  has_test?: boolean;
+  updated_at?: string;
+}
+
+interface AdminAnnouncementItem {
+  id: number;
+  title: string;
+  message: string;
+  badge_label: string;
+  cta_href: string;
+  created_at: string;
+}
 
 function relativeAgo(tsMs: number | null | undefined, nowMs: number): string {
   if (!tsMs) return "belum ada";
@@ -81,6 +111,50 @@ export default function OwnerAdminPage() {
   const [pwMsg, setPwMsg] = useState("");
   const [pwErr, setPwErr] = useState("");
 
+  // State Host Kompetisi Kaggle & Notifikasi Web (Live Fetch & Auto-Scoring)
+  const [hostedComps, setHostedComps] = useState<HostedCompSummary[]>([]);
+  const [compTitle, setCompTitle] = useState("");
+  const [compSlug, setCompSlug] = useState("");
+  const [compLevel, setCompLevel] = useState<"Pemula" | "Menengah" | "Lanjut">("Menengah");
+  const [compMetric, setCompMetric] = useState("macro_f1");
+  const [compIdCol, setCompIdCol] = useState("id");
+  const [compTargetCol, setCompTargetCol] = useState("target");
+  const [compBaseline, setCompBaseline] = useState("0.70");
+  const [compGauza, setCompGauza] = useState("0.85");
+  const [compDesc, setCompDesc] = useState("");
+  const [compRules, setCompRules] = useState("");
+  const [trainFile, setTrainFile] = useState<File | null>(null);
+  const [testFile, setTestFile] = useState<File | null>(null);
+  const [solutionFile, setSolutionFile] = useState<File | null>(null);
+  const [hostingBusy, setHostingBusy] = useState(false);
+
+  const [siteAnns, setSiteAnns] = useState<AdminAnnouncementItem[]>([]);
+  const [annTitle, setAnnTitle] = useState("");
+  const [annMessage, setAnnMessage] = useState("");
+  const [annBadge, setAnnBadge] = useState("Update Baru");
+  const [annHref, setAnnHref] = useState("/kasus");
+  const [annBusy, setAnnBusy] = useState(false);
+
+  const loadHostedAndAnnouncements = useCallback(async () => {
+    try {
+      const base = getBackendUrl();
+      const [cRes, aRes] = await Promise.all([
+        fetch(`${base}/api/competitions/catalog`, { cache: "no-store" }),
+        fetch(`${base}/api/competitions/announcements`, { cache: "no-store" }),
+      ]);
+      if (cRes.ok) {
+        const cd = await cRes.json();
+        setHostedComps(Array.isArray(cd.competitions) ? cd.competitions : []);
+      }
+      if (aRes.ok) {
+        const ad = await aRes.json();
+        setSiteAnns(Array.isArray(ad.announcements) ? ad.announcements : []);
+      }
+    } catch {
+      // abaikan bila offline
+    }
+  }, []);
+
   const loadOverview = useCallback(async () => {
     setLoading(true);
     setError("");
@@ -102,6 +176,7 @@ export default function OwnerAdminPage() {
       setChecked(true);
       if (fresh?.role === "owner") {
         void loadOverview();
+        void loadHostedAndAnnouncements();
       } else if (fresh) {
         // User biasa (member) tidak punya akses Admin, langsung kembalikan ke Workspace
         router.replace("/workspace");
@@ -160,6 +235,124 @@ export default function OwnerAdminPage() {
     }
   };
 
+  const handleHostCompetition = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!solutionFile) {
+      setError("File kunci jawaban (solution.csv / .parquet) wajib diunggah agar sistem bisa auto-scoring seperti Kaggle.");
+      return;
+    }
+    setHostingBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const fd = new FormData();
+      fd.append("title", compTitle.trim());
+      fd.append("slug", compSlug.trim());
+      fd.append("level", compLevel);
+      fd.append("metric_key", compMetric);
+      fd.append("id_col", compIdCol.trim() || "id");
+      fd.append("target_col", compTargetCol.trim() || "target");
+      fd.append("baseline_score", compBaseline || "0.70");
+      fd.append("gauza_score", compGauza || "0.85");
+      fd.append("problem_statement", compDesc.trim());
+      fd.append("rules_text", compRules.trim());
+      if (trainFile) fd.append("train_file", trainFile);
+      if (testFile) fd.append("test_file", testFile);
+      fd.append("solution_file", solutionFile);
+
+      const res = await fetch(`${getBackendUrl()}/api/competitions/admin/host`, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${getAuthToken()}` },
+        body: fd,
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(out.detail || `HTTP ${res.status}`);
+      }
+      setNotice(`Kompetisi "${out.competition?.title || compTitle}" berhasil dipublikasikan live! Pengguna langsung bisa mengunduh train/test & submit CSV di /kasus.`);
+      setCompTitle("");
+      setCompSlug("");
+      setCompDesc("");
+      setCompRules("");
+      setTrainFile(null);
+      setTestFile(null);
+      setSolutionFile(null);
+      await loadHostedAndAnnouncements();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mempublikasikan kompetisi.");
+    } finally {
+      setHostingBusy(false);
+    }
+  };
+
+  const handleDeleteHostedComp = async (compId: string, title: string) => {
+    if (!window.confirm(`Hapus kompetisi live "${title}" (${compId}) beserta dataset & kunci jawabannya?`)) return;
+    setError("");
+    setNotice("");
+    try {
+      const res = await fetch(`${getBackendUrl()}/api/competitions/admin/host/${encodeURIComponent(compId)}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${getAuthToken()}` },
+      });
+      if (!res.ok) {
+        const out = await res.json().catch(() => ({}));
+        throw new Error(out.detail || `HTTP ${res.status}`);
+      }
+      setNotice(`Kompetisi "${title}" berhasil dihapus.`);
+      await loadHostedAndAnnouncements();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal menghapus kompetisi.");
+    }
+  };
+
+  const handleCreateAnnouncement = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAnnBusy(true);
+    setError("");
+    setNotice("");
+    try {
+      const res = await fetch(`${getBackendUrl()}/api/competitions/admin/announcements`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${getAuthToken()}`,
+        },
+        body: JSON.stringify({
+          title: annTitle.trim(),
+          message: annMessage.trim(),
+          badge_label: annBadge.trim() || "Update Baru",
+          cta_href: annHref.trim() || "/kasus",
+        }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(out.detail || `HTTP ${res.status}`);
+      }
+      setNotice(`Notifikasi "${annTitle.trim()}" berhasil dikirim ke lonceng notifikasi semua pengguna!`);
+      setAnnTitle("");
+      setAnnMessage("");
+      await loadHostedAndAnnouncements();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal mengirim notifikasi.");
+    } finally {
+      setAnnBusy(false);
+    }
+  };
+
+  const handleDeleteAnnouncement = async (id: number) => {
+    setError("");
+    try {
+      const res = await fetch(`${getBackendUrl()}/api/competitions/admin/announcements/${id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${getAuthToken()}` },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      await loadHostedAndAnnouncements();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Gagal menghapus notifikasi.");
+    }
+  };
+
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setPwErr("");
@@ -214,6 +407,8 @@ export default function OwnerAdminPage() {
   const tabs: Array<{ id: AdminTab; label: string; count?: number }> = [
     { id: "overview", label: "Ringkasan & Online", count: sum?.online_now ?? 0 },
     { id: "users", label: "Section User", count: sum?.total_users ?? 0 },
+    { id: "competitions", label: "Host Kompetisi (Kaggle)", count: hostedComps.length },
+    { id: "announcements", label: "Notifikasi Web", count: siteAnns.length },
     { id: "activity", label: "Log Aktivitas", count: data?.recent_events.length ?? 0 },
     { id: "security", label: "CORS & Keamanan" },
   ];
@@ -624,6 +819,337 @@ export default function OwnerAdminPage() {
             )}
           </div>
         </section>
+      )}
+
+      {/* TAB 4A: Host Kompetisi Ala Kaggle (Admin Upload Train/Test + Secret Solution Auto-Scoring) */}
+      {activeTab === "competitions" && (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-7">
+            <div className="flex items-center gap-2">
+              <Trophy className="h-4 w-4 text-amber-600" />
+              <h2 className="text-sm font-bold">Publikasikan Kompetisi Live Ala Kaggle</h2>
+            </div>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Unggah dataset <code>train</code>, <code>test</code>, dan kunci jawaban rahasia <code>solution.csv</code> (maks. 20 MB per file; pakai Parquet ZSTD untuk setara ~200 MB CSV). Pengguna langsung melihat kompetisi di <code>/kasus</code>, hanya bisa mengunduh <code>train</code>/<code>test</code>, dan mengunggah <code>submission.csv</code> untuk dinilai otomatis.
+            </p>
+
+            <form onSubmit={handleHostCompetition} className="mt-4 space-y-3 text-xs">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Judul Kompetisi *</label>
+                  <input
+                    type="text"
+                    required
+                    value={compTitle}
+                    onChange={(e) => setCompTitle(e.target.value)}
+                    placeholder="Contoh: ZAA'DS Churn Challenge 2026"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Slug ID (opsional)</label>
+                  <input
+                    type="text"
+                    value={compSlug}
+                    onChange={(e) => setCompSlug(e.target.value)}
+                    placeholder="otomatis-dari-judul"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Level</label>
+                  <select
+                    value={compLevel}
+                    onChange={(e) => setCompLevel(e.target.value as "Pemula" | "Menengah" | "Lanjut")}
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 outline-none focus:border-[var(--accent)]"
+                  >
+                    <option value="Pemula">Pemula</option>
+                    <option value="Menengah">Menengah</option>
+                    <option value="Lanjut">Lanjut</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Metrik Auto-Score</label>
+                  <select
+                    value={compMetric}
+                    onChange={(e) => setCompMetric(e.target.value)}
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                  >
+                    <option value="macro_f1">macro_f1</option>
+                    <option value="roc_auc">roc_auc</option>
+                    <option value="accuracy">accuracy</option>
+                    <option value="rmse">rmse</option>
+                    <option value="rmsle">rmsle</option>
+                    <option value="mae">mae</option>
+                    <option value="log_loss">log_loss</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Kolom ID *</label>
+                  <input
+                    type="text"
+                    required
+                    value={compIdCol}
+                    onChange={(e) => setCompIdCol(e.target.value)}
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Kolom Target *</label>
+                  <input
+                    type="text"
+                    required
+                    value={compTargetCol}
+                    onChange={(e) => setCompTargetCol(e.target.value)}
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Skor Baseline Resmi</label>
+                  <input
+                    type="number"
+                    step="0.0001"
+                    value={compBaseline}
+                    onChange={(e) => setCompBaseline(e.target.value)}
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Skor Submission Gauza (Rank 1)</label>
+                  <input
+                    type="number"
+                    step="0.0001"
+                    value={compGauza}
+                    onChange={(e) => setCompGauza(e.target.value)}
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Deskripsi Masalah</label>
+                <textarea
+                  rows={2}
+                  value={compDesc}
+                  onChange={(e) => setCompDesc(e.target.value)}
+                  placeholder="Jelaskan konteks dataset, target prediksi, dan tantangan utamanya..."
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Aturan (satu aturan per baris)</label>
+                <textarea
+                  rows={2}
+                  value={compRules}
+                  onChange={(e) => setCompRules(e.target.value)}
+                  placeholder="Unggah submission.csv dengan kolom id dan target tanpa NaN."
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <label className="flex flex-col gap-1 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 cursor-pointer hover:border-[var(--accent)]">
+                  <span className="font-semibold text-[var(--text-primary)]">Train (.csv / .parquet)</span>
+                  <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                    {trainFile ? trainFile.name : "Opsional (bisa diunduh user)"}
+                  </span>
+                  <input
+                    type="file"
+                    accept=".csv,.parquet"
+                    className="hidden"
+                    onChange={(e) => setTrainFile(e.target.files?.[0] || null)}
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1 rounded-xl border border-dashed border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 cursor-pointer hover:border-[var(--accent)]">
+                  <span className="font-semibold text-[var(--text-primary)]">Test (.csv / .parquet)</span>
+                  <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                    {testFile ? testFile.name : "Opsional (bisa diunduh user)"}
+                  </span>
+                  <input
+                    type="file"
+                    accept=".csv,.parquet"
+                    className="hidden"
+                    onChange={(e) => setTestFile(e.target.files?.[0] || null)}
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1 rounded-xl border border-dashed border-amber-500/50 bg-amber-500/8 p-3 cursor-pointer hover:border-amber-500">
+                  <span className="font-bold text-amber-700 dark:text-amber-300">Kunci Solution * (Rahasia)</span>
+                  <span className="truncate font-mono text-[10px] text-[var(--text-secondary)]">
+                    {solutionFile ? solutionFile.name : "Wajib! Tertutup dari user"}
+                  </span>
+                  <input
+                    type="file"
+                    accept=".csv,.parquet"
+                    className="hidden"
+                    onChange={(e) => setSolutionFile(e.target.files?.[0] || null)}
+                  />
+                </label>
+              </div>
+
+              <button
+                type="submit"
+                disabled={hostingBusy}
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-bold text-white hover:opacity-95 disabled:opacity-50 cursor-pointer"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                <span>{hostingBusy ? "Mengunggah & Mempublikasikan..." : "Publikasikan Kompetisi Live"}</span>
+              </button>
+            </form>
+          </section>
+
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-5">
+            <h2 className="text-sm font-bold">Daftar Kompetisi Live Hosted ({hostedComps.length})</h2>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Semua item di sini langsung ditarik otomatis oleh halaman <code>/kasus</code> secara live.
+            </p>
+            <div className="mt-3 space-y-2.5">
+              {hostedComps.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-[var(--border-subtle)] p-6 text-center text-xs text-[var(--text-secondary)]">
+                  Belum ada kompetisi yang di-host dari Admin. Unggah dari form di kiri untuk langsung tayang.
+                </p>
+              ) : (
+                hostedComps.map((c) => (
+                  <div
+                    key={c.id}
+                    className="flex items-start justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <p className="font-bold text-[var(--text-primary)]">{c.title}</p>
+                      <p className="mt-0.5 font-mono text-[10px] text-[var(--accent)]">
+                        /{c.id} · {c.metric_short || c.metric_key} · {c.level || "Menengah"}
+                      </p>
+                      <p className="mt-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                        ID: {c.id_col || "id"} · Target: {c.target || "target"} · Solution: Terkunci
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteHostedComp(c.id, c.title)}
+                      title="Hapus kompetisi live"
+                      className="rounded-lg border border-red-500/30 bg-red-500/10 p-1.5 text-red-500 hover:bg-red-500/20 cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* TAB 4B: Broadcast Notifikasi Update ke Lonceng Pengguna */}
+      {activeTab === "announcements" && (
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-6">
+            <div className="flex items-center gap-2">
+              <Bell className="h-4 w-4 text-[var(--accent)]" />
+              <h2 className="text-sm font-bold">Kirim Notifikasi Update ke Semua Pengguna</h2>
+            </div>
+            <p className="mt-1 text-xs text-[var(--text-secondary)]">
+              Notifikasi langsung tampil di lonceng navbar seluruh pengguna beserta tombol aksi menuju fitur atau kompetisi baru.
+            </p>
+            <form onSubmit={handleCreateAnnouncement} className="mt-4 space-y-3 text-xs">
+              <div>
+                <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Judul Pengumuman *</label>
+                <input
+                  type="text"
+                  required
+                  minLength={3}
+                  value={annTitle}
+                  onChange={(e) => setAnnTitle(e.target.value)}
+                  placeholder="Contoh: Rilis Fitur Baru Kaggle Auto-Scoring & Dataset 1,5 Juta Baris!"
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Pesan Singkat *</label>
+                <textarea
+                  rows={3}
+                  required
+                  minLength={5}
+                  value={annMessage}
+                  onChange={(e) => setAnnMessage(e.target.value)}
+                  placeholder="Tulis info fitur baru, event lomba, atau dataset yang bisa langsung dicoba pengguna..."
+                  className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Label Badge</label>
+                  <input
+                    type="text"
+                    value={annBadge}
+                    onChange={(e) => setAnnBadge(e.target.value)}
+                    placeholder="Update Baru"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block font-semibold text-[var(--text-secondary)]">Tautan Tujuan</label>
+                  <input
+                    type="text"
+                    value={annHref}
+                    onChange={(e) => setAnnHref(e.target.value)}
+                    placeholder="/kasus"
+                    className="w-full rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 font-mono outline-none focus:border-[var(--accent)]"
+                  />
+                </div>
+              </div>
+              <button
+                type="submit"
+                disabled={annBusy}
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2.5 text-xs font-bold text-white hover:opacity-95 disabled:opacity-50 cursor-pointer"
+              >
+                <Send className="h-3.5 w-3.5" />
+                <span>{annBusy ? "Mengirim..." : "Kirim Notifikasi ke Semua Pengguna"}</span>
+              </button>
+            </form>
+          </section>
+
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 lg:col-span-6">
+            <h2 className="text-sm font-bold">Riwayat Notifikasi Aktif ({siteAnns.length})</h2>
+            <div className="mt-3 space-y-2.5">
+              {siteAnns.length === 0 ? (
+                <p className="rounded-xl border border-dashed border-[var(--border-subtle)] p-6 text-center text-xs text-[var(--text-secondary)]">
+                  Belum ada pengumuman dari Admin.
+                </p>
+              ) : (
+                siteAnns.map((a) => (
+                  <div
+                    key={a.id}
+                    className="flex items-start justify-between gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs"
+                  >
+                    <div className="min-w-0">
+                      <span className="rounded-full bg-[var(--accent)]/15 px-2 py-0.5 text-[10px] font-bold text-[var(--accent)]">
+                        {a.badge_label}
+                      </span>
+                      <p className="mt-1 font-bold">{a.title}</p>
+                      <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">{a.message}</p>
+                      <code className="mt-1 block font-mono text-[10px] text-[var(--accent)]">{a.cta_href}</code>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleDeleteAnnouncement(a.id)}
+                      className="rounded-lg border border-red-500/30 bg-red-500/10 p-1.5 text-red-500 hover:bg-red-500/20 cursor-pointer"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </section>
+        </div>
       )}
 
       {/* TAB 4: Validasi CORS, Pemisahan Role Admin vs User, & Ganti Kata Sandi Admin */}

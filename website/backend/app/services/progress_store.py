@@ -78,6 +78,25 @@ def init_db() -> None:
                     PRIMARY KEY (client_id, session_id)
                 );
                 CREATE INDEX IF NOT EXISTS idx_chat_sessions_client ON chat_sessions (client_id, updated_at DESC);
+                CREATE TABLE IF NOT EXISTS hosted_competitions (
+                    id TEXT PRIMARY KEY,
+                    metadata_json TEXT NOT NULL,
+                    train_filename TEXT DEFAULT '',
+                    train_blob BYTEA,
+                    test_filename TEXT DEFAULT '',
+                    test_blob BYTEA,
+                    solution_filename TEXT DEFAULT '',
+                    solution_blob BYTEA,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS site_announcements (
+                    id BIGSERIAL PRIMARY KEY,
+                    title TEXT NOT NULL,
+                    message TEXT NOT NULL,
+                    badge_label TEXT DEFAULT 'Update Baru',
+                    cta_href TEXT DEFAULT '/kasus',
+                    created_at TEXT NOT NULL
+                );
                 """
             )
         else:
@@ -109,6 +128,25 @@ def init_db() -> None:
                     PRIMARY KEY (client_id, session_id)
                 );
                 CREATE INDEX IF NOT EXISTS idx_chat_sessions_client ON chat_sessions (client_id, updated_at DESC);
+                CREATE TABLE IF NOT EXISTS hosted_competitions (
+                    id TEXT PRIMARY KEY,
+                    metadata_json TEXT NOT NULL,
+                    train_filename TEXT DEFAULT '',
+                    train_blob BLOB,
+                    test_filename TEXT DEFAULT '',
+                    test_blob BLOB,
+                    solution_filename TEXT DEFAULT '',
+                    solution_blob BLOB,
+                    created_at TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS site_announcements (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    title TEXT NOT NULL,
+                    message TEXT NOT NULL,
+                    badge_label TEXT DEFAULT 'Update Baru',
+                    cta_href TEXT DEFAULT '/kasus',
+                    created_at TEXT NOT NULL
+                );
                 """
             )
         conn.commit()
@@ -302,5 +340,208 @@ def delete_chat_session(client_id: str, session_id: str) -> dict[str, Any]:
         )
         conn.commit()
         return {"ok": True, "deleted": session_id}
+    finally:
+        conn.close()
+
+
+# ---- Kaggle-Style Admin-Hosted Competitions & Live Announcements ----
+
+def upsert_hosted_competition(
+    comp_id: str,
+    metadata: dict[str, Any],
+    train_filename: str,
+    train_blob: bytes | None,
+    test_filename: str,
+    test_blob: bytes | None,
+    solution_filename: str,
+    solution_blob: bytes | None,
+) -> dict[str, Any]:
+    init_db()
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        if is_pg:
+            import psycopg2
+            tr_val = psycopg2.Binary(train_blob) if train_blob is not None else None
+            te_val = psycopg2.Binary(test_blob) if test_blob is not None else None
+            sol_val = psycopg2.Binary(solution_blob) if solution_blob is not None else None
+        else:
+            tr_val, te_val, sol_val = train_blob, test_blob, solution_blob
+
+        cur.execute(
+            _q(
+                """
+                INSERT INTO hosted_competitions (
+                    id, metadata_json, train_filename, train_blob,
+                    test_filename, test_blob, solution_filename, solution_blob, created_at
+                )
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                ON CONFLICT(id) DO UPDATE SET
+                    metadata_json = excluded.metadata_json,
+                    train_filename = CASE WHEN excluded.train_blob IS NOT NULL THEN excluded.train_filename ELSE hosted_competitions.train_filename END,
+                    train_blob = CASE WHEN excluded.train_blob IS NOT NULL THEN excluded.train_blob ELSE hosted_competitions.train_blob END,
+                    test_filename = CASE WHEN excluded.test_blob IS NOT NULL THEN excluded.test_filename ELSE hosted_competitions.test_filename END,
+                    test_blob = CASE WHEN excluded.test_blob IS NOT NULL THEN excluded.test_blob ELSE hosted_competitions.test_blob END,
+                    solution_filename = CASE WHEN excluded.solution_blob IS NOT NULL THEN excluded.solution_filename ELSE hosted_competitions.solution_filename END,
+                    solution_blob = CASE WHEN excluded.solution_blob IS NOT NULL THEN excluded.solution_blob ELSE hosted_competitions.solution_blob END
+                """,
+                is_pg,
+            ),
+            (comp_id, json.dumps(metadata, ensure_ascii=False), train_filename, tr_val, test_filename, te_val, solution_filename, sol_val, now),
+        )
+        conn.commit()
+        return {"ok": True, "id": comp_id, "created_at": now}
+    finally:
+        conn.close()
+
+
+def list_hosted_competitions() -> list[dict[str, Any]]:
+    """Mengembalikan metadata publik kompetisi yang di-host Admin (TIDAK pernah mengirim solution_blob)."""
+    init_db()
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            """
+            SELECT id, metadata_json, train_filename, test_filename,
+                   (train_blob IS NOT NULL) AS has_train,
+                   (test_blob IS NOT NULL) AS has_test,
+                   (solution_blob IS NOT NULL) AS has_solution, created_at
+            FROM hosted_competitions
+            ORDER BY created_at DESC
+            """
+        )
+        rows = _fetchall(cur, is_pg)
+        out: list[dict[str, Any]] = []
+        for r in rows:
+            try:
+                meta = json.loads(r["metadata_json"])
+            except Exception:
+                meta = {"id": r["id"], "title": r["id"]}
+            meta["id"] = r["id"]
+            meta["hosted_live"] = True
+            meta["train_filename"] = r.get("train_filename") or ""
+            meta["test_filename"] = r.get("test_filename") or ""
+            meta["has_train"] = bool(r.get("has_train"))
+            meta["has_test"] = bool(r.get("has_test"))
+            meta["has_solution"] = bool(r.get("has_solution"))
+            meta["created_at"] = r.get("created_at") or ""
+            out.append(meta)
+        return out
+    finally:
+        conn.close()
+
+
+def get_hosted_competition_public_file(comp_id: str, kind: str) -> tuple[str, bytes] | None:
+    """Hanya mengizinkan unduh 'train' atau 'test' — kunci jawaban 'solution' dilarang keras."""
+    if kind not in ("train", "test"):
+        return None
+    init_db()
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        col_fn = f"{kind}_filename"
+        col_blob = f"{kind}_blob"
+        cur.execute(
+            _q(f"SELECT {col_fn}, {col_blob} FROM hosted_competitions WHERE id = ?", is_pg),
+            (comp_id,),
+        )
+        row = cur.fetchone()
+        if not row or row[1] is None:
+            return None
+        return str(row[0] or f"{kind}.csv"), bytes(row[1])
+    finally:
+        conn.close()
+
+
+def get_hosted_competition_for_grading(comp_id: str) -> dict[str, Any] | None:
+    init_db()
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            _q("SELECT id, metadata_json, solution_filename, solution_blob FROM hosted_competitions WHERE id = ?", is_pg),
+            (comp_id,),
+        )
+        row = cur.fetchone()
+        if not row:
+            return None
+        meta = json.loads(row[1]) if row[1] else {}
+        return {
+            "id": row[0],
+            "metadata": meta,
+            "solution_filename": str(row[2] or "solution.csv"),
+            "solution_blob": bytes(row[3]) if row[3] is not None else None,
+        }
+    finally:
+        conn.close()
+
+
+def delete_hosted_competition(comp_id: str) -> dict[str, Any]:
+    init_db()
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        cur.execute(_q("DELETE FROM hosted_competitions WHERE id = ?", is_pg), (comp_id,))
+        conn.commit()
+        return {"ok": True, "deleted": comp_id}
+    finally:
+        conn.close()
+
+
+def create_site_announcement(title: str, message: str, badge_label: str = "Update Baru", cta_href: str = "/kasus") -> dict[str, Any]:
+    init_db()
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        if is_pg:
+            cur.execute(
+                """
+                INSERT INTO site_announcements (title, message, badge_label, cta_href, created_at)
+                VALUES (%s, %s, %s, %s, %s)
+                RETURNING id
+                """,
+                (title[:140], message[:500], badge_label[:40], cta_href[:160], now),
+            )
+            aid = cur.fetchone()[0]
+        else:
+            cur.execute(
+                """
+                INSERT INTO site_announcements (title, message, badge_label, cta_href, created_at)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (title[:140], message[:500], badge_label[:40], cta_href[:160], now),
+            )
+            aid = cur.lastrowid
+        conn.commit()
+        return {"id": aid, "title": title, "message": message, "badge_label": badge_label, "cta_href": cta_href, "created_at": now}
+    finally:
+        conn.close()
+
+
+def list_site_announcements(limit: int = 25) -> list[dict[str, Any]]:
+    init_db()
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        cur.execute(
+            _q("SELECT id, title, message, badge_label, cta_href, created_at FROM site_announcements ORDER BY id DESC LIMIT ?", is_pg),
+            (limit,),
+        )
+        return _fetchall(cur, is_pg)
+    finally:
+        conn.close()
+
+
+def delete_site_announcement(ann_id: int) -> dict[str, Any]:
+    init_db()
+    conn, is_pg = _open()
+    try:
+        cur = conn.cursor()
+        cur.execute(_q("DELETE FROM site_announcements WHERE id = ?", is_pg), (ann_id,))
+        conn.commit()
+        return {"ok": True, "deleted": ann_id}
     finally:
         conn.close()

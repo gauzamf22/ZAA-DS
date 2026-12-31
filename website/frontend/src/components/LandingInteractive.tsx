@@ -14,6 +14,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { AUTH_CHANGE_EVENT, AuthUser, getStoredUser } from "@/lib/auth-client";
+import { getCloudBackendPool } from "@/lib/backend-client";
 import { PowerShellThreeHero } from "./PowerShellThreeHero";
 import { TechBrandIcon, TechIconKey } from "./TechBrandIcon";
 
@@ -86,6 +87,7 @@ function AnimatedCounter({ target, suffix = "" }: { target: number; suffix?: str
 export function LandingInteractive({ stats }: { stats: LandingStats }) {
   const [scrollPct, setScrollPct] = useState(0);
   const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [liveDatasetCount, setLiveDatasetCount] = useState<number>(stats.datasets);
 
   useEffect(() => {
     const sync = () => setAuthUser(getStoredUser());
@@ -93,6 +95,43 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
     window.addEventListener(AUTH_CHANGE_EVENT, sync);
     return () => window.removeEventListener(AUTH_CHANGE_EVENT, sync);
   }, []);
+
+  // Update otomatis jumlah dataset di Landing Page langsung dari live API backend (termasuk dataset kompetisi baru dari Admin)
+  useEffect(() => {
+    let alive = true;
+    const base = getCloudBackendPool()[0];
+    if (!base) return;
+    const timer = window.setTimeout(async () => {
+      try {
+        const [dsRes, compRes] = await Promise.allSettled([
+          fetch(`${base}/api/datasets`, { cache: "no-store" }),
+          fetch(`${base}/api/competitions/catalog`, { cache: "no-store" }),
+        ]);
+        let apiDatasets = stats.datasets;
+        if (dsRes.status === "fulfilled" && dsRes.value.ok) {
+          const d = await dsRes.value.json();
+          const n = Number(d?.total ?? (Array.isArray(d?.datasets) ? d.datasets.length : 0));
+          if (Number.isFinite(n) && n > 0) apiDatasets = Math.max(apiDatasets, n);
+        }
+        let hostedCount = 0;
+        if (compRes.status === "fulfilled" && compRes.value.ok) {
+          const c = await compRes.value.json();
+          if (Array.isArray(c?.competitions)) {
+            hostedCount = c.competitions.filter((x: { has_train?: boolean; has_test?: boolean }) => x.has_train || x.has_test).length;
+          }
+        }
+        if (alive) {
+          setLiveDatasetCount(apiDatasets + hostedCount);
+        }
+      } catch {
+        // tetap tampilkan jumlah statis jika offline
+      }
+    }, 900);
+    return () => {
+      alive = false;
+      window.clearTimeout(timer);
+    };
+  }, [stats.datasets]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -188,8 +227,11 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
             <span className="text-[var(--accent)]">Data Science.</span>
           </h1>
 
-          <p className="text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl">
-            Baca. Praktik. Tanya AI.
+          <p
+            data-no-translate="true"
+            className="font-mono text-lg font-bold tracking-tight text-[var(--text-primary)] sm:text-2xl"
+          >
+            <span className="text-[var(--accent)]">&gt;</span> Larp It Till You Learn It
           </p>
 
           <div className="grid grid-cols-2 gap-2.5 pt-1 sm:flex sm:flex-wrap sm:gap-3">
@@ -228,7 +270,7 @@ export function LandingInteractive({ stats }: { stats: LandingStats }) {
               { v: stats.meetings, s: "", l: "Minggu" },
               { v: stats.notebooks, s: "", l: "Notebook" },
               { v: stats.quizzes, s: "+", l: "Kuis" },
-              { v: stats.datasets, s: "", l: "Dataset" },
+              { v: liveDatasetCount, s: "", l: "Dataset" },
             ].map((m) => (
               <div
                 key={m.l}
