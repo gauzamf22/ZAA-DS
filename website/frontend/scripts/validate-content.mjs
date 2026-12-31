@@ -106,7 +106,7 @@ sqlData.challenges.forEach((c) => {
 });
 
 const caseData = readJson(path.join(SHARED_DIR, "case-studies.json"));
-if (caseData.cases.length !== 12) errors.push(`Studi kasus harus 12, ditemukan ${caseData.cases.length}`);
+if (caseData.cases.length < 18) errors.push(`Studi kasus minimal 18, ditemukan ${caseData.cases.length}`);
 caseData.cases.forEach((c) => {
   checkProseNoHyphen(c.title, `case ${c.id} title`);
   checkProseNoHyphen(c.business_context, `case ${c.id} context`);
