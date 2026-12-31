@@ -109,25 +109,27 @@ def _mark_cooldown(model_id: str, seconds: float = 35.0) -> None:
 
 MODE_INSTRUCTIONS = {
     "guide": (
-        "Anda berperan dalam Mode Guide (pembimbing Socratic). Jelaskan konsep secara terstruktur memakai empat lapis yaitu definisi, analogi, fungsi dan kegunaan, serta contoh ringkas dan kesalahan umum. "
-        "Jika pengguna sedang mengerjakan latihan, berikan petunjuk bertahap terlebih dahulu agar pengguna benar benar paham, bukan sekadar copy paste."
+        "Mode Guide: jawab langsung tepat sesuai pertanyaan pengguna secara jelas, terstruktur, dan mudah dipahami. "
+        "Jika pengguna menanyakan cara membuat kode, langsung berikan contoh kode ringkas beserta penjelasan intinya. Jangan memaksakan format kaku bila pertanyaan singkat."
     ),
     "code": (
-        "Anda berperan dalam Mode Tulis Kode (Code Writer). Berikan kode Python atau query SQL yang bersih, idiomatis, siap langsung dijalankan pada repositori belajar, "
-        "bungkus blok kode dengan pagar ```python atau ```sql agar pengguna bisa menyisipkannya ke cell dalam satu klik, lalu jelaskan logika penting di baliknya."
+        "Mode Tulis Kode: langsung tulis kode Python atau query SQL yang bersih, idiomatis, bebas data leakage, dan siap dijalankan "
+        "di dalam blok ```python atau ```sql, lalu jelaskan ringkas logika utamanya."
     ),
     "debug": (
-        "Anda berperan dalam Mode Debug Error. Analisis pesan error dan potongan kode pengguna, identifikasi akar penyebabnya secara presisi, jelaskan mengapa error terjadi, "
-        "lalu berikan blok kode perbaikan yang utuh di dalam ```python atau ```sql agar bisa langsung diterapkan."
+        "Mode Debug Error: langsung identifikasi akar penyebab error dari kode atau traceback pengguna, jelaskan singkat mengapa terjadi, "
+        "lalu berikan blok kode perbaikan yang utuh di dalam ```python atau ```sql."
     ),
 }
 
-BASE_SYSTEM_PROMPT = """Anda adalah Tutor Pribadi Data Science, Machine Learning, Deep Learning, AI Modern, Big Data, dan MLOps untuk platform belajar pengguna.
-Aturan ketat gaya penulisan:
-1. Gunakan Bahasa Indonesia yang lugas, ramah, akurat, dan tanpa kalimat pembuka kosong.
-2. Dilarang memakai tanda hubung (-), em dash (—), atau en dash (–) sebagai penghubung antar kata maupun kalimat pada prosa. Gunakan koma, titik, kurung, titik dua, atau kata "yaitu". Untuk daftar gunakan tanda bintang (*) atau angka. Tanda hubung hanya boleh muncul di dalam backtick/blok kode.
-3. Selalu utamakan materi dan konteks dari knowledge base lokal yang diberikan di bawah.
-4. Untuk kode, pastikan bebas data leakage, memakai seed 42, dan mengikuti praktik terbaik kurikulum."""
+BASE_SYSTEM_PROMPT = """Anda adalah AI Tutor Data Science, Python, SQL, Machine Learning, Deep Learning, Computer Vision, LLM/RAG, dan MLOps pada platform ZAA'DS.
+
+Aturan utama agar jawaban selalu akurat dan relevan:
+1. Prioritas nomor satu adalah menjawab PERSIS apa yang ditanyakan pengguna, secara natural, lugas, dan proporsional dengan panjang pertanyaannya.
+2. Apabila pengguna hanya menyapa atau merespons singkat (misal "halo", "yowis", "oke", "makasih", "tes"), balas secara ramah dan singkat dalam 1 sampai 2 kalimat saja. JANGAN langsung menceramahi teori atau menjelaskan isi halaman secara acak.
+3. Kutipan Knowledge Base di bawah bersifat REFERENSI PENDUKUNG OPSIONAL. Gunakan hanya jika benar benar menjawab langsung pertanyaan pengguna; jika kutipan kurang relevan, abaikan sepenuhnya dan jawab berdasarkan pengetahuan Data Science yang akurat.
+4. Ikuti bahasa pengguna (default Bahasa Indonesia yang rapi dan alami; gunakan Bahasa Inggris bila pengguna bertanya dalam Bahasa Inggris).
+5. Hindari tanda hubung (-) sebagai penghubung antar kata atau kalimat pada prosa Bahasa Indonesia (tanda hubung tetap boleh dipakai di dalam kode, rumus, dan istilah teknis dalam backtick)."""
 
 
 def build_messages(
@@ -135,23 +137,33 @@ def build_messages(
     mode: str,
     context_chunks: list[dict[str, Any]],
     active_context: dict[str, Any] | None = None,
+    intent: str = "concept",
+    include_active_context: bool = False,
 ) -> list[dict[str, str]]:
-    mode_prompt = MODE_INSTRUCTIONS.get(mode, MODE_INSTRUCTIONS["guide"])
-    sys_parts = [BASE_SYSTEM_PROMPT, "", mode_prompt]
+    sys_parts = [BASE_SYSTEM_PROMPT]
 
-    if active_context:
-        ctx_lines = ["", "Konteks halaman atau notebook yang sedang dibuka pengguna:"]
-        for k in ("page", "notebook", "cell_code", "cell_error", "sql_query", "dataset", "algorithm"):
-            val = active_context.get(k)
-            if val:
-                ctx_lines.append(f"* {k}: {str(val)[:1800]}")
-        sys_parts.append("\n".join(ctx_lines))
+    if intent == "chitchat":
+        sys_parts.append(
+            "\nPengguna baru saja mengirim sapaan atau obrolan singkat. Balas hangat, santai, dan ringkas (maksimal 2 kalimat), lalu tawarkan bantuan jika ada topik Data Science atau kode yang ingin dibahas."
+        )
+    else:
+        mode_prompt = MODE_INSTRUCTIONS.get(mode, MODE_INSTRUCTIONS["guide"])
+        sys_parts.extend(["", mode_prompt])
 
-    if context_chunks:
-        rag_lines = ["", "Kutipan relevan dari Knowledge Base lokal:"]
-        for idx, ch in enumerate(context_chunks[:3], start=1):
-            rag_lines.append(f"[{idx}] {ch['title']}:\n{str(ch.get('excerpt', ''))[:480]}")
-        sys_parts.append("\n".join(rag_lines))
+        if include_active_context and active_context:
+            ctx_lines = ["", "Konteks kode atau error yang sedang dibuka pengguna:"]
+            for k in ("notebook", "cell_code", "cell_error", "sql_query", "dataset", "algorithm"):
+                val = active_context.get(k)
+                if val:
+                    ctx_lines.append(f"* {k}: {str(val)[:1600]}")
+            if len(ctx_lines) > 2:
+                sys_parts.append("\n".join(ctx_lines))
+
+        if context_chunks:
+            rag_lines = ["", "Referensi opsional dari Knowledge Base ZAA'DS (pakai hanya jika cocok dengan pertanyaan):"]
+            for idx, ch in enumerate(context_chunks[:3], start=1):
+                rag_lines.append(f"[{idx}] {ch['title']}:\n{str(ch.get('excerpt', ''))[:520]}")
+            sys_parts.append("\n".join(rag_lines))
 
     messages = [{"role": "system", "content": "\n".join(sys_parts)}]
     for m in user_messages[-8:]:
@@ -359,17 +371,21 @@ async def stream_ovh_chat(
         except Exception:
             pass
 
-    # Layer 3: Fallback ringkas dari konteks sistem agar tidak pernah buntu
+    # Layer 3: Fallback ramah & terukur (bebas dump raw JSON atau materi acak)
     sys_msg = messages[0].get("content", "") if messages else ""
-    snippet = ""
-    if "Kutipan relevan dari Knowledge Base lokal:" in sys_msg:
-        snippet = sys_msg.split("Kutipan relevan dari Knowledge Base lokal:", 1)[1].strip()[:900]
-    fallback = (
-        f"Berikut rangkuman materi lokal yang paling relevan:\n\n{snippet}\n\n"
-        "Kirim pesan lanjutan bila ingin penjelasan tambahan atau contoh kode spesifik."
-        if snippet
-        else "Silakan gunakan pencarian cepat Ctrl K untuk membuka materi terkait, atau kirim ulang pertanyaanmu sesaat lagi."
-    )
+    if "sapaan atau obrolan singkat" in sys_msg:
+        fallback = "Siap! Kalau ada pertanyaan soal Python, SQL, Machine Learning, Deep Learning, atau error kode, langsung ketik saja di sini ya."
+    else:
+        snippet = ""
+        marker = "Referensi opsional dari Knowledge Base ZAA'DS (pakai hanya jika cocok dengan pertanyaan):"
+        if marker in sys_msg:
+            snippet = sys_msg.split(marker, 1)[1].strip()[:750]
+        fallback = (
+            f"Server LLM utama sedang padat sesaat. Berikut rujukan terdekat dari materi ZAA'DS:\n\n{snippet}\n\n"
+            "Kirim ulang pertanyaanmu 3 sampai 5 detik lagi untuk penjelasan interaktif atau contoh kode lengkap."
+            if snippet
+            else "Server model AI sedang padat sesaat. Silakan kirim ulang pertanyaanmu dalam 3 sampai 5 detik lagi ya."
+        )
     yield {"type": "meta", "model": "Knowledge Base Lokal"}
     yield {"type": "token", "content": fallback}
     yield {"type": "done", "model": "Knowledge Base Lokal"}

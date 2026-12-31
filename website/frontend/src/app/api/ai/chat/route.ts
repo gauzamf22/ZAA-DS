@@ -1,5 +1,11 @@
 import { NextRequest } from "next/server";
-import { searchLocalKnowledge, type KnowledgeHit } from "@/lib/knowledge";
+import {
+  buildEffectiveRagQuery,
+  searchLocalKnowledge,
+  shouldBlendActiveContext,
+  type KnowledgeHit,
+  type QueryIntent,
+} from "@/lib/knowledge";
 import {
   buildOvhMessages,
   OVH_BASE_URL,
@@ -372,24 +378,23 @@ async function tryCloudBackendHop(
   }
 }
 
-function buildLocalRagFallback(question: string, citations: KnowledgeHit[]): string {
-  if (citations.length === 0) {
+function buildLocalRagFallback(question: string, citations: KnowledgeHit[], intent: QueryIntent): string {
+  if (intent === "chitchat") {
+    return "Siap! Kalau ada yang ingin ditanyakan seputar Python, SQL, Machine Learning, Deep Learning, atau error kode, langsung ketik saja pertanyaannya di sini ya.";
+  }
+  const strong = citations.filter((c) => c.score >= 5.5);
+  if (strong.length === 0) {
     return (
-      `Berikut ringkasan cepat dari basis pengetahuan lokal untuk pertanyaan "${question.slice(0, 120)}":\n\n` +
-      `* Buka menu **Kurikulum 57 Minggu** atau tekan **Ctrl K** di atas untuk melompat langsung ke materi, rumus, dan notebook praktiknya.\n` +
-      `* Kirim ulang pesan dalam beberapa detik agar jawaban penuh dari server LLM aktif kembali.`
+      `Server model AI sedang padat sesaat untuk memproses pertanyaan "${question.slice(0, 120)}". ` +
+      `Silakan kirim ulang pesan dalam 3 sampai 5 detik agar jawaban lengkap dari AI langsung masuk.`
     );
   }
-  const lines = [
-    `Berikut rangkuman materi lokal yang paling relevan dengan pertanyaanmu:\n`,
-  ];
-  citations.slice(0, 3).forEach((c, idx) => {
-    const cleanExcerpt = c.excerpt.replace(/\s+/g, " ").trim().slice(0, 340);
-    lines.push(`${idx + 1}. **${c.title}**\n   ${cleanExcerpt}${c.excerpt.length > 340 ? "..." : ""}`);
+  const lines = [`Server LLM utama sedang sibuk sesaat. Berikut rujukan paling cocok dari materi ZAA'DS:\n`];
+  strong.slice(0, 2).forEach((c, idx) => {
+    const cleanExcerpt = c.excerpt.replace(/\s+/g, " ").trim().slice(0, 320);
+    lines.push(`${idx + 1}. **${c.title}**\n   ${cleanExcerpt}${c.excerpt.length > 320 ? "..." : ""}`);
   });
-  lines.push(
-    `\nKamu bisa langsung membuka halaman rujukan lewat pencarian **Ctrl K** di bagian atas atau kirim pertanyaan lanjutan untuk penjelasan lebih spesifik.`
-  );
+  lines.push(`\nKirim ulang pertanyaanmu beberapa detik lagi untuk penjelasan interaktif atau contoh kode lengkap.`);
   return lines.join("\n\n");
 }
 
@@ -416,9 +421,11 @@ export async function POST(req: NextRequest) {
   }));
   const mode = body.mode || "guide";
   const lastUser = [...messages].reverse().find((m) => m.role === "user")?.content || "";
-  const ctxHint = body.active_context ? Object.values(body.active_context).filter(Boolean).join(" ").slice(0, 320) : "";
-  const citations = searchLocalKnowledge(`${lastUser} ${ctxHint}`, Math.min(body.top_k || 3, 4));
-  const fullMessages = buildOvhMessages(messages, mode, citations, body.active_context);
+  const { query: ragQuery, intent } = buildEffectiveRagQuery(messages, mode, body.active_context);
+  const includeActiveCtx = shouldBlendActiveContext(lastUser, mode);
+  const citations =
+    intent === "chitchat" ? [] : searchLocalKnowledge(ragQuery, Math.min(body.top_k || 3, 4), true, intent);
+  const fullMessages = buildOvhMessages(messages, mode, citations, body.active_context, intent, includeActiveCtx);
 
   // Rotasi Round Robin pada 3 model non-reasoning tercepat agar beban banyak pengguna terbagi merata
   const fastTop3 = OVH_FREE_MODELS.slice(0, 3);
@@ -559,9 +566,9 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // Layer 4: Sintesis langsung dari Knowledge Base Lokal (tidak pernah macet dengan pesan error kosong)
+      // Layer 4: Fallback ramah & terukur (bebas dump materi acak)
       send({ type: "meta", model: "Knowledge Base Lokal" });
-      send({ type: "token", content: buildLocalRagFallback(lastUser, citations) });
+      send({ type: "token", content: buildLocalRagFallback(lastUser, citations, intent) });
       send({ type: "done", model: "Knowledge Base Lokal" });
       controller.close();
     },

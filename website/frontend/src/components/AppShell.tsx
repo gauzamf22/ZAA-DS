@@ -762,14 +762,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {!health
                   ? "CLOUD · Menghubungkan..."
                   : health.mode === "fastapi-cloud"
-                  ? `CLOUD · ${/railway\.app/i.test(health.backendUrl) ? "Railway" : /onrender\.com/i.test(health.backendUrl) ? "Render" : "Server"} (${health.latencyMs ?? 0} ms) · WASM On`
+                  ? `CLOUD · ${/railway\.app/i.test(health.backendUrl) ? "Railway" : /onrender\.com/i.test(health.backendUrl) ? "Render" : "Server"} (${health.latencyMs ?? 0} ms)`
                   : health.mode === "fastapi-local"
                   ? health.gpu?.available
                     ? `LOKAL · ${health.gpu.name.replace("NVIDIA GeForce ", "")} (${health.latencyMs ?? 1} ms)`
                     : `LOKAL · Docker Aktif (${health.latencyMs ?? 1} ms)`
                   : health.mode === "waking-cloud"
-                  ? "CLOUD · Bangun... (WASM On)"
-                  : "WASM · Browser Aktif"}
+                  ? "CLOUD · Menghubungkan..."
+                  : "CLOUD · Offline"}
               </span>
             </button>
 

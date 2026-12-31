@@ -515,16 +515,16 @@ export function AiAssistantPanel({
 
     try {
       let resp: Response;
-      // Jangan buang 2 sampai 4 detik mencoba localhost:8000 bila backend lokal sedang mati
-      if (isBackendOnlineCached()) {
-        try {
-          resp = await tryFetch(`${getBackendUrl()}/api/ai/chat`);
-          if (!resp.ok) throw new Error("backend unavailable");
-        } catch {
-          resp = await tryFetch("/api/ai/chat");
-        }
-      } else {
+      // Utamakan /api/ai/chat Next.js (Vercel IP -> OVHcloud -> Pollinations -> auto failover hop ke Railway Node 1 & Node 2)
+      try {
         resp = await tryFetch("/api/ai/chat");
+        if (!resp.ok) throw new Error("frontend ai route unavailable");
+      } catch {
+        if (isBackendOnlineCached()) {
+          resp = await tryFetch(`${getBackendUrl()}/api/ai/chat`);
+        } else {
+          throw new Error("Layanan AI Tutor sedang tidak terjangkau");
+        }
       }
 
       if (!resp.ok || !resp.body) {

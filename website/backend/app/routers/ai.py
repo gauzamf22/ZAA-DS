@@ -1,15 +1,19 @@
-"""Router FastAPI untuk AI Tutor OVHcloud Gratis (Streaming SSE + Full Local RAG + 3 Mode)."""
+"""Router FastAPI untuk AI Tutor Gratis (Streaming SSE + Hybrid Adaptive RAG + 3 Mode)."""
 from __future__ import annotations
 
 import json
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from app.config import OVH_FREE_MODELS
-from app.services.knowledge_rag import knowledge_index
+from app.services.knowledge_rag import (
+    build_effective_rag_query,
+    knowledge_index,
+    should_blend_active_context,
+)
 from app.services.ovh_client import build_messages, stream_ovh_chat
 
 router = APIRouter(prefix="/api/ai", tags=["ai"])
@@ -40,20 +44,25 @@ def search_knowledge(q: str, top_k: int = 8) -> dict[str, Any]:
 
 @router.post("/chat")
 async def ai_chat(req: AiChatReq) -> StreamingResponse:
-    last_user = next((m.content for m in reversed(req.messages) if m.role == "user"), "")
-    ctx_hint = ""
-    if req.active_context:
-        ctx_hint = " ".join(str(v) for v in req.active_context.values() if v)[:400]
-    citations = knowledge_index.search(f"{last_user} {ctx_hint}", top_k=req.top_k)
+    raw_msgs = [m.model_dump() for m in req.messages]
+    last_user = next((m["content"] for m in reversed(raw_msgs) if m["role"] == "user"), "")
+    rag_query, intent = build_effective_rag_query(raw_msgs, req.mode, req.active_context)
+    include_ctx = should_blend_active_context(last_user, req.mode)
+    citations = (
+        []
+        if intent == "chitchat"
+        else knowledge_index.search(rag_query, top_k=req.top_k, strict_rag=True, intent=intent)
+    )
     full_messages = build_messages(
-        [m.model_dump() for m in req.messages],
+        raw_msgs,
         mode=req.mode,
         context_chunks=citations,
         active_context=req.active_context,
+        intent=intent,
+        include_active_context=include_ctx,
     )
 
     async def event_stream():
-        # Kirim sitasi lokal terlebih dahulu agar muncul instan di UI
         yield f"data: {json.dumps({'type': 'citations', 'citations': citations}, ensure_ascii=False)}\n\n"
         async for ev in stream_ovh_chat(full_messages, preferred_model=req.model):
             yield f"data: {json.dumps(ev, ensure_ascii=False)}\n\n"
